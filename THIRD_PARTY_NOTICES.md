@@ -23,6 +23,12 @@ Commercial use requires a separate paid license agreed in writing in advance.
   Ersh, Musa, PetarBadzhakov and williamstosh. Each file retains its own
   attribution and license. External libraries and game shader implementations
   are excluded.
+- The [Unreal Engine shader list](https://github.com/Filoppi/Luma-Framework/blob/78405c46ec4284362dccd22bf12d4e78287a30c7/Shaders/Unreal%20Engine/Unreal%20Engine%20EULA.md)
+  identifies six files containing code derived from Unreal Engine, Copyright
+  Epic Games, Inc. The [separate Unreal Engine EULA](https://github.com/Filoppi/Luma-Framework/blob/78405c46ec4284362dccd22bf12d4e78287a30c7/Shaders/Unreal%20Engine/Unreal%20Engine%20EULA.txt)
+  applies to that code. The inventory records file hashes for change detection.
+  No implementation from the six listed shaders is included in the database,
+  its adapters or the generated rules.
 
 ## Rendering observations
 
@@ -39,6 +45,22 @@ No license to a game's shader bytecode, an SDK or its binaries is implied.
 are GPL sources of technical observations. No GPL source code is imported by the
 adapters. [MHW-FSR](https://github.com/kooten111/MHW-FSR) is a BSD-2-Clause
 reference by odt1. Records with no identifiable license provide context only.
+
+### Components described by the upstream projects
+
+The research records describe rendering behavior. They do not distribute
+the projects' game shaders, SDK headers, helper libraries or release binaries.
+Those components retain their own terms. For the corresponding notices, see
+[AeonSR](https://github.com/BarbatosAWLS/AeonSR/blob/9ae29cc093a11aaa35b92811a6c611aff6e9fd91/THIRD-PARTY-NOTICES.md),
+[Monster Hunter World DLSS](https://github.com/Gargauth/mhworld-dlss/blob/c286e9d3adfb305b24e215fc47023d1a55f0d62c/THIRD-PARTY-NOTICES.md)
+and [FrameWarp](https://github.com/xPoiler/Reshade-Asynchronous-Reprojection/blob/15f6e561535fde8405897c9527fb6047f28db99a/THIRD_PARTY_NOTICES.md).
+
+GreatDanish1026 lists the components of each applicable game project in
+`THIRD_PARTY_NOTICES.txt` at its [locked revision](sources/community-revisions.json).
+These vary by project and version. Examples include
+[ReShade, Dear ImGui, REFramework and upscaling SDKs](https://github.com/GreatDanish1026/DMC5DLSS/blob/239dc9482e53dfc5fef8d3d0567c874567f9254d/THIRD_PARTY_NOTICES.txt),
+[MinHook and Vulkan headers](https://github.com/GreatDanish1026/RDR2FG/blob/9ff251c266d2a037492aef004b602bd1972ceccb/THIRD_PARTY_NOTICES.txt)
+and [separate Streamline and DLSS runtime terms](https://github.com/GreatDanish1026/ResonanceTweaks/blob/682ac80f58173e159647617c6f4c23aaa0d3715f/THIRD_PARTY_NOTICES.txt).
 
 ## MIT sources
 
@@ -76,6 +98,8 @@ Copyright (c) 2026 ImDreamt
 Copyright (c) 2026 Scott Dinwiddie
 
 Copyright (c) 2026 GreatDanish
+
+Copyright (c) 2026 Barbatos AWLS
 
 Copyright (c) 2026 Gabarsolon
 
