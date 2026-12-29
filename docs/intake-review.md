@@ -72,14 +72,25 @@ Wiki and explicit release workflow. Receiving/reviewing never publishes directly
 
 ### Capacity and retention
 
-Retain pending raw objects until reviewed. Review backlog, D1 storage,
-read/write quotas and actual request sizes govern the initial service.
-Do not automatically purge pending data when a limit is reached. A paused
-service leaves the client's unsent queue and offline rules intact.
-Owner retention, archive permissions and purge policy require decisions
-before deployment. If reviewed payloads are later archived, preserve receipt
-and identity/digest tombstones so retries cannot create new evidence.
-The CLI does not delete inbox rows.
+Pending submissions stay private until a maintainer completes or explicitly
+rejects their review. There is no automatic expiry or deletion schedule at
+launch. Only the project maintainer, using separately authorised private D1
+administration, may approve a retention, archive or deletion operation.
+Archive reviewed data first in a private backup; preserve the receipt,
+record identity/digest and review ledger so retried submissions cannot become
+new evidence. Neither the receiver nor the review CLI deletes inbox rows.
+
+Review backlog, storage including indexes, actual request size and Cloudflare
+usage govern capacity. As of December 2026 the Free limits are 500 MB per D1
+database, 5 million read rows and 100,000 written rows per day, and 100,000
+Worker requests per day with 10 ms CPU per invocation. See [D1 limits](https://developers.cloudflare.com/d1/platform/limits/),
+[D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) and
+[Worker limits](https://developers.cloudflare.com/workers/platform/limits/).
+These are service limits, not promised application capacity. Monitor the D1
+dashboard; if needed, pause the receiver without deleting D1. If capacity or
+quota runs out, storage transactions fail, no successful receipt is emitted,
+and clients retain pending batches and offline rules. Do not silently evict
+pending evidence, increase the paid tier or split databases automatically.
 
 Only anonymous technical facts are sent, not accounts, device identities, private
 paths, raw logs, screenshots or textures. The network provider handles incoming
@@ -122,11 +133,19 @@ CLOUDFLARE_DATABASE_ID、CLOUDFLARE_API_TOKEN。拉取只需读权限，最终�
 
 ### 容量与隐私
 
-初期按实际日请求量、审核积压、D1 行数和容量衡量服务。
-待审核原包原则上保留至明确处理，达到限额不静默删除；
-暂停收件不影响玩家离线使用或本地待发送记录。正式部署前确定维护、保存、
-私有备份和清理权限；已处理原包后续若归档，须保留收件 ID、摘要与回执，
-旧重试不能变成新证据。工具不自动删除收件。
+待审核原包私有保存至维护者完成审核或明确拒绝；上线初期不设自动过期或定时删除。
+只有项目维护者通过单独授权的私有 D1 管理权限才能批准保留、归档、删除事项。
+优先私有备份并归档已审数据，保留收件 ID、摘要、回执与审核档案，
+旧重试不能成为新证据。接收器和审核 CLI 均不自动删除收件。
+
+初期按实际审核积压、含索引的存储、请求大小及 Cloudflare 用量衡量容量。
+2026 年 12 月免费版限单 D1 库 500 MB、每日读行 500 万、写行 10 万；
+Worker 每日请求 10 万，单次 CPU 10 ms。以[D1 限额](https://developers.cloudflare.com/d1/platform/limits/)、
+[D1 计费](https://developers.cloudflare.com/d1/platform/pricing/)和
+[Worker 限额](https://developers.cloudflare.com/workers/platform/limits/)为准，
+不把服务限额当作产品容量承诺。通过 D1 面板观察用量；必要时暂停接收，保留 D1。
+实际存储或配额耗尽时事务失败，不返回成功回执；客户端保留待发批次与离线规则。
+不静默删除待审证据，不自动升付费或分库。
 
 贡献仅发送匿名必要技术事实，不包含账号、设备身份、私人路径、日志、截图和纹理。
 网络服务商需要处理请求，但源地址不作为贡献身份保存。问题反馈是另一条独立流程。
