@@ -6,6 +6,8 @@
 
 NR Nexus and its manager share one offline Scene Feed catalog. It describes games, known graphics layouts, tested settings and what NR, SR and frame generation actually received. Each report covers its own game build, graphics API, route and test conditions.
 
+The [dataset extension contract](docs/datasets.md#english) explains how to reuse game identities and source references while keeping formats, updates and reviews independent.
+
 [Research coverage](docs/Research-Coverage.md) lists the sources, games and individual readings. The [research archive](sources/research/) also retains algorithms, rendering details and limitations that cannot yet be used by the plug-in. See [remaining opportunities](docs/Research-Opportunities.md) and the [conversion procedure](docs/upstream.md).
 
 ### Send a report
@@ -17,7 +19,7 @@ NR Nexus and its manager share one offline Scene Feed catalog. It describes game
 
 ### Review and publish data
 
-Python 3.11 or later runs the tools offline with the standard library. Start in the repository root. The [report envelope](schema/proposal.schema.json) contains one report and optional rule candidates. The [catalog schema](schema/catalog.schema.json) defines the shared records. Use the CLI for cross-record, provenance, privacy and version checks.
+Python 3.11 or later runs the tools offline with the standard library. Start in the repository root. The [report envelope](schema/proposal.schema.json) contains one report and optional rule candidates. The [catalog schema](schema/catalog.schema.json) defines Scene Feed v1 records. Use the CLI for cross-record, provenance, privacy and version checks.
 
 ```sh
 python -B tools/contributions.py inspect incoming.json --output review/proposal.json --summary review/comparison.json
@@ -50,6 +52,8 @@ The [MIT terms](LICENSE) cover the original contributions identified there. Luma
 
 NR Nexus 和管理器共用一份离线 Scene Feed 数据库，记录游戏、图形布局、已测设置，以及 NR、SR 和补帧实际收到的输入。每份报告只覆盖对应的游戏构建、图形 API、运行路径和测试条件。
 
+[数据集扩展约定](docs/datasets.md#简体中文)说明如何复用游戏身份和来源引用，并分别管理各数据集的格式、更新及审核。
+
 [研究覆盖表](docs/Research-Coverage.md)按来源、游戏和字段列出读法。[研究档案](sources/research/)还保留插件暂时无法使用的算法、渲染细节与限制。可查阅[仍待验证的改进方向](docs/Research-Opportunities.md)和[转换方法](docs/upstream.md)。
 
 ### 提交报告
@@ -61,7 +65,7 @@ NR Nexus 和管理器共用一份离线 Scene Feed 数据库，记录游戏、�
 
 ### 审核和发布数据
 
-在仓库根目录使用 Python 3.11 或更新版本运行上方命令。工具只用标准库，可离线运行。[交换包](schema/proposal.schema.json)含一份报告及可选规则候选。[数据格式](schema/catalog.schema.json)定义共用记录，命令行工具另行校验记录关联、来源、隐私和版本。
+在仓库根目录使用 Python 3.11 或更新版本运行上方命令。工具只用标准库，可离线运行。[交换包](schema/proposal.schema.json)含一份报告及可选规则候选。[数据格式](schema/catalog.schema.json)定义 Scene Feed v1 记录，命令行工具另行校验记录关联、来源、隐私和版本。
 
 - Issue 工作流只把 JSON 当作数据。人工检查规范化提案和逐字段对照后，把 `SHA256` 换成审核过的摘要。未知游戏先补经审核的游戏记录。如需删除缺乏依据的内容或更正游戏 ID，修改输入后重新检查。
 - 第一条 `apply` 只接收报告和候选。按独立证据核实资源绑定、解码和结果后，可用第二种写法逐条确认实证或反证。将 `EVENT_SHA256` 换成 `comparison.json` 列出的事件摘要。多项核证可重复指定 `--verify-calibration`。摘要用于核对事件归属，正确性另行判断。详见[审批与重投方法](docs/upstream.md#字段证据)。
