@@ -220,12 +220,17 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                 items.append((project, row, field, status))
                 links.append((origin(source, job, field), status))
             if project == research_sessions.PROJECT and source["extractor"] == "research_sessions":
+                producers = [(field, link) for field, link in zip(row["fields"], links, strict=True)
+                             if field["kind"] != "consumption"]
+                if not producers:
+                    continue
                 key = tuple(row[k] for k in ("game_id", "api", "route", "layout"))
                 rows, refs = measured.setdefault(key, (row | {"fields": []}, []))
                 if not rows["match"] and row["match"]:
                     rows.update(match=row["match"], engine=row["engine"], settings=row["settings"])
-                rows["fields"].extend(row["fields"])
-                refs.extend(links)
+                for field, link in producers:
+                    rows["fields"].append(field)
+                    refs.append(link)
                 continue
             rules.update(motion_rules(project, row, links, withdrawn, PREFIX))
             for i, field in enumerate(row["fields"]):
@@ -328,7 +333,8 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                 if rid not in ids:
                     ids.append(rid)
     for project, row, field, status in items:
-        if status["rules"] or status["state"] == "blocked":
+        if (status["rules"] or status["state"] == "blocked"
+                or project == research_sessions.PROJECT and field["kind"] == "consumption"):
             continue
         if status["state"] == "native":
             status["reason"] = native_sr_path(project, row, field) or status["reason"]
@@ -381,15 +387,18 @@ def reconcile(rules, prior, reviewed_at, reports=()):
 def project(data, raw, reviewed_at=None):
     reviewed_at = reviewed_at or date.today().isoformat()
     date.fromisoformat(reviewed_at)
-    games = profiles([(s["repository"], j["facts"]) for s in raw for j in s["jobs"].values()],
+    games = profiles([(s["repository"], j["facts"]) for s in raw for j in s["jobs"].values()
+                      if s.get("extractor") != "research_sessions"
+                      or any(f["kind"] != "consumption" for f in j["facts"]["fields"])],
                      db.index(data["games"], "game_id"))
     old = {r["rule_id"]: r for r in data["rules"] if r["rule_id"].startswith(PREFIX)
            and any(s["extractor"].startswith("research/") for s in r["sources"])}
     withdrawn = withdrawn_ids(data)
     for game in games.values():
         game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in old]
-    rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old, db.index(data["reports"], "report_id"))
-    reconcile(rules, old, reviewed_at, {report["report_id"] for report in data["reports"]})
+    reports = db.index(data["reports"], "report_id")
+    rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old, reports)
+    reconcile(rules, old, reviewed_at, set(reports))
     for _, _, _, status in items:
         if status["state"] not in {"direct", "learning"}:
             continue
@@ -408,6 +417,10 @@ def project(data, raw, reviewed_at=None):
         result["revocations"] = data["revocations"] + [
             {"rule_id": key, "revision": old[key]["revision"], "reason": "Source layout or reader no longer applies."}
             for key in removed]
+    active = db.index(result["rules"], "rule_id")
+    for project_id, row, field, status in items:
+        if project_id == research_sessions.PROJECT and field["kind"] == "consumption":
+            research_sessions.link_consumptions(row, field, status, reports, active, games)
     return result, items, removed
 
 
@@ -421,7 +434,7 @@ def research_outputs(raw, items, result):
                 "fact_digest": job["fact_digest"], "fields": []}
     for project_id, row, _, status in items:
         links[project_id][row["id"]]["fields"].append({
-            k: status[k] for k in ("id", "state", "reason", "rules")})
+            k: status[k] for k in ("id", "state", "reason", "rules", "consumptions") if k in status})
     mapping = dict(schema_version=1, projection_version=VERSION, sources=links)
     yield "sources/research-index.json", (json.dumps(mapping, ensure_ascii=False, sort_keys=True,
                                                       indent=2, allow_nan=False) + "\n").encode()

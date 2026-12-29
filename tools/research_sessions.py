@@ -9,11 +9,14 @@ import argparse
 from collections import Counter, defaultdict
 from copy import deepcopy
 import hashlib
+from itertools import chain
 from pathlib import Path
+import re
 import subprocess
 
 import catalog as db
 from contributions import READING
+import import_nexus
 import research
 
 PROJECT = "williamstosh/DLSS5-NR-Nexus"
@@ -29,7 +32,7 @@ def launch_key(created):
     return f"{value:016x}"
 
 
-def observations(report, sample, learned):
+def observations(report, sample, learned, period="capture"):
     """Join only the current launch, not proof IDs inherited from the local cache."""
     db.check(report, "report")
     db.require(report["source"] == "nexus" and sample["schema"] == "scene-feed-cost/1",
@@ -39,7 +42,10 @@ def observations(report, sample, learned):
     for key, other in (("game", "game_id"), ("build", "game_build")):
         if context.get(key) and report[other]:
             db.require(str(context[key]) == report[other], "report and recording differ")
-    streams = sample["periods"]["capture"].get("consumer_streams") or []
+    streams = sample["periods"][period].get("consumer_streams") or []
+    if learned is None:
+        return
+
     def key(record):
         return tuple(record[k] for k in ("field", "method", "format", "layout"))
 
@@ -57,29 +63,133 @@ def observations(report, sample, learned):
         # The DEV receipt describes the location, not the value of an SDK call.
         used = sorted({stream["consumer"] for stream in streams if stream["frames"] > 0
                        for r in stream["rules"] or []
-                       if key(r) == key(record) and occurrences[key(record)] == 1})
+                       if r.get("source") in (None, "local") and r.get("binding") != "object_input"
+                       and key(r) == key(record) and occurrences[key(record)] == 1})
         if proof or conflict or used or "located" in c["evidence_ids"]:
             yield layout, reading, dict(report=report["report_id"], proof=proof, conflict=conflict,
                                         consumers=used, score=c["score"] if proof else None)
 
 
+def matches(rule, report, layout, receipt, engine):
+    """Mirror the source-side aliases in Catalog::Import and program::Compile."""
+    api, route = report["api"], report["route"]
+    if (not api or not route or rule["layout"] != layout
+            or rule["game_id"] not in (None, report["game_id"])
+            or rule["game_build"] not in (None, report["game_build"])):
+        return
+    match = rule["match"]
+    scope = match.get("scope")
+    apis, routes = match.get("apis"), match.get("routes")
+    if route != rule["route"] and (scope not in ("motion-family", "shader")
+                                   or not isinstance(routes, list) or route not in routes):
+        return
+    method, binding = receipt["method"], receipt["value"]
+    if (binding == "decode") != (method == "motion.decode"):
+        return
+    if scope == "shader":
+        if route == "carrier" or not method.startswith("shader."):
+            return
+        if api != rule["api"] and not (rule["api"] == "dx11" and api == "dx12"
+                                       and isinstance(apis, list) and "dx11" in apis and "dx12" in apis):
+            return
+    elif scope == "motion-family":
+        if binding != "decode" or api not in (apis if isinstance(apis, list) else [rule["api"]]):
+            return
+    elif api != rule["api"] or (rule["game_id"] is None and (engine or "").casefold() != rule["engine"].casefold()):
+        return
+    for reading in rule["fields"]:
+        if (reading["field"] != receipt["field"] or reading["method"] != method
+                or reading["format"] not in (0, receipt["format"])):
+            continue
+        if binding == "object_input" and (api != "dx11" or not receipt["direct"]
+                                          or method != "shader.srv" or reading["value"] != "srv.xy.ue4"):
+            continue
+        if (receipt["source"] == "shared" and receipt["direct"]
+                and reading["confidence"]["state"] != "confirmed"):
+            continue
+        if db.implemented_reader(rule | dict(api=api, route=route), reading):
+            yield dict(rule_id=rule["rule_id"], revision=rule["revision"],
+                       reading_digest=db.digest({k: reading[k] for k in READING}))
+
+
+def consumptions(report, sample, catalog, period):
+    """Keep actual shared bindings apart from learned recipes and calibration."""
+    used = defaultdict(set)
+    for stream in sample["periods"][period].get("consumer_streams") or []:
+        for rule in stream.get("rules") or []:
+            if rule.get("source") not in ("shared", "combined"):
+                continue
+            # Reuse the public importer's test for the delivered source. In
+            # particular, object_input is not the reconstructed output field.
+            counts = import_nexus.consumption({"consumer_streams": [stream | {"rules": [rule]}]})
+            binding, fmt = rule.get("binding"), rule.get("format")
+            if (not counts.get(f"{stream['consumer']}_{binding}_binding_frames")
+                    or type(fmt) is not int or not 0 <= fmt <= 0xffffffff
+                    or not re.fullmatch(db.DEFS["reading"]["properties"]["method"]["pattern"], rule["method"])):
+                continue
+            key = (rule["layout"], rule["field"], rule["method"], fmt, binding, rule["source"], rule["direct"])
+            used[key].add(stream["consumer"])
+    if not used:
+        return
+    context = sample.get("context") or {}
+    version = context.get("version")
+    declared = report["settings"].get("catalog_version")
+    if version is None:
+        version = declared
+    if type(version) is not int or version <= 0 or (declared is not None and declared != version):
+        version = None
+    if (not catalog or version != catalog["data_version"]
+            or any(context.get(k) and context[k] != report[k] for k in ("api", "route"))):
+        catalog = None
+    engine = next((game["engine"] for game in catalog["games"] if game["game_id"] == report["game_id"]),
+                  None) if catalog else None
+    measurement = import_nexus.extract("scene-feed-cost", sample, period)["evidence_ids"][0]
+    db.require(measurement in report["evidence_ids"], "measurement differs from the report")
+    for (layout, field, method, fmt, binding, source, direct), consumers in sorted(used.items()):
+        receipt = dict(kind="consumption", field=field, method=method, format=fmt,
+                       value=binding, source=source, direct=direct)
+        event = dict(report=report["report_id"], measurement=measurement, consumers=sorted(consumers),
+                     catalog_version=version)
+        if catalog:
+            candidates = [candidate for rule in catalog["rules"]
+                          for candidate in matches(rule, report, layout, receipt, engine)]
+            # The DEV receipt contains neither a slot nor a rule ID. Never
+            # disambiguate by score, ordering or the current catalog version.
+            if len(candidates) == 1:
+                event.update(candidates[0])
+        yield layout, receipt, event
+
+
 def collect(rows, layouts):
     """Extract recipes, not texture data, addresses, diagnostics or machine identifiers."""
     seen, reports, groups = set(), set(), defaultdict(dict)
-    for report, sample, learned in rows:
+    checked = {}
+    for report, sample, learned, *options in rows:
+        catalog = options[0] if options else None
+        period = options[1] if len(options) > 1 else "capture"
+        if catalog is not None and id(catalog) not in checked:
+            checked[id(catalog)] = db.validate_catalog(catalog)
         session = sample["identity"]["created"]
         db.require(session not in seen and report["report_id"] not in reports,
                    "duplicate launch or report in the research selection")
         seen.add(session)
         reports.add(report["report_id"])
-        for layout, recipe, event in observations(report, sample, learned):
+        for layout, recipe, event in chain(observations(report, sample, learned, period),
+                                           consumptions(report, sample, catalog, period)):
             scope = report["game_id"], report["api"], report["route"], layout
             item = groups[scope].setdefault(db.canonical(recipe), (recipe, []))
             item[1].append(event)
     for (game, api, route, layout), group in sorted(groups.items()):
-        review = layouts.get(f"{game}/{api}/{route}/{layout}", {})
+        review = {}
+        if any(recipe.get("kind") != "consumption" for recipe, _ in group.values()):
+            review = layouts.get(f"{game}/{api}/{route}/{layout}", {})
         fields = []
         for recipe, events in sorted(group.values(), key=lambda pair: db.canonical(pair[0])):
+            if recipe.get("kind") == "consumption":
+                fields.append(recipe | dict(path="scene_feed.hpp", line=304,
+                    research_confidence={"basis": "consumer-receipt", "score": 100},
+                    detail=dict(samples=sorted(events, key=lambda e: e["report"]))))
+                continue
             method = recipe["method"]
             source = review.get("sources", {}).get(method, {})
             # Keep observations without a corresponding reader or source review, too.
@@ -102,6 +212,38 @@ def collect(rows, layouts):
 
 def layout_id(game, api, route, layout):
     return "session-" + db.digest([game, api, route, layout])[:24]
+
+
+def link_consumptions(row, item, status, reports, active, games):
+    """Preserve the historical association without turning it into proof for a newer reader."""
+    status["consumptions"] = []
+    engine = games.get(row["game_id"], {}).get("engine")
+    metric = item["value"] + ("_direct" if item["direct"] else "_binding_frames")
+    for event in item["detail"]["samples"]:
+        report = reports.get(event["report"])
+        db.require(report and report["source"] == "nexus"
+                   and all(report[k] == row[k] for k in ("game_id", "api", "route"))
+                   and event["measurement"] in report["evidence_ids"] and event["consumers"]
+                   and all(name in ("nr", "sr", "fg") and report["metrics"].get(f"{name}_{metric}")
+                           for name in event["consumers"]),
+                   "consumer receipt references an unrelated report")
+        status["consumptions"].append(event | dict(binding=item["value"], source=item["source"],
+                                                   field=item["field"], method=item["method"],
+                                                   format=item["format"], direct=item["direct"]))
+        rule = active.get(event.get("rule_id"))
+        if rule and rule["revision"] == event["revision"]:
+            db.require(event["catalog_version"] is not None
+                       and report["settings"].get("catalog_version", event["catalog_version"]) == event["catalog_version"]
+                       and any(link.items() <= event.items()
+                               for link in matches(rule, report, row["layout"], item, engine)),
+                       "consumer receipt differs from the referenced reading")
+            status["rules"].append(rule["rule_id"])
+    status["rules"] = sorted(set(status["rules"]))
+    if status["rules"]:
+        status.update(state="existing", reason="Object input to reconstruction" if item["value"] == "object_input"
+                      else "Shared reading observed at the consumer")
+    else:
+        status.update(state="hint", reason="No unique active revision for this consumer receipt")
 
 
 def observed_rules(row, links, games, reports, prior, withdrawn, assign, prefix):
@@ -170,6 +312,12 @@ def observed_rules(row, links, games, reports, prior, withdrawn, assign, prefix)
     return variants
 
 
+def field_key(item):
+    keys = (("kind", "field", "method", "format", "value", "source", "direct")
+            if item["kind"] == "consumption" else READING)
+    return db.canonical({k: item[k] for k in keys})
+
+
 def extend(base, incoming):
     """Update just the selected layouts, without re-reading earlier captures."""
     research.check(base, PROJECT, base["commit"])
@@ -201,19 +349,23 @@ def extend(base, incoming):
         for path, sha in job["recorded_files"].items():
             db.require(pinned.setdefault(path, sha) == sha, "conflicting file at the same revision")
         old = job["facts"]
-        fields = {db.canonical({k: f[k] for k in READING}): f for f in old["fields"]}
+        fields = {field_key(f): f for f in old["fields"]}
         for item in fresh["fields"]:
-            reading = db.canonical({k: item[k] for k in READING})
+            reading = field_key(item)
             if reading not in fields:
                 fields[reading] = deepcopy(item)
                 continue
             known = fields[reading]
             samples = {s["report"]: s for s in known["detail"]["samples"]}
             for sample in item["detail"]["samples"]:
-                db.require(samples.setdefault(sample["report"], sample) == sample,
+                previous = samples.setdefault(sample["report"], sample)
+                if item["kind"] == "consumption" and previous.items() <= sample.items():
+                    samples[sample["report"]] = sample
+                    continue
+                db.require(previous == sample or (item["kind"] == "consumption" and sample.items() <= previous.items()),
                            "conflicting record for the same measurement")
             # A later observation need not carry a new semantic review.
-            use_new = item["detail"]["reviewed"] or not known["detail"]["reviewed"]
+            use_new = item["detail"].get("reviewed") or not known["detail"].get("reviewed")
             retained = deepcopy(item) if use_new else known
             retained["detail"]["samples"] = [samples[k] for k in sorted(samples)]
             fields[reading] = retained
@@ -234,16 +386,20 @@ def extend(base, incoming):
 
 def study(plan, nexus, base=None):
     """Build a review candidate from one pinned input, without exporting private captures."""
-    from import_nexus import verify
     commit = plan["commit"]
     db.require(research.revision(commit), "expected the complete Nexus source revision")
-    rows = []
+    rows, catalogs = [], {}
     for trial in plan["sessions"]:
-        report, sample, learned = (db.read_json(Path(trial[k])) for k in ("report", "cost", "learned"))
-        verify("scene-feed-cost", sample, report, period=trial["period"])
+        report, sample = (db.read_json(Path(trial[k])) for k in ("report", "cost"))
+        learned = db.read_json(Path(trial["learned"])) if trial.get("learned") else None
+        catalog = trial.get("catalog")
+        if catalog and catalog not in catalogs:
+            catalogs[catalog] = db.read_json(Path(catalog))
+        import_nexus.verify("scene-feed-cost", sample, report, period=trial["period"])
         db.require(commit[:8] in report["nexus_build"], "report refers to a different Nexus build")
-        rows.append((report, sample, learned))
-    facts = list(collect(rows, plan["layouts"]))
+        rows.append((report, sample, learned, catalogs.get(catalog), trial["period"]))
+    facts = list(collect(rows, plan.get("layouts", {})))
+    db.require(facts, "no recorded readings, use project_research.py --report for a report alone")
     paths = {"LICENSE"}
     for row in facts:
         paths.update(research.fact_paths(row))

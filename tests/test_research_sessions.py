@@ -1,12 +1,17 @@
 """Session facts, proof identity and independent offline projection."""
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from copy import deepcopy
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_catalog import fixture
+from test_import_cost import fixture as cost_fixture, stream
+from test_project_research import compile_raw, read, source
 import catalog as db
+import import_nexus
 import research_sessions as sessions
 import research
 import project_research as projection
@@ -156,6 +161,158 @@ class Sessions(unittest.TestCase):
         self.report["source"] = "community"
         with self.assertRaisesRegex(db.Invalid, "unrelated report"):
             self.project(raw)
+
+
+class SharedSessions(unittest.TestCase):
+    def setUp(self):
+        self.upstream = source(read("motion", 3, "srv.xy.ue4", format=11), read("depth", 2, format=0),
+                               api="dx11", game="example", engine="Unity")
+        data = fixture()
+        data["rules"].clear()
+        data["games"][0]["rule_ids"].clear()
+        self.data, _ = compile_raw(self.upstream, data=data)
+        self.rule, = self.data["rules"]
+        self.report, = self.data["reports"]
+        self.report.update(nexus_build="Nexus " + "c" * 8, game_build="123", settings={"catalog_version": 1})
+        self.cost = cost_fixture()
+        self.cost["identity"]["created"] = 1
+        self.cost["context"].update(game="example", build="123")
+        self.motion = dict(field="motion", binding="object_input", source="shared", direct=True,
+                           layout=self.rule["layout"], method="shader.srv", format=11)
+        self.depth = self.motion | dict(field="depth", binding="depth", format=21)
+        self.streams = [stream(name, 8, self.motion, self.depth, motion="reconstructed")
+                        for name in ("nr", "sr", "fg")]
+        self.cost["periods"]["exterior"]["consumer_streams"] = self.streams
+        self.report.update(import_nexus.extract("scene-feed-cost", self.cost, "exterior"))
+        self.catalog = deepcopy(self.data)
+
+    def receipts(self):
+        self.report.update(import_nexus.extract("scene-feed-cost", self.cost, "exterior"))
+        rows = [(self.report, self.cost, None, self.catalog, "exterior")]
+        return {field["value"]: field["detail"]["samples"][0] for row in sessions.collect(rows, {})
+                for field in row["fields"]}
+
+    def study(self, directory, with_catalog=True):
+        trial = {"period": "exterior"}
+        for name, data in (("report", self.report), ("cost", self.cost), ("catalog", self.catalog)):
+            if name == "catalog" and not with_catalog:
+                continue
+            path = Path(directory) / (name + ".json")
+            path.write_bytes(db.canonical(data))
+            trial[name] = str(path)
+        with patch.object(sessions.subprocess, "check_output", return_value=b"source\n" * 350):
+            return sessions.study({"commit": "c" * 40, "sessions": [trial]}, Path(directory))
+
+    def test_study_without_learned_keeps_evidence_out_of_the_runtime_projection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            unbound = self.study(directory, False)
+            measured = self.study(directory)
+        self.assertEqual(sessions.extend(unbound, measured), measured)
+        self.assertEqual(sessions.extend(measured, unbound), measured)
+        self.assertEqual(sessions.extend(measured, measured), measured)
+        for key in (b'"words"', b"srv.xy.ue4", b"private", b'"pid"', b'"frames"', b'"created"'):
+            self.assertNotIn(key, db.canonical(measured))
+        raw = [self.upstream, measured]
+        result, items, removed = projection.project(self.data, raw, "2026-12-29")
+        self.assertEqual((result, removed), (self.data, []))
+        index = db.parse(next(projection.research_outputs(raw, items, result))[1])
+        job, = index["sources"][sessions.PROJECT].values()
+        self.assertEqual(len(job["fields"]), 2)
+        for link in job["fields"]:
+            self.assertEqual((link["state"], link["rules"]), ("existing", [self.rule["rule_id"]]))
+            event, = link["consumptions"]
+            self.assertEqual((event["consumers"], event["report"], event["catalog_version"], event["revision"]),
+                             (["fg", "nr", "sr"], "capture", 1, 1))
+        self.assertEqual({f["consumptions"][0]["binding"] for f in job["fields"]}, {"object_input", "depth"})
+        self.report["evidence_ids"].clear()
+        with self.assertRaisesRegex(db.Invalid, "unrelated report"):
+            projection.project(self.data, raw, "2026-12-29")
+
+    def test_withdrawal_and_revision_keep_only_historical_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            measured = self.study(directory)
+        changed = source(read("motion", 3, "srv.xy.ue4", format=11), read("depth", 1, format=0),
+                         api="dx11", game="example", engine="Unity")
+        updated, items = compile_raw(changed, measured, data=self.data)
+        self.assertEqual(updated["rules"][0]["revision"], 2)
+        for status in items[-2:]:
+            self.assertEqual((status["state"], status["rules"], status["consumptions"][0]["revision"]),
+                             ("hint", [], 1))
+        retired, items = compile_raw(measured, data=updated)
+        self.assertFalse(retired["rules"])
+        self.assertTrue(all(s["consumptions"][0]["rule_id"] == self.rule["rule_id"] and not s["rules"] for s in items))
+
+    def test_only_matching_catalog_game_build_scope_and_unique_readings_link(self):
+        self.report["settings"].clear()
+        self.assertTrue(all("rule_id" not in e for e in self.receipts().values()))
+        self.cost["context"]["version"] = 1
+        self.assertTrue(all(e["rule_id"] == self.rule["rule_id"] for e in self.receipts().values()))
+        self.report["settings"]["catalog_version"] = 2
+        self.assertTrue(all("rule_id" not in e for e in self.receipts().values()))
+        self.report["settings"]["catalog_version"] = 1
+        rule = self.catalog["rules"][0]
+        rule["game_build"] = "456"
+        self.assertTrue(all("rule_id" not in e for e in self.receipts().values()))
+        rule["game_build"] = "123"
+        alternate = deepcopy(rule)
+        alternate["rule_id"] += "-other"
+        alternate["fields"] = [dict(f, words=[7], format=21) for f in rule["fields"] if f["field"] == "depth"]
+        self.catalog["rules"].append(alternate)
+        receipts = self.receipts()
+        self.assertNotIn("rule_id", receipts["depth"])
+        self.assertEqual(receipts["object_input"]["rule_id"], rule["rule_id"])
+        self.motion["format"] = 34
+        self.assertNotIn("rule_id", self.receipts()["object_input"])
+        self.catalog = None
+        self.assertTrue(all("rule_id" not in e for e in self.receipts().values()))
+
+    def test_shader_alias_requires_explicit_dxbc_pair_and_source_route(self):
+        self.report.update(api="dx12", route="bridge")
+        match = self.catalog["rules"][0]["match"]
+        for apis in (["dx11"], ["dx12"]):
+            match["apis"] = apis
+            self.assertNotIn("rule_id", self.receipts()["depth"])
+        match["apis"] = ["dx11", "dx12"]
+        self.assertEqual(self.receipts()["depth"]["rule_id"], self.rule["rule_id"])
+        match["routes"] = ["native"]
+        self.assertNotIn("rule_id", self.receipts()["depth"])
+        self.report.update(api="dx11", route="native")
+        self.catalog["rules"][0]["api"] = "dx12"
+        self.assertNotIn("rule_id", self.receipts()["depth"])
+
+    def test_object_binding_does_not_establish_motion_or_decode(self):
+        self.motion["binding"] = "motion"
+        self.assertEqual(list(self.receipts()), ["depth"])
+        self.motion["binding"] = "decode"
+        for receipt in self.streams:
+            receipt["motion"] = "discovered"
+        self.assertNotIn("rule_id", self.receipts()["decode"])
+        self.motion.update(binding="motion", source="local")
+        self.assertEqual(list(self.receipts()), ["depth"])
+
+    def test_combined_family_use_does_not_create_new_proof(self):
+        self.report.update(api="dx12", route="bridge")
+        self.catalog = fixture()
+        rule = self.catalog["rules"][0]
+        rule.update(game_id=None, match=dict(scope="motion-family", apis=["dx12"], routes=["bridge"]))
+        field = rule["fields"][0]
+        field["confidence"].update(source="hint", state="learning", score=85, verified_sessions=0,
+                                   evidence_ids=["family"], last_verified_at=None)
+        self.motion.update(layout=rule["layout"], method="motion.decode", binding="decode",
+                           format=field["format"], source="combined")
+        for s in self.streams:
+            s.update(motion="discovered", rules=[self.motion])
+        self.assertEqual(self.receipts()["decode"]["rule_id"], rule["rule_id"])
+        local = deepcopy(field)
+        local.update(api="dx12", route="bridge", layout=rule["layout"])
+        local["confidence"].update(source="local", evidence_ids=["proof-" + sessions.launch_key(99)])
+        row, = sessions.collect([(self.report, self.cost, {"records": [local]}, self.catalog, "exterior")], {})
+        self.assertEqual([f["kind"] for f in row["fields"]], ["consumption"])
+        self.motion.update(source="shared")
+        self.assertNotIn("rule_id", self.receipts()["decode"])
+        self.motion.update(source="combined")
+        rule["match"]["apis"] = ["dx11"]
+        self.assertNotIn("rule_id", self.receipts()["decode"])
 
 
 if __name__ == "__main__":
