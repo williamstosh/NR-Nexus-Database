@@ -234,6 +234,84 @@ class CommunityLuma(unittest.TestCase):
         self.assertEqual(row["match"]["post_process_version_override"], "4.12")
         self.assertNotIn("engine_version", row)
 
+    def test_unity_positive_and_negative_selection(self):
+        module = """
+        {{"A.exe"}, MAKE_GAME_INFO("A", "a", GAME_A, {})},
+        {{"B.exe"}, MAKE_GAME_INFO("B", "b", GAME_SHADOWS_OF_DOUBT, {})},
+        if (game_id != GAME_SHADOWS_OF_DOUBT) {
+            texture_format_upgrades_2d_size_filters |= TextureFormatUpgrades2DSizeFilters::SwapchainAspectRatio;
+        }
+        if (game_id == GAME_A || game_id == GAME_OTHER) {
+            texture_format_upgrades_lut_size = 47;
+            texture_format_upgrades_lut_dimensions = LUTDimensions::_3D;
+        }
+        """
+        rows = {r["name"]: r["fields"] for r in luma.extract(Snapshot("Unity Engine", module))}
+        self.assertTrue(rows["A"][0]["detail"]["enabled"])
+        self.assertEqual(rows["A"][1]["detail"]["edge"], 47)
+        self.assertFalse(rows["B"][0]["detail"]["enabled"])
+        self.assertEqual(len(rows["B"]), 1)
+
+    def test_bioshock_relative_scope_and_incomplete_pyramid(self):
+        data = """
+        if (bioshock_game == BioShockGame::BioShock_Remastered) {
+          g_bloom_nmips = 2; g_bloom_sigmas[0] = 0.5f;
+        } else if (bioshock_game == BioShockGame::BioShock_2_Remastered) {
+          g_bloom_nmips = 1; g_bloom_sigmas[0] = 0.7f;
+        } else {
+          g_bloom_nmips = 1; g_bloom_sigmas[0] = 1.1f;
+        }
+        if (bioshock_game == BioShockGame::BioShock_Infinite) {
+          texture_upgrade_formats.erase(reshade::api::format::synthetic_format);
+        }
+        """
+        f = luma.File("main.cpp", data)
+        self.assertEqual(list(luma._bioshock(f, "BioShock_Remastered")), [])
+        second = list(luma._bioshock(f, "BioShock_2_Remastered"))
+        self.assertEqual(len(second), 1)
+        self.assertEqual(second[0]["detail"]["base_sigma_by_mip"], [0.7])
+        infinite = list(luma._bioshock(f, "BioShock_Infinite"))
+        self.assertEqual(infinite[0]["detail"]["base_sigma_by_mip"], [1.1])
+        self.assertEqual(infinite[1]["detail"]["format"], "synthetic_format")
+
+    def test_ue3_inline_layout_keeps_its_own_license(self):
+        src = Snapshot("Unreal Engine", "", {"Shaders/Unreal Engine/Unreal Engine EULA.md":
+                                            "Luma_Tonemap_UE3.hlsl"})
+        with self.assertRaisesRegex(ValueError, "shader license"):
+            luma.extract(src)
+
+    def test_linear_output_is_distinct_from_a_depth_stencil_attachment(self):
+        text = """
+        ctx->OMGetRenderTargets(1, frame.put(), dsv.put());
+        frame->GetResource(&linear_depth);
+        dsv->GetResource(game_device_data.scene_depth_resource.put());
+        """
+        f = luma.File("main.cpp", text)
+        key = luma.Pass("linear-depth", "ps", ("00000123",), "main.cpp", 1)
+        fields = list(luma._views("The Wolf Among Us Remastered", f, key, luma.GET.search(text), True))
+        self.assertEqual([f["value"] for f in fields], ["rtv.linear", "dsv"])
+        self.assertNotIn("rtv", [f["value"] for f in fields])
+
+    def test_witcher_depth_is_r32_view_space_and_never_a_device_z_default(self):
+        main = """
+        DgVoodooHashes kAOPack = {0x11111222, 0x33333444};
+        define("Luma_TW2_DepthExtract");
+        if (ContainsPixelShader(original_shader_hashes, kAOPack)) {
+            ctx->PSGetShaderResources(5, 1, game_device_data.srv_scene_depth.put());
+        }
+        run(gd.srv_scene_depth.get_addressof());
+        """
+        effect = ("Texture2D<float> depth : register(t0); // game r32_float depth (linear view-space metres)\n"
+                  "float test = depth.Load(p);")
+        path = "Shaders/The Witcher 2/Luma_TW2_DepthExtract.hlsl"
+        src = Snapshot("The Witcher 2", main, {path: effect})
+        field = luma.extract(src)[0]["fields"][0]
+        self.assertEqual((field["value"], field["format"], field["words"]), ("srv.x.linear", 41, [5]))
+        src.files[path] = effect.replace("r32_float", "other")
+        fallback = luma.extract(src)[0]["fields"][0]
+        self.assertEqual(fallback["format"], 0)
+        self.assertLess(fallback["score"], 95)
+
     def test_stencil_and_rendering_policy_are_distinct_from_sensor_input(self):
         src = Snapshot("Example", """
         ids.compute_shaders.emplace(0xFA000000);

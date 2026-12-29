@@ -18,7 +18,7 @@ import unicodedata
 
 import upstream_luma
 
-VERSION = 1
+VERSION = 2
 LICENSE = "LicenseRef-Luma-NonCommercial"
 GAMES = "Source/Games/"
 HASH = "Source/Core/includes/shaders.h"
@@ -366,6 +366,17 @@ def _views(name, f, key, call, direct):
                 info["scope"] = "Object velocity. Camera reprojection still required."
         if name == "Quantum Break" and "temporal_resolve_depth" in sink:
             info["scope"] = "Resolve-side fallback when the cached clip depth is unavailable or mismatched."
+        if name == "The Wolf Among Us Remastered" and field == "depth" and key.label in ("linear-depth", "taa"):
+            # The copy uses a float2 surface. The units and channel semantics
+            # are not documented sufficiently to feed device-Z consumers.
+            info["scope"] = "Scene linear depth. Channel meaning and scale require separate verification."
+            yield f.field(call.start(), "depth", "binding", 90, kind+".linear", method="shader."+kind,
+                          words=[slot], format=0, detail=info)
+            if (kind == "rtv" and "dsv.put()" in call[0] and
+                    "dsv->GetResource(game_device_data.scene_depth_resource.put())" in f.code[call.end():call.end()+480]):
+                yield f.field(call.start(), "depth", "binding", 91, "dsv", method="shader.dsv", words=[0], format=0,
+                              detail={"scope": "The accompanying depth-stencil target carries scene depth."})
+            continue
         if name == "Mafia III" and key.label in ("shader_hashes_TAA", "shader_hashes_PreTAACopy"):
             direct = False
             info["scope"] = "First TAA only or copy after the near fog mask. The game also resolves partial views."
@@ -650,8 +661,143 @@ def _hlsl(name, file, algorithm, proof):
                  match, fields)
 
 
-def _engine(name, files):
+def _branches(f, token):
+    """Consider only bodies whose positive game guard names this variant."""
+    for m in re.finditer(r"if\s*\(([^;{}]*?\b"+re.escape(token)+r"\b[^;{}]*?)\)\s*\{", f.code):
+        if re.search(r"\b(?:game_id|game_info\.id|bioshock_game)\s*==\s*(?:\w+::)?"+token+r"\b", m[1]):
+            yield m.end(), _block(f.code, m.end())
+
+
+def _unity(main, token):
+    code = main.code
+    aspect = re.search(r"if\s*\(game_id != GAME_SHADOWS_OF_DOUBT\)\s*\{\s*"
+                       r"texture_format_upgrades_2d_size_filters\s*\|=.*?::SwapchainAspectRatio;", code)
+    if aspect:
+        yield main.field(aspect.start(), "format-policy", "algorithm", 87, "swapchain-aspect-filter",
+                         detail={"enabled": token != "GAME_SHADOWS_OF_DOUBT",
+                                 "scope": "Additional 2D texture upgrade criterion, independent of swapchain resolution."})
+    for pos, body in _branches(main, token):
+        ratio = re.search(r"texture_format_upgrades_2d_custom_aspect_ratios\s*=\s*\{\s*(\d+)\.f\s*/\s*(\d+)\.f", body)
+        if ratio and "TextureFormatUpgrades2DSizeFilters::CustomAspectRatio" in body:
+            yield main.field(pos+ratio.start(), "format-policy", "algorithm", 88, "custom-aspect-filter",
+                             detail={"aspect": list(map(int, ratio.groups())), "scope": "Additional eligible texture aspect ratio."})
+        size = re.search(r"texture_format_upgrades_lut_size\s*=\s*(\d+)", body)
+        if size and "LUTDimensions::_3D" in body:
+            yield main.field(pos+size.start(), "lut", "algorithm", 90, "3d-upgrade",
+                             detail={"edge": int(size[1]), "dimensions": 3})
+        if token == "GAME_FAR_LONE_SAILS" and "ui_type = '0'" in body and "UI_DRAW_TYPE_HASH).SetDefaultValue(ui_type)" in code:
+            yield main.field(pos+body.index("ui_type"), "ui", "algorithm", 84, "ui-draw-default", detail={"mode": 0})
+        if token == "GAME_COCOON":
+            if grain := re.search(r"ENABLE_FILM_GRAIN\"\s*,\s*'(\d)'", body):
+                yield main.field(pos+grain.start(), "post-processing", "algorithm", 86, "film-grain",
+                                 detail={"default_mode": int(grain[1])})
+        if token == "GAME_POPTLC":
+            formats = re.findall(r"texture_upgrade_formats\.emplace\(reshade::api::format::(\w+)\)", body)
+            if formats:
+                yield main.field(pos+body.index("texture_upgrade_formats.emplace"), "format-policy", "algorithm", 88,
+                                 "extra-color-formats", detail={"formats": formats})
+            targets = re.search(r"texture_desc\.Width != (\d+) \|\| texture_desc\.Height != (\d+)", body)
+            if targets and all(test in body for test in ("ThumbnailGenerateRT", "ScreenshotCaptureRT",
+                                                        "DXGI_FORMAT_R16G16B16A16_FLOAT", "MipSlice != 0")):
+                yield main.field(pos+targets.start(), "color", "algorithm", 90, "capture-target-transfer",
+                                 detail={"thumbnail_extent": list(map(int, targets.groups())), "format": 10, "mip": 0,
+                                         "scope": "Only named screenshot and thumbnail targets. The extent guard applies to the thumbnail blit.",
+                                         "conversion": "Signal sRGB encoding for the floating-point render target."})
+        if token == "GAME_HOLLOW_KNIGHT_SILKSONG":
+            if "force_vanilla_swapchain_linear = false" in body and "GAMUT_MAPPING_TYPE_HASH).SetDefaultValue('1')" in body:
+                yield main.field(pos+body.index("force_vanilla_swapchain_linear"), "transfer", "algorithm", 88,
+                                 "gamma-space-post-processing", detail={"force_linear": False, "gamut_mapping_default": 1})
+            if "video_texture" in body and "original_shader_hashes.Contains(shader_hashes_UI_Sprite)" in body:
+                decode = re.search(r"shader_hashes_UI_VideoDecode.pixel_shaders.emplace\((.+?)\);", code)
+                sprite = re.search(r"shader_hashes_UI_Sprite.pixel_shaders.emplace\((.+?)\);", code)
+                read = re.search(r"PSGetShaderResources\((\d+),\s*1,\s*&srv\)", body)
+                if (read and decode and sprite and "resource == game_device_data.video_texture" in body and
+                        "OMGetRenderTargets(1, &rtv, nullptr)" in body and "rtv->GetResource(&game_device_data.video_texture)" in body):
+                    yield main.field(pos+read.start(), "ui", "algorithm", 91, "video-surface-correlation",
+                                     detail={"decode_ps": list(_numbers(decode[1])), "decode_rtv": 0,
+                                             "sprite_ps": list(_numbers(sprite[1])), "sprite_srv": int(read[1]),
+                                             "scope": "Match the saved video decode output to the sprite resource before the video tone-map treatment."})
+
+
+def _unreal(main, files, token, match, table, pos, tail, ue3):
+    code = main.code
+    if "post_process_version_override" in match and "post_process_engine_version.source = UE::EngineVersionSource::GameOverride" in code:
+        yield table.field(pos, "post-processing", "algorithm", 90, "version-override",
+                          detail={"version": match["post_process_version_override"], "scope": "Post-process shaders only."})
+    if (re.search(r"UE_GAME_ID\(\w+\),\s*\d+,\s*true\b", tail) and
+            "custom_combined_lut_layout = game_info.custom_combined_lut_layout" in code and
+            "DeterminePermutationFromBytecode(" in code and "!custom_combined_lut_layout" in code):
+        yield table.field(pos, "lut", "algorithm", 88, "custom-combined-layout",
+                          detail={"scope": "Skip stock parameter layout checks while identifying the combined LUT."})
+    lut = files.get("includes/combine_lut.h")
+    if lut and token in {"GAME_SHADOWS_OF_THE_DAMNED", "GAME_GET_EVEN", "GAME_BULLETSTORM"} and "DetectUE3PostProcess(" in code:
+        for offset, block in _branches(lut, token):
+            use = re.search(r"textures == (0x[\dA-F]+|\d+) && samples == (\d+)", block)
+            if not use or "UE3PostProcessPass::Tonemap" not in block:
+                continue
+            detail = {"texture_mask": int(use[1], 0), "sample_instructions": int(use[2]),
+                      "cb0_registers": [int(i) for i in re.findall(r"1ull << (\d+)", block)] or
+                                       [int(i) for i in re.findall(r"reads\((\d+)\)", block.partition("return")[0])],
+                      "scope": "Required shader characteristics. Additional curve and sampling tests apply."}
+            yield lut.field(offset+use.start(), "post-processing", "algorithm", 89, "ue3-tonemap", detail=detail)
+            if ue3 and token == "GAME_GET_EVEN" and "SceneDepth.SampleLevel(" in ue3.code:
+                if depth := re.search(r"SceneDepth : register\(t(\d+)\);\s*Texture2D<float4> Scene : register\(t(\d+)\);", ue3.code):
+                    yield ue3.field(depth.start(), "depth", "algorithm", 90, "ue3-tonemap-inputs",
+                                    detail={"device_depth_srv": int(depth[1]), "color_srv": int(depth[2]),
+                                            "scope": "Game-specific tonemap permutation, after the UE3 bytecode checks."})
+            if ue3 and token == "GAME_BULLETSTORM":
+                layout = re.search(r"ColorGradingLUT : register\(t(\d+)\);[^{}]*?cbuffer UberParameters : register\(b(\d+)\)"
+                                   r"\s*\{[^}]*?float Exposure : packoffset\(c(\d+)\.y\)", ue3.code)
+                if layout and int(layout[3]) in detail["cb0_registers"]:
+                    yield ue3.field(layout.start(), "exposure", "algorithm", 90, "ue3-outline-tonemap",
+                                    detail={"lut_srv": int(layout[1]), "cb": int(layout[2]),
+                                            "exposure_byte_offset": 16*int(layout[3])+4,
+                                            "scope": "Outline variant only. Check the game-specific permutation."})
+    if lut and token in ("GAME_BORDERLANDS_3", "GAME_TINY_TINAS_WONDERLANDS"):
+        if (match.get("post_process_version_override") == "4.20" and "game_id == "+token in lut.code and
+                all(t in lut.code for t in ("version == 420 && (game_id == GAME_BORDERLANDS_3", "stage == Stage::Compute && cb0_register_count >= leading_registers + 69",
+                    "read_masks[67 + leading_registers] & xy) == xy", "read_masks[68 + leading_registers] & zw) == zw",
+                    "read_masks[42 + leading_registers] & yzw) == 0", "read_masks[43 + leading_registers] == 0"))):
+            yield lut.field(lut.code.index("version == 420 && (game_id == GAME_BORDERLANDS_3"), "lut", "algorithm", 91,
+                            "oak-compute-layout", detail={"stage": "cs", "minimum_cb0_registers_after_prefix": 69,
+                            "required_reads": ["67.xy", "68.zw"], "excluded_reads": ["42.yzw", "43.xyzw"],
+                            "scope": "Indices are relative to the leading register count."})
+    if lut and token == "GAME_GROUNDED" and all(t in lut.code for t in
+            ("game_id == GAME_GROUNDED && version == 427 && stage == Stage::Pixel",
+             "reg == 66 && mask == D3D10_SB_OPERAND_4_COMPONENT_MASK_Z", "leading_registers == 0 && cb0_register_count == 68",
+             "compatible_output_device = tests_grounded_output_device")):
+        yield lut.field(lut.code.index("game_id == GAME_GROUNDED"), "lut", "algorithm", 90, "output-device-layout",
+                        detail={"stage": "ps", "post_process_version": "4.27", "cb0_registers": 68,
+                                "output_device_byte_offset": 66*16+8, "scope": "No prefix. Check the unsigned comparison of output device."})
+    if token == "GAME_LITTLE_NIGHTMARES_ENHANCED":
+        for start, body in _branches(main, token):
+            shader = re.search(r"upgrade_shader_hashes.try_emplace\(0x([0-9a-fA-F]{8}), std::vector<uint8_t>\{\}, std::vector<uint8_t>\{(\d+)\}", body)
+            if shader and "enable_hdr && game_info.id == UE::"+token in code:
+                yield main.field(start+shader.start(), "format-policy", "algorithm", 88, "hdr-sharpen-upgrade",
+                                 detail={"shader_hash": shader[1].lower(), "uav": int(shader[2]), "scope": "HDR enabled only."})
+    if token == "GAME_WHAT_REMAINS_OF_EDITH_FINCH":
+        hook = re.search(r"game_info\.id == UE::"+token+r"\)\s*UE::RenderTargetPool::DisableGSOverBudgetFreeing", code)
+        if hook:
+            yield main.field(hook.start(), "resources", "algorithm", 86, "retain-reusable-render-targets",
+                             detail={"scope": "Attempt to disable the custom pool's over-budget eviction of reusable targets."})
+    camera = files.get("includes/camera_hook.hpp")
+    if token == "GAME_ABZU" and camera and all(t in camera.code for t in
+            ("game_id != GAME_ABZU", "reference_aspect_ratio = 16.0 / 9.0", "Abzu::max_fov", "max_fov = 100.f",
+             "std::tan(vertical_fov * pi_over_360) * float(reference_aspect_ratio)")):
+        yield camera.field(camera.code.index("std::tan(vertical_fov * pi_over_360)"), "camera", "algorithm", 87,
+                           "vertical-to-horizontal-fov", detail={"reference_aspect": [16, 9], "max_degrees": 100})
+    tone = files.get("includes/tonemap.h")
+    if token == "GAME_SIFU" and tone and "UE::Tonemap::Patch(" in code:
+        for start, body in _branches(tone, token):
+            if "++mul_sat_count != 3" in body and "max_zero" in body and "~D3D10_SB_INSTRUCTION_SATURATE_MASK" in body:
+                yield tone.field(start+body.index("++mul_sat_count"), "exposure", "algorithm", 87,
+                                 "preserve-pre-exposed-highlights", detail={"scope": "The matched third saturated multiply after sharpening keeps a zero floor without clipping highlights."})
+
+
+def _engine(name, files, raw):
     main = files["main.cpp"]
+    ue3_path = "Shaders/Unreal Engine/Luma_Tonemap_UE3.hlsl"
+    ue3 = File(ue3_path, raw[ue3_path]) if name == "Unreal Engine" and ue3_path in raw else None
     path = "includes/game_id.h" if name == "Unreal Engine" else "main.cpp"
     if path not in files:
         return
@@ -673,9 +819,13 @@ def _engine(name, files):
                 match["post_process_version_override"] = f"{int(v[1])//100}.{int(v[1])%100}"
         if len(bare) != len(names):
             match["scope"] = "Path-specific launchers require the full upstream identity check."
-        row = record(title, slug(name), [main.path, table.path],
-                     "Game identity from the engine module. Its temporal shader and data layout remain runtime decisions.",
-                     match, [], engine=ENGINES[name], **identity)
+        fields = []
+        if variant := re.search(r"\b(GAME_[A-Z0-9_]+)\b", rest):
+            fields = list(_unity(main, variant[1]) if name == "Unity Engine" else
+                          _unreal(main, files, variant[1], match, table, m.start(), rest, ue3))
+        reason = ("Rendering choices attached to the engine module's game-specific branch." if fields else
+                  "Game identity from the engine module. Its temporal shader and data layout remain runtime decisions.")
+        row = record(title, slug(name), [main.path, table.path], reason, match, fields, engine=ENGINES[name], **identity)
         if name == "Unity Engine" and "GAME_" in rest:
             row["authors"].extend(re.findall(r'"([A-Za-z0-9_-]+)"', rest.split("GAME_", 1)[1]))
         yield row
@@ -735,6 +885,61 @@ def _shared(raw):
                      {"consumer": key}, fields) | {"game_id": None}
 
 
+def _bioshock(main, variant):
+    code = main.code
+    if "swapchain_upgrade_type = SwapchainUpgradeType::scRGB" in code:
+        yield main.field(code.index("swapchain_upgrade_type = SwapchainUpgradeType::scRGB"), "format-policy", "algorithm",
+                         87, "swapchain-upgrade", detail={"mode": "scRGB"})
+    # The Infinite bloom profile is the final else of the two-remaster chain.
+    branch = re.search(r"if\s*\(bioshock_game == BioShockGame::BioShock_Remastered\)\s*\{([^{}]*g_bloom_nmips[^{}]*)\}"
+                       r"\s*else if\s*\(bioshock_game == BioShockGame::BioShock_2_Remastered\)\s*\{([^{}]*)\}"
+                       r"\s*else\s*\{([^{}]*)\}", code)
+    group = {"BioShock_Remastered": 1, "BioShock_2_Remastered": 2, "BioShock_Infinite": 3}.get(variant)
+    if group and branch:
+        body = branch[group]
+        count = re.search(r"g_bloom_nmips\s*=\s*(\d+);", body)
+        sigmas = {int(i): float(s) for i, s in re.findall(r"g_bloom_sigmas\[(\d+)\]\s*=\s*(\d+(?:\.\d+)?)f?;", body)}
+        if count and len(sigmas) == int(count[1]) and set(sigmas) == set(range(len(sigmas))):
+            yield main.field(branch.start(group)+count.start(), "post-processing", "algorithm", 88, "bloom-pyramid",
+                             detail={"mips": len(sigmas), "base_sigma_by_mip": [sigmas[i] for i in range(len(sigmas))]})
+    if variant != "BioShock_Infinite":
+        return
+    for start, body in _branches(main, variant):
+        excluded = re.search(r"texture_upgrade_formats.erase\(reshade::api::format::(\w+)\)", body)
+        if excluded:
+            yield main.field(start+excluded.start(), "format-policy", "algorithm", 88, "excluded-upgrade-format",
+                             detail={"format": excluded[1], "scope": "Preserve both sRGB and non-sRGB views."})
+        lut = re.search(r"lut_builder_hash\s*:\s*\{([^{}]+)\}", body)
+        table = re.search(r"pixel_shader_hashes_BSI_LUTBuilder\.pixel_shaders = \{([^{}]+)\}", code)
+        if (lut and table and _numbers(lut[1]) and _numbers(lut[1]) == _numbers(table[1]) and
+                "ChainTextureFormatUpgradesType::DirectDependencies" in body and
+                "try_emplace(lut_builder_hash, std::vector<uint8_t>{0}, std::vector<uint8_t>{})" in body):
+            yield main.field(start+lut.start(), "lut", "algorithm", 91, "builder-upgrade",
+                             detail={"stage": "ps", "hashes": list(_numbers(lut[1])), "rtv": 0,
+                                     "dependencies": "direct", "registration_line": main.line(table.start())})
+
+
+def _iw7(main, start, section):
+    formats = re.search(r"texture_upgrade_formats\s*=\s*\{([^{}]+)\}", section)
+    if formats and "TextureFormatUpgrades2DSizeFilters::SwapchainResolution" in section and "TextureFormatUpgrades2DSizeFilters::SwapchainAspectRatio" in section:
+        yield main.field(start+formats.start(), "format-policy", "algorithm", 88, "texture-upgrade-candidates",
+                         detail={"formats": re.findall(r"format::(\w+)", formats[1]),
+                                 "filters": ["swapchain-resolution", "swapchain-aspect-ratio"]})
+    tone = re.search(r"GameSettings.PCCPeak\s*=\s*(\d+(?:\.\d*)?)f;", section)
+    maximum = re.search(r"GameSettings.ExpectedMax\s*=\s*(\d+(?:\.\d*)?)f;", section)
+    if tone and maximum:
+        yield main.field(start+tone.start(), "post-processing", "algorithm", 85, "color-settings-defaults",
+                         detail={"pcc_peak": float(tone[1]), "expected_max": float(maximum[1])})
+    pixel = re.search(r"hash_t2xf\s*=\s*0x([\dA-Fa-f]{8})", section)
+    blend = re.search(r"if \(cs != 0x([\dA-Fa-f]{8})\)", section)
+    if (pixel and blend and all(t in section for t in ("if (!SR::IsOn())", "ps != hash_t2xf",
+            "t2xf_state = GameDeviceDataIW7::Waiting", "t2xf_state = GameDeviceDataIW7::WaitOneMore",
+            "t2xf_state = GameDeviceDataIW7::Allow"))):
+        yield main.field(start+pixel.start(), "pass", "algorithm", 89, "filmic-smaa-sequence",
+                         detail={"ps": pixel[1].lower(), "subsequent_cs": blend[1].lower(),
+                                 "scope": "SR disabled. Wait one more callback after the blend before allowing the subsequent phase."})
+
+
 def _family(name, main, algorithm, proof):
     code = main.code
     if name == "BioShock Series":
@@ -743,7 +948,7 @@ def _family(name, main, algorithm, proof):
             if exes:
                 title = re.sub(r"(?<=[A-Za-z])(?=\d)", " ", m[2].replace("_", " "))
                 yield record(title, "bioshock", [main.path], "Executable-specific branch of the shared BioShock module.",
-                             {"identity_line": main.line(m.start())}, [], executables=exes)
+                             {"identity_line": main.line(m.start())}, list(_bioshock(main, m[2])), executables=exes)
     if name != "Call of Duty DX11":
         return
     titles = {"H1": "Call of Duty Modern Warfare Remastered", "H2": "Call of Duty Modern Warfare 2 Campaign Remastered",
@@ -790,8 +995,9 @@ def _family(name, main, algorithm, proof):
                 yield record(title, tag, [main.path, *proof], "Variant-specific original shader and saved SR input view.",
                              {**signature.match(algorithm), **scope}, fields, executables=exes)
         if not found:
+            fields = list(_iw7(main, variant.start(2), section)) if label == "IW7" else []
             yield record(title, "identity", [main.path], "Executable identifies this branch. No equivalent T2X input capture found.",
-                         scope, [], executables=exes)
+                         scope, fields, executables=exes)
 
 
 def _translated(name, main, raw, algorithm, proof):
@@ -818,7 +1024,16 @@ def _translated(name, main, raw, algorithm, proof):
             sign = Pass(key, "ps", numbers, main.path, main.line(table.start()))
             pos = guard.end()+call.start()
             field = _view(main, pos, "depth", "srv", int(call[1]), algorithm == "crc32",
-                          encoding="Linear view depth, not device Z.", units="metres")
+                          encoding="Linear view depth.", units="metres", channels="x",
+                          scope="Full-resolution depth at the bright pass or AO pack fallback.")
+            field["value"] = "srv.x.linear"
+            if ("game r32_float depth (linear view-space metres)" in raw[path].lower()
+                    and "depth.Load(p)" in f.code):
+                field["format"] = 41
+                field["detail"]["extraction_line"] = f.line(f.code.index("depth.Load(p)"))
+            else:
+                field["score"] = min(field["score"], 85)
+                field["detail"].pop("units")
             yield record(name, key, [main.path, f.path, *proof], "Depth captured for edge detection in the translated post chain.",
                          sign.match(algorithm), [field])
         return
@@ -1047,6 +1262,9 @@ def extract(src):
     game_dirs = sorted(p.split("/")[2] for p in src.files if re.fullmatch("Source/Games/[^/]+/main.cpp", p))
     raw = {}
     for path in src.files:
+        if path == "Shaders/Unreal Engine/Unreal Engine EULA.md":
+            if "Luma_Tonemap_UE3.hlsl" in src.text(path):
+                raise ValueError("Review changed UE3 shader license before extraction")
         if path.startswith(GAMES) and path.endswith("/THIRD_PARTY_NOTICES.txt"):
             notice = src.text(path)
             if (path != GAMES+"Quantum Break/THIRD_PARTY_NOTICES.txt" or
@@ -1078,7 +1296,7 @@ def extract(src):
             module.extend(_translated(name, main, raw, algorithm, proof))
         module.extend(_family(name, main, algorithm, proof))
         if name in ENGINES:
-            module.extend(_engine(name, files))
+            module.extend(_engine(name, files, raw))
         if name == "Unreal Engine":
             module.extend(_ue_policy(raw, files))
         fields = [field for f in files.values() for field in _algorithms(f)]
@@ -1107,6 +1325,12 @@ def extract(src):
                              main.code):
             authors.extend((m[1] or m[2]).split(" and "))
         for row in module:
+            if any(field["value"] in ("builder-upgrade", "hdr-sharpen-upgrade") for field in row["fields"]):
+                layout = "Source/Core/includes/resource_upgrades.hpp"
+                if not re.search(r"struct AutoTextureFormatUpgradeShaderHash\s*\{\s*std::vector<uint8_t> rtv_slots;\s*"
+                                 r"std::vector<uint8_t> uav_slots;", clean(raw.get(layout, ""))):
+                    raise ValueError("Review changed LUT/HDR upgrade slots in "+layout)
+                row["paths"] = sorted(set(row["paths"]) | {layout})
             row["authors"] = list(dict.fromkeys(row["authors"]+authors))
         rows.extend(module)
     return rows
