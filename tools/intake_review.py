@@ -57,6 +57,30 @@ def part(row):
     index, count = number(value["part_index"]), number(value["part_count"], 1)
     db.require(index < count, "fragment index outside logical object")
     db.require(value["kind"] in ("summary", "rule", "calibrations"), "unknown fragment type")
+    v = value["value"]
+    if value["kind"] == "summary":
+        exact(v, ("report", "identity", "observations"))
+        db.require(index == 0, "summary must be first")
+        report = v["report"]
+        db.require(isinstance(report, dict), "invalid report")
+        db.check(report | {"game_id": "unmapped"} if report.get("game_id") is None else report, "report")
+    elif value["kind"] == "rule":
+        exact(v, ("index", "rule"))
+        db.require(index > 0, "rule cannot be first")
+        number(v["index"])
+        db.check(v["rule"], "rule")
+    else:
+        exact(v, ("index", "offset", "events"))
+        db.require(index > 0, "calibrations cannot be first")
+        number(v["index"])
+        number(v["offset"])
+        db.require(isinstance(v["events"], list) and bool(v["events"]), "invalid events")
+        for event in v["events"]:
+            exact(event, ("event_id", "digest", "outcome", "field"))
+            checked_id(event["event_id"], ID)
+            checked_id(event["digest"], DIGEST)
+            db.require(event["outcome"] in ("proof", "conflict"), "invalid event outcome")
+            db.check(event["field"], "field")
     return value
 
 
@@ -133,31 +157,100 @@ def assemble(records):
 
 
 def projection(logical, game_id=None):
-    """Retain unmapped observations in the private archive until a person binds them."""
-    p = dict(schema_version=1, report=deepcopy(logical["report"]), rules=deepcopy(logical["rules"]))
-    original = p["report"].get("game_id")
+    """Retain unmapped and conflicting observations without invalidating the rest."""
+    original = logical["report"].get("game_id")
     if not original and not game_id:
-        return None, []
+        return None, [], []
     db.require(not original or game_id in (original, None), "mapped report identity differs")
-    pending = []
+    report = deepcopy(logical["report"])
     if not original:
         db.safe_id(game_id)
-        p["report"]["game_id"] = game_id
-        for r in p["rules"]:
-            db.require(r["game_id"] in (None, game_id), "rule identity differs from mapping")
+        report["game_id"] = game_id
+    p = review.normalize(dict(schema_version=1, report=report, rules=[]), private=True)
+    held, issues = [], []
+    rule_groups = defaultdict(list)
+    for rule in logical["rules"]:
+        rule_groups[rule["rule_id"]].append(rule)
+    for rid, group in rule_groups.items():
+        if len(group) != 1:
+            issues.append(dict(rule_id=rid, reason="duplicate rule identity"))
+            continue
+        r = deepcopy(group[0])
+        event_list = r["match"].get("calibrations", [])
+        if not original:
+            if r["game_id"] not in (None, game_id):
+                issues.append(dict(rule_id=rid, reason="rule identity differs from mapping"))
+                continue
             if r["game_id"] != game_id:
-                # Retain original anonymous event IDs and digest in the private archive.
-                # Binding a game cannot serve as proof of a new field calibration.
-                pending.extend(calibration.proposal_events(r))
-                if "calibrations" in r["match"]:
-                    r["match"]["calibrations"] = []
+                # Binding this game does not create a new proof. Keep original
+                # anonymous event ID/digest, which describe the unmapped scope.
+                held.extend(event_list)
+                event_list = []
                 r["game_id"] = game_id
-    return review.normalize(p, private=True), pending
-
+        # Validate each event against its actual field. An invalid claimed
+        # proof is not a reason to hide another usable reading in this rule.
+        fields = defaultdict(list)
+        for field in r["fields"]:
+            fields[field["field"]].append(field)
+        remaining = []
+        for event in event_list:
+            if event.get("field") not in fields:
+                issues.append(dict(rule_id=rid, event_id=event.get("event_id"), reason="unbound calibration"))
+        for role, readings in fields.items():
+            if len(readings) != 1:
+                issues.append(dict(rule_id=rid, field=role, reason="duplicate field identity"))
+                continue
+            subset = deepcopy(r)
+            subset["fields"] = readings
+            valid_events = []
+            for e in event_list:
+                if e.get("field") != role:
+                    continue
+                try:
+                    expected = calibration.stamp(r, readings[0], e.get("event_id"), e.get("outcome"))
+                    db.require(e == expected, "calibration differs from its reading")
+                    valid_events.append(e)
+                except db.Invalid:
+                    issues.append(dict(rule_id=rid, field=role, event_id=e.get("event_id"),
+                                       reason="calibration differs from its reading"))
+            event_digests = defaultdict(set)
+            for e in valid_events:
+                event_digests[e["event_id"]].add(e["digest"])
+            conflicts = {key for key, digests in event_digests.items() if len(digests) > 1}
+            issues.extend(dict(rule_id=rid, field=role, event_id=key, reason="conflicting calibration identity")
+                          for key in sorted(conflicts))
+            if "calibrations" in subset["match"]:
+                subset["match"]["calibrations"] = [e for e in valid_events if e["event_id"] not in conflicts]
+            try:
+                normalized = review.normalize(dict(schema_version=1, report=report, rules=[subset]),
+                                              private=True)["rules"][0]
+                remaining.append(normalized)
+            except db.Invalid as exc:
+                issues.append(dict(rule_id=rid, field=role, reason=str(exc)))
+        if not remaining:
+            continue
+        merged = remaining[0]
+        merged["fields"] = [n["fields"][0] for n in remaining]
+        if "calibrations" in merged["match"]:
+            merged["match"]["calibrations"] = [
+                e for n in remaining for e in n["match"].get("calibrations", [])]
+        p["rules"].append(merged)
+    digests = defaultdict(set)
+    for rule in p["rules"]:
+        for e in rule["match"].get("calibrations", []):
+            digests[e["event_id"]].add(e["digest"])
+    conflicting = {key for key, values in digests.items() if len(values) > 1}
+    for rule in p["rules"]:
+        if "calibrations" in rule["match"]:
+            rule["match"]["calibrations"] = [e for e in rule["match"]["calibrations"]
+                                                if e["event_id"] not in conflicting]
+    issues.extend(dict(event_id=key, reason="conflicting calibration identity") for key in sorted(conflicting))
+    return p, held, issues
 
 class Local:
     """Development SQLite mirror of the deployed D1 schema."""
     def __init__(self, path):
+        db.require(path.is_file(), "SQLite inbox does not exist")
         self.conn = sqlite3.connect(path)
         self.conn.row_factory = sqlite3.Row
 
@@ -212,18 +305,38 @@ def pull(inbox, out):
     # skipping rows when other submissions arrive or reviews change concurrently.
     groups = defaultdict(list)
     invalid = 0
-    for row in paged(inbox, "SELECT dataset,record_id,digest,payload,received_at,review_state,first_batch "
-                      "FROM inbox_records WHERE dataset=? AND record_id>? ORDER BY record_id LIMIT ?",
-                      (DATASET,), "record_id"):
+    columns = "SELECT dataset,record_id,digest,payload,received_at,review_state,first_batch "
+    for row in paged(inbox, columns + "FROM inbox_records WHERE dataset=? AND review_state='pending_review' "
+                     "AND record_id>? ORDER BY record_id LIMIT ?", (DATASET,), "record_id"):
         try:
             p = part(row)
             groups[(p["report_id"], p["object_digest"])].append(row)
         except (KeyError, ValueError, UnicodeError):
             invalid += 1
+    pending_reports = {report_id for report_id, _ in groups}
+    if pending_reports:
+        for row in paged(inbox, columns + "FROM inbox_records WHERE dataset=? "
+                         "AND review_state<>'pending_review' AND record_id>? ORDER BY record_id LIMIT ?",
+                         (DATASET,), "record_id"):
+            try:
+                p = part(row)
+                if p["report_id"] in pending_reports:
+                    groups[(p["report_id"], p["object_digest"])].append(row)
+            except (KeyError, ValueError, UnicodeError):
+                invalid += 1
     objects = defaultdict(set)
     for (report_id, digest), rows in groups.items():
         if any(row["review_state"] != "rejected" for row in rows):
             objects[report_id].add(digest)
+    event_sets = defaultdict(set)
+    for rows in groups.values():
+        for row in rows:
+            fragment = part(row)
+            if fragment["kind"] != "calibrations":
+                continue
+            for event in fragment["value"]["events"]:
+                event_sets[event["event_id"]].add(event["digest"])
+    conflicting_events = {key for key, digests in event_sets.items() if len(digests) > 1}
     counts = dict(complete=0, incomplete=0, conflicts=0, invalid=invalid)
     for (report_id, digest), records in groups.items():
         if all(r["review_state"] != "pending_review" for r in records):
@@ -242,7 +355,10 @@ def pull(inbox, out):
             check_batches(records, batches)
             conflict = len(objects[report_id]) > 1
             bundle = dict(dataset=DATASET, records=records, batches=batches,
-                          object_digest=digest, identity_conflict=conflict)
+                          object_digest=digest, identity_conflict=conflict,
+                          event_conflicts=sorted(conflicting_events.intersection(
+                              {event["event_id"] for row in records for event in (
+                                  part(row)["value"]["events"] if part(row)["kind"] == "calibrations" else [])})))
             db.write_atomic(out / (digest + ".json"), db.canonical(bundle))
             counts["conflicts" if conflict else "complete" if logical is not None else "incomplete"] += 1
         except (KeyError, ValueError, UnicodeError):
@@ -258,7 +374,7 @@ def read_bundle(path, *, allow_conflict=False):
                             parse_float=db._finite)
     except (ValueError, OSError) as e:
         raise db.Invalid("invalid private export") from e
-    exact(bundle, ("dataset", "records", "batches", "object_digest", "identity_conflict"))
+    exact(bundle, ("dataset", "records", "batches", "object_digest", "identity_conflict", "event_conflicts"))
     db.require(bundle["dataset"] == DATASET, "wrong dataset")
     check_batches(bundle["records"], bundle["batches"])
     db.require(allow_conflict or not bundle["identity_conflict"], "report ID has competing logical digests")
@@ -268,15 +384,36 @@ def read_bundle(path, *, allow_conflict=False):
     return bundle, logical
 
 
+def reviewed_events(root, data):
+    import research
+    import research_sessions
+    measured = research.target(root / research.DIRECTORY, research_sessions.PROJECT)
+    raw = [db.read_json(measured)] if measured.is_file() else []
+    reports = db.index(data["reports"], "report_id")
+    registry = calibration.recorded_events(raw, reports)
+    calibration.review_index(calibration.load(root), reports, registry)
+    return registry
+
+
 def inspect(path, root, game_id=None):
     b, logical = read_bundle(path, allow_conflict=True)
-    proposal, held = projection(logical, game_id)
+    proposal, held, issues = projection(logical, game_id)
     summary = dict(dataset=DATASET, object_digest=b["object_digest"], identity=logical["identity"],
-                   observations=logical["observations"], mapping=game_id, unmapped_calibrations=held)
+                   observations=logical["observations"], mapping=game_id, unmapped_calibrations=held,
+                   normalization_issues=issues)
+    summary["pending_event_conflicts"] = b["event_conflicts"]
     if proposal is None:
         summary.update(action="needs-game", report_id=logical["report"]["report_id"])
     else:
-        summary["comparison"] = review.classify(db.load_catalog(root), proposal)
+        catalog = db.load_catalog(root)
+        registry = reviewed_events(root, catalog)
+        for rule in proposal["rules"]:
+            for event in calibration.proposal_events(rule):
+                known = registry.get(event["event_id"])
+                if known and known != event["digest"]:
+                    issues.append(dict(rule_id=rule["rule_id"], event_id=event["event_id"],
+                                       reason="calibration identity conflicts with recorded evidence"))
+        summary["comparison"] = review.classify(catalog, proposal)
     summary["identity_conflict"] = b["identity_conflict"]
     # Stable across refreshes of the inbox and catalog. Replaying always reads
     # the latest catalog, while the digest binds the exact object and mapping.
@@ -308,6 +445,31 @@ def select(proposal, fields, event_digests):
     return dict(schema_version=1, report=proposal["report"], rules=result)
 
 
+def mark_review(inbox, bundle, proposal, ledger, reject, unresolved):
+    decisions = [db.read_json(path) for path in ledger.glob("*.decision.json")]
+    decisions = [d for d in decisions if d["object_digest"] == bundle["object_digest"]]
+    accepted_report = any(d["report_accepted"] for d in decisions)
+    accepted_fields = {field for d in decisions for field in d["fields"]}
+    all_fields = ({r["rule_id"] + ":" + f["field"] for r in proposal["rules"] for f in r["fields"]}
+                  if proposal else set())
+    status = ("rejected" if reject and not (accepted_report or accepted_fields)
+              else "accepted" if not reject and all_fields <= accepted_fields and not unresolved
+              else "partially_accepted")
+    rows = bundle["records"]
+    # D1 allows a bounded parameter count. Retry already marked rows after an
+    # interrupted multi-statement status update without relabeling other reviews.
+    for start in range(0, len(rows), 40):
+        block = rows[start:start+40]
+        pairs = [(r["record_id"], r["digest"]) for r in block]
+        placeholders = ",".join("(?,?)" for _ in pairs)
+        result = inbox.query("UPDATE inbox_records SET review_state=? WHERE dataset=? "
+                             "AND review_state IN ('pending_review',?) AND (record_id,digest) IN (" +
+                             placeholders + ") RETURNING record_id,digest",
+                             (status, DATASET, status, *(x for pair in pairs for x in pair)), write=True)
+        db.require({(r["record_id"], r["digest"]) for r in result} == set(pairs),
+                   "not all inbox review states were updated; private decision retained")
+
+
 def apply(path, root, ledger, reviewed, reviewer, reason, *, game_id=None, accept=False,
           fields=(), event_digests=(), complete=False, reject=False, inbox=None):
     bundle, logical = read_bundle(path, allow_conflict=reject)
@@ -326,14 +488,6 @@ def apply(path, root, ledger, reviewed, reviewer, reason, *, game_id=None, accep
             if not accept:
                 known = db.index(data["reports"], "report_id").get(proposal["report"]["report_id"])
                 db.require(known == proposal["report"], "accept the report independently before its fields")
-            # Validate IDs against previously reviewed events even when no
-            # new calibration receives confidence.
-            registry = {}
-            for entry in calibration.load(root).values():
-                calibration.bind(registry, entry)
-            for rule in subset["rules"]:
-                for event in calibration.proposal_events(rule):
-                    calibration.bind(registry, event)
             review.merge(data, subset, continue_report=True)
             if event_digests:
                 review.review_calibrations(root, data, subset, event_digests, generated)
@@ -353,10 +507,8 @@ def apply(path, root, ledger, reviewed, reviewer, reason, *, game_id=None, accep
     if not decision_path.exists():
         db.write_atomic(decision_path, review.pretty(decision | dict(reviewed_at=datetime.now(timezone.utc).isoformat())))
     if complete and inbox:
-        status = "rejected" if reject else "accepted"
-        for row in bundle["records"]:
-            inbox.query("UPDATE inbox_records SET review_state=? WHERE dataset=? AND record_id=? AND digest=? "
-                        "AND review_state='pending_review'", (status, DATASET, row["record_id"], row["digest"]), write=True)
+        mark_review(inbox, bundle, proposal, ledger, reject,
+                    summary["normalization_issues"] or summary["unmapped_calibrations"])
     return decision_id
 
 

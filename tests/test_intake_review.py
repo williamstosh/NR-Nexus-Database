@@ -209,6 +209,54 @@ class PrivateReview(unittest.TestCase):
         with self.assertRaises(db.Invalid):
             intake.assemble([*rows, bad])
 
+    def test_invalid_proof_keeps_other_candidates_and_partial_state(self):
+        logical = packet()
+        logical["rules"][0]["match"]["calibrations"][0]["digest"] = "0"*64
+        self.send(fragments(logical), 7000)
+        self.cli("pull", self.out)
+        path = self.out / (db.digest(logical) + ".json")
+        self.cli("inspect", path, "--output", self.summary)
+        s = db.read_json(self.summary)
+        self.assertEqual(s["normalization_issues"][0]["reason"], "calibration differs from its reading")
+        self.assertEqual(len(s["comparison"]["fields"]), 2)
+        common = ["apply", path, "--ledger", self.ledger, "--reviewed", s["reviewed"],
+                  "--reviewer", "test", "--reason", "review available fields", "--accept-report",
+                  "--field", "private-0:motion", "--field", "private-1:motion"]
+        self.cli(*common, "--verify-calibration", "0"*64, fail=True)
+        self.cli(*common, "--complete")
+        data = db.load_catalog(self.root)
+        self.assertEqual(len(data["reports"]), 2)
+        self.assertEqual(len(data["rules"]), 3)
+        self.assertEqual(calibration.load(self.root), {})
+        with closing(sqlite3.connect(self.db)) as con, con:
+            states = con.execute("SELECT DISTINCT review_state FROM inbox_records").fetchall()
+        self.assertEqual(states, [("partially_accepted",)])
+
+    def test_competing_logical_digest_requires_explicit_rejection(self):
+        a, b = packet(), packet()
+        b["report"]["hdr"] = "sdr"
+        arows, brows = fragments(a), fragments(b)
+        for i, row in enumerate(brows):
+            row["record_id"] = f"{i+200:032x}"
+        self.send(arows, 6000)
+        self.send(brows, 6001)
+        counts = json.loads(self.cli("pull", self.out))
+        self.assertEqual(counts["conflicts"], 2)
+        path = self.out / (db.digest(b) + ".json")
+        self.cli("inspect", path, "--output", self.summary)
+        s = db.read_json(self.summary)
+        self.assertTrue(s["identity_conflict"])
+        common = ["apply", path, "--ledger", self.ledger, "--reviewed", s["reviewed"],
+                  "--reviewer", "test", "--reason", "conflicting object"]
+        self.cli(*common, "--accept-report", fail=True)
+        self.cli(*common, "--reject")
+        counts = json.loads(self.cli("pull", self.out))
+        self.assertEqual(counts["complete"], 1)
+        path = self.out / (db.digest(a) + ".json")
+        self.cli("inspect", path, "--output", self.summary)
+        s = db.read_json(self.summary)
+        self.assertFalse(s["identity_conflict"])
+
 
 if __name__ == "__main__":
     unittest.main()

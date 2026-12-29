@@ -24,7 +24,7 @@ Engine or version observations retain their applicable builds. Scene Feed's `api
 
 1. **Record facts once.** Follow the [source pins](../sources/community-revisions.json) and [research index](../sources/research-index.json) back to [jobs and facts](../sources/research/). Each dataset can express its own observations, dependencies and methods, including findings with no reader yet. Keep source credibility distinct from verified consumer behavior.
 2. **Project independently.** Reuse the [incremental research](../tools/research.py) and [projection](../tools/project_research.py) approach where appropriate. Revisit affected facts when sources or dependencies change, evidence conflicts or meaning is missing. A reader change can reprocess existing facts. Track the input revisions, converter version, resulting records and unmapped findings. Apply the licenses of the actual inputs to each output.
-3. **Review contributions in context.** Accept a report separately from a proposed rule. Keep the player's preview, redaction and choice to export or submit. Reuse inspection, reviewed digests, replay against the latest base and deterministic builds where useful. Use the receiving dataset's evidence policy. Neither a report ID nor an accepted observation in another dataset grants confidence here.
+3. **Review contributions in context.** Accept a report separately from a proposed rule. A one-click private inbox is under development for already saved anonymous Scene Feed observations. Retain preview, redaction and explicit submission; see [private intake and review](intake-review.md). Reuse inspection, reviewed digests, replay against the latest base and deterministic builds where useful. Use the receiving dataset's evidence policy. Neither a report ID nor an accepted observation in another dataset grants confidence here.
 4. **Publish a self-contained view.** Include applicable records, references, notices and the offline baseline. Leave research archives and private learning files out of the download. Update only outputs whose content changes. A consumer can continue offline without fetching other datasets.
 
 ### Compatibility boundaries
@@ -36,7 +36,7 @@ A dataset name scopes its object IDs, versions, evidence and withdrawals. Cross-
 | Format and history | [Catalog schema](../schema/catalog.schema.json) v1, [data version](../data/version.json), per-rule revisions and append-only reports. | Choose a schema, version sequence, revision policy and compatibility checks independently. A released version identifies immutable content. |
 | Delivery | [Single snapshot](../dist/scene-feed.json), bundled by Nexus and NNM. The URL below is configured for this JSON format. | Own the package, offline baseline and download URL. Publish incompatible formats separately. Never redirect existing clients to a manifest. |
 | Local state | Nexus and NNM share `scene-feed.json`, `scene-feed.etag` and the writer lock. Nexus keeps local evidence in `Learned/`. | Isolate cache files, validators, update timing, locks and local evidence. An update failure affects only that dataset. |
-| Intake | The [report form](../.github/ISSUE_TEMPLATE/report.yml), [v1 proposal](../schema/proposal.schema.json) and [review workflow](../.github/workflows/review.yml) accept Scene Feed reports without a dataset key. | Give the submission a distinct destination and matching validator and reviewer. The current workflow also matches `"schema_version"` in Issue text. Disambiguate that routing before sharing the inbox. |
+| Intake | The [private intake candidate](intake-review.md) receives dataset-scoped fragments. The [report form](../.github/ISSUE_TEMPLATE/report.yml), [v1 proposal](../schema/proposal.schema.json) and [review workflow](../.github/workflows/review.yml) accept Scene Feed reports without a dataset key. | Give the submission a distinct destination and matching validator and reviewer. The current workflow also matches `"schema_version"` in Issue text. Disambiguate that routing before sharing the inbox. |
 | Correction | The [build check](../.github/workflows/catalog.yml) compares the previous snapshot. A rollback advances the data version, retains reports and honors [withdrawals](../data/revocations.json) through the specified rule revision. | Own the withdrawal scope, review history and rollback policy. Restoring an older payload must respect later withdrawals. A decision cannot revoke another dataset's objects. |
 
 `https://raw.githubusercontent.com/williamstosh/NR-Nexus-Database/main/dist/scene-feed.json`
@@ -69,7 +69,7 @@ If lookup dominates, derive indexes from the same records. If parsing or transfe
 
 1. **事实只记一次。** 由[来源锁](../sources/community-revisions.json)和[研究索引](../sources/research-index.json)追溯到[作业及事实](../sources/research/)。各数据集自主表达观察、依赖和方法，尚无读取器的成果仍保留。来源可信度与消费者实际验证结果分开记录。
 2. **独立生成运行数据。** 按需复用[增量研究](../tools/research.py)和[投影](../tools/project_research.py)流程。上游或依赖变化、证据矛盾、语义缺失时定向补研。读取器改进可直接重转已有事实。记录输入修订、转换器版本、输出关联和未映射项，按实际输入保留适用许可。
-3. **按所属数据集审核贡献。** 兼容性报告与候选规则分别审核。玩家可预览、脱敏并选择离线导出或提交。按需复用检查、核准摘要、对最新基线重放和可复现构建。按接收方的证据标准裁决，报告编号或其他数据集的认可本身不增加置信度。
+3. **按所属数据集审核贡献。** 兼容性报告与候选规则分别审核。正在开发一键私有匿名收件，提交已有的场景感知观察；保留预览、脱敏及用户明确提交，见[私有收件和审核](intake-review.md)。按需复用检查、核准摘要、对最新基线重放和可复现构建。按接收方的证据标准裁决，报告编号或其他数据集的认可本身不增加置信度。
 4. **独立离线使用。** 各自交付所需记录、引用、许可声明及随包基线。下载包排除研究档案和私人学习文件。只更新内容发生变化的产物，离线使用无需获取其他数据集。
 
 ### 兼容边界
@@ -81,7 +81,7 @@ If lookup dominates, derive indexes from the same records. If parsing or transfe
 | 格式与历史 | [运行格式](../schema/catalog.schema.json) v1、[数据版本](../data/version.json)、逐规则修订和追加式报告。 | 独立定义 schema、版本序列、修订策略和兼容检查。已发布的同一版本对应相同内容。 |
 | 交付 | Nexus 与 NNM 随包提供[单文件快照](../dist/scene-feed.json)，下方配置地址固定对应这一 JSON 格式。 | 使用独立发布包、离线基线和下载地址。不兼容的格式另设地址，保留老客户端原地址的单文件语义。 |
 | 本地状态 | Nexus 和 NNM 共用 `scene-feed.json`、`scene-feed.etag` 和写锁。Nexus 本地证据另存于 `Learned/`。 | 分开管理缓存文件、校验信息、更新时机、锁和本地证据。更新失败只影响对应数据集。 |
-| 贡献 | [报告表单](../.github/ISSUE_TEMPLATE/report.yml)、[v1 交换格式](../schema/proposal.schema.json)和[审核工作流](../.github/workflows/review.yml)继续接收没有数据集标识的 Scene Feed 报告。 | 区分提交入口、校验器及审核责任。现行工作流也会匹配 Issue 正文中的 `"schema_version"`，共用收件入口前须消除路由歧义。 |
+| 贡献 | [私有收件候选](intake-review.md)独立接收数据集范围内的分片。[报告表单](../.github/ISSUE_TEMPLATE/report.yml)、[v1 交换格式](../schema/proposal.schema.json)和[审核工作流](../.github/workflows/review.yml)继续接收没有数据集标识的 Scene Feed 报告。 | 区分提交入口、校验器及审核责任。现行工作流也会匹配 Issue 正文中的 `"schema_version"`，共用收件入口前须消除路由歧义。 |
 | 纠错 | [构建检查](../.github/workflows/catalog.yml)与前一快照对照。回滚使用新数据版本，保留报告和[撤回记录](../data/revocations.json)，撤回覆盖指定修订及以下版本。 | 独立定义撤回范围、审核历史和回滚策略。恢复旧数据时仍遵守后续撤回，不能连带撤回其他数据集的对象。 |
 
 `https://raw.githubusercontent.com/williamstosh/NR-Nexus-Database/main/dist/scene-feed.json`
