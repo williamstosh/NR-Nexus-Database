@@ -181,7 +181,8 @@ class RenderingInputs(unittest.TestCase):
         })
         record, = re_games.extract(src)
         result = fields(record)
-        self.assertEqual(result["dimensions"]["words"], [0, 16, 24])
+        self.assertEqual(result["dimensions"]["words"], [0, 16])
+        self.assertEqual(result["dimensions"]["detail"]["display_offset"], 24)
         self.assertEqual(result["jitter"]["words"], [0, 48])
         self.assertEqual(result["motion"]["words"], [3])
         self.assertEqual(result["motion"]["value"], "srv.xy.uv++")
@@ -195,6 +196,7 @@ class RenderingInputs(unittest.TestCase):
         src.contents["docs/shaders/psab000123.asm"] = """
             // cbuffer SceneInfo
             // {
+            //   float4 projElement[2]; Offset: 64
             //   float2 screenSize; Offset: 132
             // }
             // SceneInfo cbuffer NA NA cb0 1
@@ -206,6 +208,7 @@ class RenderingInputs(unittest.TestCase):
         self.assertEqual(other["match"]["shader"]["hash"], "ab000123")
         self.assertEqual(fields(other)["depth"]["words"], [6])
         self.assertEqual(fields(other)["dimensions"]["words"], [0, 132])
+        self.assertEqual(fields(other)["jitter"]["words"], [0, 72])
         self.assertNotIn("motion", fields(other))
 
     def test_camera_root_parameter_is_not_a_shader_register(self):

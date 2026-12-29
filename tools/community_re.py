@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = 1
+VERSION = 2
 
 _GAMES = {
     **{f"RE{i}DLSS": (f"resident-evil-{i}", f"Resident Evil {i}", "RE Engine") for i in (2, 3, 7)},
@@ -266,10 +266,10 @@ def _fsr_constants(up):
     render = up.at(r"renderW\s*=\s*cb\[kRenderSize\],\s*renderH\s*=\s*cb\[kRenderSize\s*\+\s*1\]")
     display = up.at(r"outW\s*=\s*cb\[kDisplaySize\],\s*outH\s*=\s*cb\[kDisplaySize\s*\+\s*1\]")
     if render and "kRenderSize" in k:
-        offsets = [4 * k["kRenderSize"]]
+        detail = {"extent": "render"}
         if display and "kDisplaySize" in k:
-            offsets.append(4 * k["kDisplaySize"])
-        yield _binding("dimensions", render, "cbv", "uint2", 0, *offsets, extents=["render", "display"][:len(offsets)])
+            detail["display_offset"] = 4 * k["kDisplaySize"]
+        yield _binding("dimensions", render, "cbv", "uint2", 0, 4 * k["kRenderSize"], **detail)
     jitter = up.at(r"jitterX\s*=\s*f\[kJitter\]")
     if jitter and "kJitter" in k and up.at(r"jitterY\s*=\s*f\[kJitter\s*\+\s*1\]"):
         yield _binding("jitter", jitter, "cbv", "pixels++", 0, 4 * k["kJitter"], units="render pixels")
@@ -291,9 +291,11 @@ def _fsr_block(listing):
     if not listing or not listing.at(r"\bcbFSR2\s+cbuffer\b.*\bcb0\b", raw=True):
         return
     layout = _reflection(listing, "cbFSR2")
-    if {"iRenderSize", "iDisplaySize"} <= layout.keys():
-        yield _binding("dimensions", layout["iRenderSize"][1], "cbv", "uint2", 0,
-                       layout["iRenderSize"][0], layout["iDisplaySize"][0], extents=["render", "display"])
+    if "iRenderSize" in layout:
+        detail = {"extent": "render"}
+        if "iDisplaySize" in layout:
+            detail["display_offset"] = layout["iDisplaySize"][0]
+        yield _binding("dimensions", layout["iRenderSize"][1], "cbv", "uint2", 0, layout["iRenderSize"][0], **detail)
     if "fJitter" in layout:
         yield _binding("jitter", layout["fJitter"][1], "cbv", "pixels++", 0, layout["fJitter"][0],
                        units="render pixels")
@@ -407,6 +409,10 @@ def _scene_fields(listing):
     if "screenSize" in layout:
         yield _binding("dimensions", layout["screenSize"][1], "cbv", "float2", 0,
                        layout["screenSize"][0], extent="render")
+    # SceneInfo shares the TAA projection convention across pixel and compute passes.
+    if "projElement" in layout:
+        yield _binding("jitter", layout["projElement"][1], "cbv", "ndc-+", 0,
+                       layout["projElement"][0] + 8, units="half-render-extent")
 
 
 def _scene_passes(src, game, api, main, records):
