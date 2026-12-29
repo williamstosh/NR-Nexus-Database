@@ -21,10 +21,11 @@
       "value": "plain/uv/x-/y-",
       "words": [],
       "confidence": {
-        "score": 98,
+        "score": 100,
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
+          "raw-4c8cd1be0dc24a9941cf70d3",
           "raw-6f3e9f5b158cdc88b9244187",
           "raw-dab893db33418a0ecfb38971",
           "raw-f82b60f773827313849e7639",
@@ -33,18 +34,22 @@
           "the-forest-20261229-kb-warm",
           "the-forest-20261229-kb-warm5",
           "the-forest-20261230-kb-learn6",
+          "the-forest-20261230-kb-learn7",
           "the-forest-20261230-kb-warm6",
+          "the-forest-20261230-kb-warm7",
+          "verified-calibration-056468b9fc22532b9b5776ebefbbb25f7e3b56ed7f0caed1bd171dacffc92f79",
+          "verified-calibration-08a9ba6dc3b31f05c0884544dfb49c2fa055f792db9caaf9983d05f3787e017a",
           "verified-calibration-3f2244c667098a60f43e60f743c4cb3692d92f8d375158cd3e11ec3636446dd9",
           "verified-calibration-5442d4990dbc3be25eb51839127f4ba9880de7364c7e522d661096500ca7aca1"
         ],
-        "verified_sessions": 6,
+        "verified_sessions": 8,
         "layout": "3d9e90ea2a9491ea",
         "last_verified_at": "2026-12-30",
         "contradictions": 0
       }
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "history": [
     {
       "revision": 1,
@@ -55,6 +60,11 @@
       "revision": 2,
       "reason": "Rendering evidence or its Nexus reader changed on 2026-12-30.",
       "digest": "c21206c9afed21094c979f0440463d0d78e29b290521dc2d211bebcd554903fe"
+    },
+    {
+      "revision": 3,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-30.",
+      "digest": "7f5963c911ce82b8fbf58e7db6bf352976d327fe54c57b7dc46e9bb77d5267ed"
     }
   ],
   "settings": [
@@ -73,6 +83,14 @@
       "project": "williamstosh/DLSS5-NR-Nexus",
       "path": "temporal/scene_motion_profile.hpp",
       "commit": "525fdd88b563932d7f0655ad21ca883400989b04",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    },
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_motion_profile.hpp",
+      "commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
       "license": "MIT",
       "extractor": "research/research_sessions/1",
       "version": 1

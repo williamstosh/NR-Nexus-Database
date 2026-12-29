@@ -1,0 +1,142 @@
+{
+  "api": "dx11",
+  "date": "2026-12-30",
+  "evidence_ids": [
+    "nexus-scene-feed-cost-08e416f06a1c1d5bc15dab2f"
+  ],
+  "game_build": "20229486",
+  "game_id": "the-forest",
+  "hardware": {
+    "driver": "621.47",
+    "gpu": "NVIDIA GeForce RTX 5090 D"
+  },
+  "hdr": "unknown",
+  "metrics": {
+    "audit_depth_frames": 34150,
+    "audit_motion_checks": 0,
+    "audit_motion_deliveries": 17074,
+    "audit_motion_losses": 0,
+    "audit_motion_receipts": 0,
+    "audit_observations": 17075,
+    "audit_watch_windows": 0,
+    "base_cpu_elapsed_n": 17230,
+    "base_cpu_elapsed_p999_ms": 3.6969,
+    "base_cpu_elapsed_p99_ms": 3.4671,
+    "base_excess_ms": 36.2705,
+    "base_fps": 119.93692868447756,
+    "base_frames": 17231,
+    "base_intervals": 17230,
+    "base_owner_elapsed_n": 17230,
+    "base_owner_elapsed_p999_ms": 3.4639,
+    "base_owner_elapsed_p99_ms": 3.2226,
+    "base_p999_ms": 10.1318,
+    "base_p99_ms": 9.2971,
+    "base_stutter_ms": 69.6035,
+    "base_stutters": 1,
+    "capture_scan_calls": 1718701,
+    "capture_scan_mean_sample_us": 0.9633986152324432,
+    "capture_scan_new_peak_us": 142.9,
+    "capture_scan_sampled_us": 97399.6,
+    "capture_scan_samples": 101100,
+    "constant_read_calls": 17075,
+    "constant_read_mean_sample_us": 0.8673440702781845,
+    "constant_read_new_peak_us": null,
+    "constant_read_sampled_us": 14809.9,
+    "constant_read_samples": 17075,
+    "dev_reads": 201,
+    "display_fps": null,
+    "dx11_attempts": 17075,
+    "dx11_commits": 17075,
+    "dx11_decode_cpu_us": 61087,
+    "dx11_decoded": 0,
+    "dx11_evaluate_cpu_us": 4892541,
+    "dx11_failed": 0,
+    "dx11_gate_cpu_us": 0,
+    "dx11_matches": 34150,
+    "dx11_write_cpu_us": 140721,
+    "excess_ms": null,
+    "hardware_complete": 0,
+    "hardware_receipt_fraction": 0.9997090316573557,
+    "hardware_receipts": 17179,
+    "hardware_run_excess_ms": 24.4593,
+    "hardware_run_fps": 119.92023174055119,
+    "hardware_run_intervals": 17173,
+    "hardware_run_p999_ms": 8.6732,
+    "hardware_run_p99_ms": 8.4204,
+    "hardware_run_stutter_ms": 57.7923,
+    "hardware_run_stutters": 1,
+    "hardware_unknown_receipts": 17179,
+    "mixed_clocks": 1,
+    "observer_calls": 17075,
+    "observer_mean_sample_us": 317.3607027818448,
+    "observer_new_peak_us": null,
+    "observer_sampled_us": 5418934.0,
+    "observer_samples": 17075,
+    "os_only_receipts": 5,
+    "os_only_unknown_receipts": 5,
+    "p999_ms": null,
+    "p99_ms": null,
+    "sample_seconds": 143.6622501,
+    "sr_decode_binding_frames": 17231,
+    "sr_decode_direct": 17231,
+    "sr_depth_direct": null,
+    "sr_depth_discovered": 17231,
+    "sr_frames": 17231,
+    "sr_motion_binding_frames": 17231,
+    "sr_motion_direct": 17231,
+    "sr_motion_discovered": 17231,
+    "stutter_ms": null,
+    "stutter_threshold_ms": 33.333,
+    "stutters": null,
+    "unmap_calls": 0,
+    "unmap_mean_sample_us": null,
+    "unmap_new_peak_us": null,
+    "unmap_sampled_us": null,
+    "unmap_samples": 0
+  },
+  "nexus_build": "2.4.0-dev.1 DEV a755e9ec",
+  "notes": {
+    "en": "Fresh local profile with shared readings. The motion slot and decoder were used directly. Outdoor still and pan windows. Four cycles. Frame times cover this segment only.",
+    "zh": "全新本地配置使用共享规则，运动绑定和解码均直取。室外静止与转镜四轮，帧时间仅统计此段。"
+  },
+  "report_id": "the-forest-20261230-kb-direct7",
+  "resolution": {
+    "output": [
+      3840,
+      2160
+    ],
+    "render": [
+      3840,
+      2160
+    ]
+  },
+  "results": {
+    "fg": {
+      "depth": null,
+      "motion": null,
+      "status": "off"
+    },
+    "nr": {
+      "depth": null,
+      "motion": null,
+      "status": "off"
+    },
+    "sr": {
+      "algorithm": "DLAA",
+      "depth": "discovered",
+      "motion": "discovered",
+      "path": "pre_postprocess",
+      "status": "passed"
+    }
+  },
+  "route": "native",
+  "settings": {
+    "aa": "TAA",
+    "cache": "shared",
+    "catalog_version": 7,
+    "render_ratio": 1,
+    "scene_feed": true,
+    "segment": "exterior"
+  },
+  "source": "nexus"
+}

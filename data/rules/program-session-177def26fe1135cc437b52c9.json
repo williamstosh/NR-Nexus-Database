@@ -22,11 +22,12 @@
         1
       ],
       "confidence": {
-        "score": 98,
+        "score": 100,
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
           "raw-59c3c2d502b9ea3e63fbedf5",
+          "raw-92002380d67f46c031c44f36",
           "raw-e0d90ed33d549f8f6a58fa8e",
           "raw-e863603630a9af377ada0a13",
           "the-forest-20261229-kb-cold",
@@ -34,18 +35,22 @@
           "the-forest-20261229-kb-warm",
           "the-forest-20261229-kb-warm5",
           "the-forest-20261230-kb-learn6",
+          "the-forest-20261230-kb-learn7",
           "the-forest-20261230-kb-warm6",
+          "the-forest-20261230-kb-warm7",
           "verified-calibration-9577d2df450b7b693fce59d8d84df39ebc9dcb004a09266bb7190fc0cd746bd3",
-          "verified-calibration-b132b6eedab51768f583afb4d8b79f676d7abc58dfdf8d5fa2506f6934a1ed6d"
+          "verified-calibration-b132b6eedab51768f583afb4d8b79f676d7abc58dfdf8d5fa2506f6934a1ed6d",
+          "verified-calibration-d84efa218bd7cb10b0af8be5ae9f4a92f039b83a1935156fd4fa072c71dd783e",
+          "verified-calibration-dbcd397b93f18d747ee04c7eef726ce11e15a24a0045d9f19576d75f0e564e76"
         ],
-        "verified_sessions": 6,
+        "verified_sessions": 8,
         "layout": "e263e8287f25ea26",
         "last_verified_at": "2026-12-30",
         "contradictions": 0
       }
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "history": [
     {
       "revision": 1,
@@ -56,6 +61,11 @@
       "revision": 2,
       "reason": "Rendering evidence or its Nexus reader changed on 2026-12-30.",
       "digest": "7b44d2d4e93343f611b991f3cf4e52723d86454d8bf61db06ec7ac95b830c956"
+    },
+    {
+      "revision": 3,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-30.",
+      "digest": "867e708f5f0b2d6100624a5ebe22d09d5ee005c96e9597d40c08579650088940"
     }
   ],
   "settings": [],
@@ -72,6 +82,14 @@
       "project": "williamstosh/DLSS5-NR-Nexus",
       "path": "bridge/scene_camera_vs.hpp",
       "commit": "525fdd88b563932d7f0655ad21ca883400989b04",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    },
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "bridge/scene_camera_vs.hpp",
+      "commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
       "license": "MIT",
       "extractor": "research/research_sessions/1",
       "version": 1

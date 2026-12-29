@@ -35022,6 +35022,19 @@
           }
         ]
       },
+      "session-177def26fe1135cc437b52c9-a755e9ec11da103bd68967e3ad98e5c63d962275": {
+        "fact_digest": "1c475b455aa6e193c043405124414c214a00fff73a69c8e787c3fb1233e8521a",
+        "fields": [
+          {
+            "id": "raw-92002380d67f46c031c44f36",
+            "reason": "Observed producer binding",
+            "rules": [
+              "program-session-177def26fe1135cc437b52c9"
+            ],
+            "state": "direct"
+          }
+        ]
+      },
       "session-177def26fe1135cc437b52c9-feb57acae11ebc58a2788ca3e799b15028fa6266": {
         "fact_digest": "791bccbcf969f53c96b8b8470525359b131e7d841c7e686478b4dfec9c5b76d3",
         "fields": [
@@ -35057,6 +35070,37 @@
                 "mismatch": null,
                 "report": "the-forest-20261229-kb-direct5",
                 "start_ms": 37770.4342,
+                "turned": false
+              }
+            ],
+            "reason": "Observed motion hypothesis selection",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "session-1a63f45b5c56f922f57c1189-a755e9ec11da103bd68967e3ad98e5c63d962275": {
+        "fact_digest": "33b375a5617f263377f408ef1dad236ffb8210ca5974e3143363daa1b183adfc",
+        "fields": [
+          {
+            "id": "raw-f096ce6d0778dd69e3b642c9",
+            "observations": [
+              {
+                "best": 1,
+                "consumers": [
+                  "sr"
+                ],
+                "end_ms": 36776.5521,
+                "event": "direct",
+                "expected": 1,
+                "format": 34,
+                "hint": "database",
+                "independently_proven": false,
+                "layout_scope": "producer",
+                "measurement": "nexus-scene-feed-cost-08e416f06a1c1d5bc15dab2f",
+                "mismatch": null,
+                "report": "the-forest-20261230-kb-direct7",
+                "start_ms": 36776.5445,
                 "turned": false
               }
             ],
@@ -35136,6 +35180,122 @@
           },
           {
             "id": "raw-dab893db33418a0ecfb38971",
+            "reason": "Observed producer binding",
+            "rules": [
+              "program-session-24113c3c46eedcff78198b63"
+            ],
+            "state": "direct"
+          }
+        ]
+      },
+      "session-24113c3c46eedcff78198b63-a755e9ec11da103bd68967e3ad98e5c63d962275": {
+        "fact_digest": "91b247be05356b422004f64f5af03ba7507b78abf07f59acbc977db748440d94",
+        "fields": [
+          {
+            "consumptions": [
+              {
+                "binding": "decode",
+                "catalog_version": 7,
+                "consumers": [
+                  "sr"
+                ],
+                "direct": true,
+                "field": "motion",
+                "format": 34,
+                "measurement": "nexus-scene-feed-cost-08e416f06a1c1d5bc15dab2f",
+                "method": "motion.decode",
+                "reading_digest": "1817900624e09833d66464cc4408ddcb3dfd4ec3c50630d1e41bc0a498091587",
+                "report": "the-forest-20261230-kb-direct7",
+                "revision": 3,
+                "rule_id": "program-session-24113c3c46eedcff78198b63",
+                "source": "shared"
+              }
+            ],
+            "id": "raw-bc74d524d796917207d45f53",
+            "reason": "No unique active revision for this consumer receipt",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-dc86a74e7a48c9c33741c906",
+            "observations": [
+              {
+                "best": 1,
+                "consumers": [
+                  "sr"
+                ],
+                "end_ms": 37124.7211,
+                "event": "direct",
+                "expected": 1,
+                "format": 34,
+                "hint": "database",
+                "independently_proven": false,
+                "layout_scope": "producer",
+                "measurement": "nexus-scene-feed-cost-08e416f06a1c1d5bc15dab2f",
+                "mismatch": null,
+                "report": "the-forest-20261230-kb-direct7",
+                "start_ms": 37124.7135,
+                "turned": false
+              }
+            ],
+            "reason": "Observed motion hypothesis selection",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-96e54155a9ade4a6633fb174",
+            "observations": [
+              {
+                "best": 1,
+                "consumers": [
+                  "sr"
+                ],
+                "end_ms": 55026.2787,
+                "event": "proven",
+                "expected": 19,
+                "format": 34,
+                "hint": "engine",
+                "independently_proven": true,
+                "layout_scope": "producer",
+                "measurement": "nexus-scene-feed-cost-be71cfd31fff7b7c45b561d5",
+                "mismatch": true,
+                "report": "the-forest-20261230-kb-learn7",
+                "start_ms": 33250.9655,
+                "turned": false
+              }
+            ],
+            "reason": "Observed motion hypothesis selection",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-0025f28a150d15d4c7fa062c",
+            "observations": [
+              {
+                "best": 1,
+                "consumers": [
+                  "sr"
+                ],
+                "end_ms": 57064.3646,
+                "event": "proven",
+                "expected": 1,
+                "format": 34,
+                "hint": "local",
+                "independently_proven": true,
+                "layout_scope": "producer",
+                "measurement": "nexus-scene-feed-cost-11377dbe60a230b26cc84259",
+                "mismatch": false,
+                "report": "the-forest-20261230-kb-warm7",
+                "start_ms": 33271.4141,
+                "turned": false
+              }
+            ],
+            "reason": "Observed motion hypothesis selection",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-4c8cd1be0dc24a9941cf70d3",
             "reason": "Observed producer binding",
             "rules": [
               "program-session-24113c3c46eedcff78198b63"
@@ -35310,6 +35470,60 @@
           },
           {
             "id": "raw-a34548ffd8097298813cc7fb",
+            "reason": "Observed producer binding",
+            "rules": [
+              "program-session-63d8d3959ac238edb9ef4cbc"
+            ],
+            "state": "direct"
+          }
+        ]
+      },
+      "session-63d8d3959ac238edb9ef4cbc-a755e9ec11da103bd68967e3ad98e5c63d962275": {
+        "fact_digest": "bbeac907e7d6b5f6568407e332570dd1ff8dff92a490464d884cb56603e41772",
+        "fields": [
+          {
+            "consumptions": [
+              {
+                "binding": "motion",
+                "catalog_version": 7,
+                "consumers": [
+                  "sr"
+                ],
+                "direct": true,
+                "field": "motion",
+                "format": 34,
+                "measurement": "nexus-scene-feed-cost-08e416f06a1c1d5bc15dab2f",
+                "method": "dx11.temporal",
+                "reading_digest": "348956688faa0765596ff5b66e106b260d878ff155893f9bef068c6788fc912f",
+                "report": "the-forest-20261230-kb-direct7",
+                "revision": 3,
+                "rule_id": "program-session-63d8d3959ac238edb9ef4cbc",
+                "source": "shared"
+              }
+            ],
+            "id": "raw-937a692018ed7f037b0c839e",
+            "reason": "No unique active revision for this consumer receipt",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-532c9ced7253e08626a20247",
+            "reason": "Observed producer binding",
+            "rules": [
+              "program-session-63d8d3959ac238edb9ef4cbc"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-6a12b3ce8acab6910e265e1d",
+            "reason": "Observed producer binding",
+            "rules": [
+              "program-session-63d8d3959ac238edb9ef4cbc"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-6f3a89f0b0d91c50255a6115",
             "reason": "Observed producer binding",
             "rules": [
               "program-session-63d8d3959ac238edb9ef4cbc"
@@ -35657,6 +35871,77 @@
           }
         ]
       },
+      "session-94d0ccfa1f20559d6c44d8f5-a755e9ec11da103bd68967e3ad98e5c63d962275": {
+        "fact_digest": "6f025f9b6861777f95f9f95c13fd53fe1ae366e738a5a8b5c95e412ac6d92cb0",
+        "fields": [
+          {
+            "id": "raw-49d8dc70d8640bbf51929e66",
+            "observations": [
+              {
+                "best": 1,
+                "consumers": [
+                  "sr"
+                ],
+                "end_ms": 57014.734,
+                "event": "proven",
+                "expected": 19,
+                "format": 34,
+                "hint": "engine",
+                "independently_proven": true,
+                "layout_scope": "screen",
+                "measurement": "nexus-scene-feed-cost-11377dbe60a230b26cc84259",
+                "mismatch": true,
+                "report": "the-forest-20261230-kb-warm7",
+                "start_ms": 51709.5835,
+                "turned": false
+              }
+            ],
+            "reason": "Observed motion hypothesis selection",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-b9fae20553756b01fe45d349",
+            "observations": [
+              {
+                "best": 1,
+                "consumers": [],
+                "end_ms": 56990.8084,
+                "event": "proven",
+                "expected": 1,
+                "format": 34,
+                "hint": "engine",
+                "independently_proven": true,
+                "layout_scope": "screen",
+                "measurement": "nexus-scene-feed-cost-11377dbe60a230b26cc84259",
+                "mismatch": false,
+                "report": "the-forest-20261230-kb-warm7",
+                "start_ms": 55685.2933,
+                "turned": true
+              },
+              {
+                "best": 1,
+                "consumers": [],
+                "end_ms": 54860.5043,
+                "event": "proven",
+                "expected": 1,
+                "format": 34,
+                "hint": "engine",
+                "independently_proven": true,
+                "layout_scope": "screen",
+                "measurement": "nexus-scene-feed-cost-be71cfd31fff7b7c45b561d5",
+                "mismatch": false,
+                "report": "the-forest-20261230-kb-learn7",
+                "start_ms": 54506.0014,
+                "turned": true
+              }
+            ],
+            "reason": "Observed motion hypothesis selection",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
       "session-b34796b88ba0a2877b8be85c": {
         "fact_digest": "5927ce03d709053674c2bf8dedc893d5474c341c875394fa8abe903aded3c6e0",
         "fields": [
@@ -35673,6 +35958,17 @@
         "fields": [
           {
             "id": "raw-572e426987d87f81739f841b",
+            "reason": "Observed only. No new calibration or contradiction",
+            "rules": [],
+            "state": "hint"
+          }
+        ]
+      },
+      "session-b34796b88ba0a2877b8be85c-a755e9ec11da103bd68967e3ad98e5c63d962275": {
+        "fact_digest": "cef2e3c4f6a344cf4ae877d30d74e0fd323c5f9288fca2f645f1008cad26fbf6",
+        "fields": [
+          {
+            "id": "raw-1ea6160a2e8632fb9186d5d5",
             "reason": "Observed only. No new calibration or contradiction",
             "rules": [],
             "state": "hint"
