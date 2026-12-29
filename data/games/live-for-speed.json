@@ -1,0 +1,23 @@
+{
+  "game_id": "live-for-speed",
+  "name": {
+    "en": "Live for Speed 0.2F",
+    "zh": "Live for Speed 0.2F"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "LFS.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx9ex"
+  ],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

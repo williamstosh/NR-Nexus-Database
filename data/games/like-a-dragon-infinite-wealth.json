@@ -1,0 +1,22 @@
+{
+  "game_id": "like-a-dragon-infinite-wealth",
+  "name": {
+    "en": "Like a Dragon: Infinite Wealth",
+    "zh": "如龙 8"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "LikeADragon8.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

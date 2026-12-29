@@ -1,0 +1,75 @@
+{
+  "report_id": "the-forest-20261229-20",
+  "game_id": "the-forest",
+  "date": "2026-12-29",
+  "game_build": "20229486",
+  "nexus_build": "2.4.0-dev.1 DEV 0e5bd321",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "aa": "TAA",
+    "scene_feed": true,
+    "startup": "cold",
+    "layout": "3d9e8eea2a948e84",
+    "reading": "plain/uv/x-/y-"
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "discovered",
+      "depth": "discovered",
+      "algorithm": "DLAA",
+      "path": "pre_postprocess"
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "motion_pairs": 12,
+    "motion_skipped": 244,
+    "motion_format": 34,
+    "motion_reading": 1,
+    "motion_deliveries": 3522,
+    "sr_attempts": 6758,
+    "sr_commits": 6758,
+    "sweep_sr": 556,
+    "sweep_sr_real": 556,
+    "hardware_frames": 556,
+    "display_fps": 119.998,
+    "median_ms": 8.3333,
+    "p95_ms": 8.3446,
+    "p99_ms": 8.5534
+  },
+  "evidence_ids": [
+    "forest-learning-20",
+    "nexus-motion-cold-efe34edb69ce9a5c544a078a"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Cold start. DLAA used scene motion and depth for 556 of 556 samples during camera turns. The motion reading took 12 valid pairs to confirm.",
+    "zh": "冷启动。转镜时 DLAA 在 556 个样本中均使用真实运动和深度。运动读法由 12 对有效图像确认。"
+  }
+}

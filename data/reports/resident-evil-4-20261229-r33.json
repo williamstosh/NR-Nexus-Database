@@ -1,0 +1,72 @@
+{
+  "report_id": "resident-evil-4-20261229-r33",
+  "game_id": "resident-evil-4",
+  "date": "2026-12-29",
+  "game_build": "22377325",
+  "nexus_build": "2.4.0-dev.1 DEV e160a6ad",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx12",
+  "route": "native",
+  "settings": {
+    "scene_feed": true,
+    "input": "FSR 2 Quality",
+    "fg_multiplier": 2,
+    "actual_model": null
+  },
+  "resolution": {
+    "render": [
+      2560,
+      1440
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "PQ10",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "discovered",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "discovered",
+      "depth": "discovered",
+      "algorithm": "DLSS SR",
+      "path": "pre_postprocess"
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "discovered",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "sample_seconds": 9.9994724,
+    "base_fps": 59.73810374299513,
+    "content_fps": 119.47635187442073,
+    "content_p95_ms": 8.6304,
+    "power_w": 441.41442500000005,
+    "display_pairs": 1891,
+    "hardware_pairs": 1814,
+    "sr_successes": 5387,
+    "three_consumers": 1892,
+    "sdk_tags": 1893,
+    "hudless_tags": 1236
+  },
+  "evidence_ids": [
+    "re4-r33-consumer-link",
+    "nexus-static-2ee6c3605d32be1e503eb8dc"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "FSR 2 Quality input. 5,387 successful SR evaluations. All three consumers were matched on 1,892 frames. The DLSS model was unreported. Performance covers the last 10 s at rest.",
+    "zh": "输入为 FSR 2 质量档，SR 成功 5,387 次，1,892 帧可同时关联三项消费。DLSS 未回报模型。性能取末段静止 10 秒。"
+  }
+}

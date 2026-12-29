@@ -1,0 +1,39 @@
+{
+  "game_id": "the-forest",
+  "name": {
+    "en": "The Forest",
+    "zh": "森林"
+  },
+  "app_id": "242760",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "TheForest.exe"
+  ],
+  "engine": "Unity",
+  "engine_version": "5.6.5p4",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [
+    {
+      "id": "taa",
+      "fields": [
+        "motion"
+      ],
+      "en": "If motion vectors are missing, check whether anti-aliasing is set to TAA in the game.",
+      "zh": "如果缺少运动矢量，请检查游戏内的抗锯齿是否设为 TAA。",
+      "evidence_ids": [
+        "the-forest-20261229-20",
+        "the-forest-20261229-22"
+      ]
+    }
+  ],
+  "rule_ids": [
+    "nexus-the-forest-dx11-motion"
+  ]
+}

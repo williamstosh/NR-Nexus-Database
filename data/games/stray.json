@@ -1,0 +1,42 @@
+{
+  "game_id": "stray",
+  "name": {
+    "en": "Stray",
+    "zh": "迷失"
+  },
+  "app_id": "1332010",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Stray-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.27",
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [
+    {
+      "id": "hud",
+      "fields": [
+        "hudless"
+      ],
+      "en": "On DX11, try separating the interface for XeSS-FG. The tutorial supplied a separate scene image.",
+      "zh": "DX11 下使用 XeSS-FG 时可尝试分离界面。教程场景已取得不含界面的画面。",
+      "evidence_ids": [
+        "stray-20261229-hud"
+      ]
+    }
+  ],
+  "rule_ids": [
+    "upstream-stray-dx11-taa",
+    "upstream-stray-dx11-taau",
+    "upstream-stray-dx11-taa-crc32",
+    "upstream-stray-dx11-taau-crc32"
+  ]
+}

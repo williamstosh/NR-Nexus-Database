@@ -1,0 +1,20 @@
+{
+  "game_id": "lost-records",
+  "name": {
+    "en": "Lost Records: Bloom & Rage",
+    "zh": "Lost Records: Bloom & Rage"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,38 @@
+{
+  "game_id": "resident-evil-4",
+  "name": {
+    "en": "Resident Evil 4 (2023)",
+    "zh": "生化危机 4（2023）"
+  },
+  "app_id": "2050650",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "re4.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [
+    {
+      "id": "fsr2-quality",
+      "fields": [
+        "sr",
+        "motion",
+        "depth"
+      ],
+      "en": "For in-game DLSS replacement, the tested input was FSR 2 on Quality with other upscaling mods disabled.",
+      "zh": "游戏内 DLSS 替换已实测的设置为 FSR 2 质量档，测试时关闭了其他超分模组。",
+      "evidence_ids": [
+        "resident-evil-4-20261229-r33"
+      ]
+    }
+  ],
+  "rule_ids": []
+}

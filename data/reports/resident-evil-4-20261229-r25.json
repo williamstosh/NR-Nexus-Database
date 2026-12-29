@@ -1,0 +1,67 @@
+{
+  "report_id": "resident-evil-4-20261229-r25",
+  "game_id": "resident-evil-4",
+  "date": "2026-12-29",
+  "game_build": "22377325",
+  "nexus_build": "2.4.0-dev.1 DEV r24-r25",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx12",
+  "route": "native",
+  "settings": {
+    "scene_feed": false,
+    "fg_multiplier": 2,
+    "fg_backend": "Streamline",
+    "actual_model": null
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "nvof",
+      "depth": "plane"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "nvof",
+      "depth": "plane",
+      "algorithm": "DLAA",
+      "path": "present"
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "nvof",
+      "depth": "plane",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "sample_seconds": 1.784389,
+    "base_fps": 58.042911411747845,
+    "content_fps": 116.07206003838685,
+    "content_p95_ms": 9.1617,
+    "power_w": 423.6381428571429,
+    "fg_confirmed": 945
+  },
+  "evidence_ids": [
+    "re4-camera-etl-off",
+    "nexus-performance-turn-aad302e5a1ef82a3e018ff91"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Scene Feed off. All 945 XeSS-FG groups used optical flow and flat depth. The 1.78 s turn used Present DLAA, a different SR path from the enabled run.",
+    "zh": "关闭场景数据。XeSS-FG 的 945 组均使用光流和固定深度平面。转镜约 1.78 秒，采用呈现时 DLAA，与开启时的超分路径不同。"
+  }
+}

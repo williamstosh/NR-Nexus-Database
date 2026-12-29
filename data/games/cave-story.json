@@ -1,0 +1,35 @@
+{
+  "game_id": "cave-story",
+  "name": {
+    "en": "Cave Story (original Japanese version)",
+    "zh": "洞窟物语（原版日文版）"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "Doukutsu.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [
+    {
+      "id": "picture-layers",
+      "fields": [
+        "layers"
+      ],
+      "en": "Try Picture Layers in 2D scenes without depth. The tested scene used a flat depth plane.",
+      "zh": "在缺少深度的二维场景中可尝试画面分层。实测场景使用固定深度平面。",
+      "evidence_ids": [
+        "cave-story-20261229-layers05"
+      ]
+    }
+  ],
+  "rule_ids": []
+}

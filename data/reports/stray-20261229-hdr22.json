@@ -1,0 +1,69 @@
+{
+  "report_id": "stray-20261229-hdr22",
+  "game_id": "stray",
+  "date": "2026-12-29",
+  "game_build": "12863654",
+  "nexus_build": "2.4.0-dev.1 DEV e160a6ad",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "scene_feed": true,
+    "interface_stands": true,
+    "auto_hdr": false,
+    "fg_multiplier": 2
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "scRGB",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "DLAA",
+      "path": "pre_postprocess"
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "sample_seconds": 1.7844107,
+    "base_fps": 52.64265558851571,
+    "content_fps": 105.5136797351221,
+    "content_p95_ms": 17.428,
+    "power_w": 462.38571428571424,
+    "display_pairs": 845,
+    "hardware_pairs": 548,
+    "sdk_hudless_groups": 846
+  },
+  "evidence_ids": [
+    "stray-hdr22-layers",
+    "nexus-turn-4a64dc545f845520f4b60374"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Native scRGB. 846 clean scene images matched the converted PQ10 inputs tagged for XeSS-FG. Performance covers the 1.78 s turn. HDR brightness and motion quality await visual review.",
+    "zh": "游戏原生 scRGB。846 组无界面画面与转为 PQ10 后的 XeSS-FG 标签相符。性能取 1.78 秒转镜，HDR 亮度和动态观感待评。"
+  }
+}

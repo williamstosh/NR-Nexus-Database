@@ -1,0 +1,61 @@
+{
+  "report_id": "the-forest-20261229-19",
+  "game_id": "the-forest",
+  "date": "2026-12-29",
+  "game_build": "20229486",
+  "nexus_build": "2.4.0-dev.1 Release d4cfc715",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "aa": "TAA",
+    "scene_feed": true,
+    "fullscreen": true
+  },
+  "resolution": {
+    "render": [
+      2560,
+      1440
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "DLSS SR",
+      "path": "present"
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "hardware_frames": 675,
+    "p95_ms": 17.2716,
+    "median_ms": 16.57925
+  },
+  "evidence_ids": [
+    "forest-input-19"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Full-screen menu clicks worked at their original positions. Hardware display timestamps were available for all 675 presents. Gameplay was tested separately.",
+    "zh": "全屏菜单原坐标点击有效，675 次呈现均有硬件显示时间。关卡游玩另行测试。"
+  }
+}

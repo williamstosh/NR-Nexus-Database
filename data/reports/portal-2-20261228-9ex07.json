@@ -1,0 +1,59 @@
+{
+  "report_id": "portal-2-20261228-9ex07",
+  "game_id": "portal-2",
+  "date": "2026-12-28",
+  "game_build": "27196539",
+  "nexus_build": "2.4.0-dev.1 DEV54",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx9ex",
+  "route": "carrier",
+  "settings": {
+    "msaa": 0,
+    "source_bits": 32,
+    "fg_multiplier": 2
+  },
+  "resolution": {
+    "render": null,
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "nvof",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "nvof",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "nr_consumed": 598,
+    "fg_consumed": 598,
+    "display_pairs": 596,
+    "display_fps": 119.7,
+    "power_w": 444.1
+  },
+  "evidence_ids": [
+    "portal-2-cp-9ex07"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "MSAA off. NR and XeSS-FG each used optical flow and real depth for 598 frames in the laser room. There were 596 complete base and generated display pairs.",
+    "zh": "MSAA 关闭。激光房间内 NR 和 XeSS-FG 各有 598 帧使用光流和真实深度。基础帧与生成帧有 596 组完整显示配对。"
+  }
+}

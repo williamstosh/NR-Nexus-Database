@@ -1,0 +1,63 @@
+{
+  "report_id": "stray-20261229-hud",
+  "game_id": "stray",
+  "date": "2026-12-29",
+  "game_build": "12863654",
+  "nexus_build": "2.4.0-dev.1 DEV 8f98caab",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "scene_feed": true,
+    "interface_stands": true,
+    "fg_multiplier": 2
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "DLAA",
+      "path": "pre_postprocess"
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "display_pairs": 972,
+    "hardware_pairs": 966,
+    "sdk_hudless_groups": 973
+  },
+  "evidence_ids": [
+    "stray-hudtag06",
+    "nexus-hud-53d441a8350cc3c5d3bcf64f"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "With interface separation enabled, XeSS-FG bound a clean scene image, motion and depth in 973 groups. Tutorial text was visible. Moving HUD quality still needs review.",
+    "zh": "开启界面分离后，XeSS-FG 在 973 组中绑定了无界面画面、运动和深度。教程文字可见，动态界面观感待评。"
+  }
+}

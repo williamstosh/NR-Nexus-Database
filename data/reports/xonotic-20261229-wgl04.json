@@ -1,0 +1,58 @@
+{
+  "report_id": "xonotic-20261229-wgl04",
+  "game_id": "xonotic",
+  "date": "2026-12-29",
+  "game_build": null,
+  "nexus_build": "2.4.0-dev.1 DEV 04",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "opengl",
+  "route": "carrier",
+  "settings": {
+    "source_bits": 32,
+    "video_backend": "WGL"
+  },
+  "resolution": {
+    "render": [
+      640,
+      360
+    ],
+    "output": null
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "nr_consumed": 599,
+    "hardware_frames": 584,
+    "os_only_frames": 11,
+    "hardware_sample_fps": 59.89663833353621,
+    "hardware_sample_p95_ms": 16.6942,
+    "coverage_breaks": 3
+  },
+  "evidence_ids": [
+    "xonotic-wgl04"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "WGL. All 599 NR records used reconstructed motion and discovered depth. Of 595 display receipts, 584 had hardware times and 11 had only OS times. Three gaps in coverage.",
+    "zh": "WGL。599 次 NR 均使用重建运动和发现的深度。595 条显示记录中，584 条有硬件时间，11 条只有系统时间。记录中有 3 处间断。"
+  }
+}

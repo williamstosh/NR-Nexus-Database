@@ -1,0 +1,25 @@
+{
+  "game_id": "just-cause-2",
+  "name": {
+    "en": "Just Cause 2",
+    "zh": "正当防卫 2"
+  },
+  "app_id": "8190",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "JustCause2.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx10"
+  ],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

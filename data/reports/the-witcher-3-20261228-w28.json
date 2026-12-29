@@ -1,0 +1,66 @@
+{
+  "report_id": "the-witcher-3-20261228-w28",
+  "game_id": "the-witcher-3",
+  "date": "2026-12-28",
+  "game_build": null,
+  "nexus_build": "2.4.0-dev.1 DEV30",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx12",
+  "route": "native",
+  "settings": {
+    "native_dlss_g": false,
+    "ray_tracing": true,
+    "ray_reconstruction": false,
+    "nr_passes": 2,
+    "requested_model": "Recommended",
+    "creation_hint": "K",
+    "driver_override": "M",
+    "actual_model": null
+  },
+  "resolution": {
+    "render": [
+      2560,
+      1440
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "game",
+      "depth": "game"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": null,
+      "depth": null,
+      "algorithm": "DLSS SR",
+      "path": "native"
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "static_sr_successes": 334,
+    "turn_sr_successes": 97
+  },
+  "evidence_ids": [
+    "witcher-native-w28",
+    "nexus-native-sr-4f8f51a026264d8a53898837"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Native DLSS-G off. Native SR succeeded 334 times at rest and 97 while turning. Both NR passes used game data. Bright highlights need visual review. SR creation hint K, driver override M, actual model unknown.",
+    "zh": "游戏原生 DLSS-G 关闭。原生 SR 在静止和转镜时各成功 334 和 97 次。两个 NR Pass 均使用游戏数据，高亮区域观感待评。 SR 创建提示 K，驱动覆盖 M，实际模型未知。"
+  }
+}

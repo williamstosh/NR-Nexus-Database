@@ -1,0 +1,67 @@
+{
+  "report_id": "resident-evil-4-20261229-r24",
+  "game_id": "resident-evil-4",
+  "date": "2026-12-29",
+  "game_build": "22377325",
+  "nexus_build": "2.4.0-dev.1 DEV r24-r25",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx12",
+  "route": "native",
+  "settings": {
+    "scene_feed": true,
+    "fg_multiplier": 2,
+    "fg_backend": "Streamline",
+    "actual_model": null
+  },
+  "resolution": {
+    "render": [
+      2560,
+      1440
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "discovered",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "discovered",
+      "depth": "discovered",
+      "algorithm": "DLSS SR",
+      "path": "pre_postprocess"
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "discovered",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "sample_seconds": 1.784739,
+    "base_fps": 58.005986217777675,
+    "content_fps": 116.0159574262383,
+    "content_p95_ms": 9.7943,
+    "power_w": 441.2218571428571,
+    "fg_confirmed": 957
+  },
+  "evidence_ids": [
+    "re4-camera-etl-on",
+    "nexus-performance-turn-a0cd93c2c535f98ea6725227"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Scene Feed on. XeSS-FG used scene motion and depth in all 957 groups. The short turn lasted 1.78 s. The SDK did not report the DLSS model.",
+    "zh": "开启场景数据。XeSS-FG 的 957 组均使用真实运动与深度。转镜约 1.78 秒，SDK 未回报 DLSS 模型。"
+  }
+}

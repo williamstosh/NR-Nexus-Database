@@ -1,0 +1,21 @@
+{
+  "game_id": "tomb-raider-4",
+  "name": {
+    "en": "Tomb Raider IV: The Last Revelation (1999)",
+    "zh": "古墓丽影 4：最后的启示（1999）"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "tomb4.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

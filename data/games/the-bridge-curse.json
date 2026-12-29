@@ -1,0 +1,27 @@
+{
+  "game_id": "the-bridge-curse",
+  "name": {
+    "en": "The Bridge Curse: Road to Salvation",
+    "zh": "女鬼桥：开魂路"
+  },
+  "app_id": "1611430",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "TBC-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4",
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "upstream-the-bridge-curse-dx11-taa"
+  ]
+}

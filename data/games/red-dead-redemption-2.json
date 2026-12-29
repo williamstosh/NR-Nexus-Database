@@ -1,0 +1,24 @@
+{
+  "game_id": "red-dead-redemption-2",
+  "name": {
+    "en": "Red Dead Redemption 2",
+    "zh": "荒野大镖客：救赎 2"
+  },
+  "app_id": "1174180",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "RDR2.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "vulkan"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

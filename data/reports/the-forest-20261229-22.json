@@ -1,0 +1,75 @@
+{
+  "report_id": "the-forest-20261229-22",
+  "game_id": "the-forest",
+  "date": "2026-12-29",
+  "game_build": "20229486",
+  "nexus_build": "2.4.0-dev.1 DEV 0e5bd321",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "aa": "TAA",
+    "scene_feed": true,
+    "startup": "warm",
+    "layout": "3d9e8eea2a948e84",
+    "reading": "plain/uv/x-/y-"
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "discovered",
+      "depth": "discovered",
+      "algorithm": "DLAA",
+      "path": "pre_postprocess"
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "motion_pairs": 4,
+    "motion_skipped": 181,
+    "motion_format": 34,
+    "motion_reading": 1,
+    "motion_deliveries": 4750,
+    "sr_attempts": 6672,
+    "sr_commits": 6672,
+    "sweep_sr": 557,
+    "sweep_sr_real": 557,
+    "hardware_frames": 557,
+    "display_fps": 119.999,
+    "median_ms": 8.3331,
+    "p95_ms": 8.3433,
+    "p99_ms": 8.4041
+  },
+  "evidence_ids": [
+    "forest-learning-22",
+    "nexus-motion-warm-45449dc743025aa06987693a"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Restart with a saved hint. The same reading was verified on four new pairs. All 557 turn samples used scene motion and depth. The scene varied between runs.",
+    "zh": "重新启动后，保存的提示经 4 对新图像复核。转镜的 557 个样本均使用真实运动和深度。两次实录的场景有差异。"
+  }
+}

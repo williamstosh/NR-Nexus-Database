@@ -1,0 +1,63 @@
+{
+  "report_id": "portal-2-20261228-vk07",
+  "game_id": "portal-2",
+  "date": "2026-12-28",
+  "game_build": "27196539",
+  "nexus_build": "2.4.0-dev.1 DEV59",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "vulkan",
+  "route": "carrier",
+  "settings": {
+    "msaa": 4,
+    "wrapper": "DXVK",
+    "source_bits": 32,
+    "fg_multiplier": 2
+  },
+  "resolution": {
+    "render": null,
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "hardware_base": 596,
+    "hardware_generated": 595,
+    "hardware_unknown": 1,
+    "display_fps": 119.69742661386955,
+    "nr_consumed": 597,
+    "fg_consumed": 597,
+    "power_w": 455.76
+  },
+  "evidence_ids": [
+    "portal-2-cp-vk07",
+    "nexus-carrier-b989c641c058c2ed0890a120"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Built-in DXVK with 4× MSAA. NR and XeSS-FG each used reconstructed motion and game depth for 597 frames. One hardware timestamp had an unknown frame type. Jitter was unverified.",
+    "zh": "内置 DXVK，4× MSAA。NR 和 XeSS-FG 各有 597 帧使用重建运动和真实深度。1 条硬件记录帧类型未知，抖动量未确认。"
+  }
+}

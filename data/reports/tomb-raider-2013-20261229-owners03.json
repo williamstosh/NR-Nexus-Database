@@ -1,0 +1,68 @@
+{
+  "report_id": "tomb-raider-2013-20261229-owners03",
+  "game_id": "tomb-raider-2013",
+  "date": "2026-12-29",
+  "game_build": "9573671",
+  "nexus_build": "2.4.0-dev.1 DEV d4cfc715",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "carrier",
+  "settings": {
+    "scene_feed": true,
+    "fg_multiplier": 2,
+    "source_bits": 32
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "DLAA",
+      "path": "present"
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "hardware_base": 599,
+    "hardware_generated": 598,
+    "hardware_unknown": 0,
+    "base_fps": 60.00438814699405,
+    "display_fps": 119.99850543667476,
+    "p95_ms": 8.3433,
+    "nr_consumed": 599,
+    "sr_consumed": 599,
+    "fg_consumed": 599
+  },
+  "evidence_ids": [
+    "tomb-raider-owners03"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "In the benchmark, NR, DLAA and XeSS-FG each consumed 599 frames with reconstructed motion and discovered depth. Hardware timestamps covered 599 base and 598 generated frames.",
+    "zh": "基准中 NR、DLAA 和 XeSS-FG 各有 599 帧使用重建运动和发现的深度。硬件时间记录覆盖 599 张基础帧和 598 张生成帧。"
+  }
+}

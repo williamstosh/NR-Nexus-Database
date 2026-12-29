@@ -1,0 +1,60 @@
+{
+  "report_id": "baldurs-gate-3-20261228-d32a",
+  "game_id": "baldurs-gate-3",
+  "date": "2026-12-28",
+  "game_build": "27290467",
+  "nexus_build": "2.4.0-dev.1 DEV32",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "vulkan",
+  "route": "native",
+  "settings": {
+    "game_dlss": true,
+    "creation_hint": "K",
+    "actual_model": null
+  },
+  "resolution": {
+    "render": [
+      2560,
+      1440
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "game",
+      "depth": "game"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": null,
+      "depth": null,
+      "algorithm": "DLSS SR",
+      "path": "native"
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "sr_evaluations": 2998,
+    "sr_successes": 2998
+  },
+  "evidence_ids": [
+    "bg3-vulkan-d32a"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Native DLSS SR succeeded at 1440p input. NR used game motion and depth at the sample endpoints, including after switching to Lite. Creation hint K. Actual model unknown.",
+    "zh": "原生 DLSS 超分以 1440p 输入成功运行。采样端点和切到 Lite 后的 NR 均使用游戏运动和深度。创建提示 K，实际模型未知。"
+  }
+}

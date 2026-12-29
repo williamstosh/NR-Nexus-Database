@@ -1,0 +1,60 @@
+{
+  "report_id": "the-forest-20261229-13",
+  "game_id": "the-forest",
+  "date": "2026-12-29",
+  "game_build": "20229486",
+  "nexus_build": "2.4.0-dev.1 DEV 027c90fe",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "aa": "TAA",
+    "scene_feed": true
+  },
+  "resolution": {
+    "render": [
+      2560,
+      1440
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "DLSS SR",
+      "path": "present"
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "hardware_frames": 1344,
+    "sr_successes": 14283,
+    "hudless_submissions": 477
+  },
+  "evidence_ids": [
+    "forest-gameplay-13"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "In the forest, 1,344 hardware display timestamps were recorded. Returning to 100% restored 4K DLAA. Menu clicks required scaling in this build, fixed in a later test.",
+    "zh": "森林场景取得 1,344 次硬件显示时间，切回 100% 后恢复 4K DLAA。此构建的菜单点击需缩放，后续已复测修正。"
+  }
+}

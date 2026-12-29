@@ -1,0 +1,24 @@
+{
+  "game_id": "the-witcher-3",
+  "name": {
+    "en": "The Witcher 3",
+    "zh": "巫师 3"
+  },
+  "app_id": "292030",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "witcher3.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

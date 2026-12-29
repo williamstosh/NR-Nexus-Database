@@ -1,0 +1,67 @@
+{
+  "report_id": "the-witcher-3-20261228-w29",
+  "game_id": "the-witcher-3",
+  "date": "2026-12-28",
+  "game_build": null,
+  "nexus_build": "2.4.0-dev.1 DEV30",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx12",
+  "route": "native",
+  "settings": {
+    "native_dlss_g": true,
+    "ray_tracing": true,
+    "ray_reconstruction": false,
+    "nr_passes": 2,
+    "requested_model": "Recommended",
+    "creation_hint": "K",
+    "driver_override": "M",
+    "actual_model": null
+  },
+  "resolution": {
+    "render": [
+      2560,
+      1440
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "game",
+      "depth": "game"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": null,
+      "depth": null,
+      "algorithm": "DLSS SR",
+      "path": "native"
+    },
+    "fg": {
+      "status": "partial",
+      "motion": null,
+      "depth": null,
+      "algorithm": "DLSS-G"
+    }
+  },
+  "metrics": {
+    "static_sr_successes": 9,
+    "turn_sr_successes": 8
+  },
+  "evidence_ids": [
+    "witcher-native-w29",
+    "nexus-native-sr-32c6d954126b56e6bfadd4ac"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Native DLSS-G on. Native DLSS SR succeeded 9 times at rest and 8 while turning. Both NR passes used game data. SDK callbacks do not establish hardware display. SR creation hint K, driver override M, actual model unknown.",
+    "zh": "游戏原生 DLSS-G 开启。原生 SR 在静止和转镜时各成功 9 和 8 次。两个 NR Pass 均使用游戏数据。SDK 回调不能确认硬件显示。 SR 创建提示 K，驱动覆盖 M，实际模型未知。"
+  }
+}

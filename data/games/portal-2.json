@@ -1,0 +1,39 @@
+{
+  "game_id": "portal-2",
+  "name": {
+    "en": "Portal 2",
+    "zh": "传送门 2"
+  },
+  "app_id": "620",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "portal2.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx9ex",
+    "vulkan"
+  ],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [
+    {
+      "id": "msaa",
+      "fields": [
+        "depth"
+      ],
+      "en": "For depth on DX9Ex, try switching off MSAA. The built-in Vulkan renderer also worked with 4× MSAA.",
+      "zh": "DX9Ex 下缺少深度时可尝试关闭 MSAA。游戏内置 Vulkan 渲染器已实测支持 4× MSAA 深度。",
+      "evidence_ids": [
+        "portal-2-20261228-9ex07",
+        "portal-2-20261228-vk07"
+      ]
+    }
+  ],
+  "rule_ids": []
+}

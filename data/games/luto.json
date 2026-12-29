@@ -1,0 +1,24 @@
+{
+  "game_id": "luto",
+  "name": {
+    "en": "Luto",
+    "zh": "Luto"
+  },
+  "app_id": "1729740",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Luto-Win64-Shipping.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,24 @@
+{
+  "game_id": "cyberpunk-2077",
+  "name": {
+    "en": "Cyberpunk 2077",
+    "zh": "赛博朋克 2077"
+  },
+  "app_id": "1091500",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Cyberpunk2077.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

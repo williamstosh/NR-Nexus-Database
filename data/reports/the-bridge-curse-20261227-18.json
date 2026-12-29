@@ -1,0 +1,62 @@
+{
+  "report_id": "the-bridge-curse-20261227-18",
+  "game_id": "the-bridge-curse",
+  "date": "2026-12-27",
+  "game_build": "9958263",
+  "nexus_build": "2.4.0-dev.1",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "sample": "camera replay",
+    "capture_region": "544x306"
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "unknown",
+      "motion": null,
+      "depth": null
+    },
+    "sr": {
+      "status": "unknown",
+      "motion": null,
+      "depth": null
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "capture_frames": 32,
+    "history_matches": 31,
+    "camera_pairs": 20,
+    "camera_wins": 20,
+    "camera_error_ratio": 0.1838320616051205,
+    "phase_error_max_px": 4.5848598251296835e-08
+  },
+  "evidence_ids": [
+    "tbc-camera-18",
+    "nexus-camera-41341b801728b7b6a4ea3450"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Offline replay of 32 captured frames. Depth was present in all 32, and the camera reduced error for 20 of 20 usable pairs. No valid object motion or SDK consumption was established.",
+    "zh": "32 帧实机输入离线回放。全部有深度，20 对有效图像均在使用相机后降低误差。未确认有效物体运动或 SDK 消费。"
+  }
+}

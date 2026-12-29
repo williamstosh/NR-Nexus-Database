@@ -1,0 +1,65 @@
+{
+  "report_id": "stray-20261229-lens",
+  "game_id": "stray",
+  "date": "2026-12-29",
+  "game_build": "12863654",
+  "nexus_build": "2.4.0-dev.1 DEV 8f98caab",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "scene_feed": true,
+    "fg_multiplier": 2
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "DLAA",
+      "path": "pre_postprocess"
+    },
+    "fg": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "display_pairs": 725,
+    "hardware_pairs": 635,
+    "sdk_guide_groups": 726,
+    "fitted_lens_groups": 306,
+    "fitted_display_pairs": 305,
+    "fitted_hardware_pairs": 264
+  },
+  "evidence_ids": [
+    "stray-lens06",
+    "nexus-display-baa9c392629db7e690f93568"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "The SDK accepted 726 guide sets. Of 306 groups with a fitted lens, 305 had both display phases and 264 had two hardware timestamps. No numeric field of view was reported.",
+    "zh": "SDK 接受 726 组输入。其中 306 组使用拟合镜头，305 组双相显示，264 组双相均有硬件时间。没有回报视场角数值。"
+  }
+}

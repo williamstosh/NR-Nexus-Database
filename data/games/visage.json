@@ -1,0 +1,27 @@
+{
+  "game_id": "visage",
+  "name": {
+    "en": "Visage",
+    "zh": "Visage"
+  },
+  "app_id": "594330",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Visage-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.24",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "upstream-visage-dx11-taa",
+    "upstream-visage-dx11-taau"
+  ]
+}

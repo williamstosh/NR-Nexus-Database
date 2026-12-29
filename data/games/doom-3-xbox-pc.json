@@ -1,0 +1,25 @@
+{
+  "game_id": "doom-3-xbox-pc",
+  "name": {
+    "en": "DOOM 3 (Xbox PC edition)",
+    "zh": "DOOM 3（Xbox PC 版）"
+  },
+  "app_id": null,
+  "platforms": [
+    "xbox-pc"
+  ],
+  "executables": [
+    "Doom3.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "opengl"
+  ],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

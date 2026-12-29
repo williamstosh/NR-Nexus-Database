@@ -1,0 +1,61 @@
+{
+  "report_id": "just-cause-2-20261228-cjc02",
+  "game_id": "just-cause-2",
+  "date": "2026-12-28",
+  "game_build": "251893",
+  "nexus_build": "2.4.0-dev.1 DEV59",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx10",
+  "route": "carrier",
+  "settings": {
+    "normal_exit": false,
+    "source_bits": 32,
+    "fg_multiplier": 2
+  },
+  "resolution": {
+    "render": null,
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "partial",
+      "motion": "mixed",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "fg": {
+      "status": "partial",
+      "motion": "mixed",
+      "depth": "discovered",
+      "algorithm": "XeSS-FG"
+    }
+  },
+  "metrics": {
+    "hardware_base": 598,
+    "hardware_generated": 597,
+    "hardware_unknown": 0,
+    "display_fps": 119.9984261512952,
+    "nr_consumed": 598,
+    "fg_consumed": 598
+  },
+  "evidence_ids": [
+    "just-cause-2-cjc02",
+    "nexus-carrier-dc984cf9b10635eea3080868"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "DX10.1 benchmark. For both NR and XeSS-FG, 35 frames used reconstructed motion and 563 used optical flow. All used game depth. The game hung on exit and needed a protected stop.",
+    "zh": "DX10.1 基准。NR 与 XeSS-FG 各有 35 帧使用重建运动、563 帧使用光流，均有真实深度。游戏退出时挂起，需受保护终止。"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "game_id": "xonotic",
+  "name": {
+    "en": "Xonotic",
+    "zh": "Xonotic"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "xonotic-x86-wgl.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "opengl"
+  ],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

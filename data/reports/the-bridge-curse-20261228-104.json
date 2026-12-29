@@ -1,0 +1,55 @@
+{
+  "report_id": "the-bridge-curse-20261228-104",
+  "game_id": "the-bridge-curse",
+  "date": "2026-12-28",
+  "game_build": "9958263",
+  "nexus_build": "2.4.0-dev.1 DEV39",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx12",
+  "route": "native",
+  "settings": {
+    "game_sr": false,
+    "scene_feed": true
+  },
+  "resolution": {
+    "render": null,
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "nvof",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "static_nr": 1319,
+    "turn_nr": 333
+  },
+  "evidence_ids": [
+    "bridge-curse-104",
+    "nexus-present-nr-ae852cdbc39f31527fd7efe1"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "With both game and Nexus scaling off, NR used optical flow and discovered depth. 1,319 samples at rest and 333 during a turn.",
+    "zh": "游戏与 Nexus 超分均关闭。NR 使用光流与发现的深度，静止时有 1,319 次记录，转镜时有 333 次。"
+  }
+}

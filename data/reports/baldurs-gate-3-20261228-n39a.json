@@ -1,0 +1,58 @@
+{
+  "report_id": "baldurs-gate-3-20261228-n39a",
+  "game_id": "baldurs-gate-3",
+  "date": "2026-12-28",
+  "game_build": "27290467",
+  "nexus_build": "2.4.0-dev.1 DEV39",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "vulkan",
+  "route": "native",
+  "settings": {
+    "game_dlss": false
+  },
+  "resolution": {
+    "render": [
+      3840,
+      2160
+    ],
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "nvof",
+      "depth": "discovered"
+    },
+    "sr": {
+      "status": "passed",
+      "motion": "nvof",
+      "depth": "discovered",
+      "algorithm": "DLAA",
+      "path": "present"
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "sr_window_delta": 121,
+    "nr_window_delta": 120
+  },
+  "evidence_ids": [
+    "bg3-vulkan-n39a"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Game DLSS off. Present DLAA and NR used NVOF and discovered D24S8 depth at all six endpoints. Motion was missing during part of warm-up.",
+    "zh": "游戏 DLSS 关闭。六个采样端点的呈现时 DLAA 和 NR 均使用 NVOF 和发现的 D24S8 深度。预热期间有短暂运动缺失。"
+  }
+}

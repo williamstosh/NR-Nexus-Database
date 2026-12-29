@@ -1,0 +1,24 @@
+{
+  "game_id": "baldurs-gate-3",
+  "name": {
+    "en": "Baldur's Gate 3",
+    "zh": "博德之门 3"
+  },
+  "app_id": "1086940",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "bg3.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "vulkan"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

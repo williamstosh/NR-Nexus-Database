@@ -1,0 +1,56 @@
+{
+  "rule_id": "nexus-the-forest-dx11-motion",
+  "revision": 1,
+  "game_id": "the-forest",
+  "engine": "Unity",
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "layout": "3d9e8eea2a948e84",
+  "match": {
+    "pass": "Unity Built-in temporal pass",
+    "graph_layout": "6cdca4914916d80f",
+    "depth_format": 0,
+    "same_grid": false,
+    "offset": false,
+    "coordinates": "Screen UV, negate X and Y, no texture flip",
+    "format_name": "R16G16_FLOAT",
+    "tested_build": "20229486"
+  },
+  "fields": [
+    {
+      "field": "motion",
+      "method": "motion.decode",
+      "format": 34,
+      "value": "plain/uv/x-/y-",
+      "words": [],
+      "confidence": {
+        "score": 98,
+        "state": "confirmed",
+        "source": "nexus",
+        "evidence_ids": [
+          "the-forest-20261229-20",
+          "the-forest-20261229-22"
+        ],
+        "verified_sessions": 2,
+        "layout": "3d9e8eea2a948e84",
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "settings": [
+    "taa"
+  ],
+  "sources": [
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "commit": "0e5bd321f380b3134a6301c74a9bd8f08f11f40f",
+      "path": "temporal/scene_motion_profile.hpp",
+      "license": "MIT",
+      "extractor": "SceneMotionReading",
+      "version": 1
+    }
+  ],
+  "history": []
+}

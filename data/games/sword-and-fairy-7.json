@@ -1,0 +1,24 @@
+{
+  "game_id": "sword-and-fairy-7",
+  "name": {
+    "en": "Sword and Fairy 7",
+    "zh": "仙剑奇侠传七"
+  },
+  "app_id": "1543030",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Pal7-Win64-Shipping.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

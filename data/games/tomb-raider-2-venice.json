@@ -1,0 +1,21 @@
+{
+  "game_id": "tomb-raider-2-venice",
+  "name": {
+    "en": "Tomb Raider II (Venice demo)",
+    "zh": "古墓丽影 2（Venice 演示）"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "TOMB2.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

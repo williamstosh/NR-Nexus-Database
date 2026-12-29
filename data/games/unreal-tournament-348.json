@@ -1,0 +1,21 @@
+{
+  "game_id": "unreal-tournament-348",
+  "name": {
+    "en": "Unreal Tournament (348 demo)",
+    "zh": "虚幻竞技场（348 演示）"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "UnrealTournament.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

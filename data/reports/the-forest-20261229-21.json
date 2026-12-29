@@ -1,0 +1,48 @@
+{
+  "report_id": "the-forest-20261229-21",
+  "game_id": "the-forest",
+  "date": "2026-12-29",
+  "game_build": "20229486",
+  "nexus_build": "2.4.0-dev.1 DEV 0e5bd321",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "native",
+  "settings": {
+    "aa": "TAA",
+    "scene_feed": true
+  },
+  "resolution": {
+    "render": null,
+    "output": null
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "sr": {
+      "status": "unknown",
+      "motion": null,
+      "depth": null
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {},
+  "evidence_ids": [
+    "forest-loading-fault-21"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "The game crashed during loading, before the matching layout appeared. Cause unknown. The next start completed.",
+    "zh": "加载时游戏崩溃，尚未出现匹配的布局。原因未确定，下一次启动正常完成。"
+  }
+}

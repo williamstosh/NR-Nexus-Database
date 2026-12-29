@@ -1,0 +1,60 @@
+{
+  "report_id": "cave-story-20261229-layers05",
+  "game_id": "cave-story",
+  "date": "2026-12-29",
+  "game_build": null,
+  "nexus_build": "2.4.0-dev.1 DEV 426d30bc",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx11",
+  "route": "carrier",
+  "settings": {
+    "wrapper": "dgVoodoo2",
+    "source_api": "DirectDraw",
+    "scene_feed": true
+  },
+  "resolution": {
+    "render": null,
+    "output": [
+      3840,
+      2160
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "reconstructed",
+      "depth": "plane"
+    },
+    "sr": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "off_bindings": 0,
+    "off_nr": 158,
+    "on_bindings": 16,
+    "on_nr": 314,
+    "restored_bindings": 0,
+    "restored_nr": 157
+  },
+  "evidence_ids": [
+    "cave-story-picture-layers05",
+    "nexus-layers-41cd5c5994eab5e4cb7c7edc"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Original DirectDraw via dgVoodoo2. Picture Layers off, on and off again produced 0, 16 and 0 layer bindings. No game depth. This tests layer use, not image quality.",
+    "zh": "原版 DirectDraw 经 dgVoodoo2 转换。关闭、开启、再关闭画面分层，各有 0、16、0 次实际绑定。游戏没有可用深度，画质收益待评。"
+  }
+}

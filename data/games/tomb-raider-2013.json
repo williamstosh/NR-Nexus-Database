@@ -1,0 +1,25 @@
+{
+  "game_id": "tomb-raider-2013",
+  "name": {
+    "en": "Tomb Raider (2013)",
+    "zh": "古墓丽影（2013）"
+  },
+  "app_id": "203160",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "TombRaider.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

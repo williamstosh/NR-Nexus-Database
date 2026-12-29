@@ -1,0 +1,27 @@
+{
+  "game_id": "crysis",
+  "name": {
+    "en": "Crysis (original)",
+    "zh": "孤岛危机（原版）"
+  },
+  "app_id": "17300",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Crysis.exe",
+    "Crysis64.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx9",
+    "dx10"
+  ],
+  "routes": [
+    "bridge",
+    "carrier"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

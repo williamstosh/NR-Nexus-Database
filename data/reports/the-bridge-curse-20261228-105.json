@@ -1,0 +1,55 @@
+{
+  "report_id": "the-bridge-curse-20261228-105",
+  "game_id": "the-bridge-curse",
+  "date": "2026-12-28",
+  "game_build": "9958263",
+  "nexus_build": "2.4.0-dev.1 DEV39",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 D",
+    "driver": "621.47"
+  },
+  "api": "dx12",
+  "route": "native",
+  "settings": {
+    "input": "FSR",
+    "requested_render": "1280x720"
+  },
+  "resolution": {
+    "render": null,
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  "hdr": "unknown",
+  "results": {
+    "nr": {
+      "status": "passed",
+      "motion": "game",
+      "depth": "game"
+    },
+    "sr": {
+      "status": "partial",
+      "motion": null,
+      "depth": null,
+      "algorithm": "DLSS SR",
+      "path": "FSR replacement"
+    },
+    "fg": {
+      "status": "off",
+      "motion": null,
+      "depth": null
+    }
+  },
+  "metrics": {
+    "nr_endpoints": 6
+  },
+  "evidence_ids": [
+    "bridge-curse-105"
+  ],
+  "source": "nexus",
+  "notes": {
+    "en": "Switching Scene Feed off and back on preserved game motion and depth in six NR observations. FSR to DLSS requested 720p input. No independent display sample.",
+    "zh": "关闭再开启场景数据的 6 次 NR 观察均保留游戏运动与深度。FSR 转 DLSS 请求 720p 输入，没有独立显示样本。"
+  }
+}
