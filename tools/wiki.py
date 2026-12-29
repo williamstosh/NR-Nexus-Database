@@ -61,6 +61,16 @@ def measurements(metrics, i):
         if number is not None:
             value = f"{number:.3f}".rstrip("0").rstrip(".") if isinstance(number, float) else str(number)
             cells.append(f"{value} {label[i]}")
+    for prefix, label in (("base_", ("Base", "基础帧")), ("hardware_run_", ("Display runs", "连续硬件送显段"))):
+        p99, p999 = (metrics.get(prefix + k) for k in ("p99_ms", "p999_ms"))
+        if p99 is not None and p999 is not None and (prefix == "base_" or metrics.get("p99_ms") is None):
+            cells.append(f"{label[i]} P99/P99.9 · {p99:.2f}/{p999:.2f} ms")
+        count, elapsed, threshold = (metrics.get(prefix + "stutters"), metrics.get(prefix + "stutter_ms"),
+                                     metrics.get("stutter_threshold_ms"))
+        if count is not None and elapsed is not None and threshold is not None:
+            unit = "frame" if count == 1 else "frames"
+            cells.append(f"{label[i]} &gt; {threshold:g} ms · {count} " +
+                         (f"{unit}, {elapsed:.2f} ms total" if not i else f"帧，共 {elapsed:.2f} 毫秒"))
     return "<br>".join(cells) or "—"
 
 

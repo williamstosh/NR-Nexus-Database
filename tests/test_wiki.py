@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from catalog import ROOT, Invalid, canonical, load_catalog, read_json, write_atomic
 from contributions import merge, normalize
 from import_nexus import extract, verify
-from wiki import PAGE, render, sync
+from wiki import PAGE, measurements, render, sync
 
 
 class WikiTest(unittest.TestCase):
@@ -20,6 +20,18 @@ class WikiTest(unittest.TestCase):
     def setUpClass(cls):
         cls.base = (ROOT / "docs/nexus-history.md").read_text("utf-8")
         cls.data = load_catalog(ROOT)
+
+    def test_partial_display_clock_does_not_replace_the_full_period(self):
+        metrics = dict(base_p99_ms=11, base_p999_ms=21.2, stutter_threshold_ms=33.333,
+                       hardware_run_p99_ms=8.39, hardware_run_p999_ms=8.61,
+                       hardware_run_stutters=1, hardware_run_stutter_ms=54,
+                       p99_ms=None, display_fps=None)
+        en, zh = (measurements(metrics, i) for i in (0, 1))
+        self.assertIn("Display runs P99/P99.9", en)
+        self.assertIn("连续硬件送显段", zh)
+        self.assertIn("基础帧 P99/P99.9", zh)
+        self.assertNotIn("display FPS", en)
+        self.assertNotIn("Display runs P99", measurements(metrics | {"p99_ms": 8.39}, 0))
 
     def test_preserve_tables_and_feedback_routes(self):
         draft = render(self.data, self.base)
