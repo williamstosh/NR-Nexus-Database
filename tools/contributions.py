@@ -9,10 +9,11 @@ from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
 
+import calibration
 import catalog as db
+from calibration import READING
 
 SCOPE = ("game_id", "engine", "game_build", "api", "route", "layout")
-READING = ("field", "method", "format", "value", "words")
 
 
 def normalize(raw):
@@ -24,11 +25,19 @@ def normalize(raw):
     db.safe_id(report["game_id"])
     report.update(source="community", evidence_ids=[])
     db.index(proposal["rules"], "rule_id")
+    registry = {}
     for rule in proposal["rules"]:
         db.safe_id(rule["rule_id"])
         db.require(all(rule[key] == report[key] for key in ("game_id", "game_build", "api", "route"))
                    or db.carrier_observes_bridge(rule, report), "proposed rule outside reported context")
         rule.update(revision=1, history=[], sources=[])
+        rule["match"].pop("reviewed_fields", None)
+        rule["match"].pop("tested_build", None)
+        if "calibrations" in rule["match"]:
+            events = calibration.proposal_events(rule)
+            for event in events:
+                calibration.bind(registry, event)
+            rule["match"]["calibrations"] = events
         for field in rule["fields"]:
             field["confidence"] = dict(score=0, state="learning", source="community",
                                        evidence_ids=[report["report_id"]], verified_sessions=0,
@@ -63,7 +72,16 @@ def read_proposal(path, event=False):
 def compare(rules, rule, field):
     """Keep comparisons local to the same build/layout. Never rank by vote count."""
     for candidate in rules:
-        if any(candidate[key] != rule[key] for key in SCOPE):
+        if any(candidate[key] != rule[key] for key in SCOPE if key not in ("game_build", "engine")):
+            continue
+        if not rule["game_id"] and (candidate["engine"].casefold() != rule["engine"].casefold()
+                                   or candidate["match"].get("engine_version") != rule["match"].get("engine_version")):
+            continue
+        # Unversioned feedback can describe a build-independent reader. It
+        # cannot join a measured build's calibration or add verified weight.
+        feedback = (not rule["match"].get("calibrations")
+                    and candidate["game_build"] is None and rule["game_build"] is None)
+        if not feedback and calibration.build(candidate) != calibration.build(rule):
             continue
         for value in candidate["fields"]:
             if value["field"] != field["field"]:
@@ -104,12 +122,15 @@ def classify(data, proposal):
                                     contradictions=c["contradictions"],
                                     last_verified_at=c["last_verified_at"],
                                     evidence_ids=c["evidence_ids"]))
-            state = ("withdrawn" if rule["rule_id"] in withdrawn else
+            state = ("withdrawn" if rule["rule_id"] in withdrawn and not any(m["same"] for m in matches) else
                      "conflict" if any(not m["same"] for m in matches) else
                      "evidence" if matches else "new")
             comparison.append(dict(rule_id=rule["rule_id"], field=field["field"],
                                    reading={k: field[k] for k in READING},
                                    action=state, candidates=matches))
+            events = [e for e in calibration.proposal_events(rule) if e["field"] == field["field"]]
+            if events:
+                comparison[-1]["calibrations"] = events
     return dict(data_version=data["data_version"], sha256=db.digest(proposal),
                 game_id=report["game_id"], report_id=rid, action=action, fields=comparison)
 
@@ -153,7 +174,6 @@ def merge(data, proposal):
     rules = db.index(data["rules"], "rule_id")
     before = {}
     for rule in proposal["rules"]:
-        db.require(rule["rule_id"] not in withdrawn, "withdrawn ID requires maintainer review")
         fresh = []
         for field in rule["fields"]:
             same = [(other, prior) for other, prior, equal in compare(rules.values(), rule, field)
@@ -167,7 +187,13 @@ def merge(data, proposal):
                     before.setdefault(other["rule_id"], deepcopy(other))
                     ids.append(report_id)
         if fresh:
-            candidate = {**rule, "fields": fresh}
+            # These are untrusted review inputs, not instructions for the
+            # runtime. The author cannot transfer approval to a new reading.
+            # Evidence for an identical active successor above does not
+            # reinstate a retired proposal ID.
+            db.require(rule["rule_id"] not in withdrawn, "withdrawn ID requires maintainer review")
+            match = {k: v for k, v in rule["match"].items() if k not in ("calibrations", "reviewed_fields")}
+            candidate = {**rule, "fields": fresh, "match": match}
             rid = candidate["rule_id"]
             if rid in rules:
                 # The sender cannot overwrite an existing ID or mix a new field
@@ -181,6 +207,28 @@ def merge(data, proposal):
     for rid, prior in before.items():
         revise(rules[rid], prior, "Additional community evidence " + report_id, reviewed=False)
     return True
+
+
+def review_calibrations(root, data, proposal, requested, generated):
+    """Called under edit's lock after merging the independent report."""
+    import research
+    import research_sessions
+    measured = research.target(root / research.DIRECTORY, research_sessions.PROJECT)
+    raw = [db.read_json(measured)] if measured.is_file() else []
+    reports = db.index(data["reports"], "report_id")
+    approvals = calibration.load(root)
+    registry = calibration.recorded_events(raw, reports)
+    calibration.review_index(approvals, reports, registry)
+    calibration.accept(proposal, requested, approvals, registry)
+    indexed = calibration.review_index(approvals, reports, registry)
+    before = {r["rule_id"]: deepcopy(r) for r in data["rules"]
+              if any(calibration.identity(r, field) in indexed for field in r["fields"])}
+    calibration.aggregate(data["rules"], reports, indexed)
+    for rule in data["rules"]:
+        old = before.get(rule["rule_id"])
+        if old and old != rule:
+            revise(rule, old, "Independently reviewed field calibration", reviewed=False)
+    generated[str(calibration.REVIEWS)] = pretty(dict(schema_version=1, reviews=approvals))
 
 
 def revoke(data, rid, revision, reason):
@@ -283,6 +331,8 @@ def main():
     apply = commands.add_parser("apply", help="replay an explicitly reviewed normalized proposal")
     apply.add_argument("file", type=Path)
     apply.add_argument("--reviewed", required=True, help="SHA-256 printed by inspect")
+    apply.add_argument("--verify-calibration", action="append", metavar="DIGEST",
+                       help="approve one independently checked field event from the summary (repeatable)")
     for name in ("revoke", "revise"):
         command = commands.add_parser(name)
         command.add_argument("rule_id")
@@ -302,11 +352,14 @@ def main():
             print("Review:", summary["action"], [field["action"] for field in summary["fields"]])
             print("Normalized proposal sha256", summary["sha256"])
             return
-        with edit(args.root) as data:
+        generated = {}
+        with edit(args.root, generated=generated) as data:
             if args.command == "apply":
                 proposal = read_proposal(args.file)
                 db.require(db.digest(proposal) == args.reviewed, "review digest mismatch")
                 merge(data, proposal)
+                if args.verify_calibration:
+                    review_calibrations(args.root, data, proposal, args.verify_calibration, generated)
             elif args.command == "revoke":
                 revoke(data, args.rule_id, args.revision, args.reason)
             else:

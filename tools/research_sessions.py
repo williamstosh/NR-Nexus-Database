@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import subprocess
 
+import calibration
 import catalog as db
 from contributions import READING
 import import_nexus
@@ -67,8 +68,16 @@ def observations(report, sample, learned, period="capture"):
                        if r.get("source") in (None, "local") and r.get("binding") != "object_input"
                        and key(r) == key(record) and occurrences[key(record)] == 1})
         if proof or conflict or used or "located" in c["evidence_ids"]:
-            yield layout, reading, dict(report=report["report_id"], proof=proof, conflict=conflict,
-                                        consumers=used, score=c["score"] if proof else None)
+            event = dict(report=report["report_id"], proof=proof and not conflict, conflict=conflict,
+                         consumers=used, score=c["score"] if proof and not conflict else None)
+            if proof or conflict:
+                outcome = "conflict" if conflict else "proof"
+                scope = report | {"layout": layout}
+                event["capture_digest"] = calibration.capture(scope, reading, process)
+                event_id = record.get("calibrations", {}).get(outcome + "-" + process)
+                if event_id:
+                    event.update(calibration.stamp(scope, reading, event_id, outcome))
+            yield layout, reading, event
 
 
 def matches(rule, report, layout, receipt, engine):
@@ -163,7 +172,7 @@ def consumptions(report, sample, catalog, period):
 
 def collect(rows, layouts):
     """Extract recipes, not texture data, addresses, diagnostics or machine identifiers."""
-    seen, reports, groups = set(), set(), defaultdict(dict)
+    reports, groups = set(), defaultdict(dict)
     checked = {}
     for report, sample, learned, *options in rows:
         catalog = options[0] if options else None
@@ -171,10 +180,9 @@ def collect(rows, layouts):
         learning = options[2] if len(options) > 2 else None
         if catalog is not None and id(catalog) not in checked:
             checked[id(catalog)] = db.validate_catalog(catalog)
-        session = sample["identity"]["created"]
-        db.require(session not in seen and report["report_id"] not in reports,
-                   "duplicate launch or report in the research selection")
-        seen.add(session)
+        # Two reports may cover different fields or intervals of one launch.
+        # Calibration identity, not the number of reports, determines weight.
+        db.require(report["report_id"] not in reports, "duplicate report in the research selection")
         reports.add(report["report_id"])
         for layout, recipe, event in chain(observations(report, sample, learned, period),
                                            consumptions(report, sample, catalog, period),
@@ -253,64 +261,112 @@ def link_consumptions(row, item, status, reports, active, games):
 
 
 def observed_rules(row, links, games, reports, prior, withdrawn, assign, prefix):
-    """Use the producer's calibration result. The Raw score only rates the recording."""
+    """Join matching producer observations before ranking competing readings."""
     game, layout = row["game_id"], row["layout"]
-    base = prefix + layout_id(game, row["api"], row["route"], layout)
+    stem = prefix + layout_id(game, row["api"], row["route"], layout)
     engine = row["engine"] or games.get(game, {}).get("engine") or "Unknown"
-    rule = dict(game_id=game, api=row["api"], route=row["route"], engine=engine,
+    base = dict(game_id=game, api=row["api"], route=row["route"], engine=engine,
                 game_build=row.get("game_build"), layout=layout, match=row["match"], fields=[],
                 revision=1, history=[], settings=row["settings"], sources=[])
-    grouped = defaultdict(list)
+    builds = defaultdict(dict)
     for item, (source, status) in zip(row["fields"], links, strict=True):
         reading = {key: item[key] for key in READING}
-        if game not in games or not db.implemented_reader(rule, reading):
+        if game not in games or not db.implemented_reader(base, reading):
             status.update(state="unmapped", reason="No matching reader for this recorded location")
             continue
-        samples = item["detail"]["samples"]
-        for event in samples:
+        status.update(state="hint", reason="Observed only. No new calibration or contradiction")
+        for event in item["detail"]["samples"]:
             report = reports.get(event["report"])
             db.require(report and report["source"] == "nexus"
-                       and all(report[k] == rule[k] for k in ("game_id", "api", "route")),
+                       and all(report[k] == base[k] for k in ("game_id", "api", "route")),
                        "recorded field references an unrelated report")
-        proofs = {event["report"] for event in samples if event["proof"]}
-        contradictions = {event["report"] for event in samples if event["conflict"]}
-        if not proofs and not contradictions:
-            status.update(state="hint", reason="Observed only. No new calibration or contradiction")
-            continue
-        scores = [e["score"] for e in samples if e["proof"]]
-        # Local telemetry uses double. Catalog v1 stores integer points.
-        # Keep the original value in Raw and never round up across 95.
-        score = int(max(scores, default=55))
-        if not item["detail"]["reviewed"] or contradictions:
-            score = min(90, score)
-        grouped[reading["field"]].append((reading, score, [(source, status, proofs, contradictions)]))
-    variants = {}
-    for field, candidates in sorted(grouped.items()):
-        for rid, (recipe, score, evidence, disputed) in assign(base, field, candidates, prior, withdrawn):
-            if rid in withdrawn:
-                for _, status, *_ in evidence:
-                    status.update(state="blocked", reason="Withdrawn observation")
+            if not (event["proof"] or event["conflict"]):
                 continue
-            target = variants.setdefault(rid, deepcopy(rule) | {"rule_id": rid})
-            proofs, conflicts, ids = set(), set(), set()
-            for origin, status, verified, rejected in evidence:
-                ids.add(status["id"])
-                proofs.update(verified)
-                conflicts.update(rejected)
-                if origin not in target["sources"]:
-                    target["sources"].append(origin)
+            # A shader format wildcard serves lookup only. Evidence is about
+            # the exact typed view that produced this calibration.
+            group = builds[report["game_build"]]
+            _, evidence = group.setdefault(db.canonical(reading), (reading, []))
+            evidence.append((event, event.get("reviewed", item["detail"]["reviewed"]), source, status))
+
+    variants = {}
+    if not builds:
+        return variants
+    # Existing and withdrawn variants must keep their IDs even when the
+    # original build has been retired or a lexically earlier one arrives.
+    variants_by_build = {key: stem + "-build-" + db.digest(key)[:12] for key in builds}
+    unassigned = [key for key, rid in variants_by_build.items()
+                  if rid not in prior and rid not in withdrawn]
+    if stem in prior:
+        primary = calibration.build(prior[stem])
+    elif "tested_build" in row["match"]:
+        primary = row["match"]["tested_build"]
+    else:
+        primary = min(unassigned, key=lambda key: key or "", default=None)
+    for build, group in sorted(builds.items(), key=lambda pair: pair[0] or ""):
+        name = variants_by_build[build]
+        if build in unassigned and (build == primary or stem in withdrawn):
+            name = stem
+        rule = deepcopy(base)
+        # Preserve an already reviewed cross-build layout. Fresh evidence
+        # from other builds gets its own confidence and history.
+        rule["game_build"] = prior[name]["game_build"] if name in prior else build
+        if "tested_build" in rule["match"]:
+            rule["match"]["tested_build"] = build
+        accepted = {db.canonical({key: f[key] for key in READING}): f["confidence"]
+                    for rid, previous in prior.items() if (rid == name or rid.startswith(name + "-alt-"))
+                    and calibration.build(previous) == build for f in previous["fields"]
+                    if calibration.historical_score(f["confidence"], reports)}
+        grouped = defaultdict(list)
+        for key, (reading, evidence) in group.items():
+            samples = list(calibration.independent((event for event, reviewed, *_ in evidence if reviewed), reports))
+            proofs = [e for e in samples if e["proof"]]
+            conflicts = [e for e in samples if e["conflict"]]
+            # A current local score may already include inherited proofs.
+            # Anonymous calibrations contribute one observation each.
+            points = max((88 if e.get("event_id") else int(e["score"]) for e in proofs), default=55)
+            if previous := accepted.get(key):
+                # An identity backfill can replace a legacy row in-place.
+                # Retain only trust already earned by that reviewed capture.
+                # Never adopt a high cached score from a new submission.
+                known = set(previous["evidence_ids"])
+                legacy = max((int(e["score"]) for e, reviewed, *_ in evidence
+                              if reviewed and e["proof"] and e["report"] in known), default=0)
+                points = max(points, min(legacy, previous["score"]))
+            score = calibration.score(points, len(proofs), sum("event_id" in e for e in proofs))
+            if not samples:
+                # Retain a research lead, including the legacy estimate,
+                # without minting a verified event or vetoing another sample.
+                score = max((min(90, int(e["score"])) for e, *_ in evidence
+                             if e["proof"] and not e.get("event_id")), default=55)
             if conflicts:
-                score = min(score, 90)
-            direct = score >= 95 and bool(proofs)
-            for _, status, *_ in evidence:
-                status["rules"].append(rid)
-                status.update(state="direct" if direct else "learning",
-                              reason="Conflicting readings" if disputed else "Observed producer binding")
-            confidence = dict(score=score, state="confirmed" if direct else "learning", source="nexus",
-                              evidence_ids=sorted(ids | proofs | conflicts), verified_sessions=len(proofs),
-                              layout=layout, last_verified_at=max((reports[r]["date"] for r in proofs), default=None),
-                              contradictions=len(conflicts))
-            target["fields"].append(recipe | {"confidence": confidence})
+                score = min(90, score)
+            grouped[reading["field"]].append((reading, score, [(evidence, proofs, conflicts)]))
+        for field, candidates in sorted(grouped.items()):
+            for rid, (recipe, score, contributions, disputed) in assign(name, field, candidates, prior, withdrawn,
+                                                                         exact=True):
+                if rid in withdrawn:
+                    for evidence, *_ in contributions:
+                        for _, _, _, status in evidence:
+                            status.update(state="blocked", reason="Withdrawn observation")
+                    continue
+                target = variants.setdefault(rid, deepcopy(rule) | {"rule_id": rid})
+                (evidence, proofs, conflicts), = contributions
+                ids = {e["report"] for e in proofs + conflicts}
+                ids.update(ref for e in proofs + conflicts for ref in e["aliases"])
+                direct = score >= 95 and bool(proofs) and not conflicts
+                for _, _, origin, status in evidence:
+                    ids.add(status["id"])
+                    if origin not in target["sources"]:
+                        target["sources"].append(origin)
+                    if rid not in status["rules"]:
+                        status["rules"].append(rid)
+                    status.update(state="direct" if direct else "learning",
+                                  reason="Conflicting readings" if disputed else "Observed producer binding")
+                confidence = dict(score=score, state="confirmed" if direct else "learning", source="nexus",
+                                  evidence_ids=sorted(ids), verified_sessions=len(proofs), layout=layout,
+                                  last_verified_at=max((reports[e["report"]]["date"] for e in proofs), default=None),
+                                  contradictions=len(conflicts))
+                target["fields"].append(recipe | {"confidence": confidence})
     for rid, target in variants.items():
         db.check_rule(target, reports)
         if rid not in games[game]["rule_ids"]:
@@ -368,12 +424,24 @@ def extend(base, incoming):
                 fields[reading] = research_learning.merge(known, item)
                 continue
             samples = {s["report"]: s for s in known["detail"]["samples"]}
-            for sample in item["detail"]["samples"]:
+            reviewed = known["detail"].get("reviewed", False)
+            incoming_review = item["detail"].get("reviewed", False)
+            if reviewed != incoming_review:
+                samples = {k: dict(s, reviewed=s.get("reviewed", reviewed)) for k, s in samples.items()}
+            for event in item["detail"]["samples"]:
+                sample = dict(event)
+                if reviewed != incoming_review or "reviewed" in samples.get(sample["report"], {}):
+                    sample.setdefault("reviewed", incoming_review)
                 previous = samples.setdefault(sample["report"], sample)
-                if item["kind"] == "consumption" and previous.items() <= sample.items():
+                if "reviewed" in previous or "reviewed" in sample:
+                    previous["reviewed"] = sample["reviewed"] = (
+                        previous.get("reviewed", reviewed) or sample.get("reviewed", incoming_review))
+                # A replay may identify a previously anonymous launch from
+                # its original proof. Never manufacture an ID for old data.
+                if previous.items() <= sample.items():
                     samples[sample["report"]] = sample
                     continue
-                db.require(previous == sample or (item["kind"] == "consumption" and sample.items() <= previous.items()),
+                db.require(sample.items() <= previous.items(),
                            "conflicting record for the same measurement")
             # A later observation need not carry a new semantic review.
             use_new = item["detail"].get("reviewed") or not known["detail"].get("reviewed")

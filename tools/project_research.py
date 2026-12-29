@@ -7,6 +7,7 @@ from copy import deepcopy
 from datetime import date
 import json
 from pathlib import Path
+import calibration
 import catalog as db
 from contributions import READING, edit, revise, withdrawn_ids
 from research import DIRECTORY, check, encode, sources, save, target
@@ -88,6 +89,12 @@ def origin(source, job, item):
 def evidence_id(project, row, item):
     # Appending a new field does not change the identity of existing evidence.
     fact = {k: v for k, v in item.items() if k != "research_confidence"}
+    if project == research_sessions.PROJECT and item["kind"] == "observation":
+        # A private launch join can be recovered for an old report without
+        # changing its original field claim or the shipped rule revision.
+        fact["detail"] = item["detail"] | {"samples": [
+            {k: v for k, v in sample.items() if k != "capture_digest"}
+            for sample in item["detail"]["samples"]]}
     return "raw-" + db.digest([project, row["id"], fact])[:24]
 
 
@@ -157,14 +164,14 @@ def choose_pass(names):
     return min(names) if names else "scene"
 
 
-def reading_choices(candidates):
+def reading_choices(candidates, *, exact=False):
     """Equal reads share evidence. Conflicting alternatives stay accessible."""
     variants = defaultdict(list)
     for reading, grade_value, links in candidates:
         variants[db.canonical(reading)].append((reading, grade_value, links))
     # A wildcard and an observed format describing the same exact slot are
     # compatible. Do not silently broaden two incompatible typed views.
-    for key in list(variants):
+    for key in list(variants) if not exact else ():
         if key not in variants:
             continue
         first = variants[key][0][0]
@@ -184,11 +191,12 @@ def reading_choices(candidates):
         yield reading, score, links, disputed
 
 
-def assign_readings(stem, field, candidates, prior, withdrawn):
+def assign_readings(stem, field, candidates, prior, withdrawn, *, exact=False):
     """Rank the evidence without moving an established read to a different ID."""
     previous = next((f for f in prior.get(stem, {}).get("fields", []) if f["field"] == field), None)
     primary = {k: previous[k] for k in READING} if previous else None
-    choices = [(stem + "-alt-" + db.digest(choice[0])[:12], choice) for choice in reading_choices(candidates)]
+    choices = [(stem + "-alt-" + db.digest(choice[0])[:12], choice)
+               for choice in reading_choices(candidates, exact=exact)]
     # The unsuffixed ID predates explicit alternatives. It can take a new
     # recipe when the old one disappears, never an existing alternative.
     available = [choice[0] for alt, choice in choices if alt not in prior and alt not in withdrawn]
@@ -358,7 +366,7 @@ def reconcile(rules, prior, reviewed_at, reports=()):
         decisions = {}
         for reading in rule["fields"]:
             previous = old_fields.get(reading["field"])
-            if not previous or not all(reading[key] == previous[key] for key in READING):
+            if not previous or calibration.identity(rule, reading) != calibration.identity(old, previous):
                 continue
             # Independent reports survive a source refresh, but are attached
             # only to an unchanged recipe. Never turn a submission count into
@@ -366,26 +374,82 @@ def reconcile(rules, prior, reviewed_at, reports=()):
             before, current = previous["confidence"], reading["confidence"]
             prior_facts = {k for k in before["evidence_ids"] if k.startswith("raw-") and k not in reports}
             facts = current["evidence_ids"]
-            if prior_facts == set(facts).difference(reports):
+            current_facts = {k for k in facts if k.startswith("raw-") and k not in reports}
+            if prior_facts == current_facts and set(facts) <= set(before["evidence_ids"]):
                 current["evidence_ids"] = list(before["evidence_ids"])
-                if current["state"] == before["state"]:
+                if current["state"] == before["state"] and current["source"] != "nexus":
                     current["last_verified_at"] = before["last_verified_at"]
             else:
-                facts.extend(k for k in before["evidence_ids"] if k not in prior_facts and k not in facts)
+                current["evidence_ids"] = sorted(set(facts) | (set(before["evidence_ids"]) - prior_facts))
             role = reading["field"]
             if role in old["match"].get("reviewed_fields", {}):
                 decisions[role] = old["match"]["reviewed_fields"][role]
             measurement = current["source"] == "nexus"
-            if (role in decisions or (before["verified_sessions"] and not measurement)
-                    or before["contradictions"]) and not current["contradictions"]:
-                reading["confidence"] = deepcopy(before) | {"evidence_ids": current["evidence_ids"]}
+            unresolved = before["contradictions"] and not current["contradictions"]
+            if role in decisions or (before["verified_sessions"] and not measurement) or unresolved:
+                # An explicit assessment controls the score, never the count
+                # or dates of newly verified facts. Keep prior corrections.
+                # A complete measurement replay can also *remove* an alias
+                # once a legacy and an anonymous proof are linked.
+                if measurement:
+                    current["last_verified_at"] = max(current["last_verified_at"] or "",
+                                                       before["last_verified_at"] or "") or None
+                else:
+                    current["verified_sessions"] = before["verified_sessions"]
+                    current["last_verified_at"] = before["last_verified_at"]
+                if unresolved:
+                    current["contradictions"] = before["contradictions"]
+                current.update(score=before["score"], state=before["state"], source=before["source"])
+                if current["contradictions"]:
+                    current.update(state="learning", score=min(90, current["score"]))
         if decisions:
             rule["match"] = rule["match"] | {"reviewed_fields": decisions}
         if rule != old:
             revise(rule, old, "Rendering evidence or its Nexus reader changed on " + reviewed_at + ".", reviewed=False)
 
 
-def project(data, raw, reviewed_at=None):
+def join_proposals(authored, rules, reports):
+    """Give a provisional community read its compiled home when Raw arrives later.
+
+    The forward order already does this in contributions.merge. Only absorb
+    fields whose entire provenance is present in the reports and the replayed
+    review ledger. Authored recipes and other fields keep their own revisions.
+    """
+    compiled = {calibration.identity(rule, f): f["confidence"] for rule in rules.values()
+                if rule["game_id"] for f in rule["fields"] if f["confidence"]["source"] == "nexus"}
+    retained, retired = [], {}
+    for rule in authored:
+        if not compiled or not rule["game_id"] or rule["sources"]:
+            retained.append(rule)
+            continue
+        remaining = []
+        for field in rule["fields"]:
+            target = compiled.get(calibration.identity(rule, field))
+            prior = field["confidence"]
+            ids = set(prior["evidence_ids"])
+            claims = {key for key in ids if key in reports and reports[key]["source"] == "community"}
+            # A separate review decision or any unaccounted evidence is not
+            # a provisional proposal and must not be overwritten.
+            receipts = ids - claims
+            if (not target or not claims or not receipts <= set(target["evidence_ids"])
+                    or any(not ref.startswith((calibration.VERIFIED, calibration.CONFLICT)) for ref in receipts)
+                    or (prior["source"] != "community" and not receipts)
+                    or field["field"] in rule["match"].get("reviewed_fields", {})):
+                remaining.append(field)
+                continue
+            target["evidence_ids"] = sorted(set(target["evidence_ids"]) | claims)
+        if not remaining:
+            retired[rule["rule_id"]] = rule["revision"]
+        elif len(remaining) != len(rule["fields"]):
+            updated = deepcopy(rule) | {"fields": remaining}
+            revise(updated, rule, "Merged identical field evidence into the measured recipe.", reviewed=False)
+            retained.append(updated)
+        else:
+            retained.append(rule)
+    return retained, retired
+
+
+def project(data, raw, reviewed_at=None, *, approvals=None):
     reviewed_at = reviewed_at or date.today().isoformat()
     date.fromisoformat(reviewed_at)
     games = profiles([(s["repository"], j["facts"]) for s in raw for j in s["jobs"].values()
@@ -398,7 +462,14 @@ def project(data, raw, reviewed_at=None):
     for game in games.values():
         game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in old]
     reports = db.index(data["reports"], "report_id")
+    registry = calibration.recorded_events(raw, reports)
+    reviews = calibration.review_index(approvals or {}, reports, registry)
     rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old, reports)
+    calibration.aggregate(rules.values(), reports, reviews)
+    prior, retired = join_proposals([r for r in data["rules"] if r["rule_id"] not in old], rules, reports)
+    if retired:
+        for game in games.values():
+            game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in retired]
     reconcile(rules, old, reviewed_at, set(reports))
     for _, _, _, status in items:
         if status["state"] not in {"direct", "learning"}:
@@ -409,7 +480,6 @@ def project(data, raw, reviewed_at=None):
             status.update(state="direct", reason="Confirmed by independent field evidence")
         elif not confirmed and status["state"] == "direct":
             status.update(state="learning", reason="Existing field evidence requires a new reading")
-    prior = [r for r in data["rules"] if r["rule_id"] not in old]
     db.require(not set(rules).intersection(r["rule_id"] for r in prior), "authored rule ID collision")
     result = data | {"games": [games[k] for k in sorted(games)],
                      "rules": sorted(prior + list(rules.values()), key=lambda r: r["rule_id"])}
@@ -418,6 +488,11 @@ def project(data, raw, reviewed_at=None):
         result["revocations"] = data["revocations"] + [
             {"rule_id": key, "revision": old[key]["revision"], "reason": "Source layout or reader no longer applies."}
             for key in removed]
+    if retired:
+        result["revocations"] = result["revocations"] + [
+            {"rule_id": key, "revision": retired[key], "reason": "Merged into the identical measured reading."}
+            for key in sorted(retired)]
+        removed = sorted(removed + list(retired))
     active = db.index(result["rules"], "rule_id")
     for project_id, row, field, status in items:
         if project_id == research_sessions.PROJECT and field["kind"] == "consumption":
@@ -503,7 +578,7 @@ def main():
         outputs = {}
         with edit(args.root, generated=outputs) as data:
             raw, pending = gather(args.root, data, args.measurements, args.report)
-            result, items, removed = project(data, raw, args.reviewed_at)
+            result, items, removed = project(data, raw, args.reviewed_at, approvals=calibration.load(args.root))
             data.update(result)
             outputs.update(pending)
             outputs.update(research_outputs(raw, items, result))
@@ -512,7 +587,7 @@ def main():
         data = db.load_catalog(args.root)
         preview = deepcopy(data)
         raw, _ = gather(args.root, preview, args.measurements, args.report)
-        result, items, removed = project(preview, raw, args.reviewed_at)
+        result, items, removed = project(preview, raw, args.reviewed_at, approvals=calibration.load(args.root))
         if result != data:
             result["data_version"] += 1
         db.validate_catalog(result)

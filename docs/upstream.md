@@ -103,6 +103,30 @@ complete motion field. Keep an ambiguous receipt as an observation. A report alo
 Rerun the last command with `--apply` to adopt them together. Recompile existing observations without the
 original recordings when readers change. The runtime snapshot contains only the resulting catalog.
 
+### Field evidence
+
+Keep the optional `match.calibrations` list with the proposed field. A private launch proof is
+assigned a random event ID when the local worker first accepts it. Re-export preserves the ID.
+The SHA-256 digest covers the compact UTF-8 JSON array below, without a trailing newline.
+
+```text
+["nr-calibration-v1", event_id, outcome, game_id, game_build, api, route, layout, field, method, format, value, words]
+```
+
+- A report ID, player, hardware, date or successful SDK call adds no weight. Verify the source view,
+  timing, encoding and direction for that field. Use `--verify-calibration` only for reviewed events.
+  The offline decision log in `sources/field-reviews.json` first appears on acceptance. Keep it
+  together with the reports, Raw facts and generated revisions in the same review.
+- The compiler joins event IDs across issuers, report names and batches. When the original launch
+  is available, an offline `capture_digest` links repeated imports of its exact recipe. Older
+  evidence keeps its original review and report references. It gets no invented event ID. Identical
+  metrics cannot collapse two identified calibrations.
+- A verified event can support or dispute one reading. A different build, API, route, layout,
+  field or typed recipe keeps separate evidence. A Carrier report can identify its own Bridge
+  source. A conflict only reopens the affected reading. Replaying the same Issue or a copied
+  cache cannot promote a rule. The snapshot contains review references and final scores,
+  without the event registry, launch keys or Raw observations.
+
 ### Update a pin
 
 1. Check the full commit, repository and licenses. [Source locks](../sources/) record exact
@@ -192,6 +216,14 @@ DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。
 按上方英文示例先用 `import_nexus.py` 核对时段和报告，再用 `research_sessions.py` 生成脱敏候选。工具按对应提交核对引用文件，投影时与当前研究档案合并，按启动归集独立证据。需要单独生成合并候选时可用 `--base`。继承的证明和实际消费回执均不增加校准次数。反向索引仅在历史读法唯一匹配时关联到具体规则修订，有歧义的回执保留为观测。例如 `object_input` 表示参与重建的物体运动，不能据此判定整幅运动场的来源。
 
 单独收录报告只需传入 `--report`，多份报告可重复指定。核实候选和预览后给最后一条命令加上 `--apply` 一并收录。后续读取器变化可直接重新转换已有事实，运行快照只包含生成的目录数据。
+
+### 字段证据
+
+保留候选字段附带的 `match.calibrations`。本地工作线程首次接受校准时分配随机事件 ID，同一证据再次导出沿用原编号。摘要按[英文段落](#field-evidence)列出的顺序，对无尾部换行的紧凑 UTF-8 JSON 数组计算 SHA-256。
+
+- 报告 ID、玩家、硬件、时间和单独的 SDK 成功记录不计分。逐字段核对源视图、时序、编码及方向，只对已核实的事件使用 `--verify-calibration`。首次核证后，离线裁决记录保存在 `sources/field-reviews.json`，与报告、Raw 事实及生成的修订一并审核。
+- 编译器按事件 ID 跨来源、报告名称和批次合并。能追溯原始启动时，用离线 `capture_digest` 关联同一采集的同一读法。旧记录保留原有审核和报告引用，不补造事件 ID。两次有独立身份的校准即使测量值相同也分别计入。
+- 每次核证只支持或反驳对应读法。不同构建、API、路径、布局、字段或具体格式与参数分别计分。Carrier 报告可以关联同次采集的 Bridge 源端。反证只让对应读法重新学习。重复提交 Issue 或复制缓存不会提高分数。随包快照只含审核引用和最终分数，不带事件登记表、私有启动键或 Raw 观测。
 
 ### 更新锁定版本
 

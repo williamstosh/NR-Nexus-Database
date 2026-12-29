@@ -357,13 +357,18 @@ def check_rule(rule, reports):
                     and c["verified_sessions"] == 0, "community trust escalation")
         if c["state"] == "confirmed":
             require(implemented_reader(rule, reading), "unimplemented confirmed reader")
+            summaries = {key for key in c["evidence_ids"] if key not in reports
+                         and re.fullmatch(r"verified-calibration-[0-9a-f]{64}", key)}
+            reviewed = c["source"] == "nexus" and bool(summaries)
             measured = c["verified_sessions"] > 0 and any(
-                r["source"] == "nexus" and r["api"] == rule["api"] and r["route"] == rule["route"]
-                and rule["game_build"] in (None, r["game_build"]) for r in known)
+                (r["source"] == "nexus" or reviewed and r["source"] == "community")
+                and r["api"] == rule["api"] and rule["game_build"] in (None, r["game_build"])
+                and (r["route"] == rule["route"] or reviewed and r["source"] == "community"
+                     and carrier_observes_bridge(rule, r)) for r in known)
             # Exact source equivalence is a maintainer decision. Only pinned
             # sources with independent evidence can take that review path.
             equivalent = (c["source"] in ("mod", "upstream", "engine") and rule["sources"]
-                          and any(key not in reports or reports[key]["source"] != "community"
+                          and any(key not in summaries and (key not in reports or reports[key]["source"] != "community")
                                   for key in c["evidence_ids"]))
             require(c["source"] not in ("hint", "local", "community") and c["score"] >= 95
                     and c["last_verified_at"] and c["contradictions"] == 0
