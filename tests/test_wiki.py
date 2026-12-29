@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from catalog import ROOT, Invalid, canonical, load_catalog, read_json, write_atomic
+from contributions import merge, normalize
 from import_nexus import extract, verify
 from wiki import PAGE, render, sync
 
@@ -76,9 +77,16 @@ class WikiTest(unittest.TestCase):
                     if key in reports:
                         self.assertEqual(reports[key]["game_id"], game["game_id"])
         rule = read_json(ROOT / "data/rules/nexus-the-forest-dx11-motion.json")
+        self.assert_forest_sessions(rule, reports)
+
+    def assert_forest_sessions(self, rule, reports):
         field = rule["fields"][0]
         confidence = field["confidence"]
-        sessions = [reports[key] for key in confidence["evidence_ids"]]
+        # The same reading can accumulate community observations without
+        # adding a verified cold or warm Nexus session.
+        evidence = [reports[key] for key in confidence["evidence_ids"]]
+        sessions = [report for report in evidence if report["source"] == "nexus"]
+        self.assertEqual(len(sessions), confidence["verified_sessions"])
         self.assertEqual({r["settings"]["startup"] for r in sessions}, {"cold", "warm"})
         for report in sessions:
             self.assertEqual(report["settings"]["layout"], rule["layout"])
@@ -86,6 +94,23 @@ class WikiTest(unittest.TestCase):
             self.assertEqual(report["settings"]["reading"], field["value"])
             self.assertGreater(report["metrics"]["motion_pairs"], 0)
             self.assertEqual(report["results"]["sr"]["motion"], "discovered")
+
+    def test_matching_community_report_keeps_verified_forest_sessions(self):
+        data = deepcopy(self.data)
+        rule = next(r for r in data["rules"] if r["rule_id"] == "nexus-the-forest-dx11-motion")
+        before = deepcopy(rule["fields"][0]["confidence"])
+        report = dict(report_id="synthetic-wiki-observation", source="community", date="2026-12-29",
+                      game_id=rule["game_id"], game_build=rule["game_build"], nexus_build=None,
+                      api=rule["api"], route=rule["route"], hardware={"gpu": None, "driver": None},
+                      resolution={"render": None, "output": None}, hdr=None, settings={}, metrics={},
+                      results={k: dict(status="unknown", motion=None, depth=None) for k in ("nr", "sr", "fg")},
+                      evidence_ids=[])
+        proposal = normalize(dict(schema_version=data["schema_version"], report=report, rules=[rule]))
+        self.assertTrue(merge(data, proposal))
+        self.assertEqual(rule["fields"][0]["confidence"],
+                         before | {"evidence_ids": before["evidence_ids"] + [report["report_id"]]})
+        self.assert_forest_sessions(rule, {r["report_id"]: r for r in data["reports"]})
+        self.assertEqual(render(data, self.base).count(report["report_id"]), 2)
 
 
 class LocalWikiTest(unittest.TestCase):
