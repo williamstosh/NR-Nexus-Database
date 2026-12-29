@@ -252,6 +252,62 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(db.Invalid):
             review.merge(self.data, review.normalize(p))
 
+    def test_carrier_observation_keeps_source_reading_on_bridge(self):
+        for build_id in (None, "2026.12"):
+            raw = proposal()
+            raw["report"].update(route="carrier", game_build=build_id)
+            rule = raw["rules"][0]
+            rule.update(route="bridge", game_build=build_id)
+            rule["fields"][0].update(field="layers", method="layer.picture",
+                                     value="layer.picture", format=28, words=[3, 0])
+            item = review.normalize(raw)
+            data = fixture()
+            self.assertTrue(review.merge(data, item))
+            db.validate_catalog(data)
+            self.assertEqual(data["reports"][-1]["route"], "carrier")
+            learned = data["rules"][-1]
+            self.assertEqual(learned["route"], "bridge")
+            c = learned["fields"][0]["confidence"]
+            self.assertEqual(c["evidence_ids"], ["report-a"])
+            self.assertEqual((c["state"], c["verified_sessions"]), ("learning", 0))
+
+    def test_carrier_cannot_confirm_bridge_without_source_proof(self):
+        report = self.data["reports"][0]
+        report.update(route="carrier")
+        rule = self.data["rules"][0]
+        rule.update(route="bridge")
+        with self.assertRaisesRegex(db.Invalid, "confirmation lacks reviewed evidence"):
+            db.validate_catalog(self.data)
+        source = {**report, "report_id": "source", "route": "bridge"}
+        self.data["reports"].append(source)
+        rule["fields"][0]["confidence"]["evidence_ids"].append("source")
+        db.validate_catalog(self.data)
+        self.assertTrue(review.merge(self.data, review.normalize(
+            dict(schema_version=1, report={**report, "report_id": "other"}, rules=[rule]))))
+        db.validate_catalog(self.data)
+        self.assertEqual(rule["fields"][0]["confidence"]["verified_sessions"], 1)
+
+    def test_bridge_association_is_directional_and_requires_exact_context(self):
+        for change_rule, change_report in (
+            ({"route": "carrier"}, {"route": "bridge"}),
+            ({"route": "native"}, {}), ({}, {"route": "native"}),
+            ({"game_id": None}, {}), ({}, {"game_id": "different"}),
+            ({}, {"api": None}), ({}, {"api": "dx12"}),
+            ({"game_build": "1"}, {}), ({}, {"game_build": "1"}),
+            ({"game_build": "1"}, {"game_build": "2"}),
+        ):
+            raw = proposal("capture")
+            report = raw["report"]
+            rule = raw["rules"][0]
+            report["route"], rule["route"] = "carrier", "bridge"
+            report.update(change_report)
+            rule.update(change_rule)
+            with self.subTest(rule=change_rule, report=change_report):
+                with self.assertRaisesRegex(db.Invalid, "outside reported context"):
+                    review.normalize(raw)
+                with self.assertRaisesRegex(db.Invalid, "evidence context mismatch"):
+                    db.check_rule(rule, {"capture": report})
+
     def test_revise_revoke_and_rollback(self):
         published = build(self.root)
         replacement = deepcopy(published["rules"][0])

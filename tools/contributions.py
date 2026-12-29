@@ -26,8 +26,8 @@ def normalize(raw):
     db.index(proposal["rules"], "rule_id")
     for rule in proposal["rules"]:
         db.safe_id(rule["rule_id"])
-        for key in ("game_id", "game_build", "api", "route"):
-            db.require(rule[key] == report[key], "proposed rule outside reported context")
+        db.require(all(rule[key] == report[key] for key in ("game_id", "game_build", "api", "route"))
+                   or db.carrier_observes_bridge(rule, report), "proposed rule outside reported context")
         rule.update(revision=1, history=[], sources=[])
         for field in rule["fields"]:
             field["confidence"] = dict(score=0, state="learning", source="community",

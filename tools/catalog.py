@@ -230,6 +230,13 @@ def implemented_reader(rule, reading):
     return False
 
 
+def carrier_observes_bridge(rule, report):
+    """The final Carrier result may describe a source-side Bridge reading."""
+    return (rule["route"] == "bridge" and report["route"] == "carrier"
+            and rule["game_id"] is not None and rule["api"] is not None
+            and all(rule[key] == report[key] for key in ("game_id", "game_build", "api")))
+
+
 def check_rule(rule, reports):
     require(rule["layout"] != "0" * 16, "missing layout fingerprint")
     require(len(rule["history"]) == rule["revision"] - 1
@@ -245,6 +252,10 @@ def check_rule(rule, reports):
         require(c["layout"] == rule["layout"], "confidence layout mismatch")
         known = [reports[key] for key in c["evidence_ids"] if key in reports]
         for report in known:
+            # Carrier success alone cannot prove the source-side read. Keep
+            # measured evidence below scoped to the exact producer route.
+            if carrier_observes_bridge(rule, report):
+                continue
             for key in ("game_id", "game_build", "api", "route"):
                 require(rule[key] is None or report[key] in (None, rule[key]),
                         "evidence context mismatch")
