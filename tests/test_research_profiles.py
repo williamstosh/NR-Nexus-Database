@@ -3,9 +3,11 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import catalog as db
+import research_profiles as research
 from research_profiles import normalized_game, profiles
 
 
@@ -21,6 +23,15 @@ def published(gid, **kw):
 
 
 class ProfileTests(unittest.TestCase):
+    def test_sourced_identity_needs_no_rendering_fields(self):
+        info = {"app_id": "74123", "executables": ["ExampleGame.exe"], "apis": ["dx12"]}
+        with patch.dict(research.NAMES["supplements"], {"example-single": info}):
+            rows = [fact("example-single", fields=[], api=None, route=None)]
+            game = profiles(rows, {})["example-single"]
+            self.assertEqual(game["app_id"], "74123")
+            self.assertEqual(game["apis"], ["dx12"])
+            self.assertFalse(game["routes"] or game["rule_ids"])
+
     def test_variants_join_independently_of_project_order(self):
         rows = [fact("project-diva-mega-mix", "Project Diva Mega Mix", executables=["DIVAMEGAMIX.EXE"]),
                 fact("hatsune-miku-project-diva-mega-mix", "Hatsune Miku: Project DIVA Mega Mix+"),

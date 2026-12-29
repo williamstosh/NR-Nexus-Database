@@ -8,8 +8,14 @@ import re
 
 import catalog as db
 
-NAMES = db.read_json(db.ROOT / "sources/profile-aliases.json")
-SHARED = {p.casefold(): set(ids) for p, ids in NAMES["shared_modules"].items()}
+def load_names(root):
+    """The proposal supplies inert alias data, never executable code."""
+    global NAMES, SHARED
+    NAMES = db.read_json(root / "sources/profile-aliases.json")
+    SHARED = {p.casefold(): set(ids) for p, ids in NAMES["shared_modules"].items()}
+
+
+load_names(db.ROOT)
 EXECUTABLE = db.DEFS["game"]["properties"]["executables"]["items"]
 GENERIC = {"game.exe", "launcher.exe", "win64-shipping.exe", "unity.exe",
            "unityplayer.exe", "ue4game.exe", "unrealgame.exe"}
@@ -60,7 +66,7 @@ def _supplement(game, extra):
             game[key] = extra[key]
     if not game["engine_version"] and game["engine"] == extra.get("engine"):
         game["engine_version"] = extra.get("engine_version")
-    for key in ("platforms", "executables"):
+    for key in ("platforms", "executables", "apis", "routes"):
         _extend(game[key], extra.get(key, []))
 
 
@@ -69,7 +75,8 @@ def _new(gid, rows, executables):
     # Plain repository labels and unrelated tweaks provide no game profile.
     identified = any(f.get("app_id") or (f.get("engine") and (f.get("api") or f.get("engine_version")))
                      for f in rows)
-    if not (fields or executables or identified):
+    supplement = NAMES["supplements"].get(gid, {})
+    if not (fields or executables or identified or supplement.get("app_id") or any(_executables(supplement))):
         return None
     names = {f["name"] for f in rows if f.get("name")}
     en = NAMES["en"].get(gid) or min(names, default=None)
