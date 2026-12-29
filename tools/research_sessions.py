@@ -18,6 +18,7 @@ import catalog as db
 from contributions import READING
 import import_nexus
 import research
+import research_learning
 
 PROJECT = "williamstosh/DLSS5-NR-Nexus"
 VERSION = 1
@@ -167,6 +168,7 @@ def collect(rows, layouts):
     for report, sample, learned, *options in rows:
         catalog = options[0] if options else None
         period = options[1] if len(options) > 1 else "capture"
+        learning = options[2] if len(options) > 2 else None
         if catalog is not None and id(catalog) not in checked:
             checked[id(catalog)] = db.validate_catalog(catalog)
         session = sample["identity"]["created"]
@@ -175,16 +177,20 @@ def collect(rows, layouts):
         seen.add(session)
         reports.add(report["report_id"])
         for layout, recipe, event in chain(observations(report, sample, learned, period),
-                                           consumptions(report, sample, catalog, period)):
+                                           consumptions(report, sample, catalog, period),
+                                           research_learning.observations(report, sample, period, learning)):
             scope = report["game_id"], report["api"], report["route"], layout
             item = groups[scope].setdefault(db.canonical(recipe), (recipe, []))
             item[1].append(event)
     for (game, api, route, layout), group in sorted(groups.items()):
         review = {}
-        if any(recipe.get("kind") != "consumption" for recipe, _ in group.values()):
+        if any(recipe.get("kind") not in ("consumption", "algorithm") for recipe, _ in group.values()):
             review = layouts.get(f"{game}/{api}/{route}/{layout}", {})
         fields = []
         for recipe, events in sorted(group.values(), key=lambda pair: db.canonical(pair[0])):
+            if recipe.get("kind") == "algorithm":
+                fields.append(research_learning.field(recipe, events))
+                continue
             if recipe.get("kind") == "consumption":
                 fields.append(recipe | dict(path="scene_feed.hpp", line=304,
                     research_confidence={"basis": "consumer-receipt", "score": 100},
@@ -313,6 +319,8 @@ def observed_rules(row, links, games, reports, prior, withdrawn, assign, prefix)
 
 
 def field_key(item):
+    if item["kind"] == "algorithm":
+        return research_learning.field_key(item)
     keys = (("kind", "field", "method", "format", "value", "source", "direct")
             if item["kind"] == "consumption" else READING)
     return db.canonical({k: item[k] for k in keys})
@@ -356,6 +364,9 @@ def extend(base, incoming):
                 fields[reading] = deepcopy(item)
                 continue
             known = fields[reading]
+            if item["kind"] == "algorithm":
+                fields[reading] = research_learning.merge(known, item)
+                continue
             samples = {s["report"]: s for s in known["detail"]["samples"]}
             for sample in item["detail"]["samples"]:
                 previous = samples.setdefault(sample["report"], sample)
@@ -397,7 +408,7 @@ def study(plan, nexus, base=None):
             catalogs[catalog] = db.read_json(Path(catalog))
         import_nexus.verify("scene-feed-cost", sample, report, period=trial["period"])
         db.require(commit[:8] in report["nexus_build"], "report refers to a different Nexus build")
-        rows.append((report, sample, learned, catalogs.get(catalog), trial["period"]))
+        rows.append((report, sample, learned, catalogs.get(catalog), trial["period"], trial.get("learning")))
     facts = list(collect(rows, plan.get("layouts", {})))
     db.require(facts, "no recorded readings, use project_research.py --report for a report alone")
     paths = {"LICENSE"}

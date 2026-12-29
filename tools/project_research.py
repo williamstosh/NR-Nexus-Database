@@ -14,6 +14,7 @@ from research_algorithms import binding_gap, equivalent, native_sr_path
 from research_engines import motion_rules
 from research_opportunities import render as opportunities
 import research_profiles
+import research_learning
 import research_sessions
 from research_profiles import normalized_game, profiles
 from research_readers import signature_valid, supported, motion_recipe, previous_camera_recipe
@@ -221,7 +222,7 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                 links.append((origin(source, job, field), status))
             if project == research_sessions.PROJECT and source["extractor"] == "research_sessions":
                 producers = [(field, link) for field, link in zip(row["fields"], links, strict=True)
-                             if field["kind"] != "consumption"]
+                             if field["kind"] == "observation"]
                 if not producers:
                     continue
                 key = tuple(row[k] for k in ("game_id", "api", "route", "layout"))
@@ -334,7 +335,7 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                     ids.append(rid)
     for project, row, field, status in items:
         if (status["rules"] or status["state"] == "blocked"
-                or project == research_sessions.PROJECT and field["kind"] == "consumption"):
+                or project == research_sessions.PROJECT and field["kind"] in ("consumption", "algorithm")):
             continue
         if status["state"] == "native":
             status["reason"] = native_sr_path(project, row, field) or status["reason"]
@@ -389,7 +390,7 @@ def project(data, raw, reviewed_at=None):
     date.fromisoformat(reviewed_at)
     games = profiles([(s["repository"], j["facts"]) for s in raw for j in s["jobs"].values()
                       if s.get("extractor") != "research_sessions"
-                      or any(f["kind"] != "consumption" for f in j["facts"]["fields"])],
+                      or any(f["kind"] == "observation" for f in j["facts"]["fields"])],
                      db.index(data["games"], "game_id"))
     old = {r["rule_id"]: r for r in data["rules"] if r["rule_id"].startswith(PREFIX)
            and any(s["extractor"].startswith("research/") for s in r["sources"])}
@@ -421,6 +422,8 @@ def project(data, raw, reviewed_at=None):
     for project_id, row, field, status in items:
         if project_id == research_sessions.PROJECT and field["kind"] == "consumption":
             research_sessions.link_consumptions(row, field, status, reports, active, games)
+        if project_id == research_sessions.PROJECT and field["kind"] == "algorithm":
+            research_learning.link(row, field, status, reports)
     return result, items, removed
 
 
@@ -434,7 +437,7 @@ def research_outputs(raw, items, result):
                 "fact_digest": job["fact_digest"], "fields": []}
     for project_id, row, _, status in items:
         links[project_id][row["id"]]["fields"].append({
-            k: status[k] for k in ("id", "state", "reason", "rules", "consumptions") if k in status})
+            k: status[k] for k in ("id", "state", "reason", "rules", "consumptions", "observations") if k in status})
     mapping = dict(schema_version=1, projection_version=VERSION, sources=links)
     yield "sources/research-index.json", (json.dumps(mapping, ensure_ascii=False, sort_keys=True,
                                                       indent=2, allow_nan=False) + "\n").encode()
