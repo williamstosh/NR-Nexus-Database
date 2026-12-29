@@ -290,6 +290,24 @@ class SharedSessions(unittest.TestCase):
         self.motion.update(binding="motion", source="local")
         self.assertEqual(list(self.receipts()), ["depth"])
 
+    def test_shared_native_dx11_recipe_is_also_read_on_the_bridge(self):
+        self.catalog = fixture()
+        rule = self.catalog["rules"][0]
+        self.report.update(api="dx11", route="bridge")
+        self.motion.update(layout=rule["layout"], method="motion.decode", binding="decode",
+                           format=rule["fields"][0]["format"], source="shared")
+        for s in self.streams:
+            s.update(motion="discovered", rules=[self.motion])
+        self.assertEqual(self.receipts()["decode"]["rule_id"], rule["rule_id"])
+        rule["match"]["routes"] = ["native"]
+        self.assertNotIn("rule_id", self.receipts()["decode"])
+        rule["match"]["routes"].append("bridge")
+        self.assertEqual(self.receipts()["decode"]["rule_id"], rule["rule_id"])
+        self.report.update(route="carrier")
+        self.assertNotIn("rule_id", self.receipts()["decode"])
+        self.report.update(api="dx12", route="bridge")
+        self.assertNotIn("rule_id", self.receipts()["decode"])
+
     def test_combined_family_use_does_not_create_new_proof(self):
         self.report.update(api="dx12", route="bridge")
         self.catalog = fixture()

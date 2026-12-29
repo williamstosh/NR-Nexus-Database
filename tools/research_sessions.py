@@ -97,10 +97,18 @@ def matches(rule, report, layout, receipt, engine):
     match = rule["match"]
     scope = match.get("scope")
     apis, routes = match.get("apis"), match.get("routes")
-    if route != rule["route"] and (scope not in ("motion-family", "shader")
-                                   or not isinstance(routes, list) or route not in routes):
-        return
     method, binding = receipt["method"], receipt["value"]
+    if route != rule["route"]:
+        # The standalone DX11 bridge runs these native readers unchanged.
+        # A shared binding is a consumer receipt, not a native calibration.
+        bridge = (api == rule["api"] == "dx11" and route == "bridge" and rule["route"] == "native"
+                  and "scope" not in match and (
+                      method == "dx11.temporal" and receipt["field"] in ("pass", "history", "motion", "depth")
+                      or (method, receipt["field"]) in (("motion.decode", "motion"), ("camera.vs", "camera"))))
+        if not bridge and scope not in ("motion-family", "shader"):
+            return
+        if (not bridge or "routes" in match) and (not isinstance(routes, list) or route not in routes):
+            return
     if (binding == "decode") != (method == "motion.decode"):
         return
     if scope == "shader":
