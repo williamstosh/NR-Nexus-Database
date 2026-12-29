@@ -77,6 +77,27 @@ reconstruction, history continuity and the decision to replace a pass remain wit
 CRC32 and FNV-1a over the full DXBC use separate keys. A shader length recorded in `match`
 describes the observation. The structural key excludes pool dimensions and addresses.
 
+### Add a measured layout
+
+Keep the measurement, local learned file and selection manifest outside the repository. In the
+manifest, `commit` identifies the exact producer source. Each entry in `sessions` gives the paths
+`cost`, `learned`, `report` and the name of the measured `period`. In `layouts`, use
+`game_id/api/route/layout` as the key and cite each reviewed method in `sources` with its `path`,
+`line`, `semantics` and `reviewed_fields`. An empty `layouts` object keeps observations for review.
+
+```sh
+python -B tools/import_nexus.py scene-feed-cost ../recording.json --period exterior --check-report ../report.json
+python -B tools/research_sessions.py --plan ../selection.json --nexus ../Nexus --out ../candidate.json
+python -B tools/project_research.py --measurements ../candidate.json --report ../report.json --out ../preview
+```
+
+For subsequent imports pass the existing measurement file under `sources/research/` as `--base`.
+The tool reads the cited Git blobs at the selected revision, retains other layouts and joins new
+proofs by launch. A cached proof does not count as another calibration. A consumer receipt records
+use separately. Repeat `--report` for additional reports. Review the sanitized candidate and preview.
+Rerun the last command with `--apply` to adopt them together. Recompile existing observations without the
+original recordings when readers change. The runtime snapshot contains only the resulting catalog.
+
 ### Update a pin
 
 1. Check the full commit, repository and licenses. [Source locks](../sources/) record exact
@@ -158,6 +179,12 @@ python -B -m unittest discover -s tests -p "test_upstream*.py"
 | blocked 不可转换 | 未得到支持的读法不进入可执行字段。女鬼桥的两次独立回放均未取得有效物体速度样本。 |
 
 DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。相机重建、历史连续性、是否替换 Pass 仍由运行时负责。CRC32 和 FNV-1a 对完整 DXBC 分别计算，使用不同键。`match` 中的着色器长度描述样本，结构键排除资源池尺寸与地址。
+
+### 补充实测布局
+
+采集文件、本地学习记录和选择清单留在仓库外。清单的 `commit` 填生产插件对应的完整源码提交，`sessions` 每项提供 `cost`、`learned`、`report` 文件路径和统计时段 `period`。以 `game_id/api/route/layout` 为 `layouts` 的键，在 `sources` 中逐读法注明 `path`、`line`、`semantics` 和 `reviewed_fields`。留空对象也能保存待核实的观测。
+
+按上方英文示例先用 `import_nexus.py` 核对时段和报告，再用 `research_sessions.py` 生成脱敏候选。增量导入时通过 `--base` 指定 `sources/research/` 下已有的实测文件。工具按对应提交核对引用文件，保留其他布局，按启动合并证明。继承的缓存证明不重复计入，实际消费单独记录。每份报告分别传入 `--report`，核实候选和预览后给最后一条命令加上 `--apply` 一并收录。后续读取器变化可直接重新转换已有事实，运行快照只包含生成的目录数据。
 
 ### 更新锁定版本
 

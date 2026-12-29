@@ -9,11 +9,12 @@ import json
 from pathlib import Path
 import catalog as db
 from contributions import READING, edit, revise, withdrawn_ids
-from research import sources, save
+from research import DIRECTORY, check, encode, sources, save, target
 from research_algorithms import equivalent
 from research_engines import motion_rules
 from research_opportunities import render as opportunities
 import research_profiles
+import research_sessions
 from research_profiles import normalized_game, profiles
 from research_readers import signature_valid, supported, motion_recipe
 
@@ -184,8 +185,9 @@ def assign_readings(stem, field, candidates, prior, withdrawn):
             yield alt, choice
 
 
-def compile_rules(raw, games, withdrawn, reviewed_at, prior=None):
+def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
     groups, rules, items = {}, {}, []
+    measured = {}
     for source in raw:
         project = source["repository"]
         for job_id, job in sorted(source["jobs"].items()):
@@ -198,6 +200,14 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None):
                           "commit": job["source_commit"], "rules": [], "job": job_id}
                 items.append((project, row, field, status))
                 links.append((origin(source, job, field), status))
+            if project == research_sessions.PROJECT and source["extractor"] == "research_sessions":
+                key = tuple(row[k] for k in ("game_id", "api", "route", "layout"))
+                rows, refs = measured.setdefault(key, (row | {"fields": []}, []))
+                if not rows["match"] and row["match"]:
+                    rows.update(match=row["match"], engine=row["engine"], settings=row["settings"])
+                rows["fields"].extend(row["fields"])
+                refs.extend(links)
+                continue
             rules.update(motion_rules(project, row, links, withdrawn, PREFIX))
             for i, field in enumerate(row["fields"]):
                 reader, decode = binding(field, row)
@@ -234,6 +244,11 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None):
                     group["names"].add(name)
                     output = reader["method"] in {"shader.rtv", "shader.uav"} and reader["value"] in {"rtv", "uav"}
                     group["readings"][(reader["field"], output)].append((reader, score, evidence))
+    for row, links in measured.values():
+        observed = research_sessions.observed_rules(row, links, games, reports or {}, prior or {},
+                                                     withdrawn, assign_readings, PREFIX)
+        db.require(not rules.keys() & observed.keys(), "duplicate observed rule")
+        rules.update(observed)
     for layout, group in sorted(groups.items()):
         match = group["match"] | {"pass": choose_pass(group["names"])}
         api = match["apis"][0]
@@ -307,7 +322,7 @@ def reconcile(rules, prior, reviewed_at, reports=()):
             before, current = previous["confidence"], reading["confidence"]
             prior_facts = {k for k in before["evidence_ids"] if k.startswith("raw-") and k not in reports}
             facts = current["evidence_ids"]
-            if prior_facts == set(facts):
+            if prior_facts == set(facts).difference(reports):
                 current["evidence_ids"] = list(before["evidence_ids"])
                 if current["state"] == before["state"]:
                     current["last_verified_at"] = before["last_verified_at"]
@@ -316,7 +331,9 @@ def reconcile(rules, prior, reviewed_at, reports=()):
             role = reading["field"]
             if role in old["match"].get("reviewed_fields", {}):
                 decisions[role] = old["match"]["reviewed_fields"][role]
-            if role in decisions or before["verified_sessions"] or before["contradictions"]:
+            measurement = current["source"] == "nexus"
+            if (role in decisions or (before["verified_sessions"] and not measurement)
+                    or before["contradictions"]) and not current["contradictions"]:
                 reading["confidence"] = deepcopy(before) | {"evidence_ids": current["evidence_ids"]}
         if decisions:
             rule["match"] = rule["match"] | {"reviewed_fields": decisions}
@@ -334,7 +351,7 @@ def project(data, raw, reviewed_at=None):
     withdrawn = withdrawn_ids(data)
     for game in games.values():
         game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in old]
-    rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old)
+    rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old, db.index(data["reports"], "report_id"))
     reconcile(rules, old, reviewed_at, {report["report_id"] for report in data["reports"]})
     for _, _, _, status in items:
         if status["state"] not in {"direct", "learning"}:
@@ -384,27 +401,65 @@ def emit(root, outputs, check):
         db.write_atomic(path, payload)
 
 
+def gather(root, data, candidate=None, reports=()):
+    """Read each input once. Reconcile reviewed increments with the latest local study."""
+    raw = list(sources(root))
+    project = research_sessions.PROJECT
+    measured = target(root / DIRECTORY, project)
+    current = None
+    if measured.is_file():
+        item = db.read_json(measured)
+        db.require(item.get("extractor") == "research_sessions", "unexpected measurement source")
+        current = check(item, project, item["commit"])
+    pending = {}
+    if candidate:
+        item = db.read_json(candidate)
+        db.require(item.get("extractor") == "research_sessions", "unexpected candidate source")
+        check(item, project, item["commit"])
+        for job in item["jobs"].values():
+            db.public(job["facts"])
+        current = research_sessions.extend(current, item) if current else item
+        pending[measured.relative_to(root)] = encode(current)
+    if current:
+        raw.append(current)
+    if reports:
+        indexed = db.index(data["reports"], "report_id")
+        for path in reports:
+            report = db.read_json(path)
+            db.check(report, "report")
+            db.require(report["source"] == "nexus" and indexed.setdefault(report["report_id"], report) == report,
+                       "expected an independent reviewed Nexus report")
+        data["reports"] = [indexed[k] for k in sorted(indexed)]
+    return raw, pending
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=db.ROOT)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--measurements", type=Path, help="Reviewed Raw observations from research_sessions.py")
+    parser.add_argument("--report", type=Path, action="append", help="Reviewed Nexus report (repeatable)")
     parser.add_argument("--reviewed-at", default=date.today().isoformat())
     args = parser.parse_args()
     db.require(not args.apply or args.root == db.ROOT and not args.check, "apply requires the local catalog")
+    db.require(not args.check or not (args.measurements or args.report), "check verifies the adopted sources only")
     research_profiles.load_names(args.root)
-    raw = list(sources(args.root))
     if args.apply:
-        with edit(args.root) as data:
+        outputs = {}
+        with edit(args.root, generated=outputs) as data:
+            raw, pending = gather(args.root, data, args.measurements, args.report)
             result, items, removed = project(data, raw, args.reviewed_at)
             data.update(result)
-            outputs = list(research_outputs(raw, items, result))
+            outputs.update(pending)
+            outputs.update(research_outputs(raw, items, result))
         result = data
-        emit(args.root, outputs, False)
     else:
         data = db.load_catalog(args.root)
-        result, items, removed = project(data, raw, args.reviewed_at)
+        preview = deepcopy(data)
+        raw, _ = gather(args.root, preview, args.measurements, args.report)
+        result, items, removed = project(preview, raw, args.reviewed_at)
         if result != data:
             result["data_version"] += 1
         db.validate_catalog(result)

@@ -206,7 +206,7 @@ def pretty(value):
 
 
 @contextmanager
-def edit(root):
+def edit(root, *, generated=None):
     # Read after acquiring the writer lock. Never replace other maintainers'
     # files from an older generated snapshot.
     lock = root / ".catalog.lock"
@@ -215,9 +215,10 @@ def edit(root):
         old = db.load_catalog(root)
         updated = deepcopy(old)
         yield updated
-        if db.canonical(old) == db.canonical(updated):
+        if db.canonical(old) != db.canonical(updated):
+            updated["data_version"] += 1
+        elif not generated:
             return
-        updated["data_version"] += 1
         for group, key in db.KINDS.items():
             updated[group].sort(key=lambda row: row[key])
         db.validate_catalog(updated)
@@ -236,8 +237,22 @@ def edit(root):
             db.require((not dst.exists() and not dst.is_symlink()) if rel not in prior else
                        db.canonical(db.parse(backup[dst])) == db.canonical(prior[rel]),
                        "concurrent edit; retry against current data")
+        # Only the offline compiler adds these files. Keep the research
+        # source and its reverse index in the same edit as the rule rows.
+        outputs = {}
+        for rel, payload in (generated or {}).items():
+            dst = root / rel
+            db.require(Path(rel).parts[0] in ("sources", "docs") and ".." not in Path(rel).parts
+                       and dst.resolve().is_relative_to(root.resolve()) and not dst.is_symlink(),
+                       "invalid compilation output")
+            backup[dst] = db.read_bytes(dst) if dst.exists() else None
+            if backup[dst] is None or backup[dst].replace(b"\r\n", b"\n") != payload:
+                outputs[dst] = payload
         done = []
         try:
+            for dst, payload in outputs.items():
+                db.write_atomic(dst, payload)
+                done.append(dst)
             for rel in changed:
                 dst = root / "data" / rel
                 if rel in next_rows:

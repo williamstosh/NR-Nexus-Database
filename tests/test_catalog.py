@@ -371,8 +371,9 @@ class CatalogTests(unittest.TestCase):
             original(path, content)
 
         with self.assertRaises(OSError), patch.object(db, "write_atomic", fail_version):
-            with review.edit(self.root) as data:
+            with review.edit(self.root, generated={"sources/derived.json": b"{}"}) as data:
                 review.merge(data, review.normalize(proposal()))
+        self.assertFalse((self.root / "sources/derived.json").exists())
         self.assertEqual(db.load_catalog(self.root), self.data)
 
 

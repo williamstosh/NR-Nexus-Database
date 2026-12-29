@@ -177,7 +177,17 @@ def check(item, project, commit):
         check_fact(facts, set(job["paths"]))
         db.require(key == facts["id"] and job.get("fact_digest") == db.digest(facts),
                    f"{project}/{key}: research mismatch")
-        if job.get("dependency_digest") != fingerprint(job, files, groups):
+        if "recorded_files" in job:
+            # Measurements can come from more than one producer build. A later
+            # capture must not relabel the pinned files of an earlier run.
+            recorded = job["recorded_files"]
+            db.require(item["extractor"] == "research_sessions" and isinstance(recorded, dict)
+                       and set(recorded) == set(job["paths"])
+                       and all(isinstance(sha, str) and re.fullmatch("[0-9a-f]{64}", sha)
+                               for sha in recorded.values())
+                       and job.get("dependency_digest") == fingerprint(job, recorded, group_digests(recorded)),
+                       f"{project}/{key}: invalid measurement sources")
+        elif job.get("dependency_digest") != fingerprint(job, files, groups):
             if legacy is None:
                 legacy = group_digests(files, legacy=True)
             db.require(job.get("dependency_digest") == fingerprint(job, files, legacy),
