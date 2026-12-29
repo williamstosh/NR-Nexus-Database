@@ -34852,11 +34852,44 @@
           }
         ]
       },
+      "session-716f05a5f8c973e3c53d10e0": {
+        "fact_digest": "84dd2141b2fc456f612a01740be414f5979b741b5e85985f661bd89088e93255",
+        "fields": [
+          {
+            "id": "raw-b4ddb8dd4f275c4f4d000b6a",
+            "reason": "Observed only. No new calibration or contradiction",
+            "rules": [],
+            "state": "hint"
+          }
+        ]
+      },
       "session-b34796b88ba0a2877b8be85c": {
         "fact_digest": "5927ce03d709053674c2bf8dedc893d5474c341c875394fa8abe903aded3c6e0",
         "fields": [
           {
             "id": "raw-3a85bab04e74fd59d8ee5b5b",
+            "reason": "Observed only. No new calibration or contradiction",
+            "rules": [],
+            "state": "hint"
+          }
+        ]
+      },
+      "session-bfb43dbfae9f8480347ddd63": {
+        "fact_digest": "0d79fea127d1b3aedcdf1e8bec684afdcc34dabbb27e16b1baad54ac726dd9c3",
+        "fields": [
+          {
+            "id": "raw-18900ec14859022edb7b30c9",
+            "reason": "Observed only. No new calibration or contradiction",
+            "rules": [],
+            "state": "hint"
+          }
+        ]
+      },
+      "session-d3f905ea159c4dab4f2dea20": {
+        "fact_digest": "52d5ced3e160bc4e03e7b1be8d35d6eb9c15aeeae986ef0a34b336e355bc1f91",
+        "fields": [
+          {
+            "id": "raw-2b4c1175ebd2502acd846223",
             "reason": "Observed only. No new calibration or contradiction",
             "rules": [],
             "state": "hint"

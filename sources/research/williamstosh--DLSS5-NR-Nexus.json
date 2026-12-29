@@ -5,6 +5,7 @@
     "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
     "bridge/scene_camera_vs.hpp": "b6df0eab33dfe7940528d95baf306cdaabc495e83864bb23d5aed1196bf3f89d",
     "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+    "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e",
     "temporal/scene_motion_profile.hpp": "a0178c5eddcf053f8f13f7602e8ff31b1bc732a8c9b9314890a0840dbab4d9e4",
     "temporal/scene_rule_dx11.hpp": "7c2a9e4c4af7d26b97f82385ebc23740c56556b0f8e0f747eda35ac50eb19f1f",
     "temporal/scene_unity_dx11.hpp": "fdf68bca461149e6cc712400c7568abd64f8d6750a83d1e1599db0aacd81e6df"
@@ -332,6 +333,75 @@
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
       "version": 1
     },
+    "session-716f05a5f8c973e3c53d10e0": {
+      "dependency_digest": "a82ec3dfce7f2d42af1b083b9801f8a0eb809ae62e04b7569ae69964fdc4e7d1",
+      "fact_digest": "84dd2141b2fc456f612a01740be414f5979b741b5e85985f661bd89088e93255",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unreal Engine 4",
+        "fields": [
+          {
+            "detail": {
+              "reviewed": false,
+              "samples": [
+                {
+                  "conflict": false,
+                  "consumers": [],
+                  "proof": false,
+                  "report": "stray-20261229-kb-builtin",
+                  "score": null
+                },
+                {
+                  "conflict": false,
+                  "consumers": [],
+                  "proof": false,
+                  "report": "stray-20261229-kb-catalog",
+                  "score": null
+                }
+              ],
+              "semantics": "Observed layer method and ordinal. No HUDless validation inferred from motion or SDK success."
+            },
+            "field": "hudless",
+            "format": 24,
+            "kind": "observation",
+            "line": 142,
+            "method": "layer.capture",
+            "path": "temporal/scene_layer_rule.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "layer.capture",
+            "words": [
+              1,
+              0
+            ]
+          }
+        ],
+        "game_id": "stray",
+        "id": "session-716f05a5f8c973e3c53d10e0",
+        "layout": "6bffb087ae769c33",
+        "license": "MIT",
+        "match": {
+          "tested_build": "12863654"
+        },
+        "name": "Stray",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_layer_rule.hpp"
+        ],
+        "reason": "Pre-UI capture candidate. Field location alone does not verify its use.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_layer_rule.hpp"
+      ],
+      "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "version": 1
+    },
     "session-b34796b88ba0a2877b8be85c": {
       "dependency_digest": "1e3e7ae758934feef29e68f0f96629a0d1d11678c75b5add08a23ec0d75d2596",
       "fact_digest": "5927ce03d709053674c2bf8dedc893d5474c341c875394fa8abe903aded3c6e0",
@@ -404,6 +474,144 @@
         "LICENSE",
         "scene_database_catalog.hpp",
         "temporal/scene_unity_dx11.hpp"
+      ],
+      "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "version": 1
+    },
+    "session-bfb43dbfae9f8480347ddd63": {
+      "dependency_digest": "a82ec3dfce7f2d42af1b083b9801f8a0eb809ae62e04b7569ae69964fdc4e7d1",
+      "fact_digest": "0d79fea127d1b3aedcdf1e8bec684afdcc34dabbb27e16b1baad54ac726dd9c3",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unreal Engine 4",
+        "fields": [
+          {
+            "detail": {
+              "reviewed": false,
+              "samples": [
+                {
+                  "conflict": false,
+                  "consumers": [],
+                  "proof": false,
+                  "report": "stray-20261229-kb-builtin",
+                  "score": null
+                },
+                {
+                  "conflict": false,
+                  "consumers": [],
+                  "proof": false,
+                  "report": "stray-20261229-kb-catalog",
+                  "score": null
+                }
+              ],
+              "semantics": "Observed layer method and ordinal. No HUDless validation inferred from motion or SDK success."
+            },
+            "field": "hudless",
+            "format": 24,
+            "kind": "observation",
+            "line": 142,
+            "method": "layer.capture",
+            "path": "temporal/scene_layer_rule.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "layer.capture",
+            "words": [
+              1,
+              0
+            ]
+          }
+        ],
+        "game_id": "stray",
+        "id": "session-bfb43dbfae9f8480347ddd63",
+        "layout": "30c7fdd27c02cb4d",
+        "license": "MIT",
+        "match": {
+          "tested_build": "12863654"
+        },
+        "name": "Stray",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_layer_rule.hpp"
+        ],
+        "reason": "Pre-UI capture candidate. Field location alone does not verify its use.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_layer_rule.hpp"
+      ],
+      "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "version": 1
+    },
+    "session-d3f905ea159c4dab4f2dea20": {
+      "dependency_digest": "a82ec3dfce7f2d42af1b083b9801f8a0eb809ae62e04b7569ae69964fdc4e7d1",
+      "fact_digest": "52d5ced3e160bc4e03e7b1be8d35d6eb9c15aeeae986ef0a34b336e355bc1f91",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unreal Engine 4",
+        "fields": [
+          {
+            "detail": {
+              "reviewed": false,
+              "samples": [
+                {
+                  "conflict": false,
+                  "consumers": [],
+                  "proof": false,
+                  "report": "stray-20261229-kb-builtin",
+                  "score": null
+                },
+                {
+                  "conflict": false,
+                  "consumers": [],
+                  "proof": false,
+                  "report": "stray-20261229-kb-catalog",
+                  "score": null
+                }
+              ],
+              "semantics": "Observed layer method and ordinal. No HUDless validation inferred from motion or SDK success."
+            },
+            "field": "hudless",
+            "format": 24,
+            "kind": "observation",
+            "line": 142,
+            "method": "layer.capture",
+            "path": "temporal/scene_layer_rule.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "layer.capture",
+            "words": [
+              1,
+              0
+            ]
+          }
+        ],
+        "game_id": "stray",
+        "id": "session-d3f905ea159c4dab4f2dea20",
+        "layout": "2927d86b203cdf87",
+        "license": "MIT",
+        "match": {
+          "tested_build": "12863654"
+        },
+        "name": "Stray",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_layer_rule.hpp"
+        ],
+        "reason": "Pre-UI capture candidate. Field location alone does not verify its use.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_layer_rule.hpp"
       ],
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
       "version": 1
