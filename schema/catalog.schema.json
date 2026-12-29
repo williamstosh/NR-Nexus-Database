@@ -13,7 +13,7 @@
     "version": {"type": "integer", "minimum": 1, "maximum": 4294967295},
     "api": {"enum": ["dx9", "dx9ex", "dx10", "dx11", "dx12", "vulkan", "opengl"]},
     "route": {"enum": ["native", "bridge", "carrier"]},
-    "field": {"enum": ["motion", "depth", "camera", "jitter", "reset", "history", "hudless", "ui", "layers", "dimensions", "pass", "sr"]},
+    "field": {"enum": ["motion", "depth", "camera", "jitter", "reset", "history", "hudless", "ui", "layers", "dimensions", "pass", "sr", "color"]},
     "layout": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
     "translation": {
       "type": "object", "additionalProperties": false, "required": ["en", "zh"],
@@ -122,7 +122,7 @@
         "game_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}, "engine": {"$ref": "#/$defs/short"},
         "game_build": {"$ref": "#/$defs/optional"}, "api": {"$ref": "#/$defs/api"}, "route": {"$ref": "#/$defs/route"},
         "layout": {"$ref": "#/$defs/layout"}, "match": {"type": "object"},
-        "fields": {"type": "array", "items": {"$ref": "#/$defs/reading"}, "minItems": 1, "maxItems": 12},
+        "fields": {"type": "array", "items": {"$ref": "#/$defs/reading"}, "minItems": 1, "maxItems": 13},
         "settings": {"$ref": "#/$defs/ids"}, "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
         "history": {"type": "array", "items": {"$ref": "#/$defs/change"}}
       }

@@ -204,6 +204,9 @@ def implemented_reader(rule, reading):
     """Only promote contracts implemented by the bounded readers in Nexus."""
     field, method = reading["field"], reading["method"]
     fmt, value, words = reading["format"], reading["value"], reading["words"]
+    if method.startswith("shader."):
+        from research_readers import supported
+        return supported(rule["api"], rule["match"], reading)
     if method == "motion.decode":
         return (field == "motion" and fmt > 0 and not words
                 and re.fullmatch(r"(?:(?:plain|half|unreal|unreal5|dunia|respawn)/"
@@ -295,7 +298,8 @@ def validate_catalog(data):
         index(game["settings"], "id")
         for rid in game["rule_ids"]:
             require(rid in rules and (rules[rid]["game_id"] == gid or
-                    rules[rid]["game_id"] is None and rules[rid]["engine"] == game["engine"]),
+                    rules[rid]["game_id"] is None and (rules[rid]["engine"] == game["engine"]
+                                                       or rules[rid]["match"].get("scope") == "shader")),
                     "dangling or unrelated game rule")
     for rid, rule in rules.items():
         require(rule["revision"] > withdrawn.get(rid, 0), "revoked rule revision")
