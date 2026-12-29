@@ -4,7 +4,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 
 按 Raw 字段条目计数，包含重复布局和不同 API。状态来自反向映射，研究置信度只说明来源依据。两者均不表示实机成功。
 
-**4416** fields / 字段 · **70** repositories / 仓库
+**4422** fields / 字段 · **70** repositories / 仓库
 
 | Field / 字段 | <code>direct</code> | <code>native</code> | <code>existing</code> | <code>learning</code> | <code>algorithm</code> | <code>unmapped</code> | <code>hint</code> | <code>blocked</code> |
 |---|---|---|---|---|---|---|---|---|
@@ -44,7 +44,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 | <code>lut</code> | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
 | <code>managed_layout</code> | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | <code>mip_bias</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| <code>motion</code> | 81 | 30 | 93 | 22 | 182 | 86 | 24 | 4 |
+| <code>motion</code> | 81 | 30 | 93 | 22 | 188 | 86 | 24 | 4 |
 | <code>motion_acceptance</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>motion_cache</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>motion_calibration</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |

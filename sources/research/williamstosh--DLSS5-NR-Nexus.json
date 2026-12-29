@@ -163,6 +163,86 @@
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
+    "session-1a63f45b5c56f922f57c1189": {
+      "dependency_digest": "61716260b634b9b350c59aefe947fcdc217a48058ed23891128d92fe0cc9930d",
+      "fact_digest": "78d0bb60803a37d16766be1307be073e73c2992f8cd6fd69984f066849953734",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 0.008,
+                  "end_ms": 37770.4422,
+                  "event": "direct",
+                  "expected": 1,
+                  "first_use": {
+                    "sr": {
+                      "depth": "plane",
+                      "from_decision_ms": 3.9671,
+                      "from_start_ms": 3.9751
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": false,
+                  "measurement": "nexus-scene-feed-cost-410db25f0c66b162520c172d",
+                  "mismatch": null,
+                  "pairs": 0,
+                  "phase": "direct_database",
+                  "previous": null,
+                  "report": "the-forest-20261229-kb-direct5",
+                  "report_period": "exterior",
+                  "skipped": 0,
+                  "start_ms": 37770.4342,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "database",
+            "kind": "algorithm",
+            "layout_scope": "producer",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": false,
+            "value": "hypothesis-index"
+          }
+        ],
+        "game_id": "the-forest",
+        "id": "session-1a63f45b5c56f922f57c1189",
+        "layout": "3d9e8eea2a948e84",
+        "license": "MIT",
+        "match": {},
+        "name": "the-forest",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_motion_profile.hpp"
+        ],
+        "reason": "Recorded location. No consumer equivalence claimed.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_motion_profile.hpp"
+      ],
+      "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
+      "version": 1
+    },
     "session-24113c3c46eedcff78198b63": {
       "dependency_digest": "3d4c070ebca6ef73423566ff4a4be8cf24a7fe36da0f9b5520734011b2854f4e",
       "fact_digest": "2deb0386a29564f84d9a5e3459f5ab3772d0aa73d4c3635446ee976725ec4293",
@@ -254,7 +334,7 @@
     },
     "session-24113c3c46eedcff78198b63-feb57acae11ebc58a2788ca3e799b15028fa6266": {
       "dependency_digest": "3fedd17b3e4c3c7d085adff7e71e1da91ba0cb37707b4cfee1b2cf18423c4fc6",
-      "fact_digest": "72dd3b47db7104dfb29663a51bc135b93d7ac7a23693c5f4c6a72d0024c0ab47",
+      "fact_digest": "f892efa60d5fab12a5096b9fdeab16b1437dd2ebf5a4ded5a85561d46fe42f6f",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -288,6 +368,156 @@
             },
             "source": "shared",
             "value": "decode"
+          },
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 0.0119,
+                  "end_ms": 38129.4032,
+                  "event": "direct",
+                  "expected": 1,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 1554.6836,
+                      "from_start_ms": 1554.6955
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": false,
+                  "measurement": "nexus-scene-feed-cost-410db25f0c66b162520c172d",
+                  "mismatch": null,
+                  "pairs": 0,
+                  "phase": "direct_database",
+                  "previous": null,
+                  "report": "the-forest-20261229-kb-direct5",
+                  "report_period": "exterior",
+                  "skipped": 0,
+                  "start_ms": 38129.3913,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "database",
+            "kind": "algorithm",
+            "layout_scope": "producer",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": false,
+            "value": "hypothesis-index"
+          },
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 36911.7014,
+                  "end_ms": 75859.8423,
+                  "event": "proven",
+                  "expected": 19,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 34.5753,
+                      "from_start_ms": 36946.2767
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-cf3f517c9e2586edb7857e15",
+                  "mismatch": true,
+                  "pairs": 12,
+                  "phase": "unseeded_learning",
+                  "previous": "start",
+                  "report": "the-forest-20261229-kb-learn5",
+                  "report_period": "exterior",
+                  "skipped": 168,
+                  "start_ms": 38948.1409,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "engine",
+            "kind": "algorithm",
+            "layout_scope": "producer",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": false,
+            "value": "hypothesis-index"
+          },
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 45458.7821,
+                  "end_ms": 79281.1946,
+                  "event": "proven",
+                  "expected": 1,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 32.1282,
+                      "from_start_ms": 45490.9103
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-31fa68454541380ca71a3ff4",
+                  "mismatch": false,
+                  "pairs": 12,
+                  "phase": "local_recheck",
+                  "previous": "start",
+                  "report": "the-forest-20261229-kb-warm5",
+                  "report_period": "exterior",
+                  "skipped": 251,
+                  "start_ms": 33822.4125,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "local",
+            "kind": "algorithm",
+            "layout_scope": "producer",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": false,
+            "value": "hypothesis-index"
           },
           {
             "detail": {
@@ -966,6 +1196,157 @@
         "LICENSE",
         "scene_database_catalog.hpp",
         "scene_feed.hpp"
+      ],
+      "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
+      "version": 1
+    },
+    "session-94d0ccfa1f20559d6c44d8f5": {
+      "dependency_digest": "61716260b634b9b350c59aefe947fcdc217a48058ed23891128d92fe0cc9930d",
+      "fact_digest": "4c89f2dbfb23177061f56aeaeddc1d92ffe9b0f29ca172c605096aa4c1f81199",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 5467.7727,
+                  "end_ms": 52163.4307,
+                  "event": "proven",
+                  "expected": 19,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 1.6817,
+                      "from_start_ms": 5469.4544
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-31fa68454541380ca71a3ff4",
+                  "mismatch": true,
+                  "pairs": 12,
+                  "phase": null,
+                  "previous": "start",
+                  "report": "the-forest-20261229-kb-warm5",
+                  "report_period": "exterior",
+                  "skipped": 60,
+                  "start_ms": 46695.658,
+                  "windows": [
+                    "capture"
+                  ]
+                },
+                {
+                  "best": 1,
+                  "elapsed_ms": 5499.6539,
+                  "end_ms": 70376.0559,
+                  "event": "proven",
+                  "expected": 19,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 1.0836,
+                      "from_start_ms": 5500.7375
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-cf3f517c9e2586edb7857e15",
+                  "mismatch": true,
+                  "pairs": 12,
+                  "phase": "unseeded_learning",
+                  "previous": "start",
+                  "report": "the-forest-20261229-kb-learn5",
+                  "report_period": "exterior",
+                  "skipped": 58,
+                  "start_ms": 64876.402,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "engine",
+            "kind": "algorithm",
+            "layout_scope": "screen",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": false,
+            "value": "hypothesis-index"
+          },
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 5401.2721,
+                  "end_ms": 52097.8746,
+                  "event": "proven",
+                  "expected": 1,
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-31fa68454541380ca71a3ff4",
+                  "mismatch": false,
+                  "pairs": 4,
+                  "phase": null,
+                  "previous": "start",
+                  "report": "the-forest-20261229-kb-warm5",
+                  "report_period": "exterior",
+                  "skipped": 60,
+                  "start_ms": 46696.6025,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "engine",
+            "kind": "algorithm",
+            "layout_scope": "screen",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": true,
+            "value": "hypothesis-index"
+          }
+        ],
+        "game_id": "the-forest",
+        "id": "session-94d0ccfa1f20559d6c44d8f5",
+        "layout": "3144454f3a925281",
+        "license": "MIT",
+        "match": {},
+        "name": "the-forest",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_motion_profile.hpp"
+        ],
+        "reason": "Recorded location. No consumer equivalence claimed.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_motion_profile.hpp"
       ],
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
