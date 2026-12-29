@@ -21,20 +21,25 @@
         3
       ],
       "confidence": {
-        "score": 96,
+        "score": 98,
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
           "raw-0968a675b53fe1a171f953d7",
+          "raw-c35b1f008e6e66e40cf5d787",
           "raw-e8d8e8b96699543f9fe76d03",
           "the-forest-20261229-kb-cold",
           "the-forest-20261229-kb-learn5",
           "the-forest-20261229-kb-warm",
-          "the-forest-20261229-kb-warm5"
+          "the-forest-20261229-kb-warm5",
+          "the-forest-20261230-kb-learn6",
+          "the-forest-20261230-kb-warm6",
+          "verified-calibration-1490c25f9d64a7f1dbcb4d660442bf2eaae7381c403d7fa266cdd60c66a4fc67",
+          "verified-calibration-300ddd9a0d693a1a4a8cd9ec081f1feff0f472b201c2cc18916ae5fb59c586ed"
         ],
-        "verified_sessions": 4,
+        "verified_sessions": 6,
         "layout": "e715836b01e8e70e",
-        "last_verified_at": "2026-12-29",
+        "last_verified_at": "2026-12-30",
         "contradictions": 0
       }
     },
@@ -47,20 +52,25 @@
         1
       ],
       "confidence": {
-        "score": 96,
+        "score": 98,
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
           "raw-56e4c7934e549f89e8396719",
+          "raw-9efcf02ab72e625925eb4b09",
           "raw-ecf8339b03ab10f45ac8b9c7",
           "the-forest-20261229-kb-cold",
           "the-forest-20261229-kb-learn5",
           "the-forest-20261229-kb-warm",
-          "the-forest-20261229-kb-warm5"
+          "the-forest-20261229-kb-warm5",
+          "the-forest-20261230-kb-learn6",
+          "the-forest-20261230-kb-warm6",
+          "verified-calibration-44c30b1f4df1d254fc328d2ba13501e69a0e93d823d7759803596f3567c54a66",
+          "verified-calibration-72024419d9d6fa74d0193fa54e5fc3558f1d4e351e0b83c2597f6bc0c59660fc"
         ],
-        "verified_sessions": 4,
+        "verified_sessions": 6,
         "layout": "e715836b01e8e70e",
-        "last_verified_at": "2026-12-29",
+        "last_verified_at": "2026-12-30",
         "contradictions": 0
       }
     },
@@ -74,30 +84,40 @@
         0
       ],
       "confidence": {
-        "score": 96,
+        "score": 98,
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
           "raw-61d3fc318365ba9824350e93",
+          "raw-a34548ffd8097298813cc7fb",
           "raw-ee2a004bce9fddd0c964e7cb",
           "the-forest-20261229-kb-cold",
           "the-forest-20261229-kb-learn5",
           "the-forest-20261229-kb-warm",
-          "the-forest-20261229-kb-warm5"
+          "the-forest-20261229-kb-warm5",
+          "the-forest-20261230-kb-learn6",
+          "the-forest-20261230-kb-warm6",
+          "verified-calibration-87b2ac176b58d5e17c2bf46397c0f2a8639b398db488c1b855813e26f6d9478a",
+          "verified-calibration-ad6b074a565b111e814dbb007d2d412a604acb00af545128266aea8f07bb8957"
         ],
-        "verified_sessions": 4,
+        "verified_sessions": 6,
         "layout": "e715836b01e8e70e",
-        "last_verified_at": "2026-12-29",
+        "last_verified_at": "2026-12-30",
         "contradictions": 0
       }
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "history": [
     {
       "revision": 1,
       "reason": "Rendering evidence or its Nexus reader changed on 2026-12-29.",
       "digest": "529e0b4cf4687a550594692c4e8791f7b08bd61d634c53ab6c60e0e967de52b7"
+    },
+    {
+      "revision": 2,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-30.",
+      "digest": "b887651010ef00e9a7c55f01e952cd9cd92f9a46b95511dd3f52ff200cc896b8"
     }
   ],
   "settings": [
@@ -108,6 +128,14 @@
       "project": "williamstosh/DLSS5-NR-Nexus",
       "path": "temporal/scene_rule_dx11.hpp",
       "commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    },
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_rule_dx11.hpp",
+      "commit": "525fdd88b563932d7f0655ad21ca883400989b04",
       "license": "MIT",
       "extractor": "research/research_sessions/1",
       "version": 1

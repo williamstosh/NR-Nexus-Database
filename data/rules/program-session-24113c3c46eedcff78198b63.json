@@ -21,30 +21,40 @@
       "value": "plain/uv/x-/y-",
       "words": [],
       "confidence": {
-        "score": 96,
+        "score": 98,
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
           "raw-6f3e9f5b158cdc88b9244187",
+          "raw-dab893db33418a0ecfb38971",
           "raw-f82b60f773827313849e7639",
           "the-forest-20261229-kb-cold",
           "the-forest-20261229-kb-learn5",
           "the-forest-20261229-kb-warm",
-          "the-forest-20261229-kb-warm5"
+          "the-forest-20261229-kb-warm5",
+          "the-forest-20261230-kb-learn6",
+          "the-forest-20261230-kb-warm6",
+          "verified-calibration-3f2244c667098a60f43e60f743c4cb3692d92f8d375158cd3e11ec3636446dd9",
+          "verified-calibration-5442d4990dbc3be25eb51839127f4ba9880de7364c7e522d661096500ca7aca1"
         ],
-        "verified_sessions": 4,
+        "verified_sessions": 6,
         "layout": "3d9e90ea2a9491ea",
-        "last_verified_at": "2026-12-29",
+        "last_verified_at": "2026-12-30",
         "contradictions": 0
       }
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "history": [
     {
       "revision": 1,
       "reason": "Rendering evidence or its Nexus reader changed on 2026-12-29.",
       "digest": "731b868561e545479767851bf999eff36b0fabe9c4f1ab32fe0008878cb0ce32"
+    },
+    {
+      "revision": 2,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-30.",
+      "digest": "c21206c9afed21094c979f0440463d0d78e29b290521dc2d211bebcd554903fe"
     }
   ],
   "settings": [
@@ -55,6 +65,14 @@
       "project": "williamstosh/DLSS5-NR-Nexus",
       "path": "temporal/scene_motion_profile.hpp",
       "commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    },
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_motion_profile.hpp",
+      "commit": "525fdd88b563932d7f0655ad21ca883400989b04",
       "license": "MIT",
       "extractor": "research/research_sessions/1",
       "version": 1

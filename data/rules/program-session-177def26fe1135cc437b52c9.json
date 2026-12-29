@@ -22,30 +22,40 @@
         1
       ],
       "confidence": {
-        "score": 96,
+        "score": 98,
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
           "raw-59c3c2d502b9ea3e63fbedf5",
           "raw-e0d90ed33d549f8f6a58fa8e",
+          "raw-e863603630a9af377ada0a13",
           "the-forest-20261229-kb-cold",
           "the-forest-20261229-kb-learn5",
           "the-forest-20261229-kb-warm",
-          "the-forest-20261229-kb-warm5"
+          "the-forest-20261229-kb-warm5",
+          "the-forest-20261230-kb-learn6",
+          "the-forest-20261230-kb-warm6",
+          "verified-calibration-9577d2df450b7b693fce59d8d84df39ebc9dcb004a09266bb7190fc0cd746bd3",
+          "verified-calibration-b132b6eedab51768f583afb4d8b79f676d7abc58dfdf8d5fa2506f6934a1ed6d"
         ],
-        "verified_sessions": 4,
+        "verified_sessions": 6,
         "layout": "e263e8287f25ea26",
-        "last_verified_at": "2026-12-29",
+        "last_verified_at": "2026-12-30",
         "contradictions": 0
       }
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "history": [
     {
       "revision": 1,
       "reason": "Rendering evidence or its Nexus reader changed on 2026-12-29.",
       "digest": "1c66bc8b4a2dbf97b725fd1adce672db5a72d4b042d7fbcfcebb39d05c483f4e"
+    },
+    {
+      "revision": 2,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-30.",
+      "digest": "7b44d2d4e93343f611b991f3cf4e52723d86454d8bf61db06ec7ac95b830c956"
     }
   ],
   "settings": [],
@@ -54,6 +64,14 @@
       "project": "williamstosh/DLSS5-NR-Nexus",
       "path": "bridge/scene_camera_vs.hpp",
       "commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    },
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "bridge/scene_camera_vs.hpp",
+      "commit": "525fdd88b563932d7f0655ad21ca883400989b04",
       "license": "MIT",
       "extractor": "research/research_sessions/1",
       "version": 1

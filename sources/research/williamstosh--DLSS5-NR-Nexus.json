@@ -1,10 +1,10 @@
 {
-  "commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
+  "commit": "525fdd88b563932d7f0655ad21ca883400989b04",
   "extractor": "research_sessions",
   "files": {
     "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
     "bridge/scene_camera_vs.hpp": "b6df0eab33dfe7940528d95baf306cdaabc495e83864bb23d5aed1196bf3f89d",
-    "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+    "scene_database_catalog.hpp": "7634c879c8d4963b547b149ce1fd00f8d179bd787db8591a6c6e991a946108e6",
     "scene_feed.hpp": "0487553906b104863e81c75fd7fa5ebb8e41bf54bd72c4d99e5093af62be5c09",
     "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e",
     "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94",
@@ -90,7 +90,96 @@
         "bridge/scene_camera_vs.hpp",
         "scene_database_catalog.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "bridge/scene_camera_vs.hpp": "b6df0eab33dfe7940528d95baf306cdaabc495e83864bb23d5aed1196bf3f89d",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010"
+      },
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "version": 1
+    },
+    "session-177def26fe1135cc437b52c9-525fdd88b563932d7f0655ad21ca883400989b04": {
+      "dependency_digest": "d0744d7c70c85857b4731af54d869fead3185ee85d944bb0bf4c37dd76f89e30",
+      "fact_digest": "405477fa75db356191320d1513b12f3f89f476a63b52529a16978fab2f8b0d25",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "reviewed": true,
+              "samples": [
+                {
+                  "capture_digest": "0647ba610952c3a214965567a3281b73db59c51717e0ec516148aa70462c4172",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "b132b6eedab51768f583afb4d8b79f676d7abc58dfdf8d5fa2506f6934a1ed6d",
+                  "event_id": "baa047e0ed6909d6db957c533699170a",
+                  "field": "camera",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-learn6",
+                  "score": 88.0
+                },
+                {
+                  "capture_digest": "d3d6a392703d999dc490e7d543c78329cf465a9e67091e03e742fa832170c8d1",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "9577d2df450b7b693fce59d8d84df39ebc9dcb004a09266bb7190fc0cd746bd3",
+                  "event_id": "507ea38be756bab8e763fb9bb9943784",
+                  "field": "camera",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-warm6",
+                  "score": 96.0
+                }
+              ],
+              "semantics": "Vertex constants. The tuple holds slot, float offset relative to the binding, matrix form and column order. Each frame still needs current values."
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "observation",
+            "line": 409,
+            "method": "camera.vs",
+            "path": "bridge/scene_camera_vs.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "camera.vs",
+            "words": [
+              4,
+              68,
+              0,
+              1
+            ]
+          }
+        ],
+        "game_id": "the-forest",
+        "id": "session-177def26fe1135cc437b52c9-525fdd88b563932d7f0655ad21ca883400989b04",
+        "layout": "e263e8287f25ea26",
+        "license": "MIT",
+        "match": {
+          "stage": "vs",
+          "tested_build": "20229486"
+        },
+        "name": "The Forest",
+        "paths": [
+          "bridge/scene_camera_vs.hpp",
+          "scene_database_catalog.hpp"
+        ],
+        "reason": "Two distinct geometry camera proofs for one binding layout. This location does not establish FG camera use.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "bridge/scene_camera_vs.hpp",
+        "scene_database_catalog.hpp"
+      ],
+      "source_commit": "525fdd88b563932d7f0655ad21ca883400989b04",
       "version": 1
     },
     "session-177def26fe1135cc437b52c9-feb57acae11ebc58a2788ca3e799b15028fa6266": {
@@ -164,6 +253,11 @@
         "bridge/scene_camera_vs.hpp",
         "scene_database_catalog.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "bridge/scene_camera_vs.hpp": "b6df0eab33dfe7940528d95baf306cdaabc495e83864bb23d5aed1196bf3f89d",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
@@ -244,6 +338,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_motion_profile.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
@@ -336,6 +435,193 @@
         "temporal/scene_motion_profile.hpp": "a0178c5eddcf053f8f13f7602e8ff31b1bc732a8c9b9314890a0840dbab4d9e4"
       },
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "version": 1
+    },
+    "session-24113c3c46eedcff78198b63-525fdd88b563932d7f0655ad21ca883400989b04": {
+      "dependency_digest": "0b792a833f8a9be4874fc4d0bb70ee53d80f7f0792af5acc777be3e06d5cd306",
+      "fact_digest": "b322d3b116c411407435c08239da445175520c3d5e8d39241d2c242808adbda2",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 58658.9494,
+                  "end_ms": 96470.2717,
+                  "event": "proven",
+                  "expected": 19,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 30.393,
+                      "from_start_ms": 58689.3424
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-5598f9c99fd2b08843681102",
+                  "mismatch": true,
+                  "pairs": 12,
+                  "phase": "unseeded_learning",
+                  "previous": "start",
+                  "report": "the-forest-20261230-kb-learn6",
+                  "report_period": "exterior",
+                  "skipped": 359,
+                  "start_ms": 37811.3223,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "engine",
+            "kind": "algorithm",
+            "layout_scope": "producer",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": false,
+            "value": "hypothesis-index"
+          },
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 158125.3506,
+                  "end_ms": 199835.11,
+                  "event": "proven",
+                  "expected": 1,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 1.2871,
+                      "from_start_ms": 158126.6377
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-cc277883f74430554c2361f3",
+                  "mismatch": false,
+                  "pairs": 12,
+                  "phase": "local_recheck",
+                  "previous": "start",
+                  "report": "the-forest-20261230-kb-warm6",
+                  "report_period": "exterior",
+                  "skipped": 800,
+                  "start_ms": 41709.7594,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "local",
+            "kind": "algorithm",
+            "layout_scope": "producer",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": false,
+            "value": "hypothesis-index"
+          },
+          {
+            "detail": {
+              "reviewed": true,
+              "samples": [
+                {
+                  "capture_digest": "a76e217a76020cb7f9be9ff43823e671179c28198a94db5953520d4479c6fd12",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "3f2244c667098a60f43e60f743c4cb3692d92f8d375158cd3e11ec3636446dd9",
+                  "event_id": "74239d4763646b30122c152e8d23331e",
+                  "field": "motion",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-learn6",
+                  "score": 88.0
+                },
+                {
+                  "capture_digest": "bf25291e0f8f8f09429e666dcb0e2d6531e8617afbca8d43c104f77cb90f2639",
+                  "conflict": false,
+                  "consumers": [
+                    "sr"
+                  ],
+                  "digest": "5442d4990dbc3be25eb51839127f4ba9880de7364c7e522d661096500ca7aca1",
+                  "event_id": "29b98f96a9a3517f61423152bf3d4d08",
+                  "field": "motion",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-warm6",
+                  "score": 96.0
+                }
+              ],
+              "semantics": "R16G16_FLOAT motion in screen UV. Negate both axes. No row flip. The decoder and slot are separate readings."
+            },
+            "field": "motion",
+            "format": 34,
+            "kind": "observation",
+            "line": 308,
+            "method": "motion.decode",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "plain/uv/x-/y-",
+            "words": []
+          }
+        ],
+        "game_id": "the-forest",
+        "id": "session-24113c3c46eedcff78198b63-525fdd88b563932d7f0655ad21ca883400989b04",
+        "layout": "3d9e90ea2a9491ea",
+        "license": "MIT",
+        "match": {
+          "depth_format": 0,
+          "format_name": "R16G16_FLOAT",
+          "graph_layout": "6cdca4914916d80f",
+          "offset": false,
+          "same_grid": true,
+          "tested_build": "20229486"
+        },
+        "name": "The Forest",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_motion_profile.hpp"
+        ],
+        "reason": "Two independent DX11 proofs selected plain UV. Direct decode on the next launch reached DLAA without calibration pairs.",
+        "route": "native",
+        "settings": [
+          "taa"
+        ]
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_motion_profile.hpp"
+      ],
+      "source_commit": "525fdd88b563932d7f0655ad21ca883400989b04",
       "version": 1
     },
     "session-24113c3c46eedcff78198b63-feb57acae11ebc58a2788ca3e799b15028fa6266": {
@@ -594,6 +880,12 @@
         "scene_feed.hpp",
         "temporal/scene_motion_profile.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "scene_feed.hpp": "0487553906b104863e81c75fd7fa5ebb8e41bf54bd72c4d99e5093af62be5c09",
+        "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
@@ -765,6 +1057,192 @@
         "temporal/scene_rule_dx11.hpp": "7c2a9e4c4af7d26b97f82385ebc23740c56556b0f8e0f747eda35ac50eb19f1f"
       },
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "version": 1
+    },
+    "session-63d8d3959ac238edb9ef4cbc-525fdd88b563932d7f0655ad21ca883400989b04": {
+      "dependency_digest": "b6233f9a4cab9042707f50d950e243e6b8a294d8d17e81a929822fbde655b1d1",
+      "fact_digest": "6e7236140880f8d3b73fbee08fab37807d3aee1cbf02590de5cf2382a95a98d4",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "reviewed": true,
+              "samples": [
+                {
+                  "capture_digest": "bed8855347dd371da64bc1fc5c4cfc5a45fdacb1475f92fe20e10ce87ced92b1",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "1490c25f9d64a7f1dbcb4d660442bf2eaae7381c403d7fa266cdd60c66a4fc67",
+                  "event_id": "1e03c40c756c38bba7eb6fac0d6aea71",
+                  "field": "history",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-learn6",
+                  "score": 88.0
+                },
+                {
+                  "capture_digest": "7c63fe5bf203d467ec8a67f66571b6469ce40bede50f8d0bf23fcfb12614e26c",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "300ddd9a0d693a1a4a8cd9ec081f1feff0f472b201c2cc18916ae5fb59c586ed",
+                  "event_id": "12ffde91ac0639dab947290f3ad07215",
+                  "field": "history",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-warm6",
+                  "score": 96.0
+                }
+              ],
+              "semantics": "Pixel pass reads the current scene and previous color and the motion field. The picture selector stores input and output slots. Depth was delivered separately."
+            },
+            "field": "history",
+            "format": 10,
+            "kind": "observation",
+            "line": 217,
+            "method": "dx11.temporal",
+            "path": "temporal/scene_rule_dx11.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "feedback",
+            "words": [
+              3
+            ]
+          },
+          {
+            "detail": {
+              "reviewed": true,
+              "samples": [
+                {
+                  "capture_digest": "c093b4368004f93023df26dd48eab4c062c3649b5e0cb1b1b2bbd08f55f86a19",
+                  "conflict": false,
+                  "consumers": [
+                    "sr"
+                  ],
+                  "digest": "72024419d9d6fa74d0193fa54e5fc3558f1d4e351e0b83c2597f6bc0c59660fc",
+                  "event_id": "75e5419f9590684389dc80023f7da1bd",
+                  "field": "motion",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-learn6",
+                  "score": 88.0
+                },
+                {
+                  "capture_digest": "173a2d5f5177ec23c156d1ee284f4d1dc184f5b1b83533b9b82d50eaf7383b03",
+                  "conflict": false,
+                  "consumers": [
+                    "sr"
+                  ],
+                  "digest": "44c30b1f4df1d254fc328d2ba13501e69a0e93d823d7759803596f3567c54a66",
+                  "event_id": "3689c5a2b4de411f33152524851b7abb",
+                  "field": "motion",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-warm6",
+                  "score": 96.0
+                }
+              ],
+              "semantics": "Pixel pass reads the current scene and previous color and the motion field. The picture selector stores input and output slots. Depth was delivered separately."
+            },
+            "field": "motion",
+            "format": 34,
+            "kind": "observation",
+            "line": 217,
+            "method": "dx11.temporal",
+            "path": "temporal/scene_rule_dx11.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "velocity",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "reviewed": true,
+              "samples": [
+                {
+                  "capture_digest": "a46c72d8eed0a93f495f97369597f1c3c85bcb1f3a1f172ce7d5c9b7d2a8b64d",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "87b2ac176b58d5e17c2bf46397c0f2a8639b398db488c1b855813e26f6d9478a",
+                  "event_id": "4568e189fbe18c1499cca06c46e451a9",
+                  "field": "pass",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-learn6",
+                  "score": 88.0
+                },
+                {
+                  "capture_digest": "d9947f265d1d5f8ab60f3841c17e170ff24a36892e97a6860cb366c0cec9f6d6",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "ad6b074a565b111e814dbb007d2d412a604acb00af545128266aea8f07bb8957",
+                  "event_id": "1f3c303da6022964cbfe6a275b0bd53e",
+                  "field": "pass",
+                  "outcome": "proof",
+                  "producer_build": "5.6.5.34324",
+                  "proof": true,
+                  "report": "the-forest-20261230-kb-warm6",
+                  "score": 96.0
+                }
+              ],
+              "semantics": "Pixel pass reads the current scene and previous color and the motion field. The picture selector stores input and output slots. Depth was delivered separately."
+            },
+            "field": "pass",
+            "format": 10,
+            "kind": "observation",
+            "line": 217,
+            "method": "dx11.temporal",
+            "path": "temporal/scene_rule_dx11.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "picture",
+            "words": [
+              2,
+              0
+            ]
+          }
+        ],
+        "game_id": "the-forest",
+        "id": "session-63d8d3959ac238edb9ef4cbc-525fdd88b563932d7f0655ad21ca883400989b04",
+        "layout": "e715836b01e8e70e",
+        "license": "MIT",
+        "match": {
+          "pass_kind": "Unity Built-in temporal",
+          "shader_crc32": "df04e04d",
+          "stage": "ps",
+          "tested_build": "20229486"
+        },
+        "name": "The Forest",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_rule_dx11.hpp"
+        ],
+        "reason": "The same SRV and RTV layout was selected on two launches. The SR motion receipt identifies the bound texture. History and output are pass associations.",
+        "route": "native",
+        "settings": [
+          "taa"
+        ]
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_rule_dx11.hpp"
+      ],
+      "source_commit": "525fdd88b563932d7f0655ad21ca883400989b04",
       "version": 1
     },
     "session-63d8d3959ac238edb9ef4cbc-feb57acae11ebc58a2788ca3e799b15028fa6266": {
@@ -952,6 +1430,12 @@
         "scene_feed.hpp",
         "temporal/scene_rule_dx11.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "scene_feed.hpp": "0487553906b104863e81c75fd7fa5ebb8e41bf54bd72c4d99e5093af62be5c09",
+        "temporal/scene_rule_dx11.hpp": "a714b75cabaf5c31298f11503edeb074d9754fc0b5dfcf8f2a617065adcacbcf"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
@@ -1021,6 +1505,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_layer_rule.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e"
+      },
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
       "version": 1
     },
@@ -1097,6 +1586,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_layer_rule.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
@@ -1217,6 +1711,11 @@
         "scene_database_catalog.hpp",
         "scene_feed.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "scene_feed.hpp": "0487553906b104863e81c75fd7fa5ebb8e41bf54bd72c4d99e5093af62be5c09"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
@@ -1368,7 +1867,184 @@
         "scene_database_catalog.hpp",
         "temporal/scene_motion_profile.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
+      "version": 1
+    },
+    "session-94d0ccfa1f20559d6c44d8f5-525fdd88b563932d7f0655ad21ca883400989b04": {
+      "dependency_digest": "0b792a833f8a9be4874fc4d0bb70ee53d80f7f0792af5acc777be3e06d5cd306",
+      "fact_digest": "9afc00f6e59d3ecab2f9676902c7ca1a2ca56bccb4a85ff97502d0c50d86feeb",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 6624.6987,
+                  "end_ms": 62753.4428,
+                  "event": "proven",
+                  "expected": 19,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 0.8799,
+                      "from_start_ms": 6625.5786
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-5598f9c99fd2b08843681102",
+                  "mismatch": true,
+                  "pairs": 12,
+                  "phase": "unseeded_learning",
+                  "previous": "start",
+                  "report": "the-forest-20261230-kb-learn6",
+                  "report_period": "exterior",
+                  "skipped": 62,
+                  "start_ms": 56128.7441,
+                  "windows": [
+                    "capture"
+                  ]
+                },
+                {
+                  "best": 1,
+                  "elapsed_ms": 5801.4489,
+                  "end_ms": 60657.2097,
+                  "event": "proven",
+                  "expected": 19,
+                  "first_use": {
+                    "sr": {
+                      "depth": "discovered",
+                      "from_decision_ms": 0.9302,
+                      "from_start_ms": 5802.3791
+                    }
+                  },
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-cc277883f74430554c2361f3",
+                  "mismatch": true,
+                  "pairs": 12,
+                  "phase": null,
+                  "previous": "start",
+                  "report": "the-forest-20261230-kb-warm6",
+                  "report_period": "exterior",
+                  "skipped": 61,
+                  "start_ms": 54855.7608,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "engine",
+            "kind": "algorithm",
+            "layout_scope": "screen",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": false,
+            "value": "hypothesis-index"
+          },
+          {
+            "detail": {
+              "samples": [
+                {
+                  "best": 1,
+                  "elapsed_ms": 1500.7649,
+                  "end_ms": 62704.3294,
+                  "event": "proven",
+                  "expected": 1,
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-5598f9c99fd2b08843681102",
+                  "mismatch": false,
+                  "pairs": 4,
+                  "phase": "unseeded_learning",
+                  "previous": "start",
+                  "report": "the-forest-20261230-kb-learn6",
+                  "report_period": "exterior",
+                  "skipped": 51,
+                  "start_ms": 61203.5645,
+                  "windows": [
+                    "capture"
+                  ]
+                },
+                {
+                  "best": 1,
+                  "elapsed_ms": 1764.1288,
+                  "end_ms": 60558.2643,
+                  "event": "proven",
+                  "expected": 1,
+                  "in_report_period": false,
+                  "independently_proven": true,
+                  "measurement": "nexus-scene-feed-cost-cc277883f74430554c2361f3",
+                  "mismatch": false,
+                  "pairs": 4,
+                  "phase": null,
+                  "previous": "start",
+                  "report": "the-forest-20261230-kb-warm6",
+                  "report_period": "exterior",
+                  "skipped": 52,
+                  "start_ms": 58794.1355,
+                  "windows": [
+                    "capture"
+                  ]
+                }
+              ],
+              "semantics": "LearnedMotion::Report records indices in the active audit orientation. BuildHypotheses depends on the producer build, format and encoding. TurnedReading mirrors row order and Y sign for an upside-down picture.",
+              "timing": "Offsets are relative to capture start. Elapsed wall times can overlap. Only first_use links a consumer in the capture to this decision."
+            },
+            "field": "motion",
+            "format": 34,
+            "hint": "engine",
+            "kind": "algorithm",
+            "layout_scope": "screen",
+            "line": 167,
+            "method": "motion.audit",
+            "path": "temporal/scene_motion_profile.hpp",
+            "research_confidence": {
+              "basis": "motion-audit-receipt",
+              "score": 100
+            },
+            "turned": true,
+            "value": "hypothesis-index"
+          }
+        ],
+        "game_id": "the-forest",
+        "id": "session-94d0ccfa1f20559d6c44d8f5-525fdd88b563932d7f0655ad21ca883400989b04",
+        "layout": "3144454f3a925281",
+        "license": "MIT",
+        "match": {},
+        "name": "the-forest",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_motion_profile.hpp"
+        ],
+        "reason": "Recorded location. No consumer equivalence claimed.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_motion_profile.hpp"
+      ],
+      "source_commit": "525fdd88b563932d7f0655ad21ca883400989b04",
       "version": 1
     },
     "session-b34796b88ba0a2877b8be85c": {
@@ -1444,7 +2120,81 @@
         "scene_database_catalog.hpp",
         "temporal/scene_unity_dx11.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_unity_dx11.hpp": "fdf68bca461149e6cc712400c7568abd64f8d6750a83d1e1599db0aacd81e6df"
+      },
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "version": 1
+    },
+    "session-b34796b88ba0a2877b8be85c-525fdd88b563932d7f0655ad21ca883400989b04": {
+      "dependency_digest": "8552531b58f49326e00eac087568dc67a216c178615afb09a96b8abde6dc832f",
+      "fact_digest": "83be1d8b98a2e4f88c9717be3ecfabcb94a24a67654b1a50c14369842ea36fcb",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "reviewed": false,
+              "samples": [
+                {
+                  "conflict": false,
+                  "consumers": [],
+                  "proof": false,
+                  "report": "the-forest-20261230-kb-learn6",
+                  "score": null
+                },
+                {
+                  "conflict": false,
+                  "consumers": [],
+                  "proof": false,
+                  "report": "the-forest-20261230-kb-warm6",
+                  "score": null
+                }
+              ],
+              "semantics": "Observed Unity camera motion candidate. Slot selection alone does not establish temporal use."
+            },
+            "field": "motion",
+            "format": 34,
+            "kind": "observation",
+            "line": 403,
+            "method": "dx11.unity.camera",
+            "path": "temporal/scene_unity_dx11.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "velocity",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "the-forest",
+        "id": "session-b34796b88ba0a2877b8be85c-525fdd88b563932d7f0655ad21ca883400989b04",
+        "layout": "bce4f2628d505abf",
+        "license": "MIT",
+        "match": {
+          "pass_kind": "Unity camera generation",
+          "tested_build": "20229486"
+        },
+        "name": "The Forest",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_unity_dx11.hpp"
+        ],
+        "reason": "Location only. No verified motion reading or SR receipt is attributed to this layout.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_unity_dx11.hpp"
+      ],
+      "source_commit": "525fdd88b563932d7f0655ad21ca883400989b04",
       "version": 1
     },
     "session-b34796b88ba0a2877b8be85c-feb57acae11ebc58a2788ca3e799b15028fa6266": {
@@ -1520,6 +2270,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_unity_dx11.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_unity_dx11.hpp": "fdf68bca461149e6cc712400c7568abd64f8d6750a83d1e1599db0aacd81e6df"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
@@ -1589,6 +2344,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_layer_rule.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e"
+      },
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
       "version": 1
     },
@@ -1665,6 +2425,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_layer_rule.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     },
@@ -1734,6 +2499,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_layer_rule.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e"
+      },
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
       "version": 1
     },
@@ -1810,6 +2580,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_layer_rule.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "875c2e8eddfb2012554c00e94a4baf41b832610d21a393fb59ef5ff996096010",
+        "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e"
+      },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "version": 1
     }

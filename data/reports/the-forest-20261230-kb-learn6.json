@@ -1,0 +1,142 @@
+{
+  "api": "dx11",
+  "date": "2026-12-30",
+  "evidence_ids": [
+    "nexus-scene-feed-cost-5598f9c99fd2b08843681102"
+  ],
+  "game_build": "20229486",
+  "game_id": "the-forest",
+  "hardware": {
+    "driver": "621.47",
+    "gpu": "NVIDIA GeForce RTX 5090 D"
+  },
+  "hdr": "unknown",
+  "metrics": {
+    "audit_depth_frames": 34314,
+    "audit_motion_checks": 17157,
+    "audit_motion_deliveries": 17157,
+    "audit_motion_losses": 0,
+    "audit_motion_receipts": 9,
+    "audit_observations": 17157,
+    "audit_watch_windows": 12,
+    "base_cpu_elapsed_n": 17244,
+    "base_cpu_elapsed_p999_ms": 3.5513,
+    "base_cpu_elapsed_p99_ms": 3.3785,
+    "base_excess_ms": 38.52680000000001,
+    "base_fps": 119.94538300931809,
+    "base_frames": 17244,
+    "base_intervals": 17243,
+    "base_owner_elapsed_n": 17244,
+    "base_owner_elapsed_p999_ms": 3.3077,
+    "base_owner_elapsed_p99_ms": 3.1321,
+    "base_p999_ms": 10.0492,
+    "base_p99_ms": 9.239,
+    "base_stutter_ms": 71.8598,
+    "base_stutters": 1,
+    "capture_scan_calls": 1406100,
+    "capture_scan_mean_sample_us": 1.0376382826951676,
+    "capture_scan_new_peak_us": 149.8,
+    "capture_scan_sampled_us": 85824.1,
+    "capture_scan_samples": 82711,
+    "constant_read_calls": 17157,
+    "constant_read_mean_sample_us": 0.8963804860989684,
+    "constant_read_new_peak_us": 15.0,
+    "constant_read_sampled_us": 15379.2,
+    "constant_read_samples": 17157,
+    "dev_reads": 202,
+    "display_fps": null,
+    "dx11_attempts": 17157,
+    "dx11_commits": 17157,
+    "dx11_decode_cpu_us": 59014,
+    "dx11_decoded": 0,
+    "dx11_evaluate_cpu_us": 3619486,
+    "dx11_failed": 0,
+    "dx11_gate_cpu_us": 0,
+    "dx11_matches": 34314,
+    "dx11_write_cpu_us": 140805,
+    "excess_ms": null,
+    "hardware_complete": 0,
+    "hardware_receipt_fraction": 0.9999417860053557,
+    "hardware_receipts": 17177,
+    "hardware_run_excess_ms": 24.4688,
+    "hardware_run_fps": 119.93923369334043,
+    "hardware_run_intervals": 17175,
+    "hardware_run_p999_ms": 8.6511,
+    "hardware_run_p99_ms": 8.4025,
+    "hardware_run_stutter_ms": 57.8018,
+    "hardware_run_stutters": 1,
+    "hardware_unknown_receipts": 17177,
+    "mixed_clocks": 1,
+    "observer_calls": 17157,
+    "observer_mean_sample_us": 245.9049542460803,
+    "observer_new_peak_us": null,
+    "observer_sampled_us": 4218991.3,
+    "observer_samples": 17157,
+    "os_only_receipts": 1,
+    "os_only_unknown_receipts": 1,
+    "p999_ms": null,
+    "p99_ms": null,
+    "sample_seconds": 143.7686069,
+    "sr_decode_direct": null,
+    "sr_depth_direct": null,
+    "sr_depth_discovered": 17244,
+    "sr_frames": 17244,
+    "sr_motion_binding_frames": 17244,
+    "sr_motion_direct": 0,
+    "sr_motion_discovered": 17244,
+    "stutter_ms": null,
+    "stutter_threshold_ms": 33.333,
+    "stutters": null,
+    "unmap_calls": 0,
+    "unmap_mean_sample_us": null,
+    "unmap_new_peak_us": null,
+    "unmap_sampled_us": null,
+    "unmap_samples": 0
+  },
+  "nexus_build": "2.4.0-dev.1 DEV 525fdd88",
+  "notes": {
+    "en": "Empty cache. The motion decoder learned from images. The location was still learning. Outdoor still and pan windows. Four cycles. Frame times cover this segment only.",
+    "zh": "空缓存启动，运动解码由图像校准，绑定位置仍在学习。室外静止与转镜四轮，帧时间仅统计此段。"
+  },
+  "report_id": "the-forest-20261230-kb-learn6",
+  "resolution": {
+    "output": [
+      3840,
+      2160
+    ],
+    "render": [
+      3840,
+      2160
+    ]
+  },
+  "results": {
+    "fg": {
+      "depth": null,
+      "motion": null,
+      "status": "off"
+    },
+    "nr": {
+      "depth": null,
+      "motion": null,
+      "status": "off"
+    },
+    "sr": {
+      "algorithm": "DLAA",
+      "depth": "discovered",
+      "motion": "discovered",
+      "path": "pre_postprocess",
+      "status": "passed"
+    }
+  },
+  "route": "native",
+  "settings": {
+    "aa": "TAA",
+    "cache": "cold",
+    "catalog_version": 0,
+    "render_ratio": 1,
+    "scene_feed": true,
+    "segment": "exterior",
+    "producer_build": "5.6.5.34324"
+  },
+  "source": "nexus"
+}
