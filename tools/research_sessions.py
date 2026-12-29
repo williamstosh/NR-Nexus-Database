@@ -87,7 +87,7 @@ def observations(report, sample, learned, period="capture"):
             yield layout, reading, event
 
 
-def matches(rule, report, layout, receipt, engine):
+def matches(rule, report, layout, receipt, engine, engine_version=None):
     """Mirror the source-side aliases in Catalog::Import and program::Compile."""
     api, route = report["api"], report["route"]
     if (not api or not route or rule["layout"] != layout
@@ -129,9 +129,12 @@ def matches(rule, report, layout, receipt, engine):
         if binding == "object_input" and (api != "dx11" or not receipt["direct"]
                                           or method != "shader.srv" or reading["value"] != "srv.xy.ue4"):
             continue
-        if (receipt["source"] == "shared" and receipt["direct"]
-                and reading["confidence"]["state"] != "confirmed"):
-            continue
+        if receipt["source"] == "shared" and receipt["direct"]:
+            confidence = reading["confidence"]
+            if (confidence["state"] != "confirmed"
+                    or confidence["source"] == "nexus" and db.engine_scope(rule)
+                    and match["engine_version"] != engine_version):
+                continue
         if db.implemented_reader(rule | dict(api=api, route=route), reading):
             yield dict(rule_id=rule["rule_id"], revision=rule["revision"],
                        reading_digest=db.digest({k: reading[k] for k in READING}))
@@ -166,8 +169,8 @@ def consumptions(report, sample, catalog, period):
     if (not catalog or version != catalog["data_version"]
             or any(context.get(k) and context[k] != report[k] for k in ("api", "route"))):
         catalog = None
-    engine = next((game["engine"] for game in catalog["games"] if game["game_id"] == report["game_id"]),
-                  None) if catalog else None
+    profile = next((game for game in catalog["games"] if game["game_id"] == report["game_id"]),
+                   {}) if catalog else {}
     measurement = import_nexus.extract("scene-feed-cost", sample, period)["evidence_ids"][0]
     db.require(measurement in report["evidence_ids"], "measurement differs from the report")
     for (layout, field, method, fmt, binding, source, direct), consumers in sorted(used.items()):
@@ -177,7 +180,8 @@ def consumptions(report, sample, catalog, period):
                      catalog_version=version)
         if catalog:
             candidates = [candidate for rule in catalog["rules"]
-                          for candidate in matches(rule, report, layout, receipt, engine)]
+                          for candidate in matches(rule, report, layout, receipt, profile.get("engine"),
+                                                   profile.get("engine_version"))]
             # The DEV receipt contains neither a slot nor a rule ID. Never
             # disambiguate by score, ordering or the current catalog version.
             if len(candidates) == 1:

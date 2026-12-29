@@ -484,6 +484,16 @@ def project(data, raw, reviewed_at=None, *, approvals=None):
     rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old, reports)
     calibration.aggregate(rules.values(), reports, reviews)
     prior, retired = join_proposals([r for r in data["rules"] if r["rule_id"] not in old], rules, reports, reviews)
+    # Projecting a preview must not mutate its input catalog. Compiled
+    # recipes are already independent and get their revision in reconcile.
+    engines = {r["rule_id"]: r for r in prior if db.engine_scope(r)}
+    if engines:
+        prior = [deepcopy(r) if r["rule_id"] in engines else r for r in prior]
+    calibration.aggregate_engines(prior + list(rules.values()), games, reports, reviews, raw)
+    for rule in prior:
+        previous = engines.get(rule["rule_id"])
+        if previous and rule != previous:
+            revise(rule, previous, "Updated matching field calibrations for this engine version.", reviewed=False)
     if retired:
         for game in games.values():
             game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in retired]

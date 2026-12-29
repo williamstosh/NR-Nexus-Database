@@ -130,6 +130,11 @@ The SHA-256 digest covers the compact UTF-8 JSON array below, without a trailing
   source. A conflict only reopens the affected reading. Replaying the same Issue or a copied
   cache cannot promote a rule. The snapshot contains review references and final scores,
   without the event registry, launch keys or Raw observations.
+- An existing engine reader can pool reviewed measurements across titles when the engine
+  and release, API, producer route, layout and typed field recipe match. The original stamps
+  stay with the game and build. A verified Bridge calibration may travel in a Carrier report.
+  Shader signatures and motion families keep their own scopes. An engine release without
+  matching evidence can still use the binding as a learning hint and keep its own proofs.
 
 ### Update a pin
 
@@ -229,6 +234,7 @@ DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。
 - 编译器按事件 ID 跨来源、报告名称和批次合并。能追溯原始启动时，用离线 `capture_digest` 关联同一采集的同一读法。旧记录保留原有审核和报告引用，不补造事件 ID。两次有独立身份的校准即使测量值相同也分别计入。
 - 实测报告保留平台构建号。提案摘要采用缓存 `producer_build` 中的程序文件版本，确认无版本时为 `null`。旧采集已有事件 ID 时，可凭原缓存键或程序文件核实后填写 `settings.producer_build`。同一事件能关联两份报告，不会合并其他构建的独立证据。
 - 每次核证只支持或反驳对应读法。不同构建、API、路径、布局、字段或具体格式与参数分别计分。Carrier 报告可以关联同次采集的 Bridge 源端。反证只让对应读法重新学习。重复提交 Issue 或复制缓存不会提高分数。随包快照只含审核引用和最终分数，不带事件登记表、私有启动键或 Raw 观测。
+- 已有引擎规则按相同引擎及版本、API、采集路径、布局和字段读法汇总各游戏已核证的实测，保留事件原游戏及构建归属。Carrier 报告可以携带已核证的 Bridge 校准。Shader 和运动家族沿用各自的适用范围。其他版本仍可把该读法作为学习线索，并保留自身的有效校准。
 
 ### 更新锁定版本
 

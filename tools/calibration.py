@@ -148,7 +148,7 @@ def review_index(approvals, reports, registry):
 
 def measured_receipts(rules, reports):
     """Stamps credited by a measured reader, regardless of the report's version namespace."""
-    return {key for rule in rules if rule["sources"] for field in rule["fields"]
+    return {key for rule in rules if rule["game_id"] and rule["sources"] for field in rule["fields"]
             for key in field["confidence"]["evidence_ids"]
             if key not in reports and key.startswith((VERIFIED, CONFLICT))}
 
@@ -273,3 +273,138 @@ def independent(samples, reports):
         primary = min(rows, key=lambda row: (not row["conflict"], not row.get("event_id"),
                                              reports[row["report"]]["date"], row["report"]))
         yield primary | {"aliases": {reference(row) for row in rows if row.get("event_id")}}
+
+
+def _engine_samples(rule, field, reports, indexed, recorded):
+    """Keep producer-side stamps in their original game and build namespace."""
+    key = identity(rule, field)
+    confidence = field["confidence"]
+    ids = set(confidence["evidence_ids"])
+    scope = rule | {"game_build": build(rule)}
+
+    def related(report):
+        return all(report[k] == scope[k] for k in ("game_id", "api", "route", "game_build"))
+
+    reviewed = []
+    for event in indexed.get(key, ()):
+        report = reports[event["report"]]
+        # A Carrier report may carry a reviewed Bridge stamp. Recompute
+        # it against this specific game's source route, never the SDK result.
+        if report["source"] != "community" or not (related(report) or db.carrier_observes_bridge(scope, report)):
+            continue
+        expected = stamp(scope, field, event["event_id"], event["outcome"])
+        db.require(expected.items() <= event.items(), "engine evidence differs from its game calibration")
+        reviewed.append(event | {"proof": event["outcome"] == "proof", "conflict": event["outcome"] == "conflict"})
+    yield from reviewed
+
+    if not (confidence["verified_sessions"] or confidence["contradictions"]):
+        return
+    observations = recorded.get(key, ())
+    # The measured field retains one representative. Keep its original
+    # reports in the join too: a new stamp can replace that representative.
+    if not any(e["report"] in ids or e.get("event_id") and reference(e) in ids for e in observations):
+        observations = ()
+    yield from observations
+
+    # Pre-archive measurements have no event IDs. Only use report references
+    # whose outcome is unambiguous after accounting for the review ledger.
+    original = {e["report"] for e in observations}
+    legacy = [k for k in sorted((ids & reports.keys()) - original) if reports[k]["source"] == "nexus"
+              and related(reports[k])]
+    if not legacy:
+        return
+    proofs, conflicts = confidence["verified_sessions"], confidence["contradictions"]
+    credited = [event for event in reviewed if reference(event) in ids]
+    for event in independent([*observations, *credited], reports):
+        proofs -= event["proof"]
+        conflicts -= event["conflict"]
+    if (proofs, conflicts) in ((len(legacy), 0), (0, len(legacy))):
+        for report in legacy:
+            yield dict(report=report, proof=bool(proofs), conflict=bool(conflicts))
+
+
+def _apply_engine_evidence(rule, field, samples, credits, reports):
+    confidence = field["confidence"]
+    previous = set(confidence["evidence_ids"])
+    prior = {k for k in previous if k in reports or k.startswith((VERIFIED, CONFLICT))}
+    # A complete replay can reveal two historical exports of one event.
+    # Older unrelated receipts on an authored rule must keep their weight.
+    complete = prior and prior <= credits and confidence["source"] == "nexus"
+    fresh = [s for s in samples if not s["aliases"].intersection(previous)
+             and not (s["report"] in previous and reports[s["report"]]["source"] == "nexus")]
+    proofs = [s for s in samples if s["proof"]]
+    count, conflicts = len(proofs), len(samples) - len(proofs)
+    if not complete:
+        count = max(count, confidence["verified_sessions"] + sum(s["proof"] for s in fresh))
+        conflicts = max(conflicts, confidence["contradictions"] + sum(s["conflict"] for s in fresh))
+    points = confidence["score"]
+    manual = field["field"] in rule["match"].get("reviewed_fields", {})
+    if proofs and not manual:
+        if complete and count < confidence["verified_sessions"]:
+            # A late alias can collapse an old report and a reviewed stamp.
+            # Recompute the old sum, retaining unrelated authored scores.
+            stamps = sum(k.startswith(VERIFIED) for k in previous if k not in reports)
+            if points == score(88, confidence["verified_sessions"], stamps):
+                points = 88
+        trusted = confidence["source"] in ("mod", "engine", "upstream") and points >= 80
+        points = score(max(points, 95 if trusted else 88), count, sum(bool(s["aliases"]) for s in proofs))
+    if conflicts:
+        points = min(points, 90)
+    date = max([confidence["last_verified_at"] or ""] + [reports[s["report"]]["date"] for s in proofs])
+    confirmed = points >= 95 and count and (not manual or confidence["state"] == "confirmed")
+    confidence.update(source="nexus", score=points, verified_sessions=count, contradictions=conflicts,
+                      state="confirmed" if confirmed else "learning", last_verified_at=date or None,
+                      evidence_ids=sorted(previous | credits))
+
+
+def aggregate_engines(rules, games, reports, indexed, raw=()):
+    """Apply independent evidence to existing, explicitly versioned engine readers only."""
+    targets = defaultdict(list)
+    for rule in rules:
+        if not db.engine_scope(rule):
+            continue
+        for field in rule["fields"]:
+            if db.implemented_reader(rule, field):
+                targets[identity(rule, field)].append((rule, field))
+    if not targets:
+        return
+
+    recorded = defaultdict(list)
+    for source in raw:
+        if source.get("extractor") != "research_sessions":
+            continue
+        for job in source["jobs"].values():
+            row = job["facts"]
+            for item in row["fields"]:
+                if item["kind"] != "observation":
+                    continue
+                detail = item["detail"]
+                for event in detail["samples"]:
+                    if not event.get("reviewed", detail.get("reviewed")) or not (event["proof"] or event["conflict"]):
+                        continue
+                    report = reports[event["report"]]
+                    if (report["source"] == "nexus"
+                            and all(report[k] == row[k] for k in ("game_id", "api", "route"))):
+                        recorded[identity(row | {"game_build": report["game_build"]}, item)].append(event)
+
+    groups = defaultdict(lambda: defaultdict(list))
+    for rule in rules:
+        game = games.get(rule["game_id"])
+        if (not game or not game["engine"] or not game["engine_version"]
+                or game["engine"].casefold() != rule["engine"].casefold()
+                or rule["match"].get("engine_version") not in (None, game["engine_version"])):
+            continue
+        # Only this comparison drops the game/build. Never restamp the
+        # observation, widen a view format or follow a runtime API alias.
+        scope = rule | dict(game_id=None, game_build=None, match={"engine_version": game["engine_version"]})
+        for field in rule["fields"]:
+            key = identity(scope, field)
+            if key in targets and db.implemented_reader(rule, field):
+                groups[key][rule["game_id"]].extend(_engine_samples(rule, field, reports, indexed, recorded))
+    for key, games_by_id in groups.items():
+        samples = [event for rows in games_by_id.values() for event in independent(rows, reports)]
+        if samples:
+            credits = {row["report"] for rows in games_by_id.values() for row in rows}
+            credits.update(ref for sample in samples for ref in sample["aliases"])
+            for rule, field in targets[key]:
+                _apply_engine_evidence(rule, field, samples, credits, reports)

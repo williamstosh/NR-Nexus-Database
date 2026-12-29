@@ -313,6 +313,36 @@ class Community(unittest.TestCase):
                                            [claims[i]["digest"] for i in verify], generated)
         return db.load_catalog(self.root)
 
+    def test_engine_review_survives_a_recompile_and_keeps_the_input_immutable(self):
+        data = db.load_catalog(self.root)
+        game = data["games"][0]
+        game["engine_version"] = "2022.3"
+        data["games"].append(dict(game, game_id="second", app_id="456", executables=["Other.exe"], rule_ids=[]))
+        engine = test_catalog.fixture()["rules"][0]
+        engine.update(rule_id="generic", game_id=None, settings=[],
+                      match=dict(scope="engine", engine_version="2022.3"))
+        engine["fields"][0]["confidence"].update(source="hint", state="learning", score=72, verified_sessions=0,
+                                                  last_verified_at=None, evidence_ids=["initial-layout"])
+        data["rules"].append(engine)
+        for rel, item in review.files(data):
+            db.write_atomic(self.root / "data" / rel, review.pretty(item))
+        self.submit(proposal("first", [("1", "proof")], build="123"), [0])
+        second = proposal("second-game", [("2", "proof")], build="456")
+        second["report"]["game_id"] = "second"
+        rule = second["rules"][0]
+        rule.update(rule_id="other", game_id="second")
+        rule["match"]["calibrations"] = [calibration.stamp(rule, rule["fields"][0], "2" * 32, "proof")]
+        data = self.submit(second, [0])
+        generic = db.index(data["rules"], "rule_id")["generic"]
+        c = generic["fields"][0]["confidence"]
+        self.assertEqual((c["score"], c["verified_sessions"], generic["revision"]), (96, 2, 3))
+        approvals = calibration.load(self.root)
+        before = deepcopy(data)
+        fresh = project_research.project(data, [], approvals=approvals)[0]
+        self.assertEqual(data, before)
+        self.assertEqual(db.index(fresh["rules"], "rule_id")["generic"], generic)
+        self.assertEqual(fresh, project_research.project(fresh, [], approvals=approvals)[0])
+
     def test_producer_wire_example(self):
         rule = proposal("issued", [])["rules"][0]
         rule.update(game_id="the-forest", layout="3d9e8eea2a948e84")

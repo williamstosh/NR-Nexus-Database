@@ -145,7 +145,7 @@ def revise(rule, old, reason, *, reviewed=True):
     rule["revision"] = old["revision"] + 1
     rule["history"] = old["history"] + [dict(revision=old["revision"], reason=reason,
                                                digest=db.digest(old))]
-    if reviewed and any(s["extractor"].startswith("research/") for s in old["sources"]):
+    if reviewed:
         # A review is not a report or a new observation. Keep its revision
         # outside evidence_ids and outside the signature used to derive layout.
         previous = db.index(old["fields"], "field")
@@ -232,8 +232,9 @@ def review_calibrations(root, data, proposal, requested, generated):
     calibration.accept(proposal, requested, approvals, registry)
     indexed = calibration.review_index(approvals, reports, registry)
     before = {r["rule_id"]: deepcopy(r) for r in data["rules"]
-              if any(calibration.identity(r, field) in indexed for field in r["fields"])}
+              if db.engine_scope(r) or any(calibration.identity(r, field) in indexed for field in r["fields"])}
     calibration.aggregate(data["rules"], reports, indexed)
+    calibration.aggregate_engines(data["rules"], db.index(data["games"], "game_id"), reports, indexed, raw)
     for rule in data["rules"]:
         old = before.get(rule["rule_id"])
         if old and old != rule:

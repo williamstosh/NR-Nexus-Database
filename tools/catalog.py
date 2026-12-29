@@ -323,14 +323,31 @@ def implemented_reader(rule, reading):
     return False
 
 
-def carrier_observes_bridge(rule, report):
+def engine_scope(rule):
+    """Only a named, versioned engine can inherit measurements across games."""
+    match = rule["match"]
+    version = match.get("engine_version")
+    return (rule["game_id"] is None and rule["game_build"] is None and match.get("tested_build") is None
+            and match.get("scope") in (None, "engine")
+            and rule["engine"].strip().casefold() not in ("", "unknown", "shader layout")
+            and isinstance(version, str) and version.strip().casefold() not in ("", "unknown", "*"))
+
+
+def carrier_observes_bridge(rule, report, profile=None):
     """The final Carrier result may describe a source-side Bridge reading."""
-    return (rule["route"] == "bridge" and report["route"] == "carrier"
-            and rule["game_id"] is not None and rule["api"] is not None
-            and all(rule[key] == report[key] for key in ("game_id", "game_build", "api")))
+    if (rule["route"] != "bridge" or report["route"] != "carrier"
+            or rule["api"] is None or rule["api"] != report["api"]):
+        return False
+    if rule["game_id"] is not None:
+        return all(rule[key] == report[key] for key in ("game_id", "game_build"))
+    # Only a compiled catalog knows the originating game's engine release.
+    # Incoming proposals still have to identify the actual game and build.
+    return bool(profile and report["source"] == "community" and engine_scope(rule)
+                and rule["engine"].casefold() == (profile["engine"] or "").casefold()
+                and rule["match"]["engine_version"] == profile["engine_version"])
 
 
-def check_rule(rule, reports):
+def check_rule(rule, reports, games=None):
     require(rule["layout"] != "0" * 16, "missing layout fingerprint")
     require(len(rule["history"]) == rule["revision"] - 1
             and all(change["revision"] == i for i, change in enumerate(rule["history"], 1)),
@@ -347,7 +364,7 @@ def check_rule(rule, reports):
         for report in known:
             # Carrier success alone cannot prove the source-side read. Keep
             # measured evidence below scoped to the exact producer route.
-            if carrier_observes_bridge(rule, report):
+            if carrier_observes_bridge(rule, report, (games or {}).get(report["game_id"])):
                 continue
             for key in ("game_id", "game_build", "api", "route"):
                 require(rule[key] is None or report[key] in (None, rule[key]),
@@ -364,7 +381,7 @@ def check_rule(rule, reports):
                 (r["source"] == "nexus" or reviewed and r["source"] == "community")
                 and r["api"] == rule["api"] and rule["game_build"] in (None, r["game_build"])
                 and (r["route"] == rule["route"] or reviewed and r["source"] == "community"
-                     and carrier_observes_bridge(rule, r)) for r in known)
+                     and carrier_observes_bridge(rule, r, (games or {}).get(r["game_id"]))) for r in known)
             # Exact source equivalence is a maintainer decision. Only pinned
             # sources with independent evidence can take that review path.
             equivalent = (c["source"] in ("mod", "upstream", "engine") and rule["sources"]
@@ -405,7 +422,7 @@ def validate_catalog(data):
             require(game["engine"] in (None, rule["engine"]), "rule engine mismatch")
             require(set(rule["settings"]) <= {s["id"] for s in game["settings"]},
                     "unknown rule setting")
-        check_rule(rule, reports)
+        check_rule(rule, reports, games)
     require(len(canonical(data)) <= LIMIT, "catalog too large")
     return data
 

@@ -290,6 +290,21 @@ class SharedSessions(unittest.TestCase):
         self.motion.update(binding="motion", source="local")
         self.assertEqual(list(self.receipts()), ["depth"])
 
+    def test_engine_measurement_applies_to_its_release_and_keeps_hints(self):
+        rule = fixture()["rules"][0]
+        rule.update(game_id=None, match={"scope": "engine", "engine_version": "2022.3"})
+        receipt = dict(field="motion", value="decode", method="motion.decode", format=34,
+                       source="shared", direct=True)
+        def hits(version):
+            return list(sessions.matches(rule, self.report, rule["layout"], receipt, "Unity", version))
+        self.assertTrue(hits("2022.3"))
+        self.assertFalse(hits("2023.1"))
+        self.assertFalse(hits(None))
+        receipt.update(direct=False)
+        self.assertTrue(hits(None))
+        receipt.update(source="combined", direct=True)
+        self.assertTrue(hits("2023.1"))
+
     def test_shared_native_dx11_recipe_is_also_read_on_the_bridge(self):
         self.catalog = fixture()
         rule = self.catalog["rules"][0]
