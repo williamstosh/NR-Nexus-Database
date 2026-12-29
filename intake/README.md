@@ -12,6 +12,8 @@ The same batch returns the same receipt after a lost response. Reuse of an ID fo
 
 **Deployment handoff.** Only after owner authorization, configure a private D1 binding in the supplied Wrangler example, apply the migration using the same environment as the Worker, deploy the Worker and configure the approved HTTPS origin in the clients. Do not store deployment tokens in source or clients. Keep the Worker on Free, disable request-body logging and check the account's remaining read/write/storage/CPU quotas and review backlog. Monitoring or billing changes require separate decisions. The public Worker exposes POST only. Maintainers use separate scoped credentials to retrieve submissions privately; never expose the inbox as a public CI artifact. Pause the Worker without deleting D1 when rolling back; players keep offline caches and manual export.
 
+**Capacity example.** The reproducible `python -B tests/intake_end_to_end.py node` uses an unusually large 350,046-byte report (70 rules and 1,900 calibration events). Ten requests created 10 batch rows, 159 records and 159 membership rows; the *entire new SQLite file*, including schema and indexes, was 659,456 bytes. One hundred such reports are on the order of 66 MB before retention; this is an illustration, not a player average. The test also prints actual P95 request size, local CPU and elapsed time. Cloudflare CPU time, billed rows, actual database growth and the active account's free limits must be measured independently before advertising capacity.
+
 ## 私有匿名收件
 
 只有玩家主动贡献时才发送已脱敏的技术结果。收到回执只表示私有库收到了对应分片，不代表核证、加分或发布。公共服务只提供写入，没有玩家账号、设备标识、查询他人记录或审核接口。部署配置由维护者单独确认；源码和本地回环验收不代表服务已上线。反馈问题的 GitHub／Discord 附件流程与本入口独立。

@@ -57,7 +57,9 @@ def main():
         run = subprocess.run([node, str(Path(__file__).with_suffix(".mjs")), str(path), str(source)],
                              capture_output=True)
         assert run.returncode == 0, run.stderr.decode(errors="replace")
-        receipts = db.parse(run.stdout)
+        response = db.parse(run.stdout)
+        receipts = response["receipts"]
+        print("Local Node/SQLite (not Cloudflare billing):", response["local_measurements"])
         assert len(receipts) == len(packets)
         inbox = intake.Local(path)
         try:
