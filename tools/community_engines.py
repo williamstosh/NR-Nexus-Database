@@ -193,6 +193,14 @@ def _packed(text, vector=False):
     return members, offset
 
 
+def _grb_projection(pair, basis):
+    """The same pass buffer supplies both jittered VPs, their projection and the eye."""
+    require(pair["words"][0] == basis["words"][0], "GRB: camera inputs no longer share one CB")
+    position = basis["words"][1]
+    return {**pair, "words": [*pair["words"], pair["detail"]["projection"], position],
+            "detail": {**pair["detail"], "eye": position, "previous_projection": "prior-frame"}}
+
+
 def _grb(game):
     host, shaders, config = game.file("mod.cpp"), game.file("shaders.h"), game.file("log_config.cpp")
     marker = host.one(r'MemFind\(code,\s*len,\s*"(\w+)"\)\s*&&\s*MemFind\(code,\s*len,\s*"(\w+)"\)'
@@ -263,16 +271,20 @@ def _grb(game):
             and all(v.integer() + v.integer(1) * 4 <= host.number("kPassBytes") for v in params.values()),
             "GRB: inconsistent camera packing")
     camera.check(r"\bPu\.m\[0\]\[2\]\s*=\s*0\.0", r"\bPu\.m\[1\]\[2\]\s*=\s*0\.0",
-                 r"\bInverse\(Pprev,\s*iPprev\)", r"\bToSL\(C,\s*o\.clipToPrev\)")
+                 r"\bInverse\(Pprev,\s*iPprev\)", r"\bToSL\(C,\s*o\.clipToPrev\)",
+                 r"\bVPu\s*=\s*Mul\(Mul\(Pu,\s*iPc\),\s*VP\)",
+                 r"\bPVPu\s*=\s*Mul\(Mul\(Pu,\s*iPprev\),\s*PVP\)",
+                 r"\beye\[0\]\s*==\s*0\.0f\s*&&\s*eye\[1\]\s*==\s*0\.0f\s*&&\s*eye\[2\]\s*==\s*0\.0f")
+    pair = binding(matrix_loads["VP"], "camera", pass_cb.integer(), value="vp-prev-column-jittered",
+                   offsets=[matrix_loads[key].integer() for key in ("VP", "PVP")], major="row", vectors="column",
+                   projection=matrix_loads["Pc"].integer(), jittered=True, requires_current_snapshot=True)
+    basis = binding(params["eye"], "camera", pass_cb.integer(), value="camera-basis",
+                    offsets=[params[key].integer() for key in ("eye", "dir", "vtw")],
+                    order=["position", "forward", "view-to-world"], major="row")
     game.add("grb-frame-camera", "Frame generation reads view transforms from the TAA pass buffer. They require current-frame constants.",
              {"stage": "ps", "pass": "taa", "shader_markers": list(marker.groups), "cb_origin": "bound-first-constant",
               "pass_bytes": host.number("kPassBytes"), "purpose": "frame-generation"}, [
-        binding(matrix_loads["VP"], "camera", pass_cb.integer(), value="vp-prev-column-jittered",
-                offsets=[matrix_loads[key].integer() for key in ("VP", "PVP")], major="row", vectors="column",
-                projection=matrix_loads["Pc"].integer(), jittered=True, requires_current_snapshot=True),
-        binding(params["eye"], "camera", pass_cb.integer(), value="camera-basis",
-                offsets=[params[key].integer() for key in ("eye", "dir", "vtw")],
-                order=["position", "forward", "view-to-world"], major="row"),
+        pair, basis, _grb_projection(pair, basis),
         fact(camera.one(r"\bC\s*=\s*Mul\(PVPu,\s*iVPu\)"), "camera", "unjitter-current-and-previous-vp",
              previous_projection="prior-frame", requires_invertible=True, reject_origin_placeholder=True),
     ], host, camera, shaders)

@@ -54,6 +54,16 @@ def catalyst():
 
 
 class EngineReaders(unittest.TestCase):
+    def test_grb_combines_the_live_projection_and_eye_in_one_range(self):
+        site = engines.Site("src/camera.cpp", 1, ())
+        pair = engines.binding(site, "camera", 3, value="vp-prev-column-jittered", offsets=[320, 128], projection=256)
+        basis = engines.binding(site, "camera", 3, value="camera-basis", offsets=[48, 64, 80])
+        self.assertEqual(engines._grb_projection(pair, basis)["words"], [3, 320, 128, 256, 48])
+        self.assertEqual(pair["words"], [3, 320, 128])
+        basis["words"][0] = 7
+        with self.assertRaises(catalog.Invalid):
+            engines._grb_projection(pair, basis)
+
     def test_bindings_and_independent_backend(self):
         src = catalyst()
         pixel, compute = engines.extract(src)

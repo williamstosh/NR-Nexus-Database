@@ -587,6 +587,20 @@ def syndicate(game):
              [srv("color", source, at(source, 0)), target(screen)], core, operation="stretch or copy")
 
 
+def view_ray_camera(core, buffers):
+    view = core.find(r"cbufferViewport:register\(b(\d+)\)")
+    aa = core.find(r"cbufferAntialias:register\(b(\d+)\)\{float4Params0;float4Params1;")
+    core.need(r"Params1\.y/\(depth-Params1\.x\)", r"\(uv\*Params0\.xy\+Params0\.zw\)\*distance,-distance,1\.0")
+    current = core.find(r"dot\(view,V\[(\d+)\]\),dot\(view,V\[(\d+)\]\),dot\(view,V\[(\d+)\]\)")
+    prev = core.find(r"dot\(world,V\[(\d+)\]\),dot\(world,V\[(\d+)\]\),dot\(world,V\[(\d+)\]\)")
+    first, before = int(current.args[0]), int(prev.args[0])
+    require(list(map(int, current.args)) == [first, first + 1, first + 2]
+            and list(map(int, prev.args)) == [before, before + 1, before + 3],
+            "review view-to-world and previous XYW rows")
+    return cbv("camera", prev, "view-ray-prev-xyw", at(buffers, view.args[0]), first * 16, before * 16,
+               at(buffers, aa.args[0]), 0, order="row-major", rows="xyw"), current, prev
+
+
 def watch_dogs(game):
     core = game.unit("wddlss.cpp")
     game.api("dx11", core)
@@ -595,7 +609,7 @@ def watch_dogs(game):
               r"mapped==kResolveTransitionHash\?kResolveNoHistoryHash:mapped", r"entry\.mod==hash",
               r"CSSetConstantBuffers\(0,2,constants\)", r"CSSetShaderResources\(0,3,srvs\)",
               r"velocity\.x>1\.0", r"velocity\.x-=2\.0", r"velocity\.y==-1\.0",
-              r"Motion\[id\.xy\]=-velocity\*float2\(size\)", r"Params1\.y/\(depth-Params1\.x\)")
+              r"Motion\[id\.xy\]=-velocity\*float2\(size\)")
     resolve = core.find(r"boolat_resolve\(")
     slots = core.slots("srvs", "PS", "ShaderResources", after=resolve)
     buffers = core.slots("constants", "PS", "ConstantBuffers", after=resolve)
@@ -603,23 +617,21 @@ def watch_dogs(game):
     color = core.find(r"srvs\[(\d+)\]->GetResource\(&color\)", after=slots)
     motion = core.find(r"Texture2D<float2>Velocity:register\(t(\d+)\)")
     core.find(rf"srvs\[{motion.args[0]}\]!=nullptr", after=slots)
-    view = core.find(r"cbufferViewport:register\(b(\d+)\)")
-    aa = core.find(r"cbufferAntialias:register\(b(\d+)\)")
-    current = core.find(r"dot\(view,V\[(\d+)\]\).*dot\(view,V\[29\]\)")
-    prev = core.find(r"dot\(world,V\[(\d+)\]\).*dot\(world,V\[33\]\)")
+    camera, current, prev = view_ray_camera(core, buffers)
     offset = core.find(r"g_jitter_x=halton\(g_phase,2\)")
     core.need(r"g_jitter_y=halton\(g_phase,3\)", r"RSSetViewports\(1,viewports\)")
     game.doc.need("depthR24G8", "velocityR16G16F")
-    b = at(buffers, view.args[0])
+    b, view_to_world, previous, ray_slot, _ = camera["words"]
     fields = [
         srv("depth", depth, at(slots, depth.args[0]), resource_format="R24G8"),
         srv("color", color, at(slots, color.args[0]), hdr=True),
         srv("motion", motion, at(slots, motion.args[0]), channels="xy", resource_format="R16G16_FLOAT",
             direction="current-minus-previous", encoding="uv", uv_scale=[-1, -1],
             subtract_x_if_above_one=2, absent_y=-1),
-        cbv("camera", prev, "vp-prev", b, int(prev.args[0]) * 16, order="row-major", rows="xyw"),
+        cbv("camera", prev, "vp-prev", b, previous, order="row-major", rows="xyw"),
+        camera,
         algorithm("motion", current, "camera fallback for unwritten vectors", sentinel_y=-1,
-                  view_to_world=[b, int(current.args[0]) * 16], ray_and_depth_cbv=at(buffers, aa.args[0])),
+                  view_to_world=[b, view_to_world], ray_and_depth_cbv=ray_slot),
         algorithm("jitter", offset, "Halton viewport offset", source="add-on"),
     ]
     for label, symbol, history in (("resolve", "kResolveHash", True), ("upscale", "kResolveNoHistoryHash", False)):

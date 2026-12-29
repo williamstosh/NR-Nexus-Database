@@ -68,6 +68,24 @@ if (hash==kUpscaleYShaderHash) {
 
 
 class Addons(unittest.TestCase):
+    def test_view_ray_resolve_keeps_the_ray_buffer_and_noncontiguous_w(self):
+        source = """PSGetConstantBuffers(0, 2, constants);
+        cbuffer Viewport : register(b0) { float4 V[40]; };
+        cbuffer Antialias : register(b1) { float4 Params0; float4 Params1; };
+        distance = Params1.y / (depth - Params1.x);
+        view = float4((uv * Params0.xy + Params0.zw) * distance, -distance, 1.0);
+        world = float4(dot(view,V[8]),dot(view,V[9]),dot(view,V[10]),1.0);
+        clip = float3(dot(world,V[15]),dot(world,V[16]),dot(world,V[18]));"""
+
+        def read(text):
+            code = unit(text)
+            return addons.view_ray_camera(code, code.slots("constants", "PS", "ConstantBuffers"))[0]
+
+        self.assertEqual(read(source)["words"], [0, 128, 240, 1, 0])
+        for changed in (source.replace("V[18]", "V[17]"), source.replace("b1", "b3")):
+            with self.assertRaises(ValueError):
+                read(changed)
+
     def test_dispatch_and_composite_use_distinct_bindings(self):
         rows = addons.extract(example("nfs2015", "nfs-2015", {"dlss.cpp": RACER}))
         self.assertEqual([r["match"]["shader"]["hash"] for r in rows],
