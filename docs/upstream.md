@@ -81,7 +81,9 @@ describes the observation. The structural key excludes pool dimensions and addre
 
 Keep the measurement, local learned file and selection manifest outside the repository. In the
 manifest, `commit` identifies the exact producer source. Each entry in `sessions` gives the paths
-`cost`, `learned`, `report` and the name of the measured `period`. In `layouts`, use
+`cost`, `report` and the name of the measured `period`. Supply `learned` for local observations
+and `catalog` for the exact snapshot used in a shared reading. Set `settings.catalog_version` in the
+report from the deployed snapshot when the cost record lacks that version. In `layouts`, use
 `game_id/api/route/layout` as the key and cite each reviewed method in `sources` with its `path`,
 `line`, `semantics` and `reviewed_fields`. An empty `layouts` object keeps observations for review.
 
@@ -91,10 +93,13 @@ python -B tools/research_sessions.py --plan ../selection.json --nexus ../Nexus -
 python -B tools/project_research.py --measurements ../candidate.json --report ../report.json --out ../preview
 ```
 
-For subsequent imports pass the existing measurement file under `sources/research/` as `--base`.
-The tool reads the cited Git blobs at the selected revision, retains other layouts and joins new
-proofs by launch. A cached proof does not count as another calibration. A consumer receipt records
-use separately. Repeat `--report` for additional reports. Review the sanitized candidate and preview.
+The tool reads cited Git blobs at the selected revision. Projection merges observations with the
+current study and groups independent proofs by launch. Use `--base` for a standalone combined
+candidate. Inherited proofs and consumer receipts never add another calibration. The research index
+links shared use to a rule revision only when the matching historical reading is unique. For example,
+`object_input` identifies the object velocities used in reconstruction. It says nothing about a
+complete motion field. Keep an ambiguous receipt as an observation. A report alone needs only
+`--report`. Repeat this option for additional reports. Review the sanitized candidate and preview.
 Rerun the last command with `--apply` to adopt them together. Recompile existing observations without the
 original recordings when readers change. The runtime snapshot contains only the resulting catalog.
 
@@ -182,9 +187,11 @@ DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。
 
 ### 补充实测布局
 
-采集文件、本地学习记录和选择清单留在仓库外。清单的 `commit` 填生产插件对应的完整源码提交，`sessions` 每项提供 `cost`、`learned`、`report` 文件路径和统计时段 `period`。以 `game_id/api/route/layout` 为 `layouts` 的键，在 `sources` 中逐读法注明 `path`、`line`、`semantics` 和 `reviewed_fields`。留空对象也能保存待核实的观测。
+采集文件、本地学习记录和选择清单留在仓库外。清单的 `commit` 填生产插件对应的完整源码提交，`sessions` 每项提供 `cost`、`report` 文件路径和统计时段 `period`。本地观测附 `learned`，共享读法附当时实际使用的快照 `catalog`。成本记录缺少目录版本时，按实际部署版本填写报告的 `settings.catalog_version`。以 `game_id/api/route/layout` 为 `layouts` 的键，在 `sources` 中逐读法注明 `path`、`line`、`semantics` 和 `reviewed_fields`。留空对象也能保存待核实的观测。
 
-按上方英文示例先用 `import_nexus.py` 核对时段和报告，再用 `research_sessions.py` 生成脱敏候选。增量导入时通过 `--base` 指定 `sources/research/` 下已有的实测文件。工具按对应提交核对引用文件，保留其他布局，按启动合并证明。继承的缓存证明不重复计入，实际消费单独记录。每份报告分别传入 `--report`，核实候选和预览后给最后一条命令加上 `--apply` 一并收录。后续读取器变化可直接重新转换已有事实，运行快照只包含生成的目录数据。
+按上方英文示例先用 `import_nexus.py` 核对时段和报告，再用 `research_sessions.py` 生成脱敏候选。工具按对应提交核对引用文件，投影时与当前研究档案合并，按启动归集独立证据。需要单独生成合并候选时可用 `--base`。继承的证明和实际消费回执均不增加校准次数。反向索引仅在历史读法唯一匹配时关联到具体规则修订，有歧义的回执保留为观测。例如 `object_input` 表示参与重建的物体运动，不能据此判定整幅运动场的来源。
+
+单独收录报告只需传入 `--report`，多份报告可重复指定。核实候选和预览后给最后一条命令加上 `--apply` 一并收录。后续读取器变化可直接重新转换已有事实，运行快照只包含生成的目录数据。
 
 ### 更新锁定版本
 
