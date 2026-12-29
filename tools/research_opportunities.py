@@ -15,6 +15,12 @@ OPEN = ("unmapped", "algorithm", "learning")
 # Order by what a same-input comparison can settle, independently of repository size.
 # Select on recorded semantics, never on title, popularity or the research score.
 PROBES = (
+    ("depth", "Reconstruct the view-space position along the interpolated ray",
+     "Match the sampled depth to the same draw’s view ray and projection. Compare against its device depth before using the sampling extent as a scene viewport.",
+     "将采样深度与同一绘制的视线和投影配对。先对照设备深度，再核对采样尺寸的适用视口。"),
+    ("depth", "srv.x.reciprocal-view-z",
+     "Track the reflection pass’s redirected texture separately. Compare its inverse-depth conversion against the matching producer and projection constants.",
+     "区分反射通道重定向后的纹理与原输入，按实际生产通道和投影常量核对倒数深度换算。"),
     ("depth", "draw-weighted-depth",
      "Compare draw-weighted depth with the last bound view on the path to display. Count shadow-map picks and CPU time.",
      "沿显示链对比按绘制加权与末次绑定的深度，记录误选阴影图次数和 CPU 耗时。"),

@@ -30,7 +30,9 @@ REASONS = {
     "algorithm": "Dynamic computation or pass association",
     "unknown": "No executable binding specified",
     "native": "SDK parameter or tag, handled independently of shader lookup",
-    "linear": "Linear depth requires its channel and scale before device-Z conversion",
+    "linear": "No matching conversion from the source depth to device Z",
+    "extent": "Standalone pixel sampling dimensions have no output or guide association in the DX12 reader",
+    "reciprocal": "Reciprocal view depth requires the source projection coefficients and the matching producer",
     "unlocated": "No equivalent source-program identity",
     "profile": "Engine or source API not established for this operation",
     "hint": "Identification clue or upstream compatibility note",
@@ -227,6 +229,9 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                 outcome = links[i][1]
                 outcome["state"] = "unmapped"
                 outcome["reason"] = REASONS["unlocated"]
+                if reader["field"] == "depth" and reader["value"] == "srv.x.reciprocal-view-z":
+                    outcome["reason"] = REASONS["reciprocal"]
+                    continue
                 if reader["field"] == "depth" and reader["value"] in {"srv", "srv.x", "srv.linear", "rtv.linear"}:
                     encoding = str(field.get("detail", {}).get("encoding", "")).lower()
                     if "linear" in encoding or reader["value"].endswith(".linear"):
@@ -264,6 +269,17 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
         match = group["match"] | {"pass": choose_pass(group["names"])}
         api = match["apis"][0]
         route = match["routes"][0]
+        # GuideShader / SourceInputs use a sample extent on the associated
+        # pass. An isolated lighting UV divisor has no scene of its own.
+        # Group first: another source may describe that very same shader.
+        if (match["apis"] == ["dx12"] and match["stage"] == "ps"
+                and match["pass"] not in ("taa", "taau", "tsr")
+                and group["readings"].keys() == {("dimensions", False)}):
+            for _, _, evidence in group["readings"]["dimensions", False]:
+                for _, status in evidence:
+                    if not status["rules"]:
+                        status.update(state="unmapped", reason=REASONS["extent"])
+            continue
         stem = f"{PREFIX}{api}-{match['stage']}-{layout}"
         variants = defaultdict(list)
         for (field, output), candidates in sorted(group["readings"].items()):

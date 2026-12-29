@@ -39,6 +39,19 @@ def compile_raw(*raw, data=None, day=DAY):
 
 
 class TestProjection(unittest.TestCase):
+    def test_sampling_extent_joins_the_same_draw_across_sources(self):
+        size = dict(read("dimensions", 0, "float2"), method="shader.cbv", words=[0, 424])
+        light = source(size, key="lighting", stage="ps", **{"pass": "spotlight"})
+        only, items = compile_raw(light)
+        self.assertFalse(only["rules"])
+        self.assertEqual(items[0]["reason"], project.REASONS["extent"])
+        z = source(read("depth", 0), key="geometry", stage="ps", **{"pass": "scene-read"})
+        data, _ = compile_raw(light, z)
+        self.assertEqual({f["field"] for f in data["rules"][0]["fields"]}, {"depth", "dimensions"})
+        self.assertEqual(data, compile_raw(z, light)[0])
+        temporal, _ = compile_raw(source(size, stage="ps"))
+        self.assertEqual(temporal["rules"][0]["fields"][0]["words"], [0, 424])
+
     def test_same_layout_across_titles_and_without_a_game_profile(self):
         rows = [source(read("motion", 4), key="a", game="game-a"),
                 source(read("depth", 7), key="b", game="game-b", engine=None),

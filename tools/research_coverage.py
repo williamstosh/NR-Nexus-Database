@@ -222,7 +222,7 @@ def render(raw, items, result) -> str:
     from project_research import REASONS
 
     labels = {"unknown": "No binding", "unlocated": "No identity", "unsupported": "No reader",
-              "linear": "Linear Z", "withdrawn": "Withdrawn"}
+              "linear": "Linear Z", "reciprocal": "View 1/Z", "extent": "Sample size", "withdrawn": "Withdrawn"}
     reasons = {REASONS[k]: label for k, label in labels.items() if k in REASONS}
     active = {rule["rule_id"] for rule in result["rules"]}
     games = {g["game_id"]: g for g in result["games"]}
@@ -272,7 +272,9 @@ def render(raw, items, result) -> str:
         "**Hint** identification only 仅线索", "",
         "**No binding** missing executable location 未指定可执行绑定 · **No identity** missing program identity 缺少程序身份 · "
         "**No reader** incompatible stage, units or role 阶段、单位或语义缺少对应读法 · "
-        "**Linear Z** needs channel and scale 线性深度待确认通道和比例", "",
+        "**Linear Z** needs a matching conversion 线性深度缺少相应换算 · "
+        "**View 1/Z** needs the matching projection 倒数深度待匹配投影 · "
+        "**Sample size** describes a local read 仅用于当前采样的尺寸", "",
         "A field may recur in different states across passes or APIs. Empty jobs are shown separately. "
         "Follow each project record for its retained revision, files, line numbers and conditions.",
         "",
