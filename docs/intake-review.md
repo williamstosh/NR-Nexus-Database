@@ -23,6 +23,7 @@ Example commands:
 
 ~~~sh
 python -B -m unittest discover -s tests -p "test_intake_review.py"
+python -B tests/intake_end_to_end.py node
 python tools/intake_review.py --sqlite tmp/inbox.sqlite pull tmp/inbox-export
 python tools/intake_review.py inspect tmp/inbox-export/<object_digest>.json --output tmp/inspection.json
 ~~~
