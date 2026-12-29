@@ -219,7 +219,9 @@ def _wotr(src):
     scale = scaling.find(r"Mathf\.Clamp\(Main\.S\.renderScale,\s*([\d.]+)f,\s*([\d.]+)f\)")
     up.find(r"int\s+rw\s*=\s*cd\.width,\s*rh\s*=\s*cd\.height")
     up.find(r"int\s+w\s*=\s*cam\.pixelWidth,\s*h\s*=\s*cam\.pixelHeight")
-    jitter.find(r"st\.JitterPx\s*=.*Halton\(.*?,\s*2\).*Halton\(.*?,\s*3\)")
+    jitter.sequence(r"void SetPhases\(int rw, int outW\)", r"float r = outW / \(float\)rw;",
+                    r"st\.index = \(st\.index \+ 1\) % st\.phases",
+                    r"st\.JitterPx\s*=.*Halton\(st\.index \+ 1, 2\) - 0\.5f.*Halton\(st\.index \+ 1, 3\) - 0\.5f")
     phases = jitter.find(r"world\.phases\s*=\s*Mathf\.Clamp\(Mathf\.CeilToInt\((\d+)f\s*\*\s*r\s*\*\s*r\),\s*(\d+),\s*(\d+)")
     snap = pixels.find(r"Mathf.Abs\(1f - s\) < ([\d.]+)f \? 1f : s")
     pixels.sequence(r"IsScaledTarget\(c\) && !Scaler.PostDlss", r"c.pixelWidth \* Snapped\(\)",
@@ -237,7 +239,8 @@ def _wotr(src):
                          distance_from_native=float(snap[1])),
             jitter.field("jitter", "algorithm", phases, "centered-halton-2-3",
                          phase_factor=int(phases[1]), phase_range=[int(phases[2]), int(phases[3])],
-                         phase_driver="squared-output-to-render-width-ratio"),
+                         phase_driver="squared-output-to-render-width-ratio", rounding="ceil",
+                         bases=[2, 3], center=0.5, index="advance-modulo-then-one-based"),
             up.field("reset", "algorithm", r"bool\s+reset\s*=\s*Jitter\.ResetPending", "camera-reset-or-skipped-frame"),
             scaling.field("ui", "algorithm", r"!\s*IsUiCamera\(c\)", "exclude-ui-and-offscreen-cameras")
         ], up, scaling, jitter)
@@ -248,11 +251,17 @@ def _wotr(src):
     require(len(signs) == 4, "WotR: missing configurable signs")
     dlss.sequence(r"flags\s*=\s*FlagMVLowRes\s*\|\s*FlagDepthInverted",
                   r"jitterX\s*=\s*Main\.S\.jitSx", r"mvScaleX\s*=\s*Main\.S\.mvSignX")
-    core.sequence(r"ep\.pInDepth\s*=", r"ep\.pInMotionVectors\s*=", r"ep\.InJitterOffsetX\s*=",
-                  r"ep\.InRenderSubrectDimensions\.Width\s*=", r"ep\.InReset\s*=",
-                  r"ep\.InMVScaleX\s*=", r"NGX_D3D11_EVALUATE_DLSS_EXT")
+    core.sequence(r"ep\.Feature\.pInColor = Res\(e->color\)", r"ep\.Feature\.pInOutput = Res\(e->output\)",
+                  r"ep\.pInDepth\s*=", r"ep\.pInMotionVectors\s*=", r"ep\.InJitterOffsetX\s*=", r"ep\.InJitterOffsetY\s*=",
+                  r"ep\.InRenderSubrectDimensions\.Width\s*=", r"ep\.InRenderSubrectDimensions\.Height\s*=",
+                  r"ep\.InReset\s*=", r"ep\.InMVScaleX\s*=", r"ep\.InMVScaleY\s*=",
+                  r"NGX_D3D11_EVALUATE_DLSS_EXT")
     yield row("dlss", "D3D11 render-thread evaluation uses low-resolution vectors and reverse Z.",
-              {"pass": "dlss", "transport": "Unity plugin event"}, [
+              {"pass": "dlss", "protocol": "ngx", "transport": "Unity plugin event"}, [
+        core.field("color", "binding", r"ep\.Feature\.pInColor\s*=", "input-color"),
+        core.field("sr", "binding", r"ep\.Feature\.pInOutput\s*=", "evaluation-output"),
+        core.field("dimensions", "binding", r"ep\.InRenderSubrectDimensions\.Width", "render-subrect"),
+        core.field("jitter", "binding", r"ep\.InJitterOffsetX", "evaluation-pixel-jitter"),
         core.field("sr", "binding", r"NGX_D3D11_EVALUATE_DLSS_EXT", "NGX-D3D11-evaluation"),
         core.field("depth", "binding", r"ep\.pInDepth\s*=", "depth-copy", inverted=True),
         core.field("motion", "binding", r"ep\.pInMotionVectors\s*=", "render-pixel-motion", fmt=34,
@@ -467,8 +476,12 @@ def _siris(src):
                   r"describe\(combinedDepthView\)", r"describe\(motionView\)", r"describe\(outputView\)",
                   r"reportedJitterX\(\),\s*reportedJitterY\(\),\s*1\.0F,\s*1\.0F,\s*resetHistory")
     bridge.find(r"\bNVSDK_NGX_DLSS_Feature_Flags_MVLowRes\b")
+    bridge.sequence(r"NVSDK_NGX_VK_DLSS_Eval_Params eval", r"eval\.InJitterOffsetX = jitterX",
+                    r"eval\.InJitterOffsetY = jitterY", r"eval\.InRenderSubrectDimensions = \{color->width, color->height\}",
+                    r"eval\.InReset = reset", r"eval\.InMVScaleX = mvScaleX", r"eval\.InMVScaleY = mvScaleY",
+                    r"NGX_VULKAN_EVALUATE_DLSS_EXT\(cmd, g_dlss\.handle, g_dlss\.params, &eval\)")
     yield row("sr", "The render-thread JNI image array is converted to NGX Vulkan resources in order.",
-              {"pass": "dlss", "bindings": formats, "image_descriptor": image}, [
+              {"pass": "dlss", "protocol": "ngx", "bindings": formats, "image_descriptor": image}, [
         bridge.field("color", "binding", r"pInColor\s*=\s*&colorResource", "low-color", image_index=0),
         bridge.field("depth", "binding", r"pInDepth\s*=\s*&depthResource", "combined-depth", image_index=1),
         bridge.field("motion", "binding", r"pInMotionVectors\s*=\s*&motionResource", "render-pixels",
@@ -542,9 +555,12 @@ def _unity(src):
         ("hdrp", "urp", "urp10", "ppv1", "ppv2", "builtin_taa", "waaagh", "scs", "kuro", "hudless"))
     main.sequence(r"InstallHdrpHooks\(", r"InstallUrpHooks\(", r"InstallPpv2Hooks\(", r"InstallPpv1Hooks\(",
                   r"InstallWaaaghHooks\(", r"InstallScsHooks\(", r"InstallHudless\(", r"InstallBuiltinTaa\(")
-    ngx.sequence(r"SetResource\(p,\s*\"Color\"", r"SetResource\(p,\s*\"Depth\"",
-                 r"SetResource\(p,\s*\"MotionVectors\"", r'p->Set\("MV\.Scale\.X",\s*f\.exec\.mvScaleX',
-                 r"g_ngx\.evaluate\(")
+    ngx.sequence(r'SetResource\(p, "Color", f\.color\)', r'SetResource\(p, "Output", output\)',
+                 r'SetResource\(p, "Depth", f\.depth\)', r'SetResource\(p, "MotionVectors", f\.mv\)',
+                 r'p->Set\("Jitter\.Offset\.X", jitterX', r'p->Set\("Jitter\.Offset\.Y", jitterY',
+                 r'p->Set\("MV\.Scale\.X", f\.exec\.mvScaleX', r'p->Set\("MV\.Scale\.Y", f\.exec\.mvScaleY',
+                 r'p->Set\("Reset", reset', r'"DLSS\.Render\.Subrect\.Dimensions\.Width", f\.exec\.subW',
+                 r'"DLSS\.Render\.Subrect\.Dimensions\.Height", f\.exec\.subH', r"g_ngx\.evaluate\(")
     common = ("dx11", "dx12", "vulkan")
     dispatch = {"dx11": r"Evaluate\(f,\s*\*feature,\s*g_ngx\.context",
                 "dx12": r"Evaluate\(f,\s*\*feature,\s*list",
@@ -564,6 +580,19 @@ def _unity(src):
                          {"pipeline": pipeline, "pass": key, **match}, fields,
                          game_id=title[0] if title else None)
 
+    runtime = File(src, "runtime.cpp")
+    runtime.sequence(r"il2cpp\.fieldFromName\(klass, name\)", r"il2cpp\.fieldOffset\(field\)",
+                     r'"il2cpp_class_get_field_from_name"', r'"il2cpp_field_get_offset"',
+                     r'"mono_class_get_field_from_name"', r'"mono_field_get_offset"',
+                     r"size_t OptionalOffset\(", r"return ok \? offset : kNoField")
+    yield _entry("managed-field-resolution", "Unity managed metadata", "Unity", None, GPL, [runtime],
+                 "Member names are resolved against the active managed layout. A missing optional member stays absent.",
+                 {"runtimes": ["IL2CPP", "Mono"]}, [
+        runtime.field("managed_layout", "algorithm", r"il2cpp\.fieldOffset\(field\) - \(valueType \? kObjectHeader : 0\)",
+                      "member-offset-relative-to-object-or-unboxed-value"),
+        runtime.field("managed_layout", "algorithm", r"return ok \? offset : kNoField", "optional-member-absence")
+    ])
+
     def reflected(file, prefix, mapping):
         result = []
         for name, field in mapping.items():
@@ -580,6 +609,10 @@ def _unity(src):
     for api, call in dispatch.items():
         yield from rows("ngx", "NGX", [api], "The selected command context receives one complete input set.", [
             ngx.field("sr", "binding", call, "native-evaluation"),
+            ngx.field("sr", "binding", r'SetResource\(p, "Output"', "Output"),
+            ngx.field("motion", "binding", r'p->Set\("MV\.Scale\.X"', "MV.Scale.XY"),
+            ngx.field("jitter", "binding", r'p->Set\("Jitter\.Offset\.X"', "Jitter.Offset.XY"),
+            ngx.field("reset", "binding", r'p->Set\("Reset"', "Reset"),
             ngx.field("color", "binding", r'SetResource\(p,\s*"Color"', "Color"),
             ngx.field("motion", "binding", r'SetResource\(p,\s*"MotionVectors"', "MotionVectors"),
             ngx.field("depth", "binding", r'SetResource\(p,\s*"Depth"', "Depth"),
@@ -587,7 +620,7 @@ def _unity(src):
                       bounds=[float(clamp[1]), float(clamp[2])]),
             ngx.field("reset", "algorithm", r"gapMs\s*>", "pass-reset-or-feature-gap", gap_ms=gap),
             ngx.field("dimensions", "binding", r'"DLSS\.Render\.Subrect\.Dimensions\.Width"', "input-subrect")
-        ], main, bridge, ngx)
+        ], main, bridge, ngx, protocol="ngx")
     vk = File(src, "ngx_vk.cpp")
     ngx.sequence(r"queued.mask = g_vulkan \? nullptr", r"VulkanResources\(cmd, f, vk\)",
                  r"VulkanFinish\(cmd, feature && Evaluate\(vk,")
@@ -622,7 +655,7 @@ def _unity(src):
                                 member=hdrp.property("g_game.execData")[1], byte_offsets=offsets))
     yield from rows("hdrp-tnd", "HDRP TND", common, "The context supplies its own dispatch settings and texture references.",
                     tnd, hdrp, ngx, context="UpscalerDispatchParams")
-    camera = reflected(hdrp, "g_cam", {"width": "dimensions", "height": "dimensions", "viewport": "dimensions",
+    camera = reflected(hdrp, "g_cam", {"width": "dimensions", "height": "dimensions",
                                        "camera": "camera"})
     hdrp.sequence(r"cam\s*\+\s*g_cam\.jitter", r"cam\s*\+\s*g_cam\.width",
                   r"-static_cast<float>\(inW\)", r"-static_cast<float>\(inH\)", r"-jitter\[0\]", r"-jitter\[1\]")
@@ -648,7 +681,7 @@ def _unity(src):
                   r"native\(g_up\.output\)", r"cam\s*\+\s*g_cam\.viewport")
     for kind, hook in (("dlss", r"\bBridgeDlss\("), ("fsr2", r"\bHookedFsr2Render\("),
                        ("stp", r"return\s+doDlssPass\(")):
-        fields = camera + view + reflected(hdrp, "g_cam", {"reset": "reset"})
+        fields = camera + view + reflected(hdrp, "g_cam", {"viewport": "dimensions", "reset": "reset"})
         if kind != "fsr2":
             fields += reflected(hdrp, "g_up", {"dlssReset": "reset", "dlssExposure": "color"})
         fields.append(hdrp.field("pass", "binding", hook, kind))
@@ -658,18 +691,42 @@ def _unity(src):
     handles = reflected(hdrp, "g_taa", {"source": "color", "destination": "sr", "depth": "depth", "mv": "motion",
                                          "reset": "reset"})
     handles.append(hdrp.field("reset", "binding", r'FieldClass\(dataClass, "parameters"\), "resetPostProcessingHistory"',
-                              "parameters.resetPostProcessingHistory", fallback=True))
+                              "parameters.resetPostProcessingHistory", binding="managed-field", fallback=True))
     hdrp.sequence(r"g_taa\.runsTaau\s*!=\s*kNoField", r"native\(g_taa\.source\)", r"native\(g_taa\.depth\)",
                   r"native\(g_taa\.mv\)", r"taau\s*\?.*g_taa\.viewport.*renderRect")
+    hdrp.sequence(r"float renderRect.*g_cam\.width", r"g_cam\.height", r"data\[g_taa\.runsTaau\]",
+                  r"data \+ g_taa\.viewport\) : renderRect")
     for mode, extent in (("taa", "render-size"), ("taau", "finalViewport")):
+        # The TAA data owns the upscale viewport. Plain TAA still writes at the render extent.
+        selection = [hdrp.field("pass", "binding", hdrp.property("g_taa.runsTaau"), "runsTAAU",
+                                binding="managed-field", optional=True, expected=mode == "taau", when_missing=False)]
+        if mode == "taau":
+            selection.append(hdrp.field("dimensions", "binding", r'g_taa\.viewport = .*FieldOffset\(dataClass, "finalViewport"',
+                                        "finalViewport", binding="managed-field", owner="TemporalAntiAliasingData"))
         yield from rows("hdrp-" + mode, "HDRP", common,
                         "The temporal render graph selects its output from the TAAU flag.",
-                        handles + camera + [hdrp.field("pass", "binding", hdrp.property("g_taa.runsTaau"),
-                                                       "runsTAAU", expected=mode == "taau")],
+                        handles + camera + selection,
                         hdrp, ngx, output_extent=extent)
 
     urp.sequence(r"jm\s*=.*g_urp\.jitter", r"g_urp\.taaSettings\s*\+\s*g_urp\.resetFrames",
                  r"UrpJitterPixels\(jm\[12\],\s*w\)", r"UrpJitterPixels\(jm\[13\],\s*h\)")
+    urp.sequence(r"desc \+ g_urp\.descW", r"desc \+ g_urp\.descH", r"ow = upscale \?.*g_urp\.pixelW.*: w",
+                 r"oh = upscale \?.*g_urp\.pixelH.*: h", r"ResolveCameraData\(cameraData, true\)",
+                 r'FindClass\(ns, "UniversalCameraData"\)', r'FindClass\(ns, "CameraData"\)',
+                 r"InstallUrp14Taa\(oldCameraData\)", r"ResolveCameraData\(cameraData, false\)",
+                 r"InstallUrp17Compat\(cameraData\)")
+    yield _entry("urp-camera-layout", "Unity URP camera data", "Unity", None, GPL, [urp],
+                 "URP camera records have different owners. Pixel dimensions are output dimensions only during upscaling.",
+                 {"pipeline": "URP", "input_extent": "cameraTargetDescriptor", "native_output": "render-size",
+                  "upscale_output": ["pixelWidth", "pixelHeight"]},
+                 reflected(urp, "g_urp", {"descW": "dimensions", "descH": "dimensions"}) + [
+        urp.field("managed_layout", "algorithm", r"ResolveCameraData\(cameraData, true\)",
+                  "camera-data-value-type", versions="URP 14-16", owner="CameraData"),
+        urp.field("managed_layout", "algorithm", r"ResolveCameraData\(cameraData, false\)",
+                  "universal-camera-data-object", versions="URP 17", owner="UniversalCameraData",
+                  modes=["render-graph", "compatibility"]),
+        urp.field("dimensions", "algorithm", r"ow = upscale \?", "use-camera-pixels-only-when-upscaling")
+    ])
     frame = reflected(urp, "g_urp", {"camera": "camera", "desc": "dimensions", "pixelW": "dimensions",
                                       "pixelH": "dimensions", "resetFrames": "reset"})
     frame += [scale(urp, "w"), urp.field("jitter", "algorithm", urp.property("g_urp.jitter"),

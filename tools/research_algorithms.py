@@ -219,6 +219,101 @@ def _mfg(row, item):
     return None
 
 
+
+UNITY_BRIDGE = "cdozdil/UnityUpscalerBridge"
+WOTR = "Malla-h/WotRUpscaler"
+SIRIS = "laurensanp/siris"
+
+
+def native_sr_path(project, row, field):
+    """Explain an upstream SR call separately from evidence of a live Nexus capture."""
+    api, match = row.get("api"), row.get("match", {})
+    if field.get("kind") != "binding" or match.get("protocol") != "ngx":
+        return None
+    signature = (project, row["id"], field.get("path"), match.get("pass"))
+    if signature == (UNITY_BRIDGE, "ngx-" + str(api), "ngx.cpp", "ngx"):
+        source = "Unity passes an NGX SR parameter set on the selected command context."
+    elif api == "dx11" and signature == (WOTR, "wotr-dlss", "native/WotRUpscaler.cpp", "dlss"):
+        source = "The Unity render event populates NGX D3D11 DLSS evaluation parameters."
+    elif api == "vulkan" and signature == (SIRIS, "siris-sr", "dlss-bridge/src/bridge.cpp", "dlss"):
+        source = "Siris submits Vulkan NGX SR parameters after unpacking the JNI descriptors."
+    else:
+        return None
+    reader = {
+        "dx11": "d3d11_bridge.hpp Ngx11Evaluate",
+        "dx12": "dlssnr.hpp ObserveGameSrEvaluation",
+        "vulkan": "temporal/vk_present_native.hpp RecordNativePresentGuides",
+    }.get(api)
+    if reader:
+        return f"{source} Nexus observes tracked calls via {reader}. Live capture and downstream use are unverified."
+
+
+def binding_gap(project, row, field):
+    """Describe the unresolved access boundary. A private slot is local to the producing pass."""
+    if field.get("kind") != "binding" or field.get("method"):
+        return None
+    detail = field.get("detail", {})
+    kind = detail.get("binding")
+    if row.get("engine") == "Unity":
+        if kind == "managed-field":
+            if detail.get("fallback"):
+                return "Unity fallback member depends on the active layout"
+            if detail.get("optional"):
+                return "Optional Unity member may be absent in this version"
+            return "Unity member needs the active managed layout"
+        if kind == "global-texture":
+            return "Unity global texture name needs live resolution"
+        if kind == "unity-property":
+            return "Unity property ID needs its material or command context"
+
+    stage = row.get("match", {}).get("pass")
+    path = field.get("path", "")
+    value = field["value"]
+    if project == UNITY_BRIDGE:
+        if path.endswith(".hlsl"):
+            return "Bridge-owned shader layout"
+        if stage == "slices":
+            return "Per-eye bridge staging needs the active slice"
+        if stage == "vulkan-access":
+            return "Unity Vulkan view array before NGX submission"
+        if stage == "hudless":
+            return "Optional Opti HUD-less extension"
+        if stage == "hdrp-tnd":
+            return "HDRP execution context layout"
+        if stage == "instance-motion":
+            return "Per-instance transform buffer"
+        if stage == "ppv2":
+            return "PPv2 capture depends on the temporal draw boundary"
+        if stage in {"urp-14-16", "urp-17-compat", "hdrp-dlss", "hdrp-fsr2", "hdrp-stp"} and field["field"] == "pass":
+            return "Engine pass callback without shader identity"
+        if value == "_CameraDepthTexture":
+            return "Unity global texture name needs live resolution"
+        if value in {"taaPersistentData", "m_Source"}:
+            return "Unity member needs the active managed layout"
+        if stage in {"builtin-forced", "ppv1", "urp-14-16", "urp-17-compat", "urp-compat-upscale",
+                     "kuro-deferred", "kuro-force", "kuro-taa", "scs"}:
+            return "Unity pass argument or transient render target"
+    if project == WOTR:
+        if stage in {"camera-motion", "object-motion"}:
+            return "Plugin compute layout after the game pass"
+        if stage == "physics-motion":
+            return "Previous simulation buffers require frame and count continuity"
+        if stage == "character-mask":
+            return "Character stencil requires the matching raster pass"
+        if stage in {"grass-motion", "markers", "outline", "preview", "after-post"}:
+            return "Owlcat managed pass or camera target"
+    if project == SIRIS:
+        if stage == "dlss-g" and "float_index" in detail:
+            return "Siris JNI camera array uses private float indices"
+        if stage == "dlss-g" and "image_index" in detail:
+            return "Vulkan DLSS-G image inputs require a separate FG observer"
+        if stage == "motion" and ("attachment" in detail or "byte_offsets" in detail):
+            return "Siris private reprojection attachments and uniform block"
+        if stage in {"world", "ui", "motion"}:
+            return "Fabric world or GUI render callback"
+    return None
+
+
 def equivalent(project, row, field):
     """Return a scoped Nexus equivalent, leaving unsupported behavior unclassified."""
     if field["kind"] not in ("algorithm", "binding"):
@@ -252,7 +347,15 @@ def equivalent(project, row, field):
         return None
 
     detail = field.get("detail", {})
-    if project == "cdozdil/UnityUpscalerBridge" and api in ("dx11", "dx12", "vulkan"):
+    if (project == WOTR and api == "dx11" and row["id"] in {"wotr-pre-post", "wotr-after-post"}
+            and key == ("jitter", "centered-halton-2-3") and field.get("path") == "managed/Jitter.cs"
+            and detail.get("bases") == [2, 3] and detail.get("center") == 0.5
+            and detail.get("phase_driver") == "squared-output-to-render-width-ratio"
+            and detail.get("phase_factor") == 8 and detail.get("phase_range") == [8, 96]
+            and detail.get("rounding") == "ceil" and detail.get("index") == "advance-modulo-then-one-based"):
+        return ("scene_render_policy.hpp Planner::Next uses live_policy::JitterPhases and JitterAt for the same "
+                "phase count and centered sequence. The camera schedule and starting index remain independent.")
+    if project == UNITY_BRIDGE and api in ("dx11", "dx12", "vulkan"):
         if (key == ("motion", "negative-render-extent-on-both-axes")
                 and detail.get("input_units") == "uv" and detail.get("scale_signs") == [-1, -1]):
             return "MotionProfile supports inverse UV through DecodeOf once the current Unity texture and grid are known."

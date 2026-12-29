@@ -10,7 +10,7 @@ from pathlib import Path
 import catalog as db
 from contributions import READING, edit, revise, withdrawn_ids
 from research import DIRECTORY, check, encode, sources, save, target
-from research_algorithms import equivalent
+from research_algorithms import binding_gap, equivalent, native_sr_path
 from research_engines import motion_rules
 from research_opportunities import render as opportunities
 import research_profiles
@@ -295,10 +295,14 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                 if rid not in ids:
                     ids.append(rid)
     for project, row, field, status in items:
-        if status["rules"] or status["state"] in {"blocked", "native"}:
+        if status["rules"] or status["state"] == "blocked":
             continue
-        if reader := equivalent(project, row, field):
+        if status["state"] == "native":
+            status["reason"] = native_sr_path(project, row, field) or status["reason"]
+        elif reader := equivalent(project, row, field):
             status.update(state="existing", reason=reader)
+        elif status["state"] == "unmapped":
+            status["reason"] = binding_gap(project, row, field) or status["reason"]
     return rules, items
 
 
