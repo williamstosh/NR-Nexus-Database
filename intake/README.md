@@ -1,0 +1,17 @@
+# Private Scene Feed intake
+
+This optional receiver accepts anonymous, explicitly submitted Scene Feed contributions. It has no GitHub credentials, no public read/review API and no ability to publish results. A receipt means the private inbox durably received an item; it does not verify a game, a calibration or a rule. This source is deployable, not an announcement of a live endpoint.
+
+**Local test:** `node --test intake/worker.test.mjs` (Node with the built-in SQLite module). The test sends synthetic data over loopback and uses the deployment migration and real SQLite transactions. The test adapter is not a live Cloudflare account.
+
+**Transport.** POST `/v1/contributions`, JSON with intake_schema=1, dataset=scene-feed, a persisted random 32-hex batch_id, digest and ordered records. A record has a random, stable 32-hex record_id, digest and a payload string. Payload uses catalog canonical UTF-8 JSON including its final newline. The record digest covers those exact bytes; the batch digest covers the canonical list of ordered [record_id,digest] pairs. Receivers must not parse/serialize a payload through a floating-point formatter before hashing. This preserves the distinction between 24 and 24.0 used by the catalog. The transport limits **per request**, not per report or player: 256 KiB including JSON escapes and 16 records (at most 35 D1 statements per transaction).
+
+A payload contains report_id, object_digest, part_index (zero based), part_count, kind and value. Summary carries {report,identity,observations}, rule carries {index,rule}, calibrations carries {index,offset,events}. Rules with events keep an empty calibrations list as the reassembly target. The full logical digest covers canonical {report,identity,observations,rules}. The inbox stores original bytes and checks types, allowlists, privacy and transport digests. Private review verifies completeness and logical scope before accepting anything. Private unmapped observations may have a null game ID; publishing still requires an explicit mapping. Events use the existing calibration stamp and independent review.
+
+The same batch returns the same receipt after a lost response. Reuse of an ID for different bytes is a conflict (409); it does not partially accept the other records in that transaction. A previously stored record appearing in a different batch is reported as duplicate. 429/503 have a Retry-After value. Clients retain all unacknowledged items. No request body, IP, device or account is written by this Worker.
+
+**Deployment handoff.** Only after owner authorization, configure a private D1 binding in the supplied Wrangler example, apply the migration using the same environment as the Worker, deploy the Worker and configure the approved HTTPS origin in the clients. Do not store deployment tokens in source or clients. Keep the Worker on Free, disable request-body logging and check the account's remaining read/write/storage/CPU quotas and review backlog. Monitoring or billing changes require separate decisions. The public Worker exposes POST only. Maintainers use separate scoped credentials to retrieve submissions privately; never expose the inbox as a public CI artifact. Pause the Worker without deleting D1 when rolling back; players keep offline caches and manual export.
+
+## 私有匿名收件
+
+只有玩家主动贡献时才发送已脱敏的技术结果。收到回执只表示私有库收到了对应分片，不代表核证、加分或发布。公共服务只提供写入，没有玩家账号、设备标识、查询他人记录或审核接口。部署配置由维护者单独确认；源码和本地回环验收不代表服务已上线。反馈问题的 GitHub／Discord 附件流程与本入口独立。
