@@ -106,6 +106,12 @@ def binding(item, row):
         return None, None
     reading = {"method": method, "value": item["value"], "words": item.get("words", []),
                "field": item["field"], "format": item.get("format", 0)}
+    # Explicit space zero denotes the same DX12 binding as an unqualified
+    # register. Coalesce the evidence before looking for competing recipes.
+    if (method == "shader.srv.space" and row.get("api") == "dx12"
+            and len(reading["words"]) == 2 and reading["words"][1] == 0):
+        method = "shader.srv"
+        reading.update(method=method, words=reading["words"][:1])
     recipe = None
     if item["field"] == "motion" and method == "shader.srv":
         reading["value"], recipe = motion_recipe(row["fields"], item["value"])

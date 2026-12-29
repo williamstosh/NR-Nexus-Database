@@ -58,7 +58,7 @@ def supported(api, match, field):
         # resolving the register in space zero. The reader maps the reflected
         # descriptor range, not the bounded arrays used for generic discovery.
         return (api == "dx12" and role == "depth" and value == "srv"
-                and len(words) == 2 and words[0] != 0xffffffff)
+                and len(words) == 2 and words[0] != 0xffffffff and words[1] != 0)
     if method == "shader.srv":
         if len(words) != 1 or words[0] >= 128:
             return False

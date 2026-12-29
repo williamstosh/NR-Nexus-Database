@@ -55,6 +55,11 @@ class TestProjection(unittest.TestCase):
             data, items = compile_raw(source(modified, api=api))
             self.assertFalse(data["rules"])
             self.assertEqual(items[0]["reason"], project.REASONS["unsupported"])
+        defaults, _ = compile_raw(source(dict(z, words=[39, 0])), source(read("depth", 39), key="plain"))
+        rule, = defaults["rules"]
+        depth, = rule["fields"]
+        self.assertEqual((depth["method"], depth["words"]), ("shader.srv", [39]))
+        self.assertEqual(len(depth["confidence"]["evidence_ids"]), 2)
 
     def test_sampling_extent_joins_the_same_draw_across_sources(self):
         size = dict(read("dimensions", 0, "float2"), method="shader.cbv", words=[0, 424])
