@@ -1,0 +1,54 @@
+[
+  {
+    "build": "9958263",
+    "byte_length": 10932,
+    "crc32": "8e2dc705",
+    "evidence_ids": [
+      "the-bridge-curse-20261227-17",
+      "the-bridge-curse-20261227-18"
+    ],
+    "game_id": "the-bridge-curse",
+    "history": 5,
+    "holdouts": [
+      {
+        "camera_pairs": 23,
+        "camera_wins": 23,
+        "frames": 32,
+        "game_pixels": 0,
+        "history_pairs": 31
+      },
+      {
+        "camera_pairs": 20,
+        "camera_wins": 20,
+        "frames": 32,
+        "game_pixels": 0,
+        "history_pairs": 31
+      }
+    ],
+    "profile": "ue4-sm5-native-gaussian5/1",
+    "render": [
+      3840,
+      2160
+    ],
+    "srv_formats": [
+      2,
+      10,
+      21,
+      11,
+      22,
+      10
+    ],
+    "stage": "cs",
+    "storage_formats": [
+      2,
+      10,
+      19,
+      11,
+      19,
+      10
+    ],
+    "uav_formats": [
+      10
+    ]
+  }
+]

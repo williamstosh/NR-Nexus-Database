@@ -1,0 +1,36 @@
+{
+  "commit": "53a9137872b79b6eaed8f62530301c95141d22fa",
+  "files": {
+    "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+    "temporal/scene_ue4_dx11.hpp": "6a11a85bf415dae455562f65855cbe9d4ee18382660b2fc2d9274961d266e605",
+    "temporal/scene_ue4_layout_dx11.hpp": "8c70bdf0ec7c8f7519beac81282392bd04023752a04d0b8343141fc1547b72c3"
+  },
+  "jobs": {
+    "identity": {
+      "dependency_digest": "4d7b9d043c282da9e756ddc61d141d08faf0810c9ed3c369db6e5d7725dd0ff7",
+      "fact_digest": "eef4ed917727042ca654583544192a36f65a2e904ef25fe32e388fbfd9f089ec",
+      "facts": {
+        "byte_lengths": [
+          10864,
+          10292
+        ],
+        "classification": "direct",
+        "crc32": [
+          "3de48fae",
+          "0f76ba02"
+        ],
+        "view_offsets": [
+          480,
+          1952,
+          2016,
+          2064,
+          2080
+        ]
+      },
+      "source_commit": "53a9137872b79b6eaed8f62530301c95141d22fa",
+      "version": 1
+    }
+  },
+  "license": "MIT",
+  "repository": "williamstosh/DLSS5-NR-Nexus"
+}

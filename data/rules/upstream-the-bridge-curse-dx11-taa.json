@@ -1,0 +1,133 @@
+{
+  "api": "dx11",
+  "engine": "Unreal Engine",
+  "fields": [
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "luma-78405c46ec42-dx11",
+          "the-bridge-curse-20261227-17",
+          "the-bridge-curse-20261227-18"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "53ecb5a8a65b5e31",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 2
+      },
+      "field": "pass",
+      "format": 10,
+      "method": "dx11.temporal",
+      "value": "picture",
+      "words": [
+        1,
+        0
+      ]
+    },
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "luma-78405c46ec42-dx11",
+          "the-bridge-curse-20261227-17",
+          "the-bridge-curse-20261227-18"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "53ecb5a8a65b5e31",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 2
+      },
+      "field": "history",
+      "format": 10,
+      "method": "dx11.temporal",
+      "value": "feedback",
+      "words": [
+        5
+      ]
+    },
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "luma-78405c46ec42-dx11",
+          "the-bridge-curse-20261227-17",
+          "the-bridge-curse-20261227-18"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "53ecb5a8a65b5e31",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 2
+      },
+      "field": "depth",
+      "format": 21,
+      "method": "dx11.temporal",
+      "value": "depth",
+      "words": [
+        2
+      ]
+    }
+  ],
+  "game_build": null,
+  "game_id": "the-bridge-curse",
+  "history": [],
+  "layout": "53ecb5a8a65b5e31",
+  "match": {
+    "algorithm": "luma-ue4-roles",
+    "bindings": {
+      "srv_formats": [
+        2,
+        10,
+        21,
+        11,
+        22,
+        10
+      ],
+      "uav_formats": [
+        10
+      ]
+    },
+    "classification": "direct",
+    "coordinates": {
+      "depth": "reverse-device-z",
+      "phase": "b0.c10..14.x-gaussian5-checked-against-b1.c126"
+    },
+    "motion": {
+      "classification": "blocked",
+      "reason": "no-validated-object-velocity"
+    },
+    "observed_build": "9958263",
+    "pass": "taa",
+    "requirements": [
+      "taa-candidate",
+      "same-guide-grid",
+      "previous-output-as-history"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "bytes": 10932,
+      "hash": "8e2dc705"
+    },
+    "stage": "cs",
+    "timing": "before-dispatch"
+  },
+  "revision": 1,
+  "route": "native",
+  "rule_id": "upstream-the-bridge-curse-dx11-taa",
+  "settings": [],
+  "sources": [
+    {
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "extractor": "upstream-luma",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "path": "Source/Games/Unreal Engine/main.cpp",
+      "project": "Filoppi/Luma-Framework",
+      "version": 1
+    }
+  ]
+}

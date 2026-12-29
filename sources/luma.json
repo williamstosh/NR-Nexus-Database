@@ -1,0 +1,50 @@
+{
+  "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+  "files": {
+    "LICENSE.md": "afde4370dfc480e20a8afe4ed2ceedb10e1590fd43b6eb0f8fc7ce4a8551f05c",
+    "Source/Games/Unreal Engine/includes/shader_detect.hpp": "d22f117b6e8ea84b8dd742b864025f8d0fa8c48398eaed708c4e9aeb0fd00a5c",
+    "Source/Games/Unreal Engine/main.cpp": "28ce1788b2d44a27d420826d8da65ed6a6a6f531037a8f97cf6cc75aac2c4141"
+  },
+  "jobs": {
+    "roles": {
+      "dependency_digest": "da3112c0e8edc8ea9f6c0e997aaea2977b1fb3e37c6688b8ec7903cee15117e2",
+      "fact_digest": "0072dc684ef1fe012b330b424c85bf328ec8ffbd6cfa7228d4c415806bba9079",
+      "facts": {
+        "classification": "algorithm",
+        "minimum": {
+          "color": 2,
+          "depth": 1,
+          "velocity": 1
+        },
+        "scope": "ue4-dx11-taa-candidate",
+        "slots": 16,
+        "stages": [
+          "cs",
+          "ps"
+        ],
+        "storage_formats": {
+          "color": [
+            26,
+            10
+          ],
+          "depth": [
+            21,
+            20,
+            44,
+            19,
+            45,
+            55
+          ],
+          "velocity": [
+            35,
+            11
+          ]
+        }
+      },
+      "source_commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "version": 1
+    }
+  },
+  "license": "LicenseRef-Luma-NonCommercial",
+  "repository": "Filoppi/Luma-Framework"
+}

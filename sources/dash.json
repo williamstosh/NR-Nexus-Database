@@ -1,0 +1,292 @@
+{
+  "commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+  "files": {
+    "LICENSE": "433da96087fd9b91afd44c6350ca92da53167c9636a0a71e428f71036d8c372f",
+    "source/native/scene_feed/discovery.cpp": "19ff2d36c48138a092af60e33ffcce91cd77ad22b68c996e55438cf20655c254",
+    "source/native/scene_feed/engine_fingerprint.h": "f0b6dc0b7508415b938a37ec3c77d295299d2ad77d45b0999654f8c75394265d",
+    "source/native/scene_feed/engine_motion.h": "860f581b4847b8333ad6a3040f2658d5116f7230783ba5736172e0f4a2122613",
+    "source/native/scene_feed/live.cpp": "cd3ba617420b29ebb04b38877c642ab4591bdd9c5e775ae18763fce5490012db",
+    "source/native/scene_feed/live_compose.cpp": "4cec3073442fc75d2e2918afa4f9f3b5f51a42b2366380313e5408dedfafb1c3",
+    "source/native/scene_feed/live_compose.h": "97fb1899c7c689d9c16b8a50b711f5eb6a375368591183ded1d0bb8d3cd4babd",
+    "source/native/scene_feed/live_d3d11.cpp": "befb6c430904335085fdbbc2abc07d545ff09574580f766e8fd21fd365a53602",
+    "source/native/scene_feed/live_policy.h": "e99bbba803e4097f697d28df6e0824aae8581bc214b54e379bbb9561b14364c4",
+    "source/native/scene_feed/shaders/compose.hlsl": "3e4486efdf26b5aff6a98f2b0c23e349c3b2684c4fd701fbaff22d3b9f7ca1ea",
+    "source/native/scene_feed/shaders/compose_layout.hlsli": "9eceddc4988f2b146a5b5186d901ea47a6a5b435b814623341f4720920ee8510"
+  },
+  "jobs": {
+    "compose": {
+      "dependency_digest": "16ebb627839cd3c5728bfcf792c1cf62f1921f01e9d88dfd01a2262b13984adf",
+      "fact_digest": "9e64539faae2afc2cfe6b71f7a2f8e61ec9d9c6275eab4d95d5ebee9e09b7d36",
+      "facts": {
+        "api": "dx12",
+        "audit_block": 8,
+        "binding_scope": "private-composer",
+        "bindings": {
+          "depthOut": "u0",
+          "image": "t2",
+          "lumaBefore": "t4",
+          "lumaNow": "t3",
+          "motionOut": "u1",
+          "sceneDepth": "t0",
+          "sceneVelocity": "t1"
+        },
+        "classification": "algorithm",
+        "conditional_dispatch_sites": [
+          "luma",
+          "coarse",
+          "game",
+          "flow",
+          "fit",
+          "solve",
+          "judge",
+          "decide",
+          "stay",
+          "compose",
+          "audit"
+        ],
+        "depth": "source-direction",
+        "pass": "compose-and-audit",
+        "stage": "cs",
+        "threads": {
+          "AuditCS": [
+            8,
+            8,
+            1
+          ],
+          "CoarseCS": [
+            8,
+            8,
+            1
+          ],
+          "ComposeCS": [
+            8,
+            8,
+            1
+          ],
+          "DecideCS": [
+            1,
+            1,
+            1
+          ],
+          "FitCS": [
+            8,
+            8,
+            1
+          ],
+          "FlowCS": [
+            8,
+            8,
+            1
+          ],
+          "GameCameraCS": [
+            1,
+            1,
+            1
+          ],
+          "JudgeCS": [
+            8,
+            8,
+            1
+          ],
+          "LayerCostCS": [
+            8,
+            8,
+            1
+          ],
+          "LayerPickCS": [
+            8,
+            8,
+            1
+          ],
+          "LayerTakeCS": [
+            64,
+            1,
+            1
+          ],
+          "LayerVoteCS": [
+            8,
+            8,
+            1
+          ],
+          "LumaCS": [
+            8,
+            8,
+            1
+          ],
+          "SolveCS": [
+            64,
+            1,
+            1
+          ],
+          "StayCS": [
+            8,
+            8,
+            1
+          ]
+        }
+      },
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dunia": {
+      "dependency_digest": "d12d40d25c926d6ae33c4542adcb4000fb869ae497daab1c743908eb7e154ee7",
+      "fact_digest": "90be2506a5319221af72aa3ef26ef58ab91f2634f02eda1c82ac9b88ea7ac8f9",
+      "facts": {
+        "api": "dx11",
+        "bindings": {
+          "current_motion": "t0",
+          "picture": "t2",
+          "prior_motion": "t1"
+        },
+        "classification": "algorithm",
+        "engine": "Dunia",
+        "formats": [
+          49,
+          35
+        ],
+        "pass": "temporal",
+        "requirements": [
+          "distinct-same-format-and-extent-pair",
+          "scene-grid-picture-and-depth",
+          "vectors-full-or-rounded-half",
+          "mip0-single-sample-single-slice",
+          "image-audit"
+        ],
+        "stage": "ps",
+        "timing": "first-matching-draw-in-current-frame"
+      },
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion": {
+      "dependency_digest": "4b182cf73deb1c3cc1475ae83a2483052916aa6ad675da805fe7272a63f75d98",
+      "fact_digest": "f89667a5b6c0de611bdb132e298b0b173c5362ba155465d47c25e71183b1adad",
+      "facts": {
+        "classification": "hint",
+        "coordinates": "presented-image",
+        "requirements": [
+          "engine-fingerprint",
+          "image-audit"
+        ],
+        "table": {
+          "Creation": {
+            "bias": "None",
+            "flip_rows": false,
+            "formats": [
+              34
+            ],
+            "sign": [
+              1,
+              1
+            ],
+            "units": "Uv"
+          },
+          "Dunia": {
+            "bias": "Dunia",
+            "flip_rows": false,
+            "formats": [
+              35,
+              49
+            ],
+            "sign": [
+              1,
+              1
+            ],
+            "units": "Uv"
+          },
+          "FromSoftware": {
+            "bias": "None",
+            "flip_rows": false,
+            "formats": [
+              34
+            ],
+            "sign": [
+              -1,
+              -1
+            ],
+            "units": "Height"
+          },
+          "Frostbite": {
+            "bias": "None",
+            "flip_rows": false,
+            "formats": [
+              34
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Ndc"
+          },
+          "Respawn": {
+            "bias": "Respawn",
+            "flip_rows": false,
+            "formats": [
+              34
+            ],
+            "sign": [
+              -1,
+              -1
+            ],
+            "units": "Uv"
+          },
+          "UnityBuiltIn": {
+            "bias": "None",
+            "flip_rows": true,
+            "formats": [
+              34
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Uv"
+          },
+          "Unreal": {
+            "bias": "Unreal",
+            "flip_rows": false,
+            "formats": [
+              35
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Ndc"
+          },
+          "Unreal4": {
+            "bias": "Unreal",
+            "flip_rows": false,
+            "formats": [
+              35,
+              11
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Ndc"
+          },
+          "Unreal5": {
+            "bias": "Unreal5",
+            "flip_rows": false,
+            "formats": [
+              35,
+              11
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Ndc"
+          }
+        },
+        "timing": "learning-without-prior-hint"
+      },
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    }
+  },
+  "license": "MIT",
+  "repository": "dashdogy/MFG-Unlocker"
+}

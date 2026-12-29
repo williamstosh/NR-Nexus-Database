@@ -1,0 +1,59 @@
+{
+  "commit": "74979dfe60e0181c54533af5ff387b972a49a765",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "build.ps1": "246e681f0379ec637eb9fd330a298d34b46336efc1f080144c8fe1b6f49c0a0b",
+    "docs/FINDINGS.md": "99c1fefbb847c399b3b1f62904509b9fd8227e9a5a7d16427009676edf2b6232",
+    "src/common.hpp": "90b0764dfce657e65195cd8899bfe98f1be14dc041fffae36f760eb331c1103b",
+    "src/dxbc.hpp": "97f198c3cb3e0d7c0ce6f54a5a8752c9a39666a47f033c167320cf9cbf0b8380",
+    "src/main.cpp": "4cfb49e338c7ebf672526734a06f27617ffb62b63698ce1a5402830587dc7615",
+    "src/motion11.hlsl": "da9bb919a98b1202f79ad01a747d12fa3102212becb20c7e712ea0cb9dc9e964",
+    "src/upscaler11.cpp": "09449690a8ac2287e40c2b9b7e0dcd50c0a1cd1cac306366088b496ec3843ded",
+    "src/upscaler11.hpp": "329e31b61cd099f635a60ba2df20559f88379b2f56f2d504b63a560097dc6a9c"
+  },
+  "jobs": {
+    "temporal": {
+      "dependency_digest": "1e3fb2cd5f0370ebc2f1750e425f29531090bdc8196dd83072b1e455f17c6a1d",
+      "fact_digest": "2227ced92395dd9a483dfe02178293b6c803db143be46b1f65128a013aa0aa5a",
+      "facts": {
+        "algorithm": "object-velocity-when-written-else-camera-reprojection",
+        "build": "6062332",
+        "classification": "direct",
+        "coordinates": {
+          "camera": "row-vector-clip-to-previous-clip",
+          "depth": "device-z",
+          "jitter": "clip-to-render-pixels-x-plus-y-minus",
+          "motion": "ue4-linear-ndc-to-previous-pixels-x-minus-y-plus"
+        },
+        "fnv1a32": [
+          "c01cd60e",
+          "878314a0"
+        ],
+        "history": 4,
+        "inputs": [
+          2,
+          10,
+          21,
+          35,
+          10
+        ],
+        "outputs": [
+          10
+        ],
+        "stage": "cs",
+        "timing": "before-dispatch",
+        "view_offsets": [
+          480,
+          1952,
+          2016,
+          2064,
+          2080
+        ]
+      },
+      "source_commit": "74979dfe60e0181c54533af5ff387b972a49a765",
+      "version": 1
+    }
+  },
+  "license": "MIT",
+  "repository": "GreatDanish1026/VisageDLSS"
+}

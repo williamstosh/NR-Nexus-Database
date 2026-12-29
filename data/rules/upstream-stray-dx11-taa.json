@@ -1,0 +1,171 @@
+{
+  "api": "dx11",
+  "engine": "Unreal Engine",
+  "fields": [
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "stray-74ab9ac12973-dx11"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "8ab052acc36e70c6",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 0
+      },
+      "field": "pass",
+      "format": 10,
+      "method": "dx11.temporal",
+      "value": "picture",
+      "words": [
+        1,
+        0
+      ]
+    },
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "stray-74ab9ac12973-dx11"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "8ab052acc36e70c6",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 0
+      },
+      "field": "history",
+      "format": 10,
+      "method": "dx11.temporal",
+      "value": "feedback",
+      "words": [
+        5
+      ]
+    },
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "stray-74ab9ac12973-dx11"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "8ab052acc36e70c6",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 0
+      },
+      "field": "motion",
+      "format": 11,
+      "method": "dx11.temporal",
+      "value": "velocity",
+      "words": [
+        3
+      ]
+    },
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "stray-74ab9ac12973-dx11"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "8ab052acc36e70c6",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 0
+      },
+      "field": "depth",
+      "format": 21,
+      "method": "dx11.temporal",
+      "value": "depth",
+      "words": [
+        2
+      ]
+    }
+  ],
+  "game_build": null,
+  "game_id": "stray",
+  "history": [],
+  "layout": "8ab052acc36e70c6",
+  "match": {
+    "algorithm": "object-velocity-when-written-else-camera-reprojection",
+    "bindings": {
+      "srv_formats": [
+        2,
+        26,
+        21,
+        11,
+        22,
+        10
+      ],
+      "uav_formats": [
+        10
+      ],
+      "view_byte_offsets": [
+        480,
+        1952,
+        2016,
+        2064,
+        2080
+      ],
+      "view_cb": 1
+    },
+    "classification": "direct",
+    "coordinates": {
+      "camera": "row-vector-clip-to-previous-clip",
+      "depth": "device-z",
+      "jitter": "clip-to-render-pixels-x-plus-y-minus",
+      "motion": "ue4-linear-ndc-to-previous-pixels-x-minus-y-plus"
+    },
+    "observed_build": "12863654",
+    "pass": "taa",
+    "requirements": [
+      "declared-slots",
+      "matching-active-view",
+      "same-guide-grid",
+      "non-placeholder-motion",
+      "previous-output-as-history"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "37876d91"
+    },
+    "stage": "cs",
+    "timing": "before-dispatch"
+  },
+  "revision": 1,
+  "route": "native",
+  "rule_id": "upstream-stray-dx11-taa",
+  "settings": [],
+  "sources": [
+    {
+      "commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "extractor": "scene-feed-upstream",
+      "license": "MIT",
+      "path": "docs/FINDINGS.md",
+      "project": "GreatDanish1026/StrayDLSS",
+      "version": 1
+    },
+    {
+      "commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "extractor": "scene-feed-upstream",
+      "license": "MIT",
+      "path": "src/upscaler11.cpp",
+      "project": "GreatDanish1026/StrayDLSS",
+      "version": 1
+    },
+    {
+      "commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "extractor": "scene-feed-upstream",
+      "license": "MIT",
+      "path": "src/motion11.hlsl",
+      "project": "GreatDanish1026/StrayDLSS",
+      "version": 1
+    }
+  ]
+}

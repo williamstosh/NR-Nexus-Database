@@ -1,0 +1,241 @@
+{
+  "commit": "069406c58848c7e30b2ed96481260f4c5c33ec2c",
+  "derived_from": "dashdogy/MFG-Unlocker@18bd782e0155c2b9382e2cd41a5799ed718916d2",
+  "files": {
+    "LICENSE": "4ce922ecb6aa4b60d24f63f6241f0436e960a00989d71c68e2eb81ecc3d718fd",
+    "src/addons/mfgunlock/scene_feed/CMakeLists.txt": "f95ccd60db64641ce7729d406353e69cfd1a79ab35a78ced8888a4b4a73e3997",
+    "src/addons/mfgunlock/scene_feed/PROVENANCE.md": "fe26e8c3b6a10c58b6f43157098b2efa70f7f074ce6bc5c6eab52b810010c177",
+    "src/addons/mfgunlock/scene_feed/feed_host.cpp": "932203f87d53025ecd042961b7a5f158cbe8b8e9e1dcf84d1c536d99462ce563",
+    "src/addons/mfgunlock/scene_feed/vendor/LICENSE.dashdogy.txt": "433da96087fd9b91afd44c6350ca92da53167c9636a0a71e428f71036d8c372f",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/discovery.cpp": "05514d505eb6b7345cdbd8044044bd374cff8217faa47d1ce0f0b9def1921c09",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/engine_fingerprint.h": "e6c0d422c04f76aaebe970219cc679a89e04601967a84a07f17b228204dad00a",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/engine_motion.h": "eaa5a0ca24711bd82388453ea4721d83b202830faee4c4efa07783763b7558af",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/live.cpp": "c9f8acc280eb51d10a1c8389aef57317f27c91eda919a679fb01859621258f26",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/live_compose.cpp": "305a668ae99ff8a84ebfa1ec6f834b071e86eb39fde89148fef801c6416f4703",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/live_compose.h": "265cde0e4effff3eb518d1bfb687eab9fbb31e6fc5daa1cc76166cf4b2bdce33",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/live_policy.h": "bbfd35dfd55aa2a8763a39f06b776ef1fedeacd5bc1b654662860b444b05cba7",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/shaders/compose.hlsl": "89aac7bc218f7aa9182ee409b64bbd8a1aeaea42f27ed85d6952b07e60427374",
+    "src/addons/mfgunlock/scene_feed/vendor/scene_feed/shaders/compose_layout.hlsli": "2e3abd1964c5a2609acb2a6f482d1b7b0f959a72963e5873aa31f033d49167fd"
+  },
+  "jobs": {
+    "compose": {
+      "dependency_digest": "a9a7789a1cd7549d9fe2c529f9264326422f463b306a56aeaf540109ff2973c4",
+      "fact_digest": "32f277486d3256ee4fee4527bb0a7a62fd06120ea6f8b089aee42bb58acafd69",
+      "facts": {
+        "api": "dx12",
+        "audit_block": 8,
+        "binding_scope": "private-composer",
+        "bindings": {
+          "depthOut": "u0",
+          "image": "t2",
+          "lumaBefore": "t4",
+          "lumaNow": "t3",
+          "motionOut": "u1",
+          "sceneDepth": "t0",
+          "sceneVelocity": "t1"
+        },
+        "classification": "algorithm",
+        "conditional_dispatch_sites": [
+          "luma",
+          "coarse",
+          "game",
+          "flow",
+          "fit",
+          "solve",
+          "judge",
+          "decide",
+          "stay",
+          "compose",
+          "audit"
+        ],
+        "depth": "convert-to-generator-on-known-direction-or-plane",
+        "pass": "compose-and-audit",
+        "stage": "cs",
+        "threads": {
+          "AuditCS": [
+            8,
+            8,
+            1
+          ],
+          "CoarseCS": [
+            8,
+            8,
+            1
+          ],
+          "ComposeCS": [
+            8,
+            8,
+            1
+          ],
+          "DecideCS": [
+            1,
+            1,
+            1
+          ],
+          "FitCS": [
+            8,
+            8,
+            1
+          ],
+          "FlowCS": [
+            8,
+            8,
+            1
+          ],
+          "GameCameraCS": [
+            1,
+            1,
+            1
+          ],
+          "JudgeCS": [
+            8,
+            8,
+            1
+          ],
+          "LayerCostCS": [
+            8,
+            8,
+            1
+          ],
+          "LayerPickCS": [
+            8,
+            8,
+            1
+          ],
+          "LayerTakeCS": [
+            64,
+            1,
+            1
+          ],
+          "LayerVoteCS": [
+            8,
+            8,
+            1
+          ],
+          "LumaCS": [
+            8,
+            8,
+            1
+          ],
+          "SolveCS": [
+            64,
+            1,
+            1
+          ],
+          "StayCS": [
+            8,
+            8,
+            1
+          ]
+        }
+      },
+      "source_commit": "069406c58848c7e30b2ed96481260f4c5c33ec2c",
+      "version": 1
+    },
+    "motion": {
+      "dependency_digest": "585a3aec25e70dbcf1400fa7ff1efa602421ed89c382004e74d36db36005e21e",
+      "fact_digest": "e50056f2d51e018088b661ea96dfc7be27bc96794e553ff38b7230f59683a21c",
+      "facts": {
+        "classification": "hint",
+        "coordinates": "presented-image",
+        "requirements": [
+          "engine-fingerprint",
+          "image-audit"
+        ],
+        "table": {
+          "Creation": {
+            "bias": "None",
+            "flip_rows": false,
+            "formats": [
+              34
+            ],
+            "sign": [
+              1,
+              1
+            ],
+            "units": "Uv"
+          },
+          "FromSoftware": {
+            "bias": "None",
+            "flip_rows": false,
+            "formats": [
+              34
+            ],
+            "sign": [
+              -1,
+              -1
+            ],
+            "units": "Ndc"
+          },
+          "Frostbite": {
+            "bias": "None",
+            "flip_rows": false,
+            "formats": [
+              34
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Ndc"
+          },
+          "UnityBuiltIn": {
+            "bias": "None",
+            "flip_rows": true,
+            "formats": [
+              34
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Uv"
+          },
+          "Unreal": {
+            "bias": "Unreal",
+            "flip_rows": false,
+            "formats": [
+              35
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Ndc"
+          },
+          "Unreal4": {
+            "bias": "Unreal",
+            "flip_rows": false,
+            "formats": [
+              35,
+              11
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Ndc"
+          },
+          "Unreal5": {
+            "bias": "Unreal5",
+            "flip_rows": false,
+            "formats": [
+              35,
+              11
+            ],
+            "sign": [
+              -1,
+              1
+            ],
+            "units": "Ndc"
+          }
+        },
+        "timing": "learning-without-prior-hint"
+      },
+      "source_commit": "069406c58848c7e30b2ed96481260f4c5c33ec2c",
+      "version": 1
+    }
+  },
+  "license": "MIT",
+  "repository": "mavismmg/MFGAdaUnlock-RenoDx"
+}

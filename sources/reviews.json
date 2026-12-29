@@ -1,0 +1,112 @@
+{
+  "evidence": {
+    "luma-78405c46ec42-dx11": [
+      "Source/Games/Unreal Engine/main.cpp#L1515-L1530",
+      "Source/Games/Unreal Engine/main.cpp#L2224-L2317",
+      "Source/Games/Unreal Engine/includes/shader_detect.hpp#L311-L499"
+    ],
+    "nexus-53a9137872b7-dx11": [
+      "temporal/scene_ue4_dx11.hpp#L28-L36",
+      "temporal/scene_ue4_dx11.hpp#L90-L123",
+      "temporal/scene_ue4_layout_dx11.hpp#L119-L123"
+    ],
+    "stray-74ab9ac12973-dx11": [
+      "docs/FINDINGS.md#L109-L123",
+      "src/upscaler11.cpp#L85-L113",
+      "src/upscaler11.cpp#L415-L454",
+      "src/upscaler11.cpp#L535-L572"
+    ],
+    "visage-74979dfe60e0-dx11": [
+      "docs/FINDINGS.md#L27-L47",
+      "src/upscaler11.cpp#L475-L519",
+      "src/upscaler11.cpp#L597-L654",
+      "src/main.cpp#L726-L730"
+    ]
+  },
+  "rules": {
+    "upstream-stray-dx11-taa": {
+      "date": "2026-12-29",
+      "fields": [
+        "pass",
+        "history",
+        "motion",
+        "depth"
+      ],
+      "recipe_digest": "e8b2257642f9ed438d1622f7052148e50209deb767839f85ead7166b93f2cf0c",
+      "score": 96
+    },
+    "upstream-stray-dx11-taa-crc32": {
+      "date": "2026-12-29",
+      "fields": [
+        "pass",
+        "history",
+        "motion",
+        "depth"
+      ],
+      "recipe_digest": "6b30aa621258961838ea0c02bc4c5db5fcf8d8473215b83cc68f2fc626235aeb",
+      "score": 96
+    },
+    "upstream-stray-dx11-taau": {
+      "date": "2026-12-29",
+      "fields": [
+        "pass",
+        "history",
+        "motion",
+        "depth"
+      ],
+      "recipe_digest": "02efb21af2d2c52b36c6ace00839662821305c44c02057c099d07df8ed98a131",
+      "score": 96
+    },
+    "upstream-stray-dx11-taau-crc32": {
+      "date": "2026-12-29",
+      "fields": [
+        "pass",
+        "history",
+        "motion",
+        "depth"
+      ],
+      "recipe_digest": "3461286b56d6fb5cdde3823e9658105501a48de6eef0cf73b8c877c0b96dcc99",
+      "score": 96
+    },
+    "upstream-the-bridge-curse-dx11-taa": {
+      "date": "2026-12-29",
+      "fields": [
+        "pass",
+        "history",
+        "depth"
+      ],
+      "recipe_digest": "44eaa7404dcb1313d4bf599075249b3a88356a66dac8588f6bb563ba939c07f7",
+      "score": 96,
+      "verified_sessions": 2
+    },
+    "upstream-visage-dx11-taa": {
+      "date": "2026-12-29",
+      "fields": [
+        "pass",
+        "history",
+        "motion",
+        "depth"
+      ],
+      "recipe_digest": "ec8c1e45c11d6058ec889be9b00c331b39c6c1b9a7a98a245ac2219ef74f2420",
+      "score": 96
+    },
+    "upstream-visage-dx11-taau": {
+      "date": "2026-12-29",
+      "fields": [
+        "pass",
+        "history",
+        "motion",
+        "depth"
+      ],
+      "recipe_digest": "4cf4e3e7e82948758a67c41e948d4a307045cef13ea503aee254526cea74ba3c",
+      "score": 96
+    }
+  },
+  "runtime_checks": [
+    "temporal/scene_inputs_dx11.hpp: TagShader",
+    "temporal/scene_rule_dx11.hpp: BindingLayout::Of",
+    "temporal/scene_graph_dx11.hpp: dx11.temporal"
+  ],
+  "schema_version": 1,
+  "scope": "DX11 CS register bindings only. No shader replacement, decoding or history-validity override."
+}

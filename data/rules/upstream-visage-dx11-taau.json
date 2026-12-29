@@ -1,0 +1,170 @@
+{
+  "api": "dx11",
+  "engine": "Unreal Engine",
+  "fields": [
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "visage-74979dfe60e0-dx11"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "da83b8d609b2a06a",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 0
+      },
+      "field": "pass",
+      "format": 10,
+      "method": "dx11.temporal",
+      "value": "picture",
+      "words": [
+        1,
+        0
+      ]
+    },
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "visage-74979dfe60e0-dx11"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "da83b8d609b2a06a",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 0
+      },
+      "field": "history",
+      "format": 10,
+      "method": "dx11.temporal",
+      "value": "feedback",
+      "words": [
+        4
+      ]
+    },
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "visage-74979dfe60e0-dx11"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "da83b8d609b2a06a",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 0
+      },
+      "field": "motion",
+      "format": 35,
+      "method": "dx11.temporal",
+      "value": "velocity",
+      "words": [
+        3
+      ]
+    },
+    {
+      "confidence": {
+        "contradictions": 0,
+        "evidence_ids": [
+          "visage-74979dfe60e0-dx11"
+        ],
+        "last_verified_at": "2026-12-29",
+        "layout": "da83b8d609b2a06a",
+        "score": 96,
+        "source": "upstream",
+        "state": "confirmed",
+        "verified_sessions": 0
+      },
+      "field": "depth",
+      "format": 21,
+      "method": "dx11.temporal",
+      "value": "depth",
+      "words": [
+        2
+      ]
+    }
+  ],
+  "game_build": null,
+  "game_id": "visage",
+  "history": [],
+  "layout": "da83b8d609b2a06a",
+  "match": {
+    "algorithm": "object-velocity-when-written-else-camera-reprojection",
+    "bindings": {
+      "srv_formats": [
+        2,
+        10,
+        21,
+        35,
+        10
+      ],
+      "uav_formats": [
+        10
+      ],
+      "view_byte_offsets": [
+        480,
+        1952,
+        2016,
+        2064,
+        2080
+      ],
+      "view_cb": 1
+    },
+    "classification": "direct",
+    "coordinates": {
+      "camera": "row-vector-clip-to-previous-clip",
+      "depth": "device-z",
+      "jitter": "clip-to-render-pixels-x-plus-y-minus",
+      "motion": "ue4-linear-ndc-to-previous-pixels-x-minus-y-plus"
+    },
+    "observed_build": "6062332",
+    "pass": "taau",
+    "requirements": [
+      "declared-slots",
+      "matching-active-view",
+      "same-guide-grid",
+      "non-placeholder-motion",
+      "previous-output-as-history"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "878314a0"
+    },
+    "stage": "cs",
+    "timing": "before-dispatch"
+  },
+  "revision": 1,
+  "route": "native",
+  "rule_id": "upstream-visage-dx11-taau",
+  "settings": [],
+  "sources": [
+    {
+      "commit": "74979dfe60e0181c54533af5ff387b972a49a765",
+      "extractor": "scene-feed-upstream",
+      "license": "MIT",
+      "path": "docs/FINDINGS.md",
+      "project": "GreatDanish1026/VisageDLSS",
+      "version": 1
+    },
+    {
+      "commit": "74979dfe60e0181c54533af5ff387b972a49a765",
+      "extractor": "scene-feed-upstream",
+      "license": "MIT",
+      "path": "src/upscaler11.cpp",
+      "project": "GreatDanish1026/VisageDLSS",
+      "version": 1
+    },
+    {
+      "commit": "74979dfe60e0181c54533af5ff387b972a49a765",
+      "extractor": "scene-feed-upstream",
+      "license": "MIT",
+      "path": "src/motion11.hlsl",
+      "project": "GreatDanish1026/VisageDLSS",
+      "version": 1
+    }
+  ]
+}
