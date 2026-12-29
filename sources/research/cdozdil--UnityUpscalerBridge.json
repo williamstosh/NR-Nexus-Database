@@ -27,6 +27,7 @@
     "pure.h": "06ba3526a304bb526697aef88f32a69d2f8de511205fdf5e0fdbdccbf002aab8",
     "rectify.hlsl": "6981cb6d29694a3889f621c727d010323272624e5891093e1ea20ae61549e91e",
     "restorealpha.hlsl": "47224e00e529cf006ca3a3af5e4749e3e27ada5ef7fa653beb7f41a480acad00",
+    "runtime.cpp": "d7bab5afe020b661a8ee4332d37114708a5ecc08551e36d6e9b051416b35f65e",
     "scs.cpp": "cde2100666a198dc50042ac6e290f5d272a6ae6f80cf703607b905047177f978",
     "unity.cpp": "397763e6c1ca41f5b291725280be53d1332a7c20dc7a17c3d998d78b1e019b77",
     "urp.cpp": "d096e037aed97f0e0df3b4dca71a107cced75cae31f8a84816802428ec143267",
@@ -35,7 +36,7 @@
   },
   "jobs": {
     "alpha-dx11": {
-      "dependency_digest": "95fb267ba662f5aea9ee83cc1eee05d07b277ab3874ce3cbdfef225f2915e72f",
+      "dependency_digest": "4715cfe7cd4e8e0fe551949732baa4600c8060b8d715890556bd15676ca0a699",
       "fact_digest": "c3990cbfe63c69691078c11101b7f2cbe054bd9e3817bc58035446dbd3f4bf3e",
       "facts": {
         "api": "dx11",
@@ -117,7 +118,7 @@
       "version": 1
     },
     "box-motion-dx11": {
-      "dependency_digest": "699e5d370be0ee67311df0609d1f60cbdcf25e9b7430c6fba553dbde841aa18a",
+      "dependency_digest": "d65170c2e59eea6e8a40e715e58eb332c3fe90b739166ceda529f1d8b49345ea",
       "fact_digest": "4ed690ffcda60adc6997c2561a173a084b675c79d2ef4d1c669d41406149d47d",
       "facts": {
         "api": "dx11",
@@ -241,7 +242,7 @@
       "version": 1
     },
     "builtin-forced-dx11": {
-      "dependency_digest": "412346719f3d2d9a4aab91a18ec22d0ab694df9baca6a12e7e264d47ddd74d2b",
+      "dependency_digest": "86d574211f91fd589d46a702a20fcf3a8ff06a0a54de028ea818e885c2f8c4e6",
       "fact_digest": "4d5f5a56c9a22e773fbfef87661349153dc12f244d7c8639970f5172ab166af2",
       "facts": {
         "api": "dx11",
@@ -393,7 +394,7 @@
       "version": 1
     },
     "builtin-forced-dx12": {
-      "dependency_digest": "412346719f3d2d9a4aab91a18ec22d0ab694df9baca6a12e7e264d47ddd74d2b",
+      "dependency_digest": "86d574211f91fd589d46a702a20fcf3a8ff06a0a54de028ea818e885c2f8c4e6",
       "fact_digest": "266fdf46491a03efc3d0af58c785e9ac6dd904c7c7f3aeacc46e87234e58749a",
       "facts": {
         "api": "dx12",
@@ -545,7 +546,7 @@
       "version": 1
     },
     "builtin-forced-vulkan": {
-      "dependency_digest": "412346719f3d2d9a4aab91a18ec22d0ab694df9baca6a12e7e264d47ddd74d2b",
+      "dependency_digest": "86d574211f91fd589d46a702a20fcf3a8ff06a0a54de028ea818e885c2f8c4e6",
       "fact_digest": "c09119bbe6ed0190464a48ee16a803a35cd7f2abe2da5239b9c43b6d4b7c155b",
       "facts": {
         "api": "vulkan",
@@ -683,7 +684,7 @@
       "version": 1
     },
     "cocoon-dx11": {
-      "dependency_digest": "d63b59c7594f95430b25e9d149b0cc9c782ece016617fbf8ab13ef1658e75753",
+      "dependency_digest": "00956aa75c95990274a57d544f06215b2e99eaab1b1ce84fe17b6da9863c8f77",
       "fact_digest": "05bce642cbc0ee00c9e4b481aa98a094db265d898b753da82c01603034393053",
       "facts": {
         "api": "dx11",
@@ -754,8 +755,8 @@
       "version": 1
     },
     "hdrp-dlss-dx11": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "a7c12f442e0bcbb25e29cecdd451fb7611f4f15e02c528848540937b8217d529",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "cb7346fee239667eaa92a60cb48ab6d1b676bc21612b5575707542532f624372",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -789,21 +790,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -911,6 +897,21 @@
               "score": 96
             },
             "value": "output"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           },
           {
             "detail": {
@@ -996,8 +997,8 @@
       "version": 1
     },
     "hdrp-dlss-dx12": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "d212ea7b95f363f10ded3804d62eecffbbde192d7d156551fcd51a5c8d01beab",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "4d9935bdbf8b9d10eebe19161f1c4cbb707346a4fcaaff11186630c869e4b87d",
       "facts": {
         "api": "dx12",
         "engine": "Unity",
@@ -1031,21 +1032,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -1153,6 +1139,21 @@
               "score": 96
             },
             "value": "output"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           },
           {
             "detail": {
@@ -1238,8 +1239,8 @@
       "version": 1
     },
     "hdrp-dlss-vulkan": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "cf197fcc67d4a0805fe5b32115fc7cbb2c56475cd7f1d6206626212010d172a0",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "c6e22f49df2f4c08e7aeff02940141bfd4bcaf3c98a4674dd162f16405533662",
       "facts": {
         "api": "vulkan",
         "engine": "Unity",
@@ -1273,21 +1274,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -1395,6 +1381,21 @@
               "score": 96
             },
             "value": "output"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           },
           {
             "detail": {
@@ -1480,8 +1481,8 @@
       "version": 1
     },
     "hdrp-fsr2-dx11": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "b58467c62cd22a58de7eee88a847d6cab5588b44b3126dc870b4d1be967bdc9a",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "423759cc135412da50a495945335a8e95741137a21f527a32944cfaeee181daf",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -1515,21 +1516,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -1637,6 +1623,21 @@
               "score": 96
             },
             "value": "output"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           },
           {
             "detail": {
@@ -1692,8 +1693,8 @@
       "version": 1
     },
     "hdrp-fsr2-dx12": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "01dc1c39f27ccd073d15aca8cef3773d74c09ed0eed92d3c0cedce810c6476f9",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "780f22af222a3004f2b4500330743f099dc41fdc851a9db9bea0d298e5cbaf39",
       "facts": {
         "api": "dx12",
         "engine": "Unity",
@@ -1727,21 +1728,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -1849,6 +1835,21 @@
               "score": 96
             },
             "value": "output"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           },
           {
             "detail": {
@@ -1904,8 +1905,8 @@
       "version": 1
     },
     "hdrp-fsr2-vulkan": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "abe1e6fcb8cab0566196c776e0ac6b7554135f0be6c501dd99f28ccb1b4ba98e",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "bd215d967f463d715c554806f100ca86c7c7818e955776e1d2c25eb7423bee1d",
       "facts": {
         "api": "vulkan",
         "engine": "Unity",
@@ -1939,21 +1940,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -2067,6 +2053,21 @@
               "binding": "managed-field",
               "optional": false
             },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
             "field": "reset",
             "kind": "binding",
             "line": 491,
@@ -2116,7 +2117,7 @@
       "version": 1
     },
     "hdrp-reactive-dx11": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
       "fact_digest": "f8939156b0af77c167e6dc4cc8c3e3142850d6a924cb245d125923ac1bfd11b2",
       "facts": {
         "api": "dx11",
@@ -2163,7 +2164,7 @@
       "version": 1
     },
     "hdrp-reactive-dx12": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
       "fact_digest": "481943b371ff1aac87ed8dccad4f49bed67a665f35142d655f0d98333819a2cb",
       "facts": {
         "api": "dx12",
@@ -2210,7 +2211,7 @@
       "version": 1
     },
     "hdrp-sizing-dx11": {
-      "dependency_digest": "2d4e07ec6a8e8841977e6715fd3dbf5e81c9ac79a72b83595ea80106e6f08062",
+      "dependency_digest": "797d54597afe782635a78499a0c7e0a23b8dcea5b900f5b752587617d06e3d74",
       "fact_digest": "604e9fefbedbf12dc175e7221befb135488068007ec86e6ee8b3290ad8a4c797",
       "facts": {
         "api": "dx11",
@@ -2397,7 +2398,7 @@
       "version": 1
     },
     "hdrp-sizing-dx12": {
-      "dependency_digest": "2d4e07ec6a8e8841977e6715fd3dbf5e81c9ac79a72b83595ea80106e6f08062",
+      "dependency_digest": "797d54597afe782635a78499a0c7e0a23b8dcea5b900f5b752587617d06e3d74",
       "fact_digest": "65b871e9cd01c1c95f5f984df6ccbf43c647f94a4104826e330977ce34203ba5",
       "facts": {
         "api": "dx12",
@@ -2584,7 +2585,7 @@
       "version": 1
     },
     "hdrp-sizing-vulkan": {
-      "dependency_digest": "2d4e07ec6a8e8841977e6715fd3dbf5e81c9ac79a72b83595ea80106e6f08062",
+      "dependency_digest": "797d54597afe782635a78499a0c7e0a23b8dcea5b900f5b752587617d06e3d74",
       "fact_digest": "eb3cfd4b8ec06911e7a4b3e8f11eae84db4d47168f4840d56a98ec6e329d3b7a",
       "facts": {
         "api": "vulkan",
@@ -2771,8 +2772,8 @@
       "version": 1
     },
     "hdrp-stp-dx11": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "8373e08f6e23be3e5f0f006aacb7c167a351c51116a29ce4a735a612474d08ff",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "a21adb928437a8ba8ba65e5c722de7ad1974f63dfe45c5e5facc93b510677218",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -2806,21 +2807,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -2928,6 +2914,21 @@
               "score": 96
             },
             "value": "output"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           },
           {
             "detail": {
@@ -3013,8 +3014,8 @@
       "version": 1
     },
     "hdrp-stp-dx12": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "093a3a49ebcaf1153e9f663ae1d885a16df04ea45e4828c70db483c3322cb40e",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "a277356886099e74cd6c7115933e2bbe816f541e908a165667f9754c659adadd",
       "facts": {
         "api": "dx12",
         "engine": "Unity",
@@ -3048,21 +3049,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -3170,6 +3156,21 @@
               "score": 96
             },
             "value": "output"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           },
           {
             "detail": {
@@ -3255,8 +3256,8 @@
       "version": 1
     },
     "hdrp-stp-vulkan": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "5ac59ea2d5496d2eeab0e148607eb84651b2e6dda7d4f3a6df2bf04b644e8d36",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "e286541c342af788e264851110808e609ebcf3673cee26126886525141f071b6",
       "facts": {
         "api": "vulkan",
         "engine": "Unity",
@@ -3290,21 +3291,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -3418,6 +3404,21 @@
               "binding": "managed-field",
               "optional": false
             },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 490,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
             "field": "reset",
             "kind": "binding",
             "line": 491,
@@ -3497,8 +3498,8 @@
       "version": 1
     },
     "hdrp-taa-dx11": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "4cff4cfc9a16d4262257257812fd5eb19f12ddf0eb155e50c64a761c6154e698",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "8e739052bcffc15cf03f6f1a6394807f9e4e906f44bdcc49fd3c58ab88f35af8",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -3580,6 +3581,7 @@
           },
           {
             "detail": {
+              "binding": "managed-field",
               "fallback": true
             },
             "field": "reset",
@@ -3621,21 +3623,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -3686,7 +3673,10 @@
           },
           {
             "detail": {
-              "expected": false
+              "binding": "managed-field",
+              "expected": false,
+              "optional": true,
+              "when_missing": false
             },
             "field": "pass",
             "kind": "binding",
@@ -3725,8 +3715,8 @@
       "version": 1
     },
     "hdrp-taa-dx12": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "cb0d0a3a49cd3d8d087e96b477e37d603802321febb26d7f0540ee01f50ab93e",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "6dd3f47d33683159e54a55519c08c0f7d26139ca94a812d27601a4eb58ca53fc",
       "facts": {
         "api": "dx12",
         "engine": "Unity",
@@ -3808,6 +3798,7 @@
           },
           {
             "detail": {
+              "binding": "managed-field",
               "fallback": true
             },
             "field": "reset",
@@ -3849,21 +3840,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -3914,7 +3890,10 @@
           },
           {
             "detail": {
-              "expected": false
+              "binding": "managed-field",
+              "expected": false,
+              "optional": true,
+              "when_missing": false
             },
             "field": "pass",
             "kind": "binding",
@@ -3953,8 +3932,8 @@
       "version": 1
     },
     "hdrp-taa-vulkan": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "d23adef5f46d52ab5183619cbe7ebf2bbc433e14f2a8928eae8a8fbff7591ce2",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "0b5eeee308f4ae2f255633e1ebc3bb18c9a799956a7c22515cc29d51f9b36cff",
       "facts": {
         "api": "vulkan",
         "engine": "Unity",
@@ -4036,6 +4015,7 @@
           },
           {
             "detail": {
+              "binding": "managed-field",
               "fallback": true
             },
             "field": "reset",
@@ -4077,21 +4057,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -4142,7 +4107,10 @@
           },
           {
             "detail": {
-              "expected": false
+              "binding": "managed-field",
+              "expected": false,
+              "optional": true,
+              "when_missing": false
             },
             "field": "pass",
             "kind": "binding",
@@ -4181,8 +4149,8 @@
       "version": 1
     },
     "hdrp-taau-dx11": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "43017e39446e3a954f62ef4e88f7fb8e4d02da28e8c2c3f4d244cec9c93c86d6",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "c6362a1fb4e9c2a6fd799a0622cea31c520fcbdaa70811efb50e803d8e1e508a",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -4264,6 +4232,7 @@
           },
           {
             "detail": {
+              "binding": "managed-field",
               "fallback": true
             },
             "field": "reset",
@@ -4305,21 +4274,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -4370,7 +4324,10 @@
           },
           {
             "detail": {
-              "expected": true
+              "binding": "managed-field",
+              "expected": true,
+              "optional": true,
+              "when_missing": false
             },
             "field": "pass",
             "kind": "binding",
@@ -4381,6 +4338,21 @@
               "score": 96
             },
             "value": "runsTAAU"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "owner": "TemporalAntiAliasingData"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 668,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           }
         ],
         "game_id": null,
@@ -4409,8 +4381,8 @@
       "version": 1
     },
     "hdrp-taau-dx12": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "4588685391b35edd6ab3d1e09952856a10840b9f8f21d2e7be40ad0e482d255b",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "2b89e9f4b5126aaf786492300a96714c631b0107a8a5416a578e7465fe32ce47",
       "facts": {
         "api": "dx12",
         "engine": "Unity",
@@ -4492,6 +4464,7 @@
           },
           {
             "detail": {
+              "binding": "managed-field",
               "fallback": true
             },
             "field": "reset",
@@ -4533,21 +4506,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -4598,7 +4556,10 @@
           },
           {
             "detail": {
-              "expected": true
+              "binding": "managed-field",
+              "expected": true,
+              "optional": true,
+              "when_missing": false
             },
             "field": "pass",
             "kind": "binding",
@@ -4609,6 +4570,21 @@
               "score": 96
             },
             "value": "runsTAAU"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "owner": "TemporalAntiAliasingData"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 668,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           }
         ],
         "game_id": null,
@@ -4637,8 +4613,8 @@
       "version": 1
     },
     "hdrp-taau-vulkan": {
-      "dependency_digest": "82636902634dd4575951fc8e7e8847aead4b2840ebd47f65c4fe4b23ae5ccf20",
-      "fact_digest": "cdb018dc43acc948d956d7ee5ba3cb4de4ddfac0e11cf1a260086512c5484587",
+      "dependency_digest": "7fdb03eb90b10e2a4ce8c184dd3b8bf7a0a5cbbf651c50a90503f82a7c127eb5",
+      "fact_digest": "6142e77a8f3be326517f84724faed0c70ba6bb80349311b5666c2b75cfe93540",
       "facts": {
         "api": "vulkan",
         "engine": "Unity",
@@ -4720,6 +4696,7 @@
           },
           {
             "detail": {
+              "binding": "managed-field",
               "fallback": true
             },
             "field": "reset",
@@ -4761,21 +4738,6 @@
               "score": 96
             },
             "value": "<actualHeight>k__BackingField"
-          },
-          {
-            "detail": {
-              "binding": "managed-field",
-              "optional": false
-            },
-            "field": "dimensions",
-            "kind": "binding",
-            "line": 490,
-            "path": "hdrp.cpp",
-            "research_confidence": {
-              "basis": "source-artifact",
-              "score": 96
-            },
-            "value": "finalViewport"
           },
           {
             "detail": {
@@ -4826,7 +4788,10 @@
           },
           {
             "detail": {
-              "expected": true
+              "binding": "managed-field",
+              "expected": true,
+              "optional": true,
+              "when_missing": false
             },
             "field": "pass",
             "kind": "binding",
@@ -4837,6 +4802,21 @@
               "score": 96
             },
             "value": "runsTAAU"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "owner": "TemporalAntiAliasingData"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 668,
+            "path": "hdrp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "finalViewport"
           }
         ],
         "game_id": null,
@@ -4865,7 +4845,7 @@
       "version": 1
     },
     "hdrp-tnd-dx11": {
-      "dependency_digest": "5ae4900e53487bf5ed3c1b2888d4f753492a817761578aa8847944d344a7a636",
+      "dependency_digest": "44b24a5eea96133341f7e534cfa9c23ec54f3b5f95836154a46ff5b6ebdc4799",
       "fact_digest": "32be13849cfce90a86985a56183b0ea6f14a01f7ef71b66f18cc9dd015a123af",
       "facts": {
         "api": "dx11",
@@ -5063,7 +5043,7 @@
       "version": 1
     },
     "hdrp-tnd-dx12": {
-      "dependency_digest": "5ae4900e53487bf5ed3c1b2888d4f753492a817761578aa8847944d344a7a636",
+      "dependency_digest": "44b24a5eea96133341f7e534cfa9c23ec54f3b5f95836154a46ff5b6ebdc4799",
       "fact_digest": "f4f226bf387fde4d9cbae788242113c4c6c27f91f0578035e061b41197d9dc76",
       "facts": {
         "api": "dx12",
@@ -5261,7 +5241,7 @@
       "version": 1
     },
     "hdrp-tnd-vulkan": {
-      "dependency_digest": "5ae4900e53487bf5ed3c1b2888d4f753492a817761578aa8847944d344a7a636",
+      "dependency_digest": "44b24a5eea96133341f7e534cfa9c23ec54f3b5f95836154a46ff5b6ebdc4799",
       "fact_digest": "cba924b3cfabff97b863e85fbcb3b4c530bdb5671f2797e9c9c7fe6cf99d8a47",
       "facts": {
         "api": "vulkan",
@@ -5459,7 +5439,7 @@
       "version": 1
     },
     "hudless-dx11": {
-      "dependency_digest": "ecd33184fa56e1df78e1371302005c97b9e5945ba852435f28f819266c97a0f9",
+      "dependency_digest": "206afa46e4a1bf27e1e0cacf9dbb4957f5f946518b02e3a4ac788126875a0534",
       "fact_digest": "6ff2f268f164089b854fdcd87314b9adccce5fb636f4346a24ff699020c9f4d5",
       "facts": {
         "api": "dx11",
@@ -5524,7 +5504,7 @@
       "version": 1
     },
     "hudless-dx12": {
-      "dependency_digest": "ecd33184fa56e1df78e1371302005c97b9e5945ba852435f28f819266c97a0f9",
+      "dependency_digest": "206afa46e4a1bf27e1e0cacf9dbb4957f5f946518b02e3a4ac788126875a0534",
       "fact_digest": "9e621923099ba578c7a8a70e1b15de937b65fd8f765850b09c4bc46769e3bf6a",
       "facts": {
         "api": "dx12",
@@ -5589,7 +5569,7 @@
       "version": 1
     },
     "instance-motion-dx11": {
-      "dependency_digest": "6d7c2d84a0d9a3f87dde19166928f15fe76f9c5e70514634ff8354dcdabe2339",
+      "dependency_digest": "370dd5eaccff4c7067d352cf0255ef1d5d56f5e25109a9154bc605304cd4e810",
       "fact_digest": "0b872d02376514de8f5461f85e7926c4063858641b182d1f53141f19a3f00364",
       "facts": {
         "api": "dx11",
@@ -5682,7 +5662,7 @@
       "version": 1
     },
     "instance-motion-dx12": {
-      "dependency_digest": "6d7c2d84a0d9a3f87dde19166928f15fe76f9c5e70514634ff8354dcdabe2339",
+      "dependency_digest": "370dd5eaccff4c7067d352cf0255ef1d5d56f5e25109a9154bc605304cd4e810",
       "fact_digest": "2d3f8a667119c5f62dbdf88e66e5fced45acdd822238ab2263fbec8acdf30454",
       "facts": {
         "api": "dx12",
@@ -5775,7 +5755,7 @@
       "version": 1
     },
     "instance-motion-vulkan": {
-      "dependency_digest": "6d7c2d84a0d9a3f87dde19166928f15fe76f9c5e70514634ff8354dcdabe2339",
+      "dependency_digest": "370dd5eaccff4c7067d352cf0255ef1d5d56f5e25109a9154bc605304cd4e810",
       "fact_digest": "c45f22a5d3643c43909ca6a49879a20b73d730ec31f8d0f0eeaac17260c39811",
       "facts": {
         "api": "vulkan",
@@ -5868,7 +5848,7 @@
       "version": 1
     },
     "kuro-deferred-dx11": {
-      "dependency_digest": "4d622eb8f6c8e261528a5d3d99f90eecc5f9f191870ca2ee2745a691ddd04fa6",
+      "dependency_digest": "e8a5a711144edd7564f86c35960eb1fa74d111a69f91c8b5e2c57576571fa222",
       "fact_digest": "d87e903bcf318e96c4e9c864c3814ff3eccb8cad8e734a7c506450c38e8d99d8",
       "facts": {
         "api": "dx11",
@@ -6008,7 +5988,7 @@
       "version": 1
     },
     "kuro-deferred-dx12": {
-      "dependency_digest": "4d622eb8f6c8e261528a5d3d99f90eecc5f9f191870ca2ee2745a691ddd04fa6",
+      "dependency_digest": "e8a5a711144edd7564f86c35960eb1fa74d111a69f91c8b5e2c57576571fa222",
       "fact_digest": "2eafafbc93497914b55cefdbffd495b635b771f46540929214d070a1b5b52dfe",
       "facts": {
         "api": "dx12",
@@ -6148,7 +6128,7 @@
       "version": 1
     },
     "kuro-force-dx11": {
-      "dependency_digest": "4d622eb8f6c8e261528a5d3d99f90eecc5f9f191870ca2ee2745a691ddd04fa6",
+      "dependency_digest": "e8a5a711144edd7564f86c35960eb1fa74d111a69f91c8b5e2c57576571fa222",
       "fact_digest": "57e14631a5e66fd1cfbd3d9a9febe9f84f133b4cc447b41d3ac98a16939ffaf7",
       "facts": {
         "api": "dx11",
@@ -6226,7 +6206,7 @@
       "version": 1
     },
     "kuro-taa-dx11": {
-      "dependency_digest": "4d622eb8f6c8e261528a5d3d99f90eecc5f9f191870ca2ee2745a691ddd04fa6",
+      "dependency_digest": "e8a5a711144edd7564f86c35960eb1fa74d111a69f91c8b5e2c57576571fa222",
       "fact_digest": "4dd21e5a62d1d9c7cb34f07394ca59747ccbc68009f35ae76dc69fa892deaabb",
       "facts": {
         "api": "dx11",
@@ -6383,7 +6363,7 @@
       "version": 1
     },
     "kuro-taa-dx12": {
-      "dependency_digest": "4d622eb8f6c8e261528a5d3d99f90eecc5f9f191870ca2ee2745a691ddd04fa6",
+      "dependency_digest": "e8a5a711144edd7564f86c35960eb1fa74d111a69f91c8b5e2c57576571fa222",
       "fact_digest": "ee9c2e470768d9b436f9fc4ec413f22720493f66b8b8d9695f3bc3f372dd88f1",
       "facts": {
         "api": "dx12",
@@ -6539,9 +6519,63 @@
       "source_commit": "8bfb918f1540a1c06502eedfbd7d200eb69f305e",
       "version": 1
     },
+    "managed-field-resolution": {
+      "dependency_digest": "d686c6e78b1a36cc9df6811ee3a0394c7a151fd89cdef79c4f5f17368d9eb01f",
+      "fact_digest": "05ee462bb5dc03b69f81e7f78fcb83faa07153b4aa19baa529c0196ff160b09a",
+      "facts": {
+        "api": null,
+        "engine": "Unity",
+        "fields": [
+          {
+            "field": "managed_layout",
+            "kind": "algorithm",
+            "line": 52,
+            "path": "runtime.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "member-offset-relative-to-object-or-unboxed-value"
+          },
+          {
+            "field": "managed_layout",
+            "kind": "algorithm",
+            "line": 582,
+            "path": "runtime.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "optional-member-absence"
+          }
+        ],
+        "game_id": null,
+        "id": "managed-field-resolution",
+        "license": "GPL-3.0-only",
+        "match": {
+          "runtimes": [
+            "IL2CPP",
+            "Mono"
+          ]
+        },
+        "name": "Unity managed metadata",
+        "paths": [
+          "runtime.cpp"
+        ],
+        "reason": "Member names are resolved against the active managed layout. A missing optional member stays absent.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "runtime.cpp"
+      ],
+      "source_commit": "8bfb918f1540a1c06502eedfbd7d200eb69f305e",
+      "version": 1
+    },
     "ngx-dx11": {
-      "dependency_digest": "140161b197bfaa90a129f499c520db175176db89325a4adb831f0316d0de8715",
-      "fact_digest": "95cf85580e3aa35df5527bf5cb9d7ea5b7b8d084de075b0aa6fa46f079df1626",
+      "dependency_digest": "4d83f38386f004e7a295d954a1839ec6328ee07298f57a081e49cc9c824409dc",
+      "fact_digest": "3cb1484c20450b77efef46330626ad86c7f185f0a31202d98d787bdbe96dea4a",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -6556,6 +6590,50 @@
               "score": 96
             },
             "value": "native-evaluation"
+          },
+          {
+            "field": "sr",
+            "kind": "binding",
+            "line": 495,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Output"
+          },
+          {
+            "field": "motion",
+            "kind": "binding",
+            "line": 515,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "MV.Scale.XY"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 511,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Jitter.Offset.XY"
+          },
+          {
+            "field": "reset",
+            "kind": "binding",
+            "line": 518,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Reset"
           },
           {
             "field": "color",
@@ -6638,7 +6716,8 @@
         "license": "GPL-3.0-only",
         "match": {
           "pass": "ngx",
-          "pipeline": "NGX"
+          "pipeline": "NGX",
+          "protocol": "ngx"
         },
         "name": "Unity NGX",
         "paths": [
@@ -6660,8 +6739,8 @@
       "version": 1
     },
     "ngx-dx12": {
-      "dependency_digest": "140161b197bfaa90a129f499c520db175176db89325a4adb831f0316d0de8715",
-      "fact_digest": "7801cf5a57561947dfa63d8032756f118cb35524e4283424ee36006cf973e522",
+      "dependency_digest": "4d83f38386f004e7a295d954a1839ec6328ee07298f57a081e49cc9c824409dc",
+      "fact_digest": "3f5605cb87ffd3d6a395c7923b23ae47a822b5889c35dbf54cdfb6fc95cc0968",
       "facts": {
         "api": "dx12",
         "engine": "Unity",
@@ -6676,6 +6755,50 @@
               "score": 96
             },
             "value": "native-evaluation"
+          },
+          {
+            "field": "sr",
+            "kind": "binding",
+            "line": 495,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Output"
+          },
+          {
+            "field": "motion",
+            "kind": "binding",
+            "line": 515,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "MV.Scale.XY"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 511,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Jitter.Offset.XY"
+          },
+          {
+            "field": "reset",
+            "kind": "binding",
+            "line": 518,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Reset"
           },
           {
             "field": "color",
@@ -6758,7 +6881,8 @@
         "license": "GPL-3.0-only",
         "match": {
           "pass": "ngx",
-          "pipeline": "NGX"
+          "pipeline": "NGX",
+          "protocol": "ngx"
         },
         "name": "Unity NGX",
         "paths": [
@@ -6780,8 +6904,8 @@
       "version": 1
     },
     "ngx-vulkan": {
-      "dependency_digest": "140161b197bfaa90a129f499c520db175176db89325a4adb831f0316d0de8715",
-      "fact_digest": "4b95d8026f977008734954082e042201164e0260da4af5980308b5345c623062",
+      "dependency_digest": "4d83f38386f004e7a295d954a1839ec6328ee07298f57a081e49cc9c824409dc",
+      "fact_digest": "dc98932f968b3ce05b62fb39be582d4f7ae1153a06213a08ab4dac648d1c284f",
       "facts": {
         "api": "vulkan",
         "engine": "Unity",
@@ -6796,6 +6920,50 @@
               "score": 96
             },
             "value": "native-evaluation"
+          },
+          {
+            "field": "sr",
+            "kind": "binding",
+            "line": 495,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Output"
+          },
+          {
+            "field": "motion",
+            "kind": "binding",
+            "line": 515,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "MV.Scale.XY"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 511,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Jitter.Offset.XY"
+          },
+          {
+            "field": "reset",
+            "kind": "binding",
+            "line": 518,
+            "path": "ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Reset"
           },
           {
             "field": "color",
@@ -6878,7 +7046,8 @@
         "license": "GPL-3.0-only",
         "match": {
           "pass": "ngx",
-          "pipeline": "NGX"
+          "pipeline": "NGX",
+          "protocol": "ngx"
         },
         "name": "Unity NGX",
         "paths": [
@@ -6900,7 +7069,7 @@
       "version": 1
     },
     "obstacle-beat-saber-unknown": {
-      "dependency_digest": "34a9a237666d6b83cc19b0d70663a6c628810701ab703e715aed6f969dc98d6d",
+      "dependency_digest": "639651903fb7788b8f768f5036bb77c24afd68c2a729039005093429d4a22aa8",
       "fact_digest": "7b897422853f6d14c318ab677f2b37ec8d5a72a05364127eeec5aa373870373e",
       "facts": {
         "api": null,
@@ -6948,7 +7117,7 @@
       "version": 1
     },
     "obstacle-blasphemous-2-unknown": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "84a01a38b7a6febc90f1ebb7b03004aba0771d270fe9fbc11f7da86e999d1435",
       "facts": {
         "api": null,
@@ -6993,7 +7162,7 @@
       "version": 1
     },
     "obstacle-cities-skylines-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "bbf76bbf5d7dc8de981f9d7e0fdc7f96c2aa993ba016f2394d03db25c798c90c",
       "facts": {
         "api": null,
@@ -7059,7 +7228,7 @@
       "version": 1
     },
     "obstacle-dredge-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "47588b332781da13f6a6c05af1e1483c8d571a0a099ad341f5c341551ed5a25f",
       "facts": {
         "api": null,
@@ -7125,7 +7294,7 @@
       "version": 1
     },
     "obstacle-golden-light-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "1196c9e875cd0b354baae0fc26b10b253a8cb13e5f51086f1ac247170862615d",
       "facts": {
         "api": null,
@@ -7190,7 +7359,7 @@
       "version": 1
     },
     "obstacle-gunfire-reborn-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "5038dccd2894425f2be51e557595450e05b49eff49693d1267950cc8ac29e8f2",
       "facts": {
         "api": null,
@@ -7256,7 +7425,7 @@
       "version": 1
     },
     "obstacle-lost-in-random-2021-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "ce4a824ac7f84025bf54ac035eb31fdbb088c2189b80fe7acebfe61f07dea9ac",
       "facts": {
         "api": null,
@@ -7322,7 +7491,7 @@
       "version": 1
     },
     "obstacle-motorsport-manager-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "71228fa54686d2ba09810bb49ebc542130af9b4c3990bbdb77bacb8afc5b3daf",
       "facts": {
         "api": null,
@@ -7389,7 +7558,7 @@
       "version": 1
     },
     "obstacle-ori-and-the-will-of-the-wisps-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "4c219012dedb81027cfdcd6ca994acb7323709d98fa5f4c1c4275f8040454446",
       "facts": {
         "api": null,
@@ -7454,7 +7623,7 @@
       "version": 1
     },
     "obstacle-pathfinder-wrath-of-the-righteous-unknown": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "1a73fb9d3e2b8d64a3a373a724f5fa6b8c79643c78c9ba91c5dc68aa1c3c51d0",
       "facts": {
         "api": null,
@@ -7499,7 +7668,7 @@
       "version": 1
     },
     "obstacle-skul-the-hero-slayer-unknown": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "174778e4e02fa2ffa8b63c24b19326cefd612c5dd6d91b7263265d6cd8fb0e00",
       "facts": {
         "api": null,
@@ -7544,7 +7713,7 @@
       "version": 1
     },
     "obstacle-solo-leveling-arise-overdrive-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "839bed97857eadd19b0e48e45a19ae0d6433987420d389904a9516051acef2b8",
       "facts": {
         "api": null,
@@ -7609,7 +7778,7 @@
       "version": 1
     },
     "obstacle-tales-of-berseria-remastered-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "5c4a51cd4cdd1fe21afb69f8a6b8c76425ebbb928bb5f32e973df93bb0dd99a9",
       "facts": {
         "api": null,
@@ -7676,7 +7845,7 @@
       "version": 1
     },
     "obstacle-the-good-life-demo-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "2bc5443cb9aa6c4851c30499e3b6ffc67922731c99983b0b540b0fdfa95a5bcf",
       "facts": {
         "api": null,
@@ -7743,7 +7912,7 @@
       "version": 1
     },
     "obstacle-the-last-campfire-opengl": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "033303ee1d245e60bd0cb7059c38f22a41dce89e1772df6773ca7a0941659e35",
       "facts": {
         "api": "opengl",
@@ -7808,7 +7977,7 @@
       "version": 1
     },
     "obstacle-viewfinder-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "c97144332e69e1cfea1052b76c77d55d32ea5bc905ec6b7a533b50ef28526fff",
       "facts": {
         "api": null,
@@ -7874,7 +8043,7 @@
       "version": 1
     },
     "ppv1-dx11": {
-      "dependency_digest": "bc2430fa695df8fdbc7d51ef48b3d4bb5e45a2091a84e646902d3bae61ce1c89",
+      "dependency_digest": "6b8bb6db5008d75707aa6a19a75e2086e886911572e8c2be87bd5fb6816d4481",
       "fact_digest": "beebe84cf9850261940eb76c9328be2511a4d93f85abb44751c66fceb8d4630a",
       "facts": {
         "api": "dx11",
@@ -8020,7 +8189,7 @@
       "version": 1
     },
     "ppv1-dx12": {
-      "dependency_digest": "bc2430fa695df8fdbc7d51ef48b3d4bb5e45a2091a84e646902d3bae61ce1c89",
+      "dependency_digest": "6b8bb6db5008d75707aa6a19a75e2086e886911572e8c2be87bd5fb6816d4481",
       "fact_digest": "277599fc2ba4587daed40bd5a519126bc1f0d12fef8e59dbf81f382753c821bb",
       "facts": {
         "api": "dx12",
@@ -8166,7 +8335,7 @@
       "version": 1
     },
     "ppv1-vulkan": {
-      "dependency_digest": "bc2430fa695df8fdbc7d51ef48b3d4bb5e45a2091a84e646902d3bae61ce1c89",
+      "dependency_digest": "6b8bb6db5008d75707aa6a19a75e2086e886911572e8c2be87bd5fb6816d4481",
       "fact_digest": "fe0c8f0af19165b84fd95ec865643711907d683b443445744daa7895d7013b56",
       "facts": {
         "api": "vulkan",
@@ -8312,7 +8481,7 @@
       "version": 1
     },
     "ppv2-dx11": {
-      "dependency_digest": "835661b72e7365aadcefdfd8c65eb90b179c1ab022d8be3101b40141cc971ad7",
+      "dependency_digest": "583dac56ba50396b9a6ec2f13b9cc6edb5d7464f610c474c65645291c95926db",
       "fact_digest": "63a0c89da8b6ac82c2cff3abdbe6883f17c08019aad8d66fb4599702e168dc67",
       "facts": {
         "api": "dx11",
@@ -8511,7 +8680,7 @@
       "version": 1
     },
     "ppv2-dx12": {
-      "dependency_digest": "349dcfa5cc277ba8d9cbeba95d2714fceaef192520bc982e9c7be9ec6b410280",
+      "dependency_digest": "3938396a168d4ef8f5d610a4086365924a8e16f1c27c2afdc251aabd06dbfddf",
       "fact_digest": "634131e816b8e468b68934f2135c853c9efd63c45d79fcc6dda4519568fd14e0",
       "facts": {
         "api": "dx12",
@@ -8676,7 +8845,7 @@
       "version": 1
     },
     "rebuild-dx11": {
-      "dependency_digest": "d2e91cf28a2094b701ee840c23f935f5343afc93c238da9f8c7315fb88d09be0",
+      "dependency_digest": "f0436e429436cde82c381a086326bc090bf39ac75bc05d860840921cd0d78ac2",
       "fact_digest": "c4398d8fbd3d3557aaaad8f610ba17c62b5eb16973dabc2549bf5e49ad563e33",
       "facts": {
         "api": "dx11",
@@ -8902,7 +9071,7 @@
       "version": 1
     },
     "rebuild-dx12": {
-      "dependency_digest": "d2e91cf28a2094b701ee840c23f935f5343afc93c238da9f8c7315fb88d09be0",
+      "dependency_digest": "f0436e429436cde82c381a086326bc090bf39ac75bc05d860840921cd0d78ac2",
       "fact_digest": "031a6e7e7d52e48eba7421b2f71ada5bb14ad1746ddb23a42a4afd183b5c69ce",
       "facts": {
         "api": "dx12",
@@ -9096,7 +9265,7 @@
       "version": 1
     },
     "rectify-dx11": {
-      "dependency_digest": "60a40f61420e4c7e93384cbd7365f90e2ced90955d303da6e8d866ee8099c38f",
+      "dependency_digest": "8fa654117965c5c448426e569e482a7fcba7285b6e2de4477b717c32b2c2b5d6",
       "fact_digest": "4f3a6186fc6812ae4aea168e4c69d78c510932fbb6809f04e4ad08b338b743d4",
       "facts": {
         "api": "dx11",
@@ -9205,7 +9374,7 @@
       "version": 1
     },
     "reported-1000xresist-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "7b3a0cbc12670509ae8c60bf150b4f74e5de3b0dcbc9af82d935756b7a6af366",
       "facts": {
         "api": "dx11",
@@ -9250,7 +9419,7 @@
       "version": 1
     },
     "reported-against-the-storm-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "34545262fb1e7cc7bf438364a90d244a99628a57211448857a14db377fc3e9c0",
       "facts": {
         "api": "dx11",
@@ -9295,7 +9464,7 @@
       "version": 1
     },
     "reported-art-of-rally-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "06d5cf1c0a6fec67407bfcaefd23195db681cb12d4ff076b61bd5432488028a7",
       "facts": {
         "api": "dx11",
@@ -9340,7 +9509,7 @@
       "version": 1
     },
     "reported-atelier-resleriana-rw-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "528d8e158f99518c623f0b92b1cb2a626d215eebf004aa746c1b655717df2064",
       "facts": {
         "api": null,
@@ -9408,7 +9577,7 @@
       "version": 1
     },
     "reported-atlyss-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "1c074e32c4b24e9d1589429771456539774ec679ed99501bce6bf8f5d4d9d079",
       "facts": {
         "api": "dx11",
@@ -9482,7 +9651,7 @@
       "version": 1
     },
     "reported-ball-x-pit-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "ae58633b7ad289dd63072d1f61abeecd5d56c472163d430e2dddd749d10d2355",
       "facts": {
         "api": "dx11",
@@ -9527,7 +9696,7 @@
       "version": 1
     },
     "reported-beat-saber-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "edf67e17de7c134313aba648625db29b3b0dad2299f00c48ba5cf0d1aed92f8c",
       "facts": {
         "api": "dx11",
@@ -9605,7 +9774,7 @@
       "version": 1
     },
     "reported-bendy-and-the-dark-revival-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "846a46e53d3e27281a9deeb720e68c541a07c12e0b6919d07a8b37b4f2c954e9",
       "facts": {
         "api": "dx11",
@@ -9677,7 +9846,7 @@
       "version": 1
     },
     "reported-between-horizons-demo-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "784288e386f298fdd4d3eea6c5c8854738e6ae27897cc222af3ac31483898f7d",
       "facts": {
         "api": "dx11",
@@ -9753,7 +9922,7 @@
       "version": 1
     },
     "reported-between-horizons-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "b9dabaeecf56fd0cd1bd1a3a047cc6032e5064eeb75b14091cc8f6965f85d4a8",
       "facts": {
         "api": "dx11",
@@ -9798,7 +9967,7 @@
       "version": 1
     },
     "reported-blue-prince-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "1cbbb875b80a928e9101e2b79b7fe62f60f2fe0e31f174dd317cc885e654e516",
       "facts": {
         "api": "dx11",
@@ -9865,7 +10034,7 @@
       "version": 1
     },
     "reported-castlevania-belmonts-curse-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "10aea8978a1068c0d6aeabf0c4043c62492ec0a13607bb54978968c971a8f048",
       "facts": {
         "api": "dx11",
@@ -9932,7 +10101,7 @@
       "version": 1
     },
     "reported-castlevania-belmonts-curse-dx12": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "dd4d2406fc165a5edc0911bae69a79bcb5cbc5add285cdf3bf6dd1874bfd2484",
       "facts": {
         "api": "dx12",
@@ -9999,7 +10168,7 @@
       "version": 1
     },
     "reported-cities-skylines-ii-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "25bac24ce575e70c438216dc51a5893a0932d85bffc11c38406ed66093bc8640",
       "facts": {
         "api": "dx11",
@@ -10066,7 +10235,7 @@
       "version": 1
     },
     "reported-cocoon-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "56da8868e623a5946480020fea975f6148ff7bb24284beb215e19353a0f8b375",
       "facts": {
         "api": "dx11",
@@ -10140,7 +10309,7 @@
       "version": 1
     },
     "reported-contraband-police-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "e5eb29cb8c0e704825f50daf8be4b2fc2398dcf5bee570b491684af671cb9665",
       "facts": {
         "api": "dx11",
@@ -10214,7 +10383,7 @@
       "version": 1
     },
     "reported-cult-of-the-lamb-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "cb9283d764777ea03412872c7fdedcd2ee7e4fa5ab0e0498eb5b6628c9043ede",
       "facts": {
         "api": "dx11",
@@ -10259,7 +10428,7 @@
       "version": 1
     },
     "reported-darkest-dungeon-ii-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "25ed48a51b84a6837cf41df06172880bf4e063064c4bd56a5af038802283d4e4",
       "facts": {
         "api": "dx11",
@@ -10327,7 +10496,7 @@
       "version": 1
     },
     "reported-death-must-die-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "d0166d81290d3f5d4cf2ebbd3c4713563811585619037c8857a5f95a3ad462ad",
       "facts": {
         "api": "dx11",
@@ -10398,7 +10567,7 @@
       "version": 1
     },
     "reported-deaths-door-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "3f4ec0f274f59a2818f671839ee103175a85a1fbc47fd3084e37219f050963f7",
       "facts": {
         "api": "dx11",
@@ -10443,7 +10612,7 @@
       "version": 1
     },
     "reported-deep-rock-survivor-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "650b8439ef03e1fa1fbe55cad6ca61bd2df9eecdd08a49796748d111adcbcc6a",
       "facts": {
         "api": "dx11",
@@ -10511,7 +10680,7 @@
       "version": 1
     },
     "reported-dinkum-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "076ea5f50c155640fd827466870a0b86e3b2279a351ce46953d05e037a0078bb",
       "facts": {
         "api": "dx11",
@@ -10585,7 +10754,7 @@
       "version": 1
     },
     "reported-dungeons-of-hinterberg-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "d58bc582b06e4519442777e127fa3683133c6e5a896b06928ad89d9b6e438c1a",
       "facts": {
         "api": "dx11",
@@ -10630,7 +10799,7 @@
       "version": 1
     },
     "reported-echoes-of-mystralia-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "639adf76549e2f198324a0c4c18da8bce00b1afcd3801a4583a0f4a0e20c8c46",
       "facts": {
         "api": "dx11",
@@ -10701,7 +10870,7 @@
       "version": 1
     },
     "reported-egging-on-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "a13ae73ea04246b18b90ffff3c709ee8395ed24d2ad151e31d7fdaf81976975d",
       "facts": {
         "api": "dx11",
@@ -10746,7 +10915,7 @@
       "version": 1
     },
     "reported-far-changing-tides-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "9d945e08e67beff287a076bba2d778274720992ee4e3f640dc790a95c2d52084",
       "facts": {
         "api": "dx11",
@@ -10791,7 +10960,7 @@
       "version": 1
     },
     "reported-frontier-hunter-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "10d7a02deb004cf18d6b7a3b045829b0232a51a38112c58fbe075ad9f9dcb95f",
       "facts": {
         "api": "dx11",
@@ -10862,7 +11031,7 @@
       "version": 1
     },
     "reported-gtfo-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "4cf2e34068a990102d7389fcc44442df8750f39c4166a15f68d0c3e812773b7f",
       "facts": {
         "api": "dx11",
@@ -10930,7 +11099,7 @@
       "version": 1
     },
     "reported-hell-clock-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "da5bedcded8ef060854334722f606d35e742caa08314c78e5e8013dbea1a66df",
       "facts": {
         "api": "dx11",
@@ -10975,7 +11144,7 @@
       "version": 1
     },
     "reported-hollow-knight-silksong-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "0bf59ac7ef324d384e20d6fe219b261dffc7c5bfe0d8c972ed327c861769e703",
       "facts": {
         "api": "dx11",
@@ -11020,7 +11189,7 @@
       "version": 1
     },
     "reported-house-flipper-2-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "ccd81c3f4c914d32696a9dba35ec50181c2cd98774ad0055a311b6ba8ed0a438",
       "facts": {
         "api": "dx11",
@@ -11093,7 +11262,7 @@
       "version": 1
     },
     "reported-into-the-dead-our-darkest-days-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "e8ab470b92e9d980292ed1c662678fc7294c9a8b07b4fe2361411626a5be1aa1",
       "facts": {
         "api": "dx11",
@@ -11160,7 +11329,7 @@
       "version": 1
     },
     "reported-into-the-dead-our-darkest-days-dx12": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "750a82358d388571a924ff5c029050ef6bf2b979cf4ea588ef15e0116ccf87ae",
       "facts": {
         "api": "dx12",
@@ -11227,7 +11396,7 @@
       "version": 1
     },
     "reported-iron-harvest-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "816a6951ce71316eb1f55f7f51b0baab732b033af989f6b455731f4dd4b2560c",
       "facts": {
         "api": "dx11",
@@ -11272,7 +11441,7 @@
       "version": 1
     },
     "reported-kerbal-space-program-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "97dba8369706bb9721c973037a4f6e187aa2b852cccc22515235d14fbc2a4c61",
       "facts": {
         "api": "dx11",
@@ -11347,7 +11516,7 @@
       "version": 1
     },
     "reported-lego-builders-journey-dx12": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "c8f8e9c53e18d6d57aaf933f5e9dcbe24f0634e8a4c13adb17ccb229194bc039",
       "facts": {
         "api": "dx12",
@@ -11420,7 +11589,7 @@
       "version": 1
     },
     "reported-life-is-strange-before-the-storm-remastered-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "84754b8097d9fbaa2ee1fcb7a18d2fcc6d3a1255eda0f5e7476dfb7d927f2776",
       "facts": {
         "api": "dx11",
@@ -11494,7 +11663,7 @@
       "version": 1
     },
     "reported-lost-in-random-the-eternal-die-unknown": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "b97bc3dab311a7d5641c3575eba4d3af745c9e223016213638ff3a88614da0ff",
       "facts": {
         "api": null,
@@ -11539,7 +11708,7 @@
       "version": 1
     },
     "reported-megabonk-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "12ba1fb03d231787bd1e5f5772012dfa4502cdc8a5604172c80087817457a023",
       "facts": {
         "api": "dx11",
@@ -11584,7 +11753,7 @@
       "version": 1
     },
     "reported-nebulous-fleet-command-demo-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "91d23e7b7ee7d9bf12b785db73acc5f458936f46fe41abcf5a26cfdb67b38841",
       "facts": {
         "api": "dx11",
@@ -11655,7 +11824,7 @@
       "version": 1
     },
     "reported-neon-white-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "8bc1510a7a533afa1f79c426fe8145c546f37a19d8c431a0fbb2e51d19e9cede",
       "facts": {
         "api": "dx11",
@@ -11730,7 +11899,7 @@
       "version": 1
     },
     "reported-neptunia-riders-vs-dogoos-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "b5219cbad20672616ccae8ce4526be7ea8db01073c919b71d31d33ff9f375019",
       "facts": {
         "api": "dx11",
@@ -11800,7 +11969,7 @@
       "version": 1
     },
     "reported-nine-sols-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "f9259be8737d13da4e7898e1d4b2746266af08e86b83c1b475f7bf952683789d",
       "facts": {
         "api": "dx11",
@@ -11845,7 +12014,7 @@
       "version": 1
     },
     "reported-nuclear-option-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "7d765fdbf80af2e69752c72dc39e1441eada7d285c852789bd9c3d55f2227e0d",
       "facts": {
         "api": "dx11",
@@ -11890,7 +12059,7 @@
       "version": 1
     },
     "reported-nunholy-unknown": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "6bdbfed7d14ec8b3a3f77c222fbaaa45194eae63f47847a7e2c1002fb7cd3d91",
       "facts": {
         "api": null,
@@ -11959,7 +12128,7 @@
       "version": 1
     },
     "reported-occupy-mars-the-game-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "8c08601d67f50d74136e72b75b4f84432f5f89c8db010ce560bbe1cd69e1eec6",
       "facts": {
         "api": "dx11",
@@ -12027,7 +12196,7 @@
       "version": 1
     },
     "reported-outer-wilds-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "7d925f07970d3a704a043d5b450c9b506f197499a2a37b3beb1d68d1342cee4d",
       "facts": {
         "api": "dx11",
@@ -12101,7 +12270,7 @@
       "version": 1
     },
     "reported-outward-definitive-edition-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "8a20667c89341de62b10e219f2540d764d75a4e7bd926a983cd8b231397d67cd",
       "facts": {
         "api": "dx11",
@@ -12175,7 +12344,7 @@
       "version": 1
     },
     "reported-oxygen-not-included-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "e290205e618fa189bf0ab9c6ad8a8af920034660eae711b047a1ab1471d7b865",
       "facts": {
         "api": "dx11",
@@ -12220,7 +12389,7 @@
       "version": 1
     },
     "reported-peak-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "d5001e6a9043cc2dc17222c13ceeae1dcf479be269d7bdae9a1ff73fb09ddda3",
       "facts": {
         "api": "dx11",
@@ -12291,7 +12460,7 @@
       "version": 1
     },
     "reported-peak-dx12": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "2c4d571acf951270486720fbf1a5743414dc0c530464826d2860b59c29724364",
       "facts": {
         "api": "dx12",
@@ -12367,7 +12536,7 @@
       "version": 1
     },
     "reported-peak-vulkan": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "5e01a1c4a6cae800b8dd06f4350f0589be6af4a58448ed88d1123dd5224aaffe",
       "facts": {
         "api": "vulkan",
@@ -12443,7 +12612,7 @@
       "version": 1
     },
     "reported-pools-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "ce39ba255813402e4c04295d311a0b47e8cb127998666fd893eec79ec1795f5d",
       "facts": {
         "api": "dx11",
@@ -12514,7 +12683,7 @@
       "version": 1
     },
     "reported-postal-brain-damaged-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "e77cfded67d7d0da4c87b3cfbc1ac585547e603b705976320904ceba753db55b",
       "facts": {
         "api": "dx11",
@@ -12589,7 +12758,7 @@
       "version": 1
     },
     "reported-prince-of-persia-the-lost-crown-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "05af0bfdaf3065e224051892115285f8f054fab6a6e15f28a07e221905f45bcf",
       "facts": {
         "api": "dx11",
@@ -12634,7 +12803,7 @@
       "version": 1
     },
     "reported-prodeus-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "99308e9150ee7eceb68b7eaf77d8a33437a1ff70f4f410dc1c0f5e70c3e4c352",
       "facts": {
         "api": "dx11",
@@ -12705,7 +12874,7 @@
       "version": 1
     },
     "reported-project-warlock-ii-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "f833dca7f9dab98260b703dc6e07020a750b2aa1a62a0b86d2f13c938ecfdabe",
       "facts": {
         "api": "dx11",
@@ -12750,7 +12919,7 @@
       "version": 1
     },
     "reported-punishing-gray-raven-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "c090f45da2ba69e9da995f1dfa34f6e599f06af14c406004c65a6b0ab90ef3d4",
       "facts": {
         "api": "dx11",
@@ -12795,7 +12964,7 @@
       "version": 1
     },
     "reported-raft-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "19389561ff1f82630070dea517a4c849a455b6ef5754ae714c18064eeedc6d60",
       "facts": {
         "api": "dx11",
@@ -12869,7 +13038,7 @@
       "version": 1
     },
     "reported-realm-of-ink-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "6a8c8ba06ff939a69424423ef905f5d680fb9c51b81e64998c98a8f4e6fdd89a",
       "facts": {
         "api": "dx11",
@@ -12940,7 +13109,7 @@
       "version": 1
     },
     "reported-replaced-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "0cf40ce882cb735cf6430c1fb9e174d3f1886f56fed5427e6ee4928bf18da5cc",
       "facts": {
         "api": "dx11",
@@ -13013,7 +13182,7 @@
       "version": 1
     },
     "reported-repo-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "72a30394c9d012b4e6856e32262fa7c0dcf80e10109be7d4545e5d1db7823de7",
       "facts": {
         "api": "dx11",
@@ -13087,7 +13256,7 @@
       "version": 1
     },
     "reported-repo-dx12": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "7b5d6dcd384072d176406bae65bcb843763e6b55bf78040e41dd2f8b801276a2",
       "facts": {
         "api": "dx12",
@@ -13161,7 +13330,7 @@
       "version": 1
     },
     "reported-risk-of-rain-2-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "1e7552f51bdb85bdd0f7abe9ccd69cf6f46e6e4a7e7cde74320b184b8543d715",
       "facts": {
         "api": "dx11",
@@ -13231,7 +13400,7 @@
       "version": 1
     },
     "reported-rogue-legacy-2-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "7b9052a0d2b31574ab10d5ccbcbae4c4a0d4fc2aeb21b1260b3d4690076be941",
       "facts": {
         "api": "dx11",
@@ -13276,7 +13445,7 @@
       "version": 1
     },
     "reported-shape-of-dreams-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "211a2ec715307fc1f92f4223f3e17908863eaffaf69423adb4fbe5f611a68d0f",
       "facts": {
         "api": "dx11",
@@ -13351,7 +13520,7 @@
       "version": 1
     },
     "reported-shapez-2-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "a0fd8900cdd53c11eb7bd6d6f38b59c4b7935569fe9968757687c03176461382",
       "facts": {
         "api": "dx11",
@@ -13429,7 +13598,7 @@
       "version": 1
     },
     "reported-shapez-2-dx12": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "51e58c9f811bcc6cd501972eb90a05e3061f8f91403e269daf1261e85944f8d1",
       "facts": {
         "api": "dx12",
@@ -13507,7 +13676,7 @@
       "version": 1
     },
     "reported-shapez-2-vulkan": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "1ea261c44e668ec7ed18b31fbd33a19100589c44100e2fc63e24e9748b9bf291",
       "facts": {
         "api": "vulkan",
@@ -13585,7 +13754,7 @@
       "version": 1
     },
     "reported-slime-rancher-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "6db6105b7eeb6a1e3a50da7b9f239b88b4561ce8a21e9777eb6807801aa165fe",
       "facts": {
         "api": "dx11",
@@ -13630,7 +13799,7 @@
       "version": 1
     },
     "reported-sons-of-the-forest-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "0b3176bf7a829ef3fa73a42ec24696d938df91be0a56492eb97ba5102a467964",
       "facts": {
         "api": "dx11",
@@ -13699,7 +13868,7 @@
       "version": 1
     },
     "reported-soulstone-survivors-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "ef84bdef55ff9cfed6134e36231c37390d7dc783cc1f3079d12d11593d95749d",
       "facts": {
         "api": "dx11",
@@ -13744,7 +13913,7 @@
       "version": 1
     },
     "reported-stick-it-to-the-stickman-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "934f41fc3fe447a1e11c287a4df90fd0e8b5f9c019882830368b0ae1af63dd70",
       "facts": {
         "api": "dx11",
@@ -13789,7 +13958,7 @@
       "version": 1
     },
     "reported-subnautica-below-zero-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "e7afdd59e0ccf7d838799a75f2d0a9d4e35808243cc87391723eecf679e791e8",
       "facts": {
         "api": "dx11",
@@ -13834,7 +14003,7 @@
       "version": 1
     },
     "reported-subnautica-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "c5ca03bf9ddc2ec34b2268770739af45dcc16d35a5cd45274e75a00da8b0a84a",
       "facts": {
         "api": "dx11",
@@ -13909,7 +14078,7 @@
       "version": 1
     },
     "reported-sulfur-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "1a9ca60076c1928d747dd4a539277793044bd8268287dc0960959a22dedb4d1e",
       "facts": {
         "api": "dx11",
@@ -13954,7 +14123,7 @@
       "version": 1
     },
     "reported-sworn-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "08f443ab090aeb96972ab230be034e748109b58571b16a7d094abfc0ccca702d",
       "facts": {
         "api": "dx11",
@@ -13999,7 +14168,7 @@
       "version": 1
     },
     "reported-synthetik-2-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "8f01218d0d6025a198ffc287ff27bf8a517c4beb71ae2590e122add652b0360e",
       "facts": {
         "api": "dx11",
@@ -14044,7 +14213,7 @@
       "version": 1
     },
     "reported-the-last-hero-of-nostalgaia-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "59ecd23528ad90aa2df850f9aacb6cab854c3cfb04d50e5f9a70c23ca2e5221e",
       "facts": {
         "api": "dx11",
@@ -14089,7 +14258,7 @@
       "version": 1
     },
     "reported-the-long-dark-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "e30698cd3b812d8a50be436f91e6b194d2684c02c8efd1ae7316f0a7296cb8e0",
       "facts": {
         "api": "dx11",
@@ -14160,7 +14329,7 @@
       "version": 1
     },
     "reported-the-planet-crafter-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "e5f7725852373480bc60af6f7d4a8b6f3b2a43444d2c58a97882817a79b9965d",
       "facts": {
         "api": "dx11",
@@ -14234,7 +14403,7 @@
       "version": 1
     },
     "reported-the-rogue-prince-of-persia-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "960c610719fdd01255dedf00e2b2c550634015d57e1d60b98d2128f57593406f",
       "facts": {
         "api": "dx11",
@@ -14279,7 +14448,7 @@
       "version": 1
     },
     "reported-the-stanley-parable-ultra-deluxe-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "f280c62b8e93565d3832e29175acc21d314c0cd8472d40c66868f497a565b7e3",
       "facts": {
         "api": "dx11",
@@ -14324,7 +14493,7 @@
       "version": 1
     },
     "reported-timberborn-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "0b999012f1641439af180dd33cf9ad9b59eadbc1d2e708a5c1037aaa5bced660",
       "facts": {
         "api": "dx11",
@@ -14394,7 +14563,7 @@
       "version": 1
     },
     "reported-tormented-souls-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "308c996118fd21fbc606cc996518351ff464e9091e7a092f381c60c7d40c2499",
       "facts": {
         "api": "dx11",
@@ -14461,7 +14630,7 @@
       "version": 1
     },
     "reported-touhou-dystopian-demo-dx11": {
-      "dependency_digest": "34a9a237666d6b83cc19b0d70663a6c628810701ab703e715aed6f969dc98d6d",
+      "dependency_digest": "639651903fb7788b8f768f5036bb77c24afd68c2a729039005093429d4a22aa8",
       "fact_digest": "a9d5d3a1a4fc7a80623fe19fad6ed3bd2b62183985d7a968b8be8a4cc644cd76",
       "facts": {
         "api": "dx11",
@@ -14513,7 +14682,7 @@
       "version": 1
     },
     "reported-touhou-dystopian-demo-dx12": {
-      "dependency_digest": "34a9a237666d6b83cc19b0d70663a6c628810701ab703e715aed6f969dc98d6d",
+      "dependency_digest": "639651903fb7788b8f768f5036bb77c24afd68c2a729039005093429d4a22aa8",
       "fact_digest": "50b1618799a3d85eb376f94d6b0a6c0af68006096bb85297de0ed07947297c7b",
       "facts": {
         "api": "dx12",
@@ -14565,7 +14734,7 @@
       "version": 1
     },
     "reported-touhou-dystopian-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "9282eaf32a282f19644c3647c1361739859f3cebd0bcfeb616ed81c4b6ee0dcb",
       "facts": {
         "api": "dx11",
@@ -14610,7 +14779,7 @@
       "version": 1
     },
     "reported-touhou-dystopian-dx12": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "d45aa56822408e7edaa83750b1c676ad6904685ecb308d6405d9e6a460ffa9a0",
       "facts": {
         "api": "dx12",
@@ -14655,7 +14824,7 @@
       "version": 1
     },
     "reported-tunic-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "affe44c85d4cb105098343d88079a7c963f2ba49bf60c40601b52d8748d860a5",
       "facts": {
         "api": "dx11",
@@ -14700,7 +14869,7 @@
       "version": 1
     },
     "reported-turbo-overkill-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "baebef951ba4d17ed8bee9f4bb906051fd334f24939f3857b14e7a188df4b498",
       "facts": {
         "api": "dx11",
@@ -14745,7 +14914,7 @@
       "version": 1
     },
     "reported-ultra-kill-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "ea1a273a8aeddd56832eecf02b1dc1eac0deb5368e10c0b59c18c4ae0510b4fa",
       "facts": {
         "api": "dx11",
@@ -14790,7 +14959,7 @@
       "version": 1
     },
     "reported-untitled-goose-game-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "d444f79c076fb065817b9dc3279cf6ae187441b702a613c37a3bee77d06d10f4",
       "facts": {
         "api": "dx11",
@@ -14835,7 +15004,7 @@
       "version": 1
     },
     "reported-v-rising-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "17b12ecce9115a87047ee2fca92d7e2bf2aa6e149ab5566708ea8f6fbc8ab204",
       "facts": {
         "api": "dx11",
@@ -14903,7 +15072,7 @@
       "version": 1
     },
     "reported-valheim-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "e33ce6ff4408709be61017f55394803bbd98784fa068846e681241b8559cfd03",
       "facts": {
         "api": "dx11",
@@ -14974,7 +15143,7 @@
       "version": 1
     },
     "reported-valheim-dx12": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "3eb8dd068183d0aec5a22e4e487236b11a92dc5f22de90fa8a2f2d5298727976",
       "facts": {
         "api": "dx12",
@@ -15045,7 +15214,7 @@
       "version": 1
     },
     "reported-valheim-vulkan": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "83054c8890d7e126e8b82e5ca26025e43daa25f6b6ca1a6e7ee376f64438cb72",
       "facts": {
         "api": "vulkan",
@@ -15116,7 +15285,7 @@
       "version": 1
     },
     "reported-ved-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "0a5159131e5ed90e671968f542ece1e7ad9c2c6533f6d2450fc100653d6108d5",
       "facts": {
         "api": "dx11",
@@ -15187,7 +15356,7 @@
       "version": 1
     },
     "reported-viscerafest-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "66339ec59ad5a631409b581e7235cafe961cdcff7bc3e733f55ef3412996a8c4",
       "facts": {
         "api": "dx11",
@@ -15255,7 +15424,7 @@
       "version": 1
     },
     "reported-warhammer-40000-rogue-trader-dx11": {
-      "dependency_digest": "79461fa0616b0ce365cf0a0d438dcea5bce22b7b8e20439a019e8a1051dc4c19",
+      "dependency_digest": "1e4a3889e46cca0394cb3fd2abe1dc4c2370ca551d4ef9328a40e0960bf7cc18",
       "fact_digest": "ad04acde632e13d3237ac5ca049be4eda92fb3a19091a702d5830d55d576fd7d",
       "facts": {
         "api": "dx11",
@@ -15328,7 +15497,7 @@
       "version": 1
     },
     "reported-wasteland-3-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "b58e999c386ec32d6467e935aea41df2d0d0f689f41763a9d2feee98a9fb38b6",
       "facts": {
         "api": "dx11",
@@ -15373,7 +15542,7 @@
       "version": 1
     },
     "reported-windblown-dx11": {
-      "dependency_digest": "35eee81a18b3289b3d8598571803110efdb8573c8f498d1a2ce07b5f09c4bbbc",
+      "dependency_digest": "50406d8c2bf2a482cc802172d724778bd1131627a384fa2174874f3ccad4354d",
       "fact_digest": "4df3fd69fc486afb02a04c921fd985f70930c1c5100d2dbdb0577aaa5207e830",
       "facts": {
         "api": "dx11",
@@ -15418,7 +15587,7 @@
       "version": 1
     },
     "scs-dx11": {
-      "dependency_digest": "ed55dc29a1fd72fda0d8bb01a42c39cba9e13e235500ee0ddf6121ec8da2be99",
+      "dependency_digest": "dd510e4ff53484a883be341ecbbec1b3f82be63e3d21dd1e2b4bb9ef8cbfa197",
       "fact_digest": "2350a7468fdbf833751870f520d8b32f1136bf54040d9e223f30d358f6ad35c0",
       "facts": {
         "api": "dx11",
@@ -15589,7 +15758,7 @@
       "version": 1
     },
     "slices-dx11": {
-      "dependency_digest": "5098631c08b210019a7def493f44b0e562da80a858ab74c5ec877275514cab73",
+      "dependency_digest": "bd174aa21419593158d50da470175aa284b77e1ba7aa90b45e8146edf109b0db",
       "fact_digest": "bfe36f9c43b4c684994f33f2c88464b507ba6f925531539446959e21ea573a06",
       "facts": {
         "api": "dx11",
@@ -15674,7 +15843,7 @@
       "version": 1
     },
     "urp-10-13-dx11": {
-      "dependency_digest": "5ce89c43122cf18c842c426a4a87293f4ea18d498aedd222783a5114c4e2761d",
+      "dependency_digest": "8953d792c28d7399b0410cb8dcba78962ab9537e0fb40bc4045c547e86739411",
       "fact_digest": "4d4806d5cf8ea375cd192774b55d3710f6c6d5153d47657437a0fddc78eb22ec",
       "facts": {
         "api": "dx11",
@@ -15768,7 +15937,7 @@
       "version": 1
     },
     "urp-10-13-dx12": {
-      "dependency_digest": "5ce89c43122cf18c842c426a4a87293f4ea18d498aedd222783a5114c4e2761d",
+      "dependency_digest": "8953d792c28d7399b0410cb8dcba78962ab9537e0fb40bc4045c547e86739411",
       "fact_digest": "5199dca61730811bae5cf3794609e44755da2292b8db9b6a48c9ab3492a51bae",
       "facts": {
         "api": "dx12",
@@ -15862,7 +16031,7 @@
       "version": 1
     },
     "urp-14-16-dx11": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "d4d80182ee23697cac0abd0f1fd9d968d8985ac55021e925fcc6c6ff40648f16",
       "facts": {
         "api": "dx11",
@@ -16058,7 +16227,7 @@
       "version": 1
     },
     "urp-14-16-dx12": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "3b2e9dfd8ebb060d5b52e94e493d6415f714e624a779d279c64f08a260e72f3c",
       "facts": {
         "api": "dx12",
@@ -16254,7 +16423,7 @@
       "version": 1
     },
     "urp-14-16-vulkan": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "127f4909b4579977fdd778042df46ba3873b00d668563e4270f0af4265ff5be6",
       "facts": {
         "api": "vulkan",
@@ -16450,7 +16619,7 @@
       "version": 1
     },
     "urp-17-compat-dx11": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "898f8298cc07bad40af0ca740b41fb912ca297ee13d90f0426f84b5263527d60",
       "facts": {
         "api": "dx11",
@@ -16646,7 +16815,7 @@
       "version": 1
     },
     "urp-17-compat-dx12": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "3e4a702c3fbadcf43100249569ac6c3d51d988248a28ec39a72a1c30b92a5cda",
       "facts": {
         "api": "dx12",
@@ -16842,7 +17011,7 @@
       "version": 1
     },
     "urp-17-compat-vulkan": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "934bddb6ab344f0c0d408b734fd23f217e50e42bc2d3e2cc1d87c706dc784a62",
       "facts": {
         "api": "vulkan",
@@ -17037,8 +17206,118 @@
       "source_commit": "8bfb918f1540a1c06502eedfbd7d200eb69f305e",
       "version": 1
     },
+    "urp-camera-layout": {
+      "dependency_digest": "6cdfd3647aa79b0f9ed69b19509d925e7fd4076ba4c92e84e9ef02757e64a654",
+      "fact_digest": "7633bcd420e979e44976678895b4a719d7d374a97cc257f8d0ba47871d22266c",
+      "facts": {
+        "api": null,
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 897,
+            "path": "urp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "<width>k__BackingField"
+          },
+          {
+            "detail": {
+              "binding": "managed-field",
+              "optional": false
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 898,
+            "path": "urp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "<height>k__BackingField"
+          },
+          {
+            "detail": {
+              "owner": "CameraData",
+              "versions": "URP 14-16"
+            },
+            "field": "managed_layout",
+            "kind": "algorithm",
+            "line": 1055,
+            "path": "urp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "camera-data-value-type"
+          },
+          {
+            "detail": {
+              "modes": [
+                "render-graph",
+                "compatibility"
+              ],
+              "owner": "UniversalCameraData",
+              "versions": "URP 17"
+            },
+            "field": "managed_layout",
+            "kind": "algorithm",
+            "line": 1947,
+            "path": "urp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "universal-camera-data-object"
+          },
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 211,
+            "path": "urp.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "use-camera-pixels-only-when-upscaling"
+          }
+        ],
+        "game_id": null,
+        "id": "urp-camera-layout",
+        "license": "GPL-3.0-only",
+        "match": {
+          "input_extent": "cameraTargetDescriptor",
+          "native_output": "render-size",
+          "pipeline": "URP",
+          "upscale_output": [
+            "pixelWidth",
+            "pixelHeight"
+          ]
+        },
+        "name": "Unity URP camera data",
+        "paths": [
+          "urp.cpp"
+        ],
+        "reason": "URP camera records have different owners. Pixel dimensions are output dimensions only during upscaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "urp.cpp"
+      ],
+      "source_commit": "8bfb918f1540a1c06502eedfbd7d200eb69f305e",
+      "version": 1
+    },
     "urp-compat-upscale-dx11": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "d2b101a0ffa6fe132bdb7bb584b109dfda66ffd5d395c4429eefc283e9e2051b",
       "facts": {
         "api": "dx11",
@@ -17291,7 +17570,7 @@
       "version": 1
     },
     "urp-compat-upscale-dx12": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "508e00299ba5c196b4dfa9f5e7af23e36c5874a3ab4593b2f42fceb119ddaaca",
       "facts": {
         "api": "dx12",
@@ -17544,7 +17823,7 @@
       "version": 1
     },
     "urp-compat-upscale-vulkan": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "9a064b5533f8c41f75bcc8754ba43c21e9030f7f50d373bf8b637f857a26d3fd",
       "facts": {
         "api": "vulkan",
@@ -17797,7 +18076,7 @@
       "version": 1
     },
     "urp-graph-taa-dx11": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "ef8333d3717d30268a9ebda0d80c492f1b9c78b482319b3d892e8d06b1b83105",
       "facts": {
         "api": "dx11",
@@ -18002,7 +18281,7 @@
       "version": 1
     },
     "urp-graph-taa-dx12": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "524dbef4b016668bc9faff7574946210c26b1452b55f02faa7e0fcc7dd22a195",
       "facts": {
         "api": "dx12",
@@ -18207,7 +18486,7 @@
       "version": 1
     },
     "urp-graph-taa-vulkan": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "ba693d1a9446b7d1709636550a9201d289f0d43397db2620d1bfeeb73e996767",
       "facts": {
         "api": "vulkan",
@@ -18412,7 +18691,7 @@
       "version": 1
     },
     "urp-graph-upscale-dx11": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "22ef6b5e50d8de1486911ddf04088a492d53c9c97a348da3449f0c3f535ad7ba",
       "facts": {
         "api": "dx11",
@@ -18633,7 +18912,7 @@
       "version": 1
     },
     "urp-graph-upscale-dx12": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "31dfc00e74e2e088516a93b4f3002638f4365e3db46faf270b9abb112c041e04",
       "facts": {
         "api": "dx12",
@@ -18854,7 +19133,7 @@
       "version": 1
     },
     "urp-graph-upscale-vulkan": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "f9530a61967af0aa301972eb6d70b23b10cc58979cb612f78a038b99a1f15bb8",
       "facts": {
         "api": "vulkan",
@@ -19075,7 +19354,7 @@
       "version": 1
     },
     "urp-postless-dx11": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "aec0aadde4e82aa50b024157a6557bbfec265ca9ad4aa6d3ddbaa3141b6db32e",
       "facts": {
         "api": "dx11",
@@ -19276,7 +19555,7 @@
       "version": 1
     },
     "urp-stack-dx11": {
-      "dependency_digest": "7b92f94809537ed38ffe31aa83f78490ad3d1a008aaee5ae6ec9e0a552a0a367",
+      "dependency_digest": "6cdfd3647aa79b0f9ed69b19509d925e7fd4076ba4c92e84e9ef02757e64a654",
       "fact_digest": "a807a790ce4604075e31938614bf2d63ed00366187262b339eced78927f55cf0",
       "facts": {
         "api": "dx11",
@@ -19379,7 +19658,7 @@
       "version": 1
     },
     "urp-stack-dx12": {
-      "dependency_digest": "7b92f94809537ed38ffe31aa83f78490ad3d1a008aaee5ae6ec9e0a552a0a367",
+      "dependency_digest": "6cdfd3647aa79b0f9ed69b19509d925e7fd4076ba4c92e84e9ef02757e64a654",
       "fact_digest": "28f201b26a6ecb27ab1979d48ee76864c4ac215441f628c2be0f0bccbc1ba5ed",
       "facts": {
         "api": "dx12",
@@ -19482,7 +19761,7 @@
       "version": 1
     },
     "urp-stack-vulkan": {
-      "dependency_digest": "7b92f94809537ed38ffe31aa83f78490ad3d1a008aaee5ae6ec9e0a552a0a367",
+      "dependency_digest": "6cdfd3647aa79b0f9ed69b19509d925e7fd4076ba4c92e84e9ef02757e64a654",
       "fact_digest": "709ecd1bf05ba4e0ca68c9bf88f27d2965341e0f0469b06ab9cc06104f38c460",
       "facts": {
         "api": "vulkan",
@@ -19585,7 +19864,7 @@
       "version": 1
     },
     "urp-stp-dx11": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "e72cf66dc02a2cb0dd3b23b2a349dd22725628b5a87fd9e8fdae775cc047b0e8",
       "facts": {
         "api": "dx11",
@@ -19790,7 +20069,7 @@
       "version": 1
     },
     "urp-stp-dx12": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "2761a8c915ef543065faee2c06d42c4966ec5e9a888ebbbee44f498c16387c89",
       "facts": {
         "api": "dx12",
@@ -19995,7 +20274,7 @@
       "version": 1
     },
     "urp-stp-vulkan": {
-      "dependency_digest": "560a3f5e7fba3bcb9f80aa7d6910008c01542cf68a1d9194906025106e31671d",
+      "dependency_digest": "eb404fab6dce5697eed2e82b1c05e2fe134d5b985ffd8f9d9325909456e32826",
       "fact_digest": "4ec2b55a6dd39da9e3de3a7abcc7ffb3b9931cd94736145e8e3b3bde6be5c954",
       "facts": {
         "api": "vulkan",
@@ -20200,7 +20479,7 @@
       "version": 1
     },
     "vr-motion-dx11": {
-      "dependency_digest": "f023f5c2cccfa199cade1c9214bdf797bab00b3e47dddec61e793fe122c6df21",
+      "dependency_digest": "e29e3b9d25c6b7f8ca7beec6a5e3e4058689f661f450e1161a7307d9499437e5",
       "fact_digest": "ce0d7f2e3819f8beb919d0fa896cd49e21cf98faae9b81bf70e7a465fbb0a393",
       "facts": {
         "api": "dx11",
@@ -20348,7 +20627,7 @@
       "version": 1
     },
     "vulkan-access-vulkan": {
-      "dependency_digest": "f1be7f4b14027ada81e3e14f3ff2bfc9637ba6931cf082151bb5c9dc2a645dd6",
+      "dependency_digest": "a248d7cfb3da8e986e800d4a5f5b0c03fd414cd39d6e99c79434a952dd8d6a64",
       "fact_digest": "44d8e1a073bff764e0725a63ffab2afd790c533c67c431a326556d4d2ddef7f8",
       "facts": {
         "api": "vulkan",
@@ -20464,7 +20743,7 @@
       "version": 1
     },
     "waaagh-dx11": {
-      "dependency_digest": "4349e5f91a7d7f953ec930f70a2e86fa76bdb920fb94286ecdf2c2866149a86c",
+      "dependency_digest": "f25cb4d96c7d79225aafd3c797f388dcf9f284ec7b8fa290fa7c2bc5e79ad81e",
       "fact_digest": "5f27f32791e6288b554c0942d205fd2626c0afcfa11f8abba45270d725804bc1",
       "facts": {
         "api": "dx11",

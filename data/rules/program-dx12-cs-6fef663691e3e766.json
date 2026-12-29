@@ -1,0 +1,62 @@
+{
+  "rule_id": "program-dx12-cs-6fef663691e3e766",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "595702df"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "6fef663691e3e766",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv.space",
+      "value": "srv",
+      "words": [
+        5,
+        36
+      ],
+      "confidence": {
+        "score": 90,
+        "state": "learning",
+        "source": "mod",
+        "layout": "6fef663691e3e766",
+        "evidence_ids": [
+          "raw-3d082ac4908460104da04298"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/crimsondesert/local-direct-lighting/CompositeFireVFX_0x595702DF.cs_6_6.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

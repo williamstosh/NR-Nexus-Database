@@ -1,6 +1,6 @@
 {
   "rule_id": "program-dx11-ps-69ae962e9c303b6b",
-  "revision": 1,
+  "revision": 2,
   "game_id": null,
   "game_build": null,
   "api": "dx11",
@@ -42,6 +42,7 @@
         "source": "mod",
         "layout": "69ae962e9c303b6b",
         "evidence_ids": [
+          "raw-2762ba0e48b9171020531dda",
           "raw-8974b6f36e8df944ec81558e"
         ],
         "verified_sessions": 0,
@@ -113,7 +114,13 @@
       }
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "revision": 1,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-29.",
+      "digest": "db23f3859f235b2181537437b7f7ab2ccd36a5a7e7d9b0ef3900509fadc6fb62"
+    }
+  ],
   "settings": [],
   "sources": [
     {

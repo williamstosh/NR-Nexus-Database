@@ -25,8 +25,8 @@
   },
   "jobs": {
     "wotr-after-post": {
-      "dependency_digest": "6bd32a436ef37c8c7249672d06b3dcf3a461c2b7d954cbaab2fc4445aaf0f959",
-      "fact_digest": "f3553512175fa1436491768c3cef21b029f65099bd4ce09cdb93ca95e7cf4d79",
+      "dependency_digest": "14db7c59e968943b13375bfb0d4ca1c80d6501cd4698e7b5a06633778295140e",
+      "fact_digest": "4878cd6fd8a7cb91dbfafaf7da499d3c0967a1f005e09f60eb956617b4304a0c",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -93,12 +93,19 @@
           },
           {
             "detail": {
+              "bases": [
+                2,
+                3
+              ],
+              "center": 0.5,
+              "index": "advance-modulo-then-one-based",
               "phase_driver": "squared-output-to-render-width-ratio",
               "phase_factor": 8,
               "phase_range": [
                 8,
                 96
-              ]
+              ],
+              "rounding": "ceil"
             },
             "field": "jitter",
             "kind": "algorithm",
@@ -164,7 +171,7 @@
       "version": 1
     },
     "wotr-camera": {
-      "dependency_digest": "b7575e377f55c0213877ce962f230eb773883497d9c4eb20689ab6b69cc7edd6",
+      "dependency_digest": "7283a4263846e48c9f12aa0e4e8594ccd218c4a091085294c9f7c6e568074581",
       "fact_digest": "a73e141f5c612624416114c25f194f8181a45899d00491ea244cd7a96160be2c",
       "facts": {
         "api": "dx11",
@@ -315,7 +322,7 @@
       "version": 1
     },
     "wotr-character-mask": {
-      "dependency_digest": "d69849bb49e04fbaabc30c9b975e3fbd00c4adfef2559711dbb9ed3e7c1036ed",
+      "dependency_digest": "18a4f034cfdaefd470ecab3f9bd0091b1d341273ae2298583b9ca94fccb52622",
       "fact_digest": "e0be23e4bfc0a97b226fd984a4cdb1bdc59b381002c91315236eaf25c96beff7",
       "facts": {
         "api": "dx11",
@@ -388,13 +395,57 @@
       "version": 1
     },
     "wotr-dlss": {
-      "dependency_digest": "9f62b4adae1793dc2d60d9f4e07f50535972fcbe75d04170e8876f1a3076a3fa",
-      "fact_digest": "0a76ceb98a9154b10b549f775d485443fcc613709999411a80e48f36083ddabb",
+      "dependency_digest": "ff99f43a35bae450846067e42fd4a00cad5b66442bbc891e3ef1dc7a21b0d869",
+      "fact_digest": "c9a2486258226eaff97dc87f21ba7e34c7a7f10a8edab7258bfebc976fc47dee",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
         "engine_version": "2020.3.48f1",
         "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 233,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "input-color"
+          },
+          {
+            "field": "sr",
+            "kind": "binding",
+            "line": 234,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "evaluation-output"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 240,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-subrect"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 238,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "evaluation-pixel-jitter"
+          },
           {
             "field": "sr",
             "kind": "binding",
@@ -475,6 +526,7 @@
         "match": {
           "pass": "dlss",
           "pipeline": "Owlcat Render Pipeline",
+          "protocol": "ngx",
           "transport": "Unity plugin event"
         },
         "name": "Pathfinder: Wrath of the Righteous",
@@ -500,7 +552,7 @@
       "version": 1
     },
     "wotr-grass": {
-      "dependency_digest": "cab00c2085108cc3222daeaee504e5c72fb00bff195a9da9f1b3a7f8f780f7c2",
+      "dependency_digest": "5916d806b10ab0948e5ebd0ffbf94fb2aebe9abd47b31970e4ee003b37144eab",
       "fact_digest": "52995789c5c81697b07300b2ef80d526cf781ec8382df1ca155b687b6bdc2d59",
       "facts": {
         "api": "dx11",
@@ -562,7 +614,7 @@
       "version": 1
     },
     "wotr-markers": {
-      "dependency_digest": "afe88c6a844df158e50da2f888dd951839c85923a5ddac4e2582ba87c104668f",
+      "dependency_digest": "a81ceff6949297195d7aa8629bb8b38e6d46ab01800771ae3eb574dffe7ee4f9",
       "fact_digest": "80ce9b7e57046a7a8acca42b144f270b834a625d6fa219bed0c566e76eb7de9a",
       "facts": {
         "api": "dx11",
@@ -649,7 +701,7 @@
       "version": 1
     },
     "wotr-object-raster": {
-      "dependency_digest": "cabc1ccffa12b3b79443b17aec3b90d65b00e7e9d968339f8f317db7a3a3373a",
+      "dependency_digest": "764f53bae8a2514919bdfe7b410d9e3859b16931f76e4cc2145cfbb07f4b6899",
       "fact_digest": "ee3dda6d2fb469a3e96a7e3fddb35012b84a6c2f32e3d0099bda0dc30bc3bccd",
       "facts": {
         "api": "dx11",
@@ -783,7 +835,7 @@
       "version": 1
     },
     "wotr-objects": {
-      "dependency_digest": "00b0885a9e9f72d6834679dcd6f6e53e311f4515e943938c5f106d319b5d6427",
+      "dependency_digest": "9c2b241a803d470576ea9c0349db72be239dcedcac379a604b921ae67f7d4b31",
       "fact_digest": "de5931ba7f5c24b5e7bb637d4478737d25f586936d4db105a37e14cd1afe7b81",
       "facts": {
         "api": "dx11",
@@ -886,7 +938,7 @@
       "version": 1
     },
     "wotr-outlines": {
-      "dependency_digest": "1998f9f7014e6c428543ced7cde57e629faf90dbaccaef4baf8d6758f250977d",
+      "dependency_digest": "399cb303e61a1aecc73274902e8a0dcb39ebdfe233d4eb64ab12955d7d552943",
       "fact_digest": "c2d57025a55fd74599d51dd538f24862650c71ec39a6453591a836b688e5c64a",
       "facts": {
         "api": "dx11",
@@ -940,7 +992,7 @@
       "version": 1
     },
     "wotr-physics": {
-      "dependency_digest": "82bb50a57dae97ba05e18bf1419c7c497425119b328c73a23a7fed2814835b6b",
+      "dependency_digest": "79b2550928c04a18f2b8bfbd32ce0bb2ecfbaaeb41f5730bc754965c646e6f7d",
       "fact_digest": "e6f1082227d8a94665eee89270b5b14f70eee3a9a3fa30d500621da3c973d1a5",
       "facts": {
         "api": "dx11",
@@ -1024,8 +1076,8 @@
       "version": 1
     },
     "wotr-pre-post": {
-      "dependency_digest": "6bd32a436ef37c8c7249672d06b3dcf3a461c2b7d954cbaab2fc4445aaf0f959",
-      "fact_digest": "c45bfd8a3aecc66f813a32f3ace11961391afdce0ded46ec8bbf6cd684bddfe4",
+      "dependency_digest": "14db7c59e968943b13375bfb0d4ca1c80d6501cd4698e7b5a06633778295140e",
+      "fact_digest": "19f673ad8666ef72edc6f6458b6df5bc96dc1d9f8491eab98d618fbbf6450a24",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -1092,12 +1144,19 @@
           },
           {
             "detail": {
+              "bases": [
+                2,
+                3
+              ],
+              "center": 0.5,
+              "index": "advance-modulo-then-one-based",
               "phase_driver": "squared-output-to-render-width-ratio",
               "phase_factor": 8,
               "phase_range": [
                 8,
                 96
-              ]
+              ],
+              "rounding": "ceil"
             },
             "field": "jitter",
             "kind": "algorithm",
@@ -1163,7 +1222,7 @@
       "version": 1
     },
     "wotr-preview": {
-      "dependency_digest": "4a035ad7d447ef771e4dc188dcce9086004ab781ac6593ad7b738ac98fa7c635",
+      "dependency_digest": "7d6abd4df8179d9067ce45991bf75c6236e2c9df9a6df69227087cd7177e25a6",
       "fact_digest": "cb633b8b42ee742a3fe2ce6e2bc2eb7de10c011bf4189fcffe9bf7de76621228",
       "facts": {
         "api": "dx11",
@@ -1247,7 +1306,7 @@
       "version": 1
     },
     "wotr-spatial": {
-      "dependency_digest": "bb6e654b35b3b88fcc8fee1df47bfde1e4036e6b15eb759e8ced545f51ba5dfd",
+      "dependency_digest": "5c47671fb0aadc32f9b35392073645957f8c0816adf52f8039a52be66b4cc53f",
       "fact_digest": "2ff62028ac11c17dea43beada18a89b75676519fc7fecac425e3aa93608e5fed",
       "facts": {
         "api": "dx11",
@@ -1302,7 +1361,7 @@
       "version": 1
     },
     "wotr-taa": {
-      "dependency_digest": "22525787eade9687c698e243ae5d2320805b96cf059cd1b24d9ec15f2dce1da5",
+      "dependency_digest": "f353284d771490f4dd2bf3df198541230f90ecc9b035c502a8a483fba7eec402",
       "fact_digest": "55323cfba0a2bcc2744251cc35eba538187a8b98ef67e54c42882dfb65a47226",
       "facts": {
         "api": "dx11",

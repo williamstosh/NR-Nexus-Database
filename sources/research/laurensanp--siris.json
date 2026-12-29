@@ -714,7 +714,7 @@
     },
     "siris-sr": {
       "dependency_digest": "f79f3c470153e4811fb82f28e8d65e138512ee143543b27edc5a62871fb26c4b",
-      "fact_digest": "200aae0ad6d9ca4b1079cdec606302eacfc6809d40e775ff30f740e933acfb39",
+      "fact_digest": "02fce15060aa50dccb38201eb2fcaddf8db16b8f0f019629fe68aaa64cbc241b",
       "facts": {
         "api": "vulkan",
         "engine": "RenderPearl",
@@ -851,7 +851,8 @@
           },
           "integration": "Fabric",
           "minecraft": "26.3",
-          "pass": "dlss"
+          "pass": "dlss",
+          "protocol": "ngx"
         },
         "name": "Minecraft: Java Edition",
         "paths": [

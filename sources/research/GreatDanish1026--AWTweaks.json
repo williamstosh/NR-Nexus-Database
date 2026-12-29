@@ -12,7 +12,7 @@
   "jobs": {
     "shadow": {
       "dependency_digest": "039037c5d1703e07832d81846c121540bc8f41db58661ae088db0e58612a5a2e",
-      "fact_digest": "49456319ce606b1c8bb711b75f5c6cd2e53b8af14214987902106683babb919c",
+      "fact_digest": "0a83045103ceb9ef5f29b564a2b48a0cb8af24e12b638740a13b75be7506c8c8",
       "facts": {
         "api": "dx12",
         "authors": [
@@ -25,7 +25,12 @@
         "fields": [
           {
             "detail": {
-              "encoding": "linear"
+              "channels": "x",
+              "depth_evidence_version": 1,
+              "encoding": "linear",
+              "sample_line": 240,
+              "units": "ray-multiplier",
+              "view_z": "sample * ray.z * inverse_near"
             },
             "field": "depth",
             "format": 0,
@@ -41,6 +46,46 @@
             "words": [
               0
             ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 31,
+            "method": "shader.cbv",
+            "path": "src/shaders/shadow_buffer.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              0,
+              424
+            ]
+          },
+          {
+            "detail": {
+              "cbv": 0,
+              "declared_row_major": {
+                "view_to_clip": 128,
+                "world_to_clip": 256
+              },
+              "inverse_near_offset": 400,
+              "ray": "TEXCOORD0.xyz",
+              "requires": "Use the interpolated ray and inverse near plane from this draw."
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 243,
+            "path": "src/shaders/shadow_buffer.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Reconstruct the view-space position along the interpolated ray"
           }
         ],
         "game_id": "alan-wake-remastered",
@@ -89,7 +134,7 @@
     },
     "spotlight": {
       "dependency_digest": "f36157951c026f8ceaee59071a796ad85e201b8f1d657b2670d6898821f27c6b",
-      "fact_digest": "876086d511f4a81c4dc0ef1c7b4390bc00f1f1b3f378bd211ecc8d8db8931314",
+      "fact_digest": "e45b675f23d34d3124337487159bde0f1cc7defcc24e66d36904240166dcc365",
       "facts": {
         "api": "dx12",
         "authors": [
@@ -102,7 +147,12 @@
         "fields": [
           {
             "detail": {
-              "encoding": "linear"
+              "channels": "x",
+              "depth_evidence_version": 1,
+              "encoding": "linear",
+              "sample_line": 205,
+              "units": "view-space",
+              "view_z": "sample"
             },
             "field": "depth",
             "format": 0,
@@ -114,10 +164,44 @@
               "basis": "source-artifact",
               "score": 96
             },
-            "value": "srv",
+            "value": "srv.x.linear",
             "words": [
               0
             ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 21,
+            "method": "shader.cbv",
+            "path": "src/shaders/deferred_spotlight.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              0,
+              424
+            ]
+          },
+          {
+            "detail": {
+              "ray": "TEXCOORD0.xyz / TEXCOORD0.z",
+              "requires": "A matching scene projection is needed to recover device depth."
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 206,
+            "path": "src/shaders/deferred_spotlight.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Reconstruct the view-space position along the interpolated ray"
           }
         ],
         "game_id": "alan-wake-remastered",

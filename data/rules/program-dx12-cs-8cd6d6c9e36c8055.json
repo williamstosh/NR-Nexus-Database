@@ -1,0 +1,62 @@
+{
+  "rule_id": "program-dx12-cs-8cd6d6c9e36c8055",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "049eb5a2"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "8cd6d6c9e36c8055",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv.space",
+      "value": "srv",
+      "words": [
+        39,
+        36
+      ],
+      "confidence": {
+        "score": 90,
+        "state": "learning",
+        "source": "mod",
+        "layout": "8cd6d6c9e36c8055",
+        "evidence_ids": [
+          "raw-27c3cd3333a38d30ef527512"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/crimsondesert/lighting/RenderDiffuseTiled_0x049EB5A2.cs_6_6.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

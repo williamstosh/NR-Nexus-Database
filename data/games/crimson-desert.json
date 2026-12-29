@@ -16,5 +16,14 @@
     "native"
   ],
   "settings": [],
-  "rule_ids": []
+  "rule_ids": [
+    "program-dx12-ps-15d693fbc4f8d42b",
+    "program-dx12-cs-4b04dd61efcf1ebf",
+    "program-dx12-cs-6fef663691e3e766",
+    "program-dx12-ps-71dc088acad8f97b",
+    "program-dx12-ps-735c1b8ce42e9acb",
+    "program-dx12-cs-8cd6d6c9e36c8055",
+    "program-dx12-ps-aa33a8aa2b2556fb",
+    "program-dx12-cs-d1d48a6b3d8e4ff5"
+  ]
 }

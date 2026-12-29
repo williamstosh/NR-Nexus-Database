@@ -38377,8 +38377,8 @@
       "version": 2
     },
     "the-wolf-among-us-remastered-ps-linear-depth-641c591e": {
-      "dependency_digest": "dedeb37f83c85616c8a8a95f86c053ad721e851b70fe40f83c43b3cac2a4544a",
-      "fact_digest": "b33286c132710eabf32e6baa9914175488bb2cf9538847cdfc7803ca961fb528",
+      "dependency_digest": "01a8d12fd17a7b7f171c9670551c1175514277f1f0083c5a89cf2c9c1a3f7ceb",
+      "fact_digest": "2b9534c3b7be2b97551d5cae5612c158f2e53f726abb4e6dda5ed5770a7479af",
       "facts": {
         "api": "dx11",
         "authors": [
@@ -38389,8 +38389,12 @@
         "fields": [
           {
             "detail": {
+              "copy_channels": "xy",
+              "copy_format": 16,
+              "copy_line": 268,
+              "depth_evidence_version": 1,
               "resource_line": 733,
-              "scope": "Scene linear depth. Channel meaning and scale require separate verification."
+              "scope": "Both components survive the upscale. Use the accompanying scene DSV for device depth."
             },
             "field": "depth",
             "format": 0,
@@ -38425,6 +38429,33 @@
             "words": [
               0
             ]
+          },
+          {
+            "detail": {
+              "depth_copy_format": 21,
+              "depth_copy_srv": 1,
+              "linear_copy_srv": 0,
+              "outputs": [
+                "float2-rtv0",
+                "sv-depth"
+              ],
+              "render_size": "round(output_size * render_scale)",
+              "same_source_texel": true,
+              "source_origin": [
+                0,
+                0
+              ],
+              "source_texel": "min(floor(pixel_center * render_scale), render_size - 1)"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 23,
+            "path": "Shaders/The Wolf Among Us Remastered/Luma_TWAU_DepthUpscale.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "paired-depth-upscale"
           }
         ],
         "game_id": "the-wolf-among-us-remastered",
@@ -38441,6 +38472,7 @@
         },
         "name": "The Wolf Among Us Remastered",
         "paths": [
+          "Shaders/The Wolf Among Us Remastered/Luma_TWAU_DepthUpscale.hlsl",
           "Source/Core/core.hpp",
           "Source/Core/includes/shaders.h",
           "Source/Games/The Wolf Among Us Remastered/main.cpp"
@@ -38450,6 +38482,7 @@
       },
       "paths": [
         "LICENSE.md",
+        "Shaders/The Wolf Among Us Remastered/Luma_TWAU_DepthUpscale.hlsl",
         "Source/Core/core.hpp",
         "Source/Core/includes/shaders.h",
         "Source/Games/The Wolf Among Us Remastered/main.cpp"
@@ -38459,7 +38492,7 @@
     },
     "the-wolf-among-us-remastered-ps-taa-32df26b3": {
       "dependency_digest": "dedeb37f83c85616c8a8a95f86c053ad721e851b70fe40f83c43b3cac2a4544a",
-      "fact_digest": "64a9a31f9b19bbcf6c5f10502b91386454095ba2f809835a74badc407e1eed72",
+      "fact_digest": "d640671436d27d30b4c66af5064c348f93a4afaeb3111eef6b86cb5ed7ffe019",
       "facts": {
         "api": "dx11",
         "authors": [
@@ -38509,8 +38542,11 @@
           },
           {
             "detail": {
+              "depth_evidence_version": 1,
               "resource_line": 517,
-              "scope": "Scene linear depth. Channel meaning and scale require separate verification."
+              "scope": "SR receives this resource directly. Its SR settings do not determine the native depth scale or channel.",
+              "sr_inverted_depth": false,
+              "sr_submission_line": 661
             },
             "field": "depth",
             "format": 0,

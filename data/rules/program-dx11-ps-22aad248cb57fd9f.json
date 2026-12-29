@@ -1,6 +1,6 @@
 {
   "rule_id": "program-dx11-ps-22aad248cb57fd9f",
-  "revision": 1,
+  "revision": 2,
   "game_id": null,
   "game_build": null,
   "api": "dx11",
@@ -28,10 +28,11 @@
       "field": "camera",
       "format": 0,
       "method": "shader.cbv",
-      "value": "inverse-vp",
+      "value": "inverse-vp-prev",
       "words": [
         2,
-        192
+        192,
+        256
       ],
       "confidence": {
         "score": 90,
@@ -39,7 +40,8 @@
         "source": "mod",
         "layout": "22aad248cb57fd9f",
         "evidence_ids": [
-          "raw-5f3fb7a9a9c1ca5dfb80f0f0"
+          "raw-5f3fb7a9a9c1ca5dfb80f0f0",
+          "raw-dc9920e6320d1343e0426505"
         ],
         "verified_sessions": 0,
         "last_verified_at": null,
@@ -68,7 +70,13 @@
       }
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "revision": 1,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-29.",
+      "digest": "6bea501e943880c939803b3965b1b43070ef09ccc4105cbb23a4f344d364c939"
+    }
+  ],
   "settings": [],
   "sources": [
     {

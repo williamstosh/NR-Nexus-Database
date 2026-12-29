@@ -1,0 +1,62 @@
+{
+  "rule_id": "program-dx12-ps-aa33a8aa2b2556fb",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "084223e1"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "aa33a8aa2b2556fb",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv.space",
+      "value": "srv",
+      "words": [
+        30,
+        36
+      ],
+      "confidence": {
+        "score": 90,
+        "state": "learning",
+        "source": "mod",
+        "layout": "aa33a8aa2b2556fb",
+        "evidence_ids": [
+          "raw-175d92adcbdd111d92e17ae4"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/crimsondesert/grading/postprocess_material_post_load_0x084223E1.ps_6_6.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

@@ -7,7 +7,9 @@
     "src/ao_upscale.hlsl": "b609118d2ff5bbcf6f8fddca26e97f88da4d68252b2d2c86bd52f2c1a079b163",
     "src/frame_generation.cpp": "620fb0d4a169805be19c669ec01fa8c7c481d23f52968bc61f14d77e2568c5da",
     "src/rr_guides.hlsl": "f231e6fd62b5e82fbb55c9f72e6c6c3067fc3b25547b51f5eb2796e7d373e2ba",
-    "src/ui_alpha.hlsl": "1d09ed38ce5c511e5907a666146df73df2258a26a263547c044fba77b128a15b"
+    "src/ui_alpha.hlsl": "1d09ed38ce5c511e5907a666146df73df2258a26a263547c044fba77b128a15b",
+    "src/water_ssr.cpp": "230ce4c6262c96c8cdb3cdce7c75bd9b48852df8ae7edfc4076a892fe3f24e36",
+    "src/water_ssr.hlsl": "47f066a2214fae899f28d58909423726c974588c656716c15144970d869c15f8"
   },
   "jobs": {
     "elden-ring-ao": {
@@ -764,8 +766,8 @@
       "version": 1
     },
     "elden-ring-ssr-water": {
-      "dependency_digest": "80d1344cb666bea7060108b6c9043a0cbca949a0f9f087068e2d13fa411a1031",
-      "fact_digest": "d4eba15a08fe2cac6c2d47c4d93abe2c6c8f3ac99da464b66c1078f4f70a39f9",
+      "dependency_digest": "ddec39d1360a5b7f7fa36a2fd0829b790bfc1b095861e0873f1c8f819990d741",
+      "fact_digest": "ebe066658b9c67ca724c0b408329a0b5fed21741f4dfcb2039b27ad497fa6607",
       "facts": {
         "api": "dx12",
         "authors": [
@@ -775,7 +777,12 @@
         "fields": [
           {
             "detail": {
-              "encoding": "linear"
+              "channels": "x",
+              "depth_evidence_version": 1,
+              "encoding": "reciprocal-view-z",
+              "redirect_line": 4958,
+              "replacement_format": 54,
+              "scope": "Redirected reflection input only. Confirm the producer before decoding the original view."
             },
             "field": "depth",
             "format": 0,
@@ -787,10 +794,48 @@
               "basis": "source-artifact",
               "score": 86
             },
-            "value": "srv",
+            "value": "srv.x.reciprocal-view-z",
             "words": [
               27
             ]
+          },
+          {
+            "detail": {
+              "bias_offset_bytes": 300,
+              "cbv": 8,
+              "requires": "Use projection terms paired with the producer. Cached scene parameters may be from a previous draw.",
+              "scale_offset_bytes": 296,
+              "source": "elden-ring-scene",
+              "stage": "vs"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 1022,
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "projection-depth-coefficients"
+          },
+          {
+            "detail": {
+              "decode": "sample * bias + scale",
+              "encode": "(device_z - scale) / bias",
+              "outside_device_z": 0,
+              "reduction": "maximum device Z over up to 2x2 source texels",
+              "requires": "Positive bias and finite projection scale.",
+              "reversed_z": true
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 43,
+            "path": "src/water_ssr.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "reciprocal-view-depth"
           }
         ],
         "game_id": "elden-ring",
@@ -806,14 +851,18 @@
         },
         "name": "Elden Ring",
         "paths": [
-          "src/addon.cpp"
+          "src/addon.cpp",
+          "src/water_ssr.cpp",
+          "src/water_ssr.hlsl"
         ],
-        "reason": "The reflection draw uses converted linear depth. Its samples are not hardware device Z.",
+        "reason": "The water reflection replacement samples reciprocal view depth derived from the scene projection.",
         "route": "native"
       },
       "paths": [
         "LICENSE",
-        "src/addon.cpp"
+        "src/addon.cpp",
+        "src/water_ssr.cpp",
+        "src/water_ssr.hlsl"
       ],
       "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
       "version": 1

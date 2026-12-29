@@ -1,0 +1,62 @@
+{
+  "rule_id": "program-dx12-ps-15d693fbc4f8d42b",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "cbcf1615"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "15d693fbc4f8d42b",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv.space",
+      "value": "srv",
+      "words": [
+        24,
+        36
+      ],
+      "confidence": {
+        "score": 90,
+        "state": "learning",
+        "source": "mod",
+        "layout": "15d693fbc4f8d42b",
+        "evidence_ids": [
+          "raw-0898d5239e4465b86bd9f012"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/crimsondesert/sky-atmospheric/FogRenderAtmosphericScattering_0xCBCF1615.ps_6_6.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}
