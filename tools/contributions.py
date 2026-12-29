@@ -81,14 +81,20 @@ def compare(rules, rule, field):
         # cannot join a measured build's calibration or add verified weight.
         feedback = (not rule["match"].get("calibrations")
                     and candidate["game_build"] is None and rule["game_build"] is None)
-        if not feedback and calibration.build(candidate) != calibration.build(rule):
-            continue
+        alternate = not feedback and calibration.build(candidate) != calibration.build(rule)
         for value in candidate["fields"]:
             if value["field"] != field["field"]:
                 continue
             # Descriptive prose and settings advice do not authorize reads.
             # Runtime constraints belong in the layout and reading parameters.
             identical = all(value[key] == field[key] for key in READING)
+            if alternate:
+                # Only the very same calibration can bridge a store build
+                # and an EXE version. Never generalize this to other events.
+                receipts = {calibration.reference(e) for e in rule["match"].get("calibrations", [])
+                            if e["field"] == field["field"]}
+                if not identical or not receipts or not receipts <= set(value["confidence"]["evidence_ids"]):
+                    continue
             yield candidate, value, identical
 
 
@@ -182,6 +188,10 @@ def merge(data, proposal):
                 fresh.append(field)
                 continue
             for other, prior in same:
+                if other["game_build"] not in (None, report["game_build"]):
+                    # The matching event is already credited to the store
+                    # build. This distinct report still belongs in reports.
+                    continue
                 ids = prior["confidence"]["evidence_ids"]
                 if report_id not in ids:
                     before.setdefault(other["rule_id"], deepcopy(other))

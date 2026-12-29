@@ -206,6 +206,73 @@ class Evidence(unittest.TestCase):
         self.assertEqual((field(result)["score"], field(result)["verified_sessions"]), (88, 1))
         self.assertEqual(project_research.project(result, raw, approvals=approvals)[0], result)
 
+    def test_store_build_and_exe_version_are_two_views_of_one_proof(self):
+        for version in ("5.6.5.34324", None):
+            for community_first in (False, True):
+                with self.subTest(version=version, community_first=community_first):
+                    self.t.setUp()
+                    a = self.capture(1, "a")
+                    a[2]["producer_build"] = version
+                    raw = self.t.raw(a)
+                    record = next(iter(raw[0]["jobs"].values()))["facts"]["fields"][0]["detail"]["samples"][0]
+                    self.assertEqual(record["producer_build"], version)
+                    self.assertEqual(a[0]["game_build"], "123")
+                    submission = review.normalize(proposal("shared", [("a", "proof")], build=version))
+                    wire = submission["rules"][0]["match"]["calibrations"][0]
+                    self.assertEqual(record["digest"], wire["digest"])
+                    data = self.t.data if community_first else self.t.project(raw)[0]
+                    review.merge(data, submission)
+                    reports = db.index(data["reports"], "report_id")
+                    registry = calibration.recorded_events(raw, reports)
+                    approvals = {}
+                    calibration.accept(submission, [wire["digest"]], approvals, registry)
+                    calibration.aggregate(data["rules"], reports, calibration.review_index(approvals, reports, {}))
+                    result = project_research.project(data, raw, approvals=approvals)[0]
+                    db.validate_catalog(result)
+                    self.assertEqual(len(result["rules"]), 1)
+                    self.assertEqual(result["rules"][0]["game_build"], "123")
+                    self.assertEqual((field(result)["verified_sessions"], field(result)["score"]), (1, 88))
+                    self.assertEqual(result, project_research.project(result, raw, approvals=approvals)[0])
+                    self.assertEqual(len(result["reports"]), 2)
+
+    def test_alternate_report_version_cannot_duplicate_a_raw_event(self):
+        store = self.capture(1, "1")
+        store[2]["producer_build"] = "1.2.3"
+        file = deepcopy(store)
+        file[0].update(report_id="different-report", game_build="1.2.3")
+        file[1]["context"]["build"] = "1.2.3"
+        self.t.data["reports"].append(file[0])
+        for first, second in ((store, file), (file, store)):
+            a, b = self.t.pinned(first), self.t.pinned(second, "1")
+            prior = self.t.project([a])[0]
+            data = project_research.project(prior, [research_sessions.extend(a, b)])[0]
+            db.validate_catalog(data)
+            self.assertEqual(len(data["rules"]), 1)
+            self.assertEqual(data["rules"][0]["game_build"], first[0]["game_build"])
+            self.assertEqual(field(data)["verified_sessions"], 1)
+
+    def test_store_and_exe_alias_does_not_merge_unrelated_builds(self):
+        for community_first in (False, True):
+            with self.subTest(community_first=community_first):
+                self.t.setUp()
+                a = self.capture(1, "a")
+                a[0]["settings"]["producer_build"] = "5.6.5.34324"
+                raw = self.t.raw(a)
+                submission = review.normalize(proposal("shared", [("a", "proof"), ("b", "proof")],
+                                                       build="5.6.5.34324"))
+                data = self.t.data if community_first else self.t.project(raw)[0]
+                review.merge(data, submission)
+                reports = db.index(data["reports"], "report_id")
+                approvals = {}
+                calibration.accept(submission, [e["digest"] for e in submission["rules"][0]["match"]["calibrations"]],
+                                   approvals, calibration.recorded_events(raw, reports))
+                calibration.aggregate(data["rules"], reports, calibration.review_index(approvals, reports, {}))
+                result = project_research.project(data, raw, approvals=approvals)[0]
+                db.validate_catalog(result)
+                self.assertEqual({r["game_build"]: r["fields"][0]["confidence"]["verified_sessions"]
+                                  for r in result["rules"]}, {"123": 1, "5.6.5.34324": 1})
+                self.assertEqual(result, project_research.project(result, raw, approvals=approvals)[0])
+
     def test_report_and_maintainer_see_the_same_calibration(self):
         a = self.capture(1, "a")
         raw = self.t.raw(a)

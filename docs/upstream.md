@@ -121,6 +121,10 @@ The SHA-256 digest covers the compact UTF-8 JSON array below, without a trailing
   is available, an offline `capture_digest` links repeated imports of its exact recipe. Older
   evidence keeps its original review and report references. It gets no invented event ID. Identical
   metrics cannot collapse two identified calibrations.
+- Keep the store build in the measurement report. The proposal digest uses the executable
+  version in the cache's `producer_build` (including a known `null`). For an older recording
+  with event IDs, supply `settings.producer_build` only if the original cache key or binary
+  identifies it. A repeated event joins the two reports without equating different builds.
 - A verified event can support or dispute one reading. A different build, API, route, layout,
   field or typed recipe keeps separate evidence. A Carrier report can identify its own Bridge
   source. A conflict only reopens the affected reading. Replaying the same Issue or a copied
@@ -223,6 +227,7 @@ DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。
 
 - 报告 ID、玩家、硬件、时间和单独的 SDK 成功记录不计分。逐字段核对源视图、时序、编码及方向，只对已核实的事件使用 `--verify-calibration`。首次核证后，离线裁决记录保存在 `sources/field-reviews.json`，与报告、Raw 事实及生成的修订一并审核。
 - 编译器按事件 ID 跨来源、报告名称和批次合并。能追溯原始启动时，用离线 `capture_digest` 关联同一采集的同一读法。旧记录保留原有审核和报告引用，不补造事件 ID。两次有独立身份的校准即使测量值相同也分别计入。
+- 实测报告保留平台构建号。提案摘要采用缓存 `producer_build` 中的程序文件版本，确认无版本时为 `null`。旧采集已有事件 ID 时，可凭原缓存键或程序文件核实后填写 `settings.producer_build`。同一事件能关联两份报告，不会合并其他构建的独立证据。
 - 每次核证只支持或反驳对应读法。不同构建、API、路径、布局、字段或具体格式与参数分别计分。Carrier 报告可以关联同次采集的 Bridge 源端。反证只让对应读法重新学习。重复提交 Issue 或复制缓存不会提高分数。随包快照只含审核引用和最终分数，不带事件登记表、私有启动键或 Raw 观测。
 
 ### 更新锁定版本

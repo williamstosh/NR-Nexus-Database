@@ -408,7 +408,7 @@ def reconcile(rules, prior, reviewed_at, reports=()):
             revise(rule, old, "Rendering evidence or its Nexus reader changed on " + reviewed_at + ".", reviewed=False)
 
 
-def join_proposals(authored, rules, reports):
+def join_proposals(authored, rules, reports, reviews):
     """Give a provisional community read its compiled home when Raw arrives later.
 
     The forward order already does this in contributions.merge. Only absorb
@@ -417,6 +417,7 @@ def join_proposals(authored, rules, reports):
     """
     compiled = {calibration.identity(rule, f): f["confidence"] for rule in rules.values()
                 if rule["game_id"] for f in rule["fields"] if f["confidence"]["source"] == "nexus"}
+    measured = calibration.measured_receipts(rules.values(), reports)
     retained, retired = [], {}
     for rule in authored:
         if not compiled or not rule["game_id"] or rule["sources"]:
@@ -431,6 +432,22 @@ def join_proposals(authored, rules, reports):
             # A separate review decision or any unaccounted evidence is not
             # a provisional proposal and must not be overwritten.
             receipts = ids - claims
+            if not target and claims and receipts & measured and field["field"] not in rule["match"].get("reviewed_fields", {}):
+                # EXE version in the proposal, store build in the recording.
+                # Retire only the exact stamps that moved. A separate proof
+                # from the same EXE is not attributable to that store build.
+                key = calibration.identity(rule, field)
+                events = reviews.get(key, [])
+                if receipts <= {calibration.reference(e) for e in events}:
+                    pending = [e for e in events if calibration.reference(e) not in measured]
+                    if pending:
+                        updated = deepcopy(field)
+                        updated["confidence"].update(source="community", score=0, state="learning",
+                                                     verified_sessions=0, evidence_ids=sorted(claims),
+                                                     last_verified_at=None, contradictions=0)
+                        calibration.aggregate([rule | {"fields": [updated]}], reports, {key: pending})
+                        remaining.append(updated)
+                    continue
             if (not target or not claims or not receipts <= set(target["evidence_ids"])
                     or any(not ref.startswith((calibration.VERIFIED, calibration.CONFLICT)) for ref in receipts)
                     or (prior["source"] != "community" and not receipts)
@@ -440,7 +457,7 @@ def join_proposals(authored, rules, reports):
             target["evidence_ids"] = sorted(set(target["evidence_ids"]) | claims)
         if not remaining:
             retired[rule["rule_id"]] = rule["revision"]
-        elif len(remaining) != len(rule["fields"]):
+        elif remaining != rule["fields"]:
             updated = deepcopy(rule) | {"fields": remaining}
             revise(updated, rule, "Merged identical field evidence into the measured recipe.", reviewed=False)
             retained.append(updated)
@@ -466,7 +483,7 @@ def project(data, raw, reviewed_at=None, *, approvals=None):
     reviews = calibration.review_index(approvals or {}, reports, registry)
     rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old, reports)
     calibration.aggregate(rules.values(), reports, reviews)
-    prior, retired = join_proposals([r for r in data["rules"] if r["rule_id"] not in old], rules, reports)
+    prior, retired = join_proposals([r for r in data["rules"] if r["rule_id"] not in old], rules, reports, reviews)
     if retired:
         for game in games.values():
             game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in retired]

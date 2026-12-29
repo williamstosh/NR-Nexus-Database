@@ -65,7 +65,9 @@ def check_observation(index, report, layout, reading, sample):
     if not sample.get("event_id"):
         return
     outcome = "conflict" if sample["conflict"] else "proof"
-    expected = stamp(report | {"layout": layout}, reading, sample["event_id"], outcome)
+    build = sample.get("producer_build", report["game_build"])
+    db.require(build is None or isinstance(build, str), "invalid producer build")
+    expected = stamp(report | {"layout": layout, "game_build": build}, reading, sample["event_id"], outcome)
     db.require((sample["proof"] or sample["conflict"]) and expected.items() <= sample.items(),
                "recorded calibration differs from its reading")
     bind(index, expected)
@@ -144,10 +146,18 @@ def review_index(approvals, reports, registry):
     return indexed
 
 
+def measured_receipts(rules, reports):
+    """Stamps credited by a measured reader, regardless of the report's version namespace."""
+    return {key for rule in rules if rule["sources"] for field in rule["fields"]
+            for key in field["confidence"]["evidence_ids"]
+            if key not in reports and key.startswith((VERIFIED, CONFLICT))}
+
+
 def aggregate(rules, reports, indexed):
     """Replay audited community receipts on identical fields (including recompiled Raw)."""
     if not indexed:
         return
+    measured = measured_receipts(rules, reports)
     for rule in rules:
         for field in rule["fields"]:
             events = indexed.get(identity(rule, field))
@@ -167,7 +177,7 @@ def aggregate(rules, reports, indexed):
                 db.require(expected.items() <= entry.items() and
                            (all(report[k] == scope[k] for k in ("game_id", "game_build", "api", "route"))
                             or db.carrier_observes_bridge(scope, report)), "unrelated calibration review")
-                if ref in ids:
+                if ref in ids or ref in measured:
                     continue
                 ids.update((ref, entry["report"]))
                 if entry["outcome"] == "proof":

@@ -76,6 +76,13 @@ def observations(report, sample, learned, period="capture"):
                 event["capture_digest"] = calibration.capture(scope, reading, process)
                 event_id = record.get("calibrations", {}).get(outcome + "-" + process)
                 if event_id:
+                    # The game runner identifies the store build. Proposals
+                    # are hashed with the EXE version in the local cache key.
+                    # Retain both even when the EXE has no version resource.
+                    producer = learned.get("producer_build", report["settings"].get(
+                        "producer_build", report["game_build"]))
+                    if producer != report["game_build"]:
+                        event["producer_build"] = scope["game_build"] = producer
                     event.update(calibration.stamp(scope, reading, event_id, outcome))
             yield layout, reading, event
 
@@ -269,6 +276,13 @@ def observed_rules(row, links, games, reports, prior, withdrawn, assign, prefix)
                 game_build=row.get("game_build"), layout=layout, match=row["match"], fields=[],
                 revision=1, history=[], settings=row["settings"], sources=[])
     builds = defaultdict(dict)
+    # A re-export may label the same event by the EXE version instead of
+    # the store build. Keep its reviewed association across recompilations.
+    owners = {key: calibration.build(rule) for rid, rule in prior.items()
+              if rid == stem or rid.startswith(stem + "-") for f in rule["fields"]
+              for key in f["confidence"]["evidence_ids"] if key.startswith((calibration.VERIFIED, calibration.CONFLICT))}
+    candidates = []
+    preferred = {}
     for item, (source, status) in zip(row["fields"], links, strict=True):
         reading = {key: item[key] for key in READING}
         if game not in games or not db.implemented_reader(base, reading):
@@ -282,11 +296,23 @@ def observed_rules(row, links, games, reports, prior, withdrawn, assign, prefix)
                        "recorded field references an unrelated report")
             if not (event["proof"] or event["conflict"]):
                 continue
-            # A shader format wildcard serves lookup only. Evidence is about
-            # the exact typed view that produced this calibration.
-            group = builds[report["game_build"]]
-            _, evidence = group.setdefault(db.canonical(reading), (reading, []))
-            evidence.append((event, event.get("reviewed", item["detail"]["reviewed"]), source, status))
+            build = report["game_build"]
+            reviewed = event.get("reviewed", item["detail"]["reviewed"])
+            ref = calibration.reference(event) if event.get("event_id") else None
+            if ref:
+                rank = (not reviewed, owners.get(ref, build) != build, "producer_build" not in event,
+                        build is None, build or "")
+                if ref not in preferred or rank < preferred[ref][0]:
+                    preferred[ref] = rank, build
+            candidates.append((ref, build, reading, (event, reviewed, source, status)))
+
+    for ref, build, reading, contribution in candidates:
+        if ref and preferred[ref][1] != build:
+            continue
+        # A shader format wildcard serves lookup only. Evidence is about
+        # the exact typed view that produced this calibration.
+        _, evidence = builds[build].setdefault(db.canonical(reading), (reading, []))
+        evidence.append(contribution)
 
     variants = {}
     if not builds:
