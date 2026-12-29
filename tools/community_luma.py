@@ -1207,6 +1207,54 @@ def _markers(name, main, algorithm, proof, views, shaders):
                      key.match(algorithm), [field])
 
 
+def _twau_depth(rows, main, raw):
+    # The replacement preserves both components. Its temporary SRV formats
+    # describe the copies, not a channel or unit for the original TAA input.
+    for row in rows:
+        for item in list(row["fields"]):
+            if item["field"] != "depth" or item["value"] not in {"rtv.linear", "srv.linear"}:
+                continue
+            info = item["detail"]
+            info["depth_evidence_version"] = 1
+            if item["value"] == "srv.linear":
+                submit = re.search(r"draw_data\.depth_buffer\s*=\s*depth_resource\.get\(\);", main.code)
+                if (submit and "srv_depth->GetResource(depth_resource.put())" in main.code[:submit.start()]
+                        and "settings_data.inverted_depth = false;" in main.code[:submit.start()]):
+                    info.update(sr_submission_line=main.line(submit.start()), sr_inverted_depth=False,
+                                scope="SR receives this resource directly. Its SR settings do not determine the native depth scale or channel.")
+                continue
+            path = "Shaders/The Wolf Among Us Remastered/Luma_TWAU_DepthUpscale.hlsl"
+            if path not in raw:
+                continue
+            shader = File(path, raw[path])
+            copies = re.search(r"EnsureSRVCopy\(native_device,\s*linear_texture\.get\(\),\s*DXGI_FORMAT_R32G32_FLOAT,"
+                               r"[^;{}]*EnsureSRVCopy\(native_device,\s*depth_texture\.get\(\),\s*DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS,",
+                               main.code)
+            paired = re.search(r"outLinearDepth\s*=\s*LinearDepth\.Load\(int3\(src,\s*0\)\);\s*"
+                               r"outDepth\s*=\s*Depth\.Load\(int3\(src,\s*0\)\);", shader.code)
+            views = re.search(r"srvs\[2\]\s*=\s*\{game_device_data\.depth_upscale_linear_srv\.get\(\),\s*"
+                              r"game_device_data\.depth_upscale_depth_srv\.get\(\)\}", main.code)
+            if not (copies and paired and views
+                    and "linear_resource = game_device_data.scene_linear_depth_resource.get()" in main.code
+                    and "PSSetShaderResources(0, 2, srvs)" in main.code
+                    and "Texture2D<float2> LinearDepth : register(t0)" in shader.code
+                    and "Texture2D<float> Depth : register(t1)" in shader.code
+                    and "out float2 outLinearDepth : SV_Target0" in shader.code
+                    and "out float outDepth : SV_Depth" in shader.code):
+                raise ValueError("Review the paired depth views in "+path)
+            info.update(copy_line=main.line(copies.start()), copy_format=16, copy_channels="xy",
+                        scope="Both components survive the upscale. Use the accompanying scene DSV for device depth.")
+            copy = {"linear_copy_srv": 0, "depth_copy_srv": 1, "depth_copy_format": 21, "same_source_texel": True,
+                    "outputs": ["float2-rtv0", "sv-depth"]}
+            if ("int2 renderSize = int2(round(OutputSize * RenderScale))" in shader.code
+                    and "int2 src = min(int2(pos.xy * RenderScale), renderSize - 1)" in shader.code):
+                copy.update(source_origin=[0, 0], source_texel="min(floor(pixel_center * render_scale), render_size - 1)",
+                            render_size="round(output_size * render_scale)")
+            row["paths"] = sorted(set(row["paths"]) | {path})
+            row["fields"].append(shader.field(paired.start(), "depth", "algorithm", 90, "paired-depth-upscale",
+                                              detail=copy))
+
+
 def _dishonored(rows, raw):
     """Separate shared shaders from the standalone Death of the Outsider variants."""
     if "Death of the Outsider" not in raw:
@@ -1318,6 +1366,8 @@ def extract(src):
                       if fields else "No supported temporal view, shader sampling or dispatch dataflow identified in this module.")
             api = "dx11" if re.search(r"D3D11|(?:PS|CS)GetShaderResources", main.code) else None
             module.append(record(name, "module", [main.path], reason, {"module": slug(name)}, fields, api=api))
+        if name == "The Wolf Among Us Remastered":
+            _twau_depth(module, main, raw)
         if name == "Dishonored 2":
             module = list(_dishonored(module, raw[main.path]))
         authors = []

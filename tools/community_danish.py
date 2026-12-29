@@ -11,6 +11,8 @@ from pathlib import PurePosixPath
 from upstream_extractors import temporal
 
 VERSION = 1
+# Only the affected jobs pick up a new digest. The other games share VERSION.
+DEPTH_EVIDENCE_VERSION = 1
 FINDINGS = 'docs/FINDINGS.md'
 HOST = 'src/upscaler.cpp'
 COMMON = 'src/common.hpp'
@@ -535,6 +537,62 @@ def dying_light(r):
                         detail={'scale': ['-width', '-height']})])
 
 
+def _shader_code(text):
+    # Keep line numbers and positions in sync with the source references.
+    return re.sub(r'//[^\n]*|/\*.*?\*/', lambda m: re.sub('[^\n]', ' ', m[0]), text, flags=re.S)
+
+
+def _aw_depth(r, path, effect):
+    # The two passes share a render extent, but normalize their rays differently.
+    # Match the layout itself before reporting offsets from implicit HLSL packing.
+    code = _shader_code(r.read(path))
+
+    def match(pattern):
+        hit = re.search(pattern, code)
+        if not hit:
+            raise ValueError(f'{path}: review changed view-depth evidence {pattern[:72]}')
+        return hit
+
+    header = r'cbuffer\s+Globals\s*:\s*register\(b(\d+)\)\s*\{\s*'
+    slot = match(r'Texture2D<float(4?)>\s+g_sLinearDepthBufferTex\s*:\s*register\(t(\d+)\)')
+    match(r'float2\s+uv\s*=\s*svPos\.xy\s*/\s*g_vRenderRes\s*;')
+    sample = match(r'float\s+depth\s*=\s*g_sLinearDepthBufferTex\.Sample\(g_sLinearDepthBuffer,\s*uv\)(\.x)?\s*;')
+    if bool(slot[1]) != bool(sample[1]):
+        raise ValueError(f'{path}: review changed depth channel')
+    shared = dict(depth_evidence_version=DEPTH_EVIDENCE_VERSION, encoding='linear', channels='x',
+                  sample_line=r.line(path, sample))
+    if effect == 'shadow':
+        matrices = ('WorldToView', 'ViewToWorld', 'ViewToClip', 'ClipToView', 'WorldToClip', 'ClipToWorld')
+        prefix = ''.join(r'row_major\s+float4x4\s+g_m' + name + r'\s*;\s*' for name in matrices)
+        cbv = match(header + prefix + r'float4\s+g_vViewPoint\s*;\s*float\s+g_fInvNear\s*;\s*float\s+g_fFar\s*;\s*'
+                    r'float2\s+g_vScreenRes\s*;\s*float2\s+g_vInvScreenRes\s*;\s*float2\s+g_vRenderRes\s*;')
+        inv_near = len(matrices) * 64 + 16
+        size_offset = inv_near + 2 * 4 + 2 * 8
+        position = match(r'float3\s+viewPos\s*=\s*\(depth\s*\*\s*viewRay\.xyz\)\s*\*\s*g_fInvNear\s*;')
+        match(r'float4\s+viewRay\s*:\s*TEXCOORD0\b')
+        value = 'srv'
+        shared.update(units='ray-multiplier', view_z='sample * ray.z * inverse_near')
+        # These matrices are declared, but the shadow calculation does not
+        # consume world-to-clip. Do not assign a temporal camera reader.
+        reconstruction = dict(ray='TEXCOORD0.xyz', cbv=int(cbv[1]), inverse_near_offset=inv_near,
+                              declared_row_major={'view_to_clip': 128, 'world_to_clip': 256},
+                              requires='Use the interpolated ray and inverse near plane from this draw.')
+    else:
+        cbv = match(header + r'float2\s+g_vRenderRes\s*:\s*packoffset\(c(\d+)\.([xz])\)\s*;')
+        size_offset = int(cbv[2]) * 16 + 'xyzw'.index(cbv[3]) * 4
+        position = match(r'float3\s+p\s*=\s*depth\s*\*\s*viewRay\s*/\s*viewRay\.z\s*;')
+        match(r'float3\s+viewRay\s*:\s*TEXCOORD0\b')
+        value = 'srv.x.linear'
+        shared.update(units='view-space', view_z='sample')
+        reconstruction = dict(ray='TEXCOORD0.xyz / TEXCOORD0.z',
+                              requires='A matching scene projection is needed to recover device depth.')
+    return [r.slot('depth', path, slot, slot[2], value=value, **shared),
+            r.cb('dimensions', path, match(r'float2\s+g_vRenderRes\b'), 'float2',
+                 [int(cbv[1]), size_offset], extent='render'),
+            r.field('depth', path, position, 'Reconstruct the view-space position along the interpolated ray',
+                    detail=reconstruction)]
+
+
 def dxbc_depth(r):
     fallen = r.family == 'FallenOrder'
     path = 'src/addon.cpp' if fallen else 'src/addon/shader_replace.cpp'
@@ -559,8 +617,11 @@ def dxbc_depth(r):
         if not hashes:
             raise ValueError(f'{r.repo}: original DXBC variants not found for {effect}')
         hlsl = 'src/shaders/' + filename + '.hlsl'
-        slot = r.find(hlsl, r'(?:SceneDepth|g_sLinearDepthBufferTex)\s*:\s*register\(t(\d+)\)')
-        fields = [r.slot('depth', hlsl, slot, slot[1], encoding='device-z' if fallen else 'linear')]
+        if fallen:
+            slot = r.find(hlsl, r'SceneDepth\s*:\s*register\(t(\d+)\)')
+            fields = [r.slot('depth', hlsl, slot, slot[1], encoding='device-z')]
+        else:
+            fields = _aw_depth(r, hlsl, effect)
         yield r.entry(effect, api, 'The replacement reads original scene depth at the original pixel-shader register.',
                       shader('ps', effect, hashes), fields, path, engine=UE if fallen else None)
 
@@ -671,7 +732,59 @@ def reno_title(folder, addon, filename):
     return slug(name), name
 
 
-def reno_inputs(r, path, code):
+def _focus_depth(r, path, code, name, detail):
+    # A focus-plane comparison locates the depth channel. Neither the
+    # focus threshold nor the near marker establishes a device-Z transform.
+    sample = re.search(r'\b(\w+)\.x\s*=\s*' + re.escape(name) +
+                       r'\.SampleLevel\(PointClamp_s,\s*\w+\.xy,\s*0\)\.x\s*;', code)
+    if not sample:
+        return
+    detail.update(depth_evidence_version=DEPTH_EVIDENCE_VERSION, channels='x', mip=0,
+                  sample_line=r.line(path, sample))
+    reg = re.escape(sample[1])
+    mapping = re.compile(r'\b' + reg + r'\.xx\s*\*\s*FocusDistances\.xz\s*\+\s*FocusDistances\.yw')
+    distances = mapping.search(code, sample.end())
+    compare = re.compile(r'\b' + reg + r'\.x\s*<\s*FocusPlane\b').search(code, sample.end())
+    if not distances or not compare or distances.start() > compare.start():
+        return
+    # An unrelated use of the same temporary after reassignment is not
+    # evidence about the sampled depth. The comparison can overwrite it.
+    changed = re.compile(r'\b' + reg + r'(?:\.[xyzw]*x[xyzw]*)?\s*[+\-*/]?=[^;]*;')
+    if changed.search(code, sample.end(), compare.start()):
+        return
+    if not re.search(r'#include\s+"\.\./common\.hlsli"', code):
+        return
+    folder = PurePosixPath(path).parent.parent
+    common = str(folder / 'common.hlsli')
+    include = re.search(r'#include\s+"\./(include/CBuffer_CPostFxHDRBloomEffectsParameterProvider\.hlsl)"',
+                        _shader_code(r.read(common)))
+    if not include:
+        return
+    constants = str(folder / include[1])
+    layout = _shader_code(r.read(constants))
+    block = re.search(r'cbuffer\s+CPostFxHDRBloomEffectsParameterProvider\s*:\s*register\(b(\d+)\)\s*\{([^}]*)\}', layout)
+    if not block:
+        raise ValueError(f'{constants}: review focus constants')
+    params = {'FocusDistances': 'float4', 'FocusPlane': 'float'}
+    near = re.compile(r'-NearPlane\s*\+\s*' + reg + r'\.x\b').search(code, compare.end())
+    if near and not changed.search(code, compare.start(), near.start()):
+        params['NearPlane'] = 'float'
+    offsets = {}
+    for symbol, kind in params.items():
+        m = re.search(kind + r'\s+' + symbol + r'\s*:\s*packoffset\(c(\d+)(?:\.([xyzw]))?\)', block[2])
+        if not m:
+            raise ValueError(f'{constants}: review changed {symbol} packing')
+        offsets[symbol] = int(m[1]) * 16 + 'xyzw'.index(m[2] or 'x') * 4
+    detail.update(units='focus-plane-domain', focus_compare_line=r.line(path, compare),
+                  focus_candidates='sample * FocusDistances.xz + FocusDistances.yw',
+                  focus_cbv=int(block[1]), focus_offsets_bytes=offsets, focus_layout=constants,
+                  requires='Determine the depth scale and matching scene projection independently of focus settings.')
+    if 'NearPlane' in params:
+        detail['near_compare_line'] = r.line(path, near)
+    return common, constants
+
+
+def reno_inputs(r, path, code, dependencies=None):
     fields = []
     for m in TEXTURE.finditer(code):
         name = m[1]
@@ -694,6 +807,9 @@ def reno_inputs(r, path, code):
         detail = {'symbol': name}
         if simple == 'lineardepthsampler':
             detail['encoding'] = 'linear'
+            headers = _focus_depth(r, path, code, name, detail)
+            if dependencies is not None and headers:
+                dependencies.extend(headers)
         if simple == 'tmapdepthinx':
             detail['channels'] = 'x'
         fields.append(r.slot(role, path, m, m[2], score=96 if exact or 'taa_' in path.lower() else 88, **detail))
@@ -738,13 +854,12 @@ def renodx(r):
         if not parsed:
             continue
         folder, _, crc, stage, major, minor = parsed.groups()
-        # Keep the original line numbering for each shader reference.
-        code = re.sub(r'//[^\n]*|/\*.*?\*/', lambda m: re.sub('[^\n]', ' ', m[0]), r.src.text(path), flags=re.S)
-        fields = reno_inputs(r, path, code)
+        paths = [hashes]
+        code = _shader_code(r.src.text(path))
+        fields = reno_inputs(r, path, code, paths)
         if not fields:
             continue
         addon = f'src/games/{folder}/addon.cpp'
-        paths = [hashes]
         if addon in r.src.files:
             paths.append(addon)
         source = r.read(addon) if addon in paths else ''

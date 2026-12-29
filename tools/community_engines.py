@@ -299,6 +299,42 @@ def _marker(host, name, stage="ps"):
     return match
 
 
+def _water_depth(game, host, scene_cb, projection_offset):
+    # Trace the *replacement* conversion back to the scene VS constants.
+    # The shader's b0/t0 belong to the add-on's pass, not the water draw.
+    water = host.one(r"BoundResource\(cmd_list,\s*shader_stage::pixel,\s*(\d+)\)\.handle\s*!=\s*g_ssr_linear\.load\(\)",
+                     scope="SsrWaterDraw")
+    redirect = host.one(r"RedirectShaderResource\(cmd_list,\s*shader_stage::pixel,\s*(\d+),\s*g_water_ssr\.LinearDepthSrv\(\)",
+                        scope="SsrWaterDraw")
+    require(redirect.integer() == water.integer(), "Review water reflection input redirection")
+    projection = host.one(r"out->depth_scale\s*=\s*proj\[(\d+)\];\s*out->depth_bias\s*=\s*proj\[(\d+)\];")
+    host.check(r"depth_scale\s*=\s*g_scene\.depth_scale;\s*depth_bias\s*=\s*g_scene\.depth_bias;",
+               r"depth_bias\s*>\s*0\.0f", r"depth_param\[2\]\s*=\s*\{depth_scale,\s*1\.0f\s*/\s*depth_bias\}",
+               r"g_water_ssr\.ConvertDepth\([^;]*\(full\),\s*depth_param\)", r"g_ssr_linear\s*=\s*linear\.handle;")
+    convert = game.file("water_ssr.cpp")
+    convert.check(r"kLinearDepthFormat\s*=\s*DXGI_FORMAT_R16_FLOAT\b",
+                  r"sv\.Format\s*=\s*kLinearDepthFormat\s*;[^{}]*CreateShaderResourceView\(set\.linear_depth,",
+                  r"pso\.RTVFormats\[0\]\s*=\s*kLinearDepthFormat;", r"\{depth_param\[0\],\s*depth_param\[1\]\}")
+    shader = game.file("water_ssr.hlsl")
+    shader.check(r"float\s+linear_depth\s*:\s*SV_Target\b", r"float\s+d\s*=\s*0;",
+                 r"if\s*\(all\(p\s*<\s*g_Share\)\)", r"o\.depth\s*=\s*d;")
+    require(len(shader.hits(r"d\s*=\s*max\(d,\s*g_Depth\.Load\(")) == 3, "Review water depth downsampling")
+    encode = shader.one(r"o\.linear_depth\s*=\s*-\(g_DepthParam\.y\s*\*\s*\(g_DepthParam\.x\s*-\s*d\)\)\s*;")
+    return [
+        binding(water, "depth", water.integer(), value="srv.x.reciprocal-view-z", score=86,
+                depth_evidence_version=1, encoding="reciprocal-view-z", channels="x",
+                scope="Redirected reflection input only. Confirm the producer before decoding the original view.",
+                redirect_line=redirect.line, replacement_format=54),
+        fact(projection, "depth", "projection-depth-coefficients", source="elden-ring-scene", stage="vs",
+             cbv=scene_cb, scale_offset_bytes=projection_offset + 4 * projection.integer(),
+             bias_offset_bytes=projection_offset + 4 * projection.integer(1),
+             requires="Use projection terms paired with the producer. Cached scene parameters may be from a previous draw."),
+        fact(encode, "depth", "reciprocal-view-depth", encode="(device_z - scale) / bias",
+             decode="sample * bias + scale", requires="Positive bias and finite projection scale.",
+             reduction="maximum device Z over up to 2x2 source texels", reversed_z=True, outside_device_z=0),
+    ], convert
+
+
 def _elden(game):
     host, fg, alpha = game.file("addon.cpp"), game.file("frame_generation.cpp"), game.file("ui_alpha.hlsl")
     host.check(r"code\.find\(needle\)", r"shader->code_size", r"Pass::kTaa\s*&&\s*vertex_count\s*==\s*3\s*&&\s*instance_count\s*==\s*1",
@@ -423,12 +459,10 @@ def _elden(game):
              {**_marker(host, "SsrConvert"), "pass": "ssr-convert", "producer": "elden-ring-depth-half"}, [
         binding(convert, "depth", convert.integer(), extent="half", score=88),
     ], host)
-    water = host.one(r"BoundResource\(cmd_list,\s*shader_stage::pixel,\s*(\d+)\)\.handle\s*!=\s*g_ssr_linear\.load\(\)",
-                     scope="SsrWaterDraw")
-    game.add("elden-ring-ssr-water", "The reflection draw uses converted linear depth. Its samples are not hardware device Z.",
-             {**_marker(host, "SsrWater"), "pass": "ssr-water", "producer": "elden-ring-ssr-convert"}, [
-        binding(water, "depth", water.integer(), encoding="linear", score=86),
-    ], host)
+    water, conversion = _water_depth(game, host, cb, offsets["MatrixProj"])
+    game.add("elden-ring-ssr-water", "The water reflection replacement samples reciprocal view depth derived from the scene projection.",
+             {**_marker(host, "SsrWater"), "pass": "ssr-water", "producer": "elden-ring-ssr-convert"},
+             water, host, conversion)
     sharp = pixel("source", "SkipSharpen")
     dest = host.one(r"target\s*=\s*dev->get_resource_from_view\(state->render_targets\[(\d+)\]\)", scope="SkipSharpen")
     game.add("elden-ring-sharpen", "This post-temporal pass reads the resolved scene before sharpening.",
