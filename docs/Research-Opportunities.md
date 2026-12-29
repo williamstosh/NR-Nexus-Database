@@ -4,11 +4,11 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 
 按 Raw 字段条目计数，包含重复布局和不同 API。状态来自反向映射，研究置信度只说明来源依据。两者均不表示实机成功。
 
-**4367** fields / 字段 · **69** repositories / 仓库
+**4373** fields / 字段 · **70** repositories / 仓库
 
 | Field / 字段 | <code>direct</code> | <code>native</code> | <code>existing</code> | <code>learning</code> | <code>algorithm</code> | <code>unmapped</code> | <code>hint</code> | <code>blocked</code> |
 |---|---|---|---|---|---|---|---|---|
-| <code>camera</code> | 63 | 6 | 8 | 1 | 36 | 82 | 4 | 0 |
+| <code>camera</code> | 64 | 6 | 8 | 1 | 36 | 82 | 4 | 0 |
 | <code>camera_history</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>camera_lens</code> | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | <code>camera_schedule</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -32,7 +32,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 | <code>frame_statistics</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | <code>frame_timing</code> | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 |
 | <code>graphics_api</code> | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| <code>history</code> | 41 | 0 | 7 | 2 | 13 | 23 | 3 | 0 |
+| <code>history</code> | 42 | 0 | 7 | 2 | 13 | 23 | 3 | 0 |
 | <code>hudless</code> | 3 | 4 | 6 | 0 | 29 | 3 | 0 | 0 |
 | <code>jitter</code> | 66 | 21 | 16 | 0 | 124 | 13 | 3 | 0 |
 | <code>jitter_ownership</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -43,7 +43,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 | <code>lighting</code> | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
 | <code>lut</code> | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
 | <code>mip_bias</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| <code>motion</code> | 77 | 22 | 92 | 22 | 182 | 91 | 20 | 4 |
+| <code>motion</code> | 79 | 22 | 92 | 22 | 182 | 91 | 21 | 4 |
 | <code>motion_acceptance</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>motion_cache</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>motion_calibration</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -64,7 +64,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 | <code>motion_tiles</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>motion_units</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>motion_validation</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| <code>pass</code> | 87 | 0 | 6 | 1 | 18 | 25 | 191 | 1 |
+| <code>pass</code> | 88 | 0 | 6 | 1 | 18 | 25 | 191 | 1 |
 | <code>post-processing</code> | 0 | 0 | 0 | 0 | 17 | 0 | 6 | 0 |
 | <code>ray-dispatch</code> | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | <code>ray-tracing</code> | 0 | 0 | 0 | 0 | 10 | 0 | 11 | 0 |
@@ -117,7 +117,7 @@ One example per remaining open field and state, plus one per other state. A hint
 
 | Pinned source / 源码定位 | Reading / 读法 | Status · reason · first rule / 状态、原因、首条规则 | Rows in this field and state / 同字段同状态条数 |
 |---|---|---|---|
-| [Filoppi/Luma-Framework L647](https://github.com/Filoppi/Luma-Framework/blob/78405c46ec4284362dccd22bf12d4e78287a30c7/Source/Games/Batman%20Arkham%20Knight/main.cpp#L647)<br><code>Batman Arkham Knight</code> · <code>dx11</code> · <code>cameravelocity</code><br><code>source-artifact</code> 96 · <code>LicenseRef-Luma-NonCommercial</code> | <code>motion</code> · <code>shader.uav</code> · <code>uav</code> · <code>[0]</code> | <code>direct</code><br><code>Equivalent source binding and reader</code><br><code>program-dx11-cs-acfa333f931318b2-write</code> | 77 |
+| [Filoppi/Luma-Framework L647](https://github.com/Filoppi/Luma-Framework/blob/78405c46ec4284362dccd22bf12d4e78287a30c7/Source/Games/Batman%20Arkham%20Knight/main.cpp#L647)<br><code>Batman Arkham Knight</code> · <code>dx11</code> · <code>cameravelocity</code><br><code>source-artifact</code> 96 · <code>LicenseRef-Luma-NonCommercial</code> | <code>motion</code> · <code>shader.uav</code> · <code>uav</code> · <code>[0]</code> | <code>direct</code><br><code>Equivalent source binding and reader</code><br><code>program-dx11-cs-acfa333f931318b2-write</code> | 79 |
 | [Gargauth/mhworld-dlss L376](https://github.com/Gargauth/mhworld-dlss/blob/c286e9d3adfb305b24e215fc47023d1a55f0d62c/crates/ngx/src/dlss.rs#L376)<br><code>Monster Hunter: World</code> · <code>dx12</code> · <code>dlaa</code><br><code>source-artifact</code> 97 · <code>GPL-3.0-only</code> | <code>color</code> · <code>binding</code> · <code>Color</code> · <code>{"parameters":["Color"]}</code> | <code>native</code><br><code>SDK parameter or tag, handled independently of shader lookup</code> | 15 |
 | [MasterBerkay/styx2-upscaler L1070](https://github.com/MasterBerkay/styx2-upscaler/blob/1b712d6300a958e7263c2240c7f57e51cecbcf73/src/addon.cpp#L1070)<br><code>Styx: Shards of Darkness</code> · <code>dx11</code> · <code>final-upscale</code><br><code>source-artifact</code> 85 · <code>MIT</code> | <code>hudless</code> · <code>shader.srv</code> · <code>srv</code> · <code>[0]</code> · <code>{"timing":"before-ui"}</code> | <code>existing</code><br><code>PictureRead and LastDraw can retain an unambiguous final picture for redraw. Source selection remains dynamic.</code> | 6 |
 | [GreatDanish1026/renodx L82](https://github.com/GreatDanish1026/renodx/blob/bfdb52d3c75a943690ab8eb9e6716bc2ed509492/src/games/alienisolation/aliasisolation/runtime/jitter.hpp#L82)<br><code>Alien: Isolation</code> · <code>dx11</code> · <code>camera-motion</code><br><code>source-artifact</code> 90 · <code>MIT</code> | <code>camera</code> · <code>shader.cbv</code> · <code>inverse-vp</code> · <code>[2,192]</code> · <code>{"storage":"column-major","when_patched":"precomposed"}</code> | <code>learning</code><br><code>Source binding can guide discovery but still needs live disambiguation</code><br><code>program-dx11-ps-22aad248cb57fd9f</code> | 1 |

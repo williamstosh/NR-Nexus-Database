@@ -1,0 +1,102 @@
+{
+  "game_id": "the-forest",
+  "api": "dx11",
+  "route": "native",
+  "engine": "Unity",
+  "game_build": null,
+  "layout": "e715836b01e8e70e",
+  "match": {
+    "pass_kind": "Unity Built-in temporal",
+    "shader_crc32": "df04e04d",
+    "stage": "ps",
+    "tested_build": "20229486"
+  },
+  "fields": [
+    {
+      "field": "history",
+      "format": 10,
+      "method": "dx11.temporal",
+      "value": "feedback",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "nexus",
+        "evidence_ids": [
+          "raw-0968a675b53fe1a171f953d7",
+          "the-forest-20261229-kb-cold",
+          "the-forest-20261229-kb-warm"
+        ],
+        "verified_sessions": 2,
+        "layout": "e715836b01e8e70e",
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 34,
+      "method": "dx11.temporal",
+      "value": "velocity",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "nexus",
+        "evidence_ids": [
+          "raw-ecf8339b03ab10f45ac8b9c7",
+          "the-forest-20261229-kb-cold",
+          "the-forest-20261229-kb-warm"
+        ],
+        "verified_sessions": 2,
+        "layout": "e715836b01e8e70e",
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 10,
+      "method": "dx11.temporal",
+      "value": "picture",
+      "words": [
+        2,
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "nexus",
+        "evidence_ids": [
+          "raw-ee2a004bce9fddd0c964e7cb",
+          "the-forest-20261229-kb-cold",
+          "the-forest-20261229-kb-warm"
+        ],
+        "verified_sessions": 2,
+        "layout": "e715836b01e8e70e",
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "revision": 1,
+  "history": [],
+  "settings": [
+    "taa"
+  ],
+  "sources": [
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_rule_dx11.hpp",
+      "commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    }
+  ],
+  "rule_id": "program-session-63d8d3959ac238edb9ef4cbc"
+}

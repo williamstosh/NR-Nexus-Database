@@ -1,0 +1,55 @@
+{
+  "game_id": "the-forest",
+  "api": "dx11",
+  "route": "native",
+  "engine": "Unity",
+  "game_build": null,
+  "layout": "3d9e90ea2a9491ea",
+  "match": {
+    "depth_format": 0,
+    "format_name": "R16G16_FLOAT",
+    "graph_layout": "6cdca4914916d80f",
+    "offset": false,
+    "same_grid": true,
+    "tested_build": "20229486"
+  },
+  "fields": [
+    {
+      "field": "motion",
+      "format": 34,
+      "method": "motion.decode",
+      "value": "plain/uv/x-/y-",
+      "words": [],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "nexus",
+        "evidence_ids": [
+          "raw-f82b60f773827313849e7639",
+          "the-forest-20261229-kb-cold",
+          "the-forest-20261229-kb-warm"
+        ],
+        "verified_sessions": 2,
+        "layout": "3d9e90ea2a9491ea",
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "revision": 1,
+  "history": [],
+  "settings": [
+    "taa"
+  ],
+  "sources": [
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_motion_profile.hpp",
+      "commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    }
+  ],
+  "rule_id": "program-session-24113c3c46eedcff78198b63"
+}

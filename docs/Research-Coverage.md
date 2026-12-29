@@ -1,6 +1,6 @@
 # Research coverage / 研究覆盖
 
-**70** projects 项目 · **1** without applicable fields 无适用字段 · **275** research game IDs 研究游戏标识 · **294** catalog profiles 目录档案 · **28** engine and runtime labels 引擎及运行环境原始标签
+**71** projects 项目 · **1** without applicable fields 无适用字段 · **276** research game IDs 研究游戏标识 · **294** catalog profiles 目录档案 · **28** engine and runtime labels 引擎及运行环境原始标签
 
 [Catalog 目录](#runtime-catalog--运行目录) · [Projects 项目](#projects--项目) · [Engines 引擎](#engines--引擎) · [Games 游戏](#games--游戏)
 
@@ -18,7 +18,7 @@ A field may recur in different states across passes or APIs. Empty jobs are show
 
 ## Runtime catalog / 运行目录
 
-Game 游戏 **8** · Engine 引擎 **0** · Motion family 引擎运动格式 **12** · Shader 着色器 **592**
+Game 游戏 **11** · Engine 引擎 **0** · Motion family 引擎运动格式 **12** · Shader 着色器 **592**
 
 Of the shader rules, **9** link to multiple profiles and **113** have no profile link. A matching shader can span titles. An engine label alone gives no such match.
 
@@ -30,15 +30,15 @@ Raw 按来源字段条目计，后两列按目录实际读法计，包含原有�
 
 | Field 字段 | Raw | Confirmed 已确认 | Learning 学习 | Measured 实测 |
 |---|---|---|---|---|
-| camera | 200 | 63 | 1 | 0 |
+| camera | 201 | 64 | 1 | 1 |
 | color | 515 | 265 | 14 | 0 |
 | depth | 774 | 227 | 107 | 1 |
 | dimensions | 361 | 59 | 2 | 0 |
-| history | 89 | 43 | 32 | 1 |
+| history | 90 | 44 | 32 | 2 |
 | hudless | 45 | 3 | 0 | 0 |
 | jitter | 243 | 59 | 0 | 0 |
-| motion | 510 | 111 | 25 | 1 |
-| pass | 329 | 122 | 3 | 1 |
+| motion | 513 | 113 | 25 | 3 |
+| pass | 330 | 123 | 3 | 2 |
 | reset | 171 | 10 | 0 | 0 |
 | sr | 197 | 1 | 0 | 0 |
 | ui | 31 | 3 | 0 | 0 |
@@ -87,6 +87,9 @@ Game, engine, shared shader and measured rules. Motion entries show family / for
 | [dunia · 8 / 35](../data/rules/program-motion-family-8-35.json) | Motion family 引擎运动格式 | — | motion (Learn) | — |
 | [dunia · 8 / 49](../data/rules/program-motion-family-8-49.json) | Motion family 引擎运动格式 | — | motion (Learn) | — |
 | [source · 9 / 34](../data/rules/program-motion-family-9-34.json) | Motion family 引擎运动格式 | — | motion (Learn) | — |
+| [program-session-177def26fe1135cc437b52c9](../data/rules/program-session-177def26fe1135cc437b52c9.json) | Game 游戏 | the-forest | camera | camera [1](../data/reports/the-forest-20261229-kb-cold.json) [2](../data/reports/the-forest-20261229-kb-warm.json) |
+| [program-session-24113c3c46eedcff78198b63](../data/rules/program-session-24113c3c46eedcff78198b63.json) | Game 游戏 | the-forest | motion | motion [1](../data/reports/the-forest-20261229-kb-cold.json) [2](../data/reports/the-forest-20261229-kb-warm.json) |
+| [program-session-63d8d3959ac238edb9ef4cbc](../data/rules/program-session-63d8d3959ac238edb9ef4cbc.json) | Game 游戏 | the-forest | history, motion, pass | history [1](../data/reports/the-forest-20261229-kb-cold.json) [2](../data/reports/the-forest-20261229-kb-warm.json)<br>motion [1](../data/reports/the-forest-20261229-kb-cold.json) [2](../data/reports/the-forest-20261229-kb-warm.json)<br>pass [1](../data/reports/the-forest-20261229-kb-cold.json) [2](../data/reports/the-forest-20261229-kb-warm.json) |
 | [upstream-stray-dx11-taa](../data/rules/upstream-stray-dx11-taa.json) | Game 游戏 | stray | pass, history, motion, depth | — |
 | [upstream-stray-dx11-taa-crc32](../data/rules/upstream-stray-dx11-taa-crc32.json) | Game 游戏 | stray | pass, history, motion, depth | — |
 | [upstream-stray-dx11-taau](../data/rules/upstream-stray-dx11-taau.json) | Game 游戏 | stray | pass, history, motion, depth | — |
@@ -171,6 +174,7 @@ Revision links open the pinned source tree. Rule counts are distinct within each
 | [masonpetrosky/EldenRingDLSS](../sources/research/masonpetrosky--EldenRingDLSS.json) | [20df7b14ba](https://github.com/masonpetrosky/EldenRingDLSS/tree/20df7b14ba175d2cae97c71efc53a588fd848adc) | Partial 部分 | **Read** camera, color, depth, dimensions, hudless, jitter, motion, pass, ui<br>**Learn** depth, dimensions<br>**Joined** motion<br>**Algo** camera, layers, sr<br>**Linear Z** depth<br>**No reader** camera, dimensions | 11 |
 | [mavismmg/MFGAdaUnlock-RenoDx](../sources/research/mavismmg--MFGAdaUnlock-RenoDx.json) | [069406c588](https://github.com/mavismmg/MFGAdaUnlock-RenoDx/tree/069406c58848c7e30b2ed96481260f4c5c33ec2c) | Pending 待转换 | **Joined** jitter_schedule, jitter_validity, pass<br>**Algo** depth, pass<br>**Hint** motion<br>**No binding** depth, jitter, motion, reset | 0 |
 | [umairBinMohammad/grb-dlss](../sources/research/umairBinMohammad--grb-dlss.json) | [fb542e3900](https://github.com/umairBinMohammad/grb-dlss/tree/fb542e3900e94d55f995bb85e67cd95bbee3a599) | Partial 部分 | **Read** camera, color, depth, dimensions, jitter, motion, pass, reset<br>**Algo** camera, depth, motion, sr<br>**No reader** camera | 1 |
+| [williamstosh/DLSS5-NR-Nexus](../sources/research/williamstosh--DLSS5-NR-Nexus.json) | [f4db7b1508](https://github.com/williamstosh/DLSS5-NR-Nexus/tree/f4db7b1508788b7d3d3e89236d0704c804cfa3e2) | Partial 部分 | **Read** camera, history, motion, pass<br>**Hint** motion | 3 |
 | [xPoiler/Reshade-Asynchronous-Reprojection](../sources/research/xPoiler--Reshade-Asynchronous-Reprojection.json) | [15f6e56153](https://github.com/xPoiler/Reshade-Asynchronous-Reprojection/tree/15f6e561535fde8405897c9527fb6047f28db99a) | Algorithm 算法依赖 | **SDK** camera, color, depth, dimensions, hudless, jitter, motion, reset, sr, ui<br>**Algo** camera, depth, dimensions, hudless, motion, ui<br>**Hint** ui<br>**Vulkan candidate search disabled** motion | 0 |
 | [zmodelerlover/OpenNR-ReShade](../sources/research/zmodelerlover--OpenNR-ReShade.json) | [1890959f8e](https://github.com/zmodelerlover/OpenNR-ReShade/tree/1890959f8e0ae307440a37db4ccd3d84f0671549) | Pending 待转换 | **Algo** depth, motion<br>**No binding** color, depth, motion | 0 |
 
@@ -219,7 +223,7 @@ Generic rows have no single game identity. Source labels are retained. The same 
 | RenderPearl | 1 games 游戏 | Pending 待转换 | **Algo** camera, depth, dimensions, history, hudless, jitter, motion, pass, reset, ui<br>**No binding** camera, color, depth, dimensions, hudless, jitter, layers, motion, pass, reset, sr, ui |
 | Source | Generic 通用 | Learning 学习 | **Learn** motion |
 | Source 2 | Generic 通用 | No field 无适用字段 | Z3 ×1 |
-| Unity | 111 games 游戏 | Pending 待转换 | **Joined** motion<br>**Algo** camera, color, depth, dimensions, format-policy, history, jitter, layers, lut, motion, post-processing, reset, sr, transfer, ui<br>**Hint** pass, sr<br>**No binding** camera, color, depth, dimensions, history, jitter, layers, motion, pass, reset, sr |
+| Unity | 112 games 游戏 | Partial 部分 | **Read** camera, history, motion, pass<br>**Joined** motion<br>**Algo** camera, color, depth, dimensions, format-policy, history, jitter, layers, lut, motion, post-processing, reset, sr, transfer, ui<br>**Hint** motion, pass, sr<br>**No binding** camera, color, depth, dimensions, history, jitter, layers, motion, pass, reset, sr |
 | Unity | Generic 通用 | Learning 学习 | **Learn** motion<br>**Joined** motion<br>**Algo** color, depth, dimensions, format-policy, history, hudless, jitter, motion, reset, sr, transfer, ui<br>**Hint** color, pass<br>**No binding** camera, color, depth, dimensions, history, hudless, jitter, layers, motion, pass, reset, sr |
 | Unreal Engine | 38 games 游戏 | Partial 部分 | **Read** camera, color, depth, dimensions, history, hudless, jitter, motion, pass, reset, sr, ui<br>**Joined** hudless, motion<br>**Algo** camera, color, depth, dispatch, exposure, format-policy, frame_timing, hudless, layers, lut, motion, pass, post-processing, ray-dispatch, ray-tracing, reset, resources, shadows, sr, transfer, ui<br>**Hint** format-policy, jitter, lighting, pass, post-processing, ray-tracing, render-settings, shadows, sr, transfer<br>**No binding** dimensions<br>Z1 ×1 |
 | Unreal Engine | Generic 通用 | Learning 学习 | **Learn** motion<br>**Joined** camera, dimensions, jitter, motion<br>**Algo** camera, color, depth, dimensions, dispatch, format-policy, jitter, motion, reset, transfer<br>**Hint** color, depth |
@@ -474,7 +478,7 @@ Game links open catalog profiles and their rule IDs. Project links open the unde
 | [The Devil in Me / 黑相集：心中魔](../data/games/the-devil-in-me.json) | Unreal Engine | [DarkPicturesDLSS](../sources/research/GreatDanish1026--DarkPicturesDLSS.json)<br>[DarkPicturesFX](../sources/research/GreatDanish1026--DarkPicturesFX.json)<br>[DarkPicturesRayTracing](../sources/research/GreatDanish1026--DarkPicturesRayTracing.json) | Partial 部分 | **Read** camera, color, depth, dimensions, history, jitter, motion, pass, reset<br>**Joined** motion<br>**Algo** motion, pass, post-processing, ray-dispatch, reset, shadows<br>**Hint** post-processing, ray-tracing<br>**No binding** dimensions | 2 | — |
 | [The Evil Within (2014) / 恶灵附身](../data/games/the-evil-within.json) | id Tech 5 | [dlss-addons](../sources/research/Gabarsolon--dlss-addons.json) | Partial 部分 | **Read** camera, color, depth<br>**Algo** jitter, motion<br>**No reader** camera | 5 | — |
 | [The Evil Within 2 / 恶灵附身 2](../data/games/the-evil-within-2.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json)<br>[dlss-addons](../sources/research/Gabarsolon--dlss-addons.json) | Partial 部分 | **Read** color, depth, dimensions, motion, pass<br>**Algo** color, depth, dimensions, dispatch, format-policy, jitter, motion<br>**Hint** camera, jitter, motion<br>**No binding** history<br>**No reader** layers | 3 | — |
-| [The Forest / 森林](../data/games/the-forest.json) | Unity | — | Catalog only 仅目录 | — | 1 | [dx11 native 1](../data/reports/the-forest-20261229-13.json) [dx11 native 2](../data/reports/the-forest-20261229-19.json) [dx11 native 3](../data/reports/the-forest-20261229-20.json) [dx11 native 4](../data/reports/the-forest-20261229-21.json) [dx11 native 5](../data/reports/the-forest-20261229-22.json) |
+| [The Forest / 森林](../data/games/the-forest.json) | Unity | [DLSS5-NR-Nexus](../sources/research/williamstosh--DLSS5-NR-Nexus.json) | Partial 部分 | **Read** camera, history, motion, pass<br>**Hint** motion | 4 | [dx11 native 1](../data/reports/the-forest-20261229-13.json) [dx11 native 2](../data/reports/the-forest-20261229-19.json) [dx11 native 3](../data/reports/the-forest-20261229-20.json) [dx11 native 4](../data/reports/the-forest-20261229-21.json) [dx11 native 5](../data/reports/the-forest-20261229-22.json) [dx11 native 6](../data/reports/the-forest-20261229-kb-cold.json) [dx11 native 7](../data/reports/the-forest-20261229-kb-local.json) [dx11 native 8](../data/reports/the-forest-20261229-kb-warm.json) |
 | [The Good Life (demo)](../data/games/the-good-life-demo.json) | Unity | [UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Facts 仅事实 | **Hint** pass | 0 | — |
 | [The Last Campfire / 最后的篝火](../data/games/the-last-campfire.json) | Unity | [UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Facts 仅事实 | **Hint** pass | 0 | — |
 | [The Last Hero of Nostalgaia](../data/games/the-last-hero-of-nostalgaia.json) | Unity | [UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Facts 仅事实 | **Hint** sr | 0 | — |

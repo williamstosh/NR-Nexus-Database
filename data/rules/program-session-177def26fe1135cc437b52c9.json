@@ -1,0 +1,54 @@
+{
+  "game_id": "the-forest",
+  "api": "dx11",
+  "route": "native",
+  "engine": "Unity",
+  "game_build": null,
+  "layout": "e263e8287f25ea26",
+  "match": {
+    "stage": "vs",
+    "tested_build": "20229486"
+  },
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "camera.vs",
+      "value": "camera.vs",
+      "words": [
+        4,
+        68,
+        0,
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "nexus",
+        "evidence_ids": [
+          "raw-e0d90ed33d549f8f6a58fa8e",
+          "the-forest-20261229-kb-cold",
+          "the-forest-20261229-kb-warm"
+        ],
+        "verified_sessions": 2,
+        "layout": "e263e8287f25ea26",
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "revision": 1,
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "bridge/scene_camera_vs.hpp",
+      "commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    }
+  ],
+  "rule_id": "program-session-177def26fe1135cc437b52c9"
+}
