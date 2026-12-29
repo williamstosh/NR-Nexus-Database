@@ -9,8 +9,55 @@ shaders. Use Python 3.11+ in the repository root. The catalog build and these ch
 
 ```sh
 python -B tools/upstream.py verify
+python -B tools/project_research.py --check
 python -B -m unittest discover -s tests -p "test_upstream*.py"
 ```
+
+### Render research and runtime readings
+
+[Raw research](../sources/research/) is the source of technical observations. Each job retains the
+relevant files, source and extractor versions, dependency digests, license and citations. A field
+may describe an algorithm, timing dependency, alternative or resource type unknown to Nexus.
+Source confidence rates that observation. [The reverse index](../sources/research-index.json)
+lists results in each job's original field order and points to the generated rules. Match its
+`fact_digest` to the job. The index, archive and development reports stay out of the installation.
+
+The compiler joins equivalent readings across games. The observed API, pass, shader and resource
+role determine where a reader applies. A game's name or version is required only for a scoped
+recipe. Engine and format hints can start motion learning. The actual frame still supplies the
+resources, dimensions and history. Read and write slots are independent, even for the same field.
+A reviewed source equivalent can directly identify a slot at score 95 or higher with zero verified
+Nexus sessions. Only separate field evidence establishes measured consumption. See
+[conversion coverage](Research-Coverage.md) and [opportunities](Research-Opportunities.md).
+
+1. On reader or algorithm changes, run the offline projection only. Omit `--apply` and add
+   `--out tmp/preview` to inspect a proposed catalog. Applying it preserves independent reports,
+   contradictions and the revision ledger. Include the resulting `data/`, research index, reports
+   and built snapshot in the review.
+2. To check source revisions, use a private cache. The fetcher checks public branch tips and
+   reuses unchanged research. It downloads text only for the repositories that need it.
+   Run the commands below with your chosen repository instead of the example. Omit
+   `--project` for the whole inventory. Inspect the diff before adopting an updated pin.
+
+```sh
+python -B tools/community_sources.py --cache tmp/sources --latest --out tmp/proposed.json
+python -B tools/research.py --project Filoppi/Luma-Framework --cache tmp/sources --revisions tmp/proposed.json --out tmp/review --base sources/research --diff tmp/changes.json
+python -B tools/research.py --project Filoppi/Luma-Framework --cache tmp/sources --revisions tmp/proposed.json --adopt-revisions
+python -B tools/project_research.py --apply
+python -B tools/project_research.py --check
+python -B tools/build.py
+```
+
+3. A source change revisits that repository, including new files and shared dependencies.
+   Unchanged jobs keep their citations. Use `--project` with `--replay` only for missing or
+   disputed facts or a changed interpretation. To restore the local text snapshot for such
+   a replay, run the fetcher with `--project` and without `--latest`. Review any changed terms
+   and file overrides before using `--reviewed-license-changes` for that source. A failed source
+   can retain its previous pin while unrelated updates proceed.
+
+The pre-existing DX11 records below additionally link exact view formats and independent Nexus
+captures. Their evidence stays in the original source jobs. Use the existing review commands
+when those specific observations change.
 
 | Classification | Interpretation and current evidence |
 | --- | --- |
@@ -19,10 +66,9 @@ python -B -m unittest discover -s tests -p "test_upstream*.py"
 | hint | Engine-family motion readings require image verification. [RenoDX MFG Unlock](../sources/mavis.json) incorporates an earlier MFG Unlocker. FromSoftware uses NDC in that port and picture height in the newer source. |
 | blocked | An unsupported reading stays out of the executable fields. The Bridge Curse had no object-velocity samples in two independent replays. |
 
-A confirmed slot still needs a matching game, API, route, full shader identity, declared slots,
-view formats and valid current resources. Camera reconstruction, history continuity and the
-decision to replace a pass remain with the runtime. The two independent hash families use the
-full DXBC. A CRC32 and an FNV-1a result are separate keys. A shader length recorded in `match`
+The DX11 full-layout records match declared slots, view formats and shader identities. Camera
+reconstruction, history continuity and the decision to replace a pass remain with the runtime.
+CRC32 and FNV-1a over the full DXBC use separate keys. A shader length recorded in `match`
 describes the observation. The structural key excludes pool dimensions and addresses.
 
 ### Update a pin
@@ -77,6 +123,18 @@ The Luma adapter and identified outputs retain [non-commercial terms](../sources
 
 ## 简体中文
 
+### 渲染研究与运行读法
+
+[Raw 研究档案](../sources/research/)是技术事实主源。每个任务保留相关文件、源码和提取器版本、依赖摘要、许可和具体出处。字段可以记录算法、时序依赖、备选读法和 Nexus 尚未支持的资源类型。研究评分表示这条事实的依据强度。[反向索引](../sources/research-index.json)按原字段顺序记录转换状态和规则 ID，可用 `fact_digest` 与任务核对。索引、研究档案和研发报告不随插件安装。
+
+编译器合并跨游戏等价读法，依据实际 API、Pass、着色器和资源角色确定适用范围。只有明确限定的规则才关联特定游戏或版本。引擎和格式线索可辅助运动学习。运行时仍从实际画面取得资源、尺寸和历史。同一字段的读写槽独立处理。经审核确认源码语义等价的字段可从 95 分起直取，Nexus 验证会话数仍可为零。实际消费另看逐字段的独立证据。参见[转换覆盖](Research-Coverage.md)与[改进方向](Research-Opportunities.md)。
+
+1. 只变更算法或读取器时直接离线运行上方的 `project_research.py` 和 `build.py`。预览时用 `--out tmp/preview` 代替 `--apply`。应用时保留独立报告、反证和修订历史。将更新的 `data/`、反向索引、研究报告和生成快照一并审核。
+2. 检查上游更新时，在私有目录保存缓存。上方 `community_sources.py` 命令先查公开分支的提交号。已有对应版本的研究时复用原结果，只下载确有需要的文本快照。把示例项目换成目标仓库。省略 `--project` 可处理全部来源。先审查差异，再用 `--adopt-revisions` 一并更新选中的源码锁和研究记录。
+3. 源码更新仅重访变化的仓库，包含新增文件和共享依赖。未变的任务保留原引用。需要补事实、处理矛盾或修正语义时，对具体 `--project` 用 `--replay`。缺少本地源码快照时，指定项目并去掉 `--latest` 可按锁恢复。核实变更的许可和逐文件例外后，才对该来源加 `--reviewed-license-changes`。个别来源失败可保留旧锁，其余项目独立更新。
+
+下列早期 DX11 记录还关联了具体视图格式与 Nexus 的独立采集结果。证据沿用原有研究任务。仅当这些特定事实变化时，才需按原流程复核。
+
 数据库仅为 Nexus 已有的受限读取器提供经审核的读法，不执行外部源码或着色器。在仓库根目录使用 Python 3.11 及以上版本。构建和以下检查均可离线运行。
 
 ```sh
@@ -91,7 +149,7 @@ python -B -m unittest discover -s tests -p "test_upstream*.py"
 | hint 线索 | 引擎运动读法仍需画面验证。[RenoDX MFG Unlock](../sources/mavis.json)沿用较早的 MFG Unlocker，FromSoftware 的单位在该移植版中为 NDC，在新版上游中为画面高度。 |
 | blocked 不可转换 | 未得到支持的读法不进入可执行字段。女鬼桥的两次独立回放均未取得有效物体速度样本。 |
 
-已确认的槽位仍要求游戏、API、路径、完整着色器身份、声明、视图格式和当前帧资源实际匹配。相机重建、历史连续性、是否替换 Pass 仍由运行时负责。CRC32 和 FNV-1a 对完整 DXBC 分别计算，使用不同键。`match` 中的着色器长度描述样本，结构键排除资源池尺寸与地址。
+DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。相机重建、历史连续性、是否替换 Pass 仍由运行时负责。CRC32 和 FNV-1a 对完整 DXBC 分别计算，使用不同键。`match` 中的着色器长度描述样本，结构键排除资源池尺寸与地址。
 
 ### 更新锁定版本
 

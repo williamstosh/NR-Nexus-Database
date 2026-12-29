@@ -27,6 +27,7 @@ jobs:
         run: |
           python3 -B tools/build.py --root proposed --previous dist/scene-feed.json --check
           python3 -B tools/upstream.py verify --root proposed
+          python3 -B tools/project_research.py --root proposed --check
           python3 -B tools/wiki.py --root proposed --out "$RUNNER_TEMP/Game-Compatibility.md"
 
   reviewed:
@@ -44,6 +45,7 @@ jobs:
         run: |
           python3 -B -m unittest discover -s tests
           python3 -B tools/upstream.py verify
+          python3 -B tools/project_research.py --check
           args=()
           if [[ "$PREVIOUS" != 0000000000000000000000000000000000000000 ]]; then
             git show "$PREVIOUS:dist/scene-feed.json" > "$RUNNER_TEMP/previous.json"

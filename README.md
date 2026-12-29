@@ -6,6 +6,8 @@
 
 NR Nexus and its manager share one offline Scene Feed catalog. It describes games, known graphics layouts, tested settings and what NR, SR and frame generation actually received. Each report covers its own game build, graphics API, route and test conditions.
 
+[Research coverage](docs/Research-Coverage.md) lists the sources, games and individual readings. The [research archive](sources/research/) also retains algorithms, rendering details and limitations that cannot yet be used by the plug-in. See [remaining opportunities](docs/Research-Opportunities.md) and the [conversion procedure](docs/upstream.md).
+
 ### Send a report
 
 1. Review the JSON export locally. Remove account names, local paths, hardware IDs and tokens. Never attach logs or diagnostic archives.
@@ -19,6 +21,8 @@ Python 3.11 or later runs the tools offline with the standard library. Start in 
 ```sh
 python -B tools/contributions.py inspect incoming.json --output review/proposal.json --summary review/comparison.json
 python -B tools/contributions.py apply review/proposal.json --reviewed SHA256
+python -B tools/project_research.py --apply
+python -B tools/project_research.py --check
 python -B tools/validate.py
 python -B tools/upstream.py verify
 python -B tools/build.py
@@ -42,6 +46,8 @@ The [MIT terms](LICENSE) cover the original contributions identified there. Luma
 ## 简体中文
 
 NR Nexus 和管理器共用一份离线 Scene Feed 数据库，记录游戏、图形布局、已测设置，以及 NR、SR 和补帧实际收到的输入。每份报告只覆盖对应的游戏构建、图形 API、运行路径和测试条件。
+
+[研究覆盖表](docs/Research-Coverage.md)按来源、游戏和字段列出读法。[研究档案](sources/research/)还保留插件暂时无法使用的算法、渲染细节与限制。可查阅[仍待验证的改进方向](docs/Research-Opportunities.md)和[转换方法](docs/upstream.md)。
 
 ### 提交报告
 
