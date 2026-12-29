@@ -1,6 +1,6 @@
 {
   "commit": "cf620dd2b26287a55ea6a9c4bbede6e61e77e964",
-  "extractor": "community_danish",
+  "extractor": "research_rendering_extras",
   "files": {
     "README.md": "4d0a2a420c9d3d003c965342b23976708457c52c5d7effa05cdf74707f6e6ad5",
     "src/hdr.cpp": "9d0e4e5787b419716959b488999461a6c0adf09621be57490ffc3e63ea2d6038",
@@ -8,23 +8,186 @@
   },
   "jobs": {
     "controls-still-wakes-the-deep": {
-      "dependency_digest": "840f8cbf67ce7249c8b74e4346f5e29597511bf7c469ddb15006fba36b1721f7",
-      "fact_digest": "d1270d11fb6d850d8a7c7d9cc0e0bfddc965b76811b60009b186eca3b1fc76b3",
+      "dependency_digest": "3e5a9a256665293011d158c01295b1f809e19afc4591c8b1542af77d8e47933d",
+      "fact_digest": "8912b17308ba0fb6bff457ee7afa41da27604128499e9523c26ed8c4e89e7270",
       "facts": {
         "api": "dx12",
         "engine": "Unreal Engine",
-        "fields": [],
+        "fields": [
+          {
+            "detail": {
+              "defaults": {
+                "blackFloor": 1.0,
+                "highlightSat": 0.75,
+                "knee": 0.5,
+                "paperWhite": 203.0,
+                "peak": 0.0
+              },
+              "peak_zero": "game brightness"
+            },
+            "field": "transfer",
+            "kind": "hint",
+            "line": 159,
+            "path": "src/hdr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "initial-lut-settings"
+          },
+          {
+            "detail": {
+              "crc32c": "129a2fb0",
+              "range_order": [
+                "parameter",
+                "type",
+                "register",
+                "space",
+                "count"
+              ],
+              "ranges": [
+                [
+                  0,
+                  "unordered_access_view",
+                  0,
+                  0,
+                  16
+                ],
+                [
+                  1,
+                  "constant_buffer",
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  "constant_buffer",
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "sampler_space": 1000
+            },
+            "field": "lut",
+            "kind": "algorithm",
+            "line": 241,
+            "path": "src/hdr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "match-lut-layout-and-original-compute-shader"
+          },
+          {
+            "detail": {
+              "dwords": 8,
+              "layout": "LUT pipeline or extended compute layout from descriptor bindings",
+              "register": 13,
+              "space": 50
+            },
+            "field": "dispatch",
+            "kind": "algorithm",
+            "line": 434,
+            "path": "src/hdr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "per-dispatch-hdr-settings"
+          },
+          {
+            "detail": {
+              "replacement_uav": 0,
+              "threads": [
+                8,
+                8,
+                8
+              ]
+            },
+            "field": "lut",
+            "kind": "algorithm",
+            "line": 111,
+            "path": "src/shaders/lutbuilder.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "three-dimensional-color-grading-table"
+          },
+          {
+            "detail": {
+              "anchor": "film curve at 18 percent grey",
+              "cap": "uniform rescale at maximum channel",
+              "chroma": "optional graded highlight blend",
+              "curve": "exponential knee toward peak over paper white"
+            },
+            "field": "transfer",
+            "kind": "algorithm",
+            "line": 169,
+            "path": "src/shaders/lutbuilder.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "extend-graded-highlight-luminance"
+          },
+          {
+            "detail": {
+              "conditions": [
+                "settings marker",
+                "enabled",
+                "ACES 1000 or 2000 nit ST2084 output"
+              ]
+            },
+            "field": "transfer",
+            "kind": "algorithm",
+            "line": 307,
+            "path": "src/shaders/lutbuilder.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "rec709-nits-to-rec2020-pq"
+          },
+          {
+            "field": "ray-tracing",
+            "kind": "algorithm",
+            "line": 322,
+            "path": "src/hdr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "acceleration-structure-build-count"
+          },
+          {
+            "field": "ray-tracing",
+            "kind": "algorithm",
+            "line": 328,
+            "path": "src/hdr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "ray-dispatch-count"
+          }
+        ],
         "game_id": "still-wakes-the-deep",
         "id": "controls-still-wakes-the-deep",
         "license": "NOASSERTION",
-        "match": {},
+        "match": {
+          "pass": "combine-luts",
+          "stage": "cs"
+        },
         "name": "Still Wakes the Deep",
         "paths": [
           "src/hdr.cpp",
           "src/shaders/lutbuilder.hlsl",
           "README.md"
         ],
-        "reason": "The LUT pass writes a 3D grading table, not the two-dimensional scene or its layers.",
+        "reason": "The replacement computes a grading volume. Its UAV is a LUT and supplies no scene image.",
         "route": "native"
       },
       "paths": [

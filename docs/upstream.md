@@ -22,6 +22,12 @@ Source confidence rates that observation. [The reverse index](../sources/researc
 lists results in each job's original field order and points to the generated rules. Match its
 `fact_digest` to the job. The index, archive and development reports stay out of the installation.
 
+[Rendering observations](../tools/research_rendering_extras.py) also cover controls and processing
+outside an upscaler. For example, the study records how an HDR LUT is built, when the user can
+request a transfer function, and whether frame timing comes from Present or a display monitor.
+An inactive option and a counter of submitted commands have distinct meanings. Neither establishes
+that the output changed or that GPU work finished.
+
 The compiler joins equivalent readings across games. The observed API, pass, shader and resource
 role determine where a reader applies. A game's name or version is required only for a scoped
 recipe. Engine and format hints can start motion learning. The actual frame still supplies the
@@ -126,6 +132,8 @@ The Luma adapter and identified outputs retain [non-commercial terms](../sources
 ### 渲染研究与运行读法
 
 [Raw 研究档案](../sources/research/)是技术事实主源。每个任务保留相关文件、源码和提取器版本、依赖摘要、许可和具体出处。字段可以记录算法、时序依赖、备选读法和 Nexus 尚未支持的资源类型。研究评分表示这条事实的依据强度。[反向索引](../sources/research-index.json)按原字段顺序记录转换状态和规则 ID，可用 `fact_digest` 与任务核对。索引、研究档案和研发报告不随插件安装。
+
+[渲染技术观察](../tools/research_rendering_extras.py)也涵盖超分之外的控制和处理方法，例如 HDR 调色表的生成、传递函数的可用选项以及帧时间来自 Present 还是显示监测。档案分别标明未开放选项和命令提交计数，避免将其误计为输出变化或 GPU 完成。
 
 编译器合并跨游戏等价读法，依据实际 API、Pass、着色器和资源角色确定适用范围。只有明确限定的规则才关联特定游戏或版本。引擎和格式线索可辅助运动学习。运行时仍从实际画面取得资源、尺寸和历史。同一字段的读写槽独立处理。经审核确认源码语义等价的字段可从 95 分起直取，Nexus 验证会话数仍可为零。实际消费另看逐字段的独立证据。参见[转换覆盖](Research-Coverage.md)与[改进方向](Research-Opportunities.md)。
 

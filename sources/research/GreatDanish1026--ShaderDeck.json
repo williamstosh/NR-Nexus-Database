@@ -1,35 +1,108 @@
 {
   "commit": "21b7d710f841f3fe716652947c80a157605ed351",
-  "extractor": "community_danish",
+  "extractor": "research_rendering_extras",
   "files": {
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "README.md": "67162692efa543d085751189a17ae7b466765ce52b46a4f4a2b23cf268712d8b",
-    "src/shaderdeck/installer.py": "7ffc5acbd750a38acbe3523a516fc60441f74321742bc9ea2e26646cedbfe332"
+    "src/shaderdeck/api_detection.py": "c7aa3908434edf88a16e364e3d90bf040c3be577b4c59212068b761ae2ee4f31",
+    "src/shaderdeck/hdr.py": "70441ea645b139e5396089e71022931e849f9e773516d2ed881439b2d1229374"
   },
   "jobs": {
-    "not-applicable": {
-      "dependency_digest": "39c8bc828fde4900010e45659a0f9331fb209c31c297f18311d08b171411830c",
-      "fact_digest": "cb1a190b4708d69681d6fd64c65b74959ff7f9e8b3767743cf37a9907113f551",
+    "display-and-api": {
+      "dependency_digest": "47f496e7b7c46579af7bf125f502c0c4fa08c44e9d11233e9f8ac5f5918c04a2",
+      "fact_digest": "ba018fe07d78e8b22cdd56c5fe47802c0c233aac16b144fbb39059bccb5ab0a8",
       "facts": {
         "api": null,
         "engine": null,
-        "fields": [],
+        "fields": [
+          {
+            "detail": {
+              "base_nits": 50,
+              "codes_per_doubling": 32,
+              "round": "nearest"
+            },
+            "field": "display_peak",
+            "kind": "algorithm",
+            "line": 185,
+            "path": "src/shaderdeck/hdr.py",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "decode-cta-hdr-desired-content-maximum"
+          },
+          {
+            "detail": {
+              "aggregate": "highest available value across connected displays"
+            },
+            "field": "display_peak",
+            "kind": "algorithm",
+            "line": 241,
+            "path": "src/shaderdeck/hdr.py",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "prefer-kwin-over-edid-per-connector"
+          },
+          {
+            "detail": {
+              "clamp_nits": [
+                48,
+                10000
+              ],
+              "luma": "ScenePeakWhite",
+              "renodx": [
+                "toneMapPeakNits",
+                "ToneMapPeakNits"
+              ]
+            },
+            "field": "transfer",
+            "kind": "hint",
+            "line": 61,
+            "path": "src/shaderdeck/hdr.py",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "hdr-configuration-keys"
+          },
+          {
+            "detail": {
+              "dxgi": "requires version-specific evidence",
+              "min_ratio_to_runner_up": 1.35,
+              "minimum_score": 8
+            },
+            "field": "graphics_api",
+            "kind": "hint",
+            "line": 122,
+            "path": "src/shaderdeck/api_detection.py",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 78
+            },
+            "value": "weighted-static-renderer-signals"
+          }
+        ],
         "game_id": null,
-        "id": "not-applicable",
+        "id": "display-and-api",
         "license": "GPL-3.0-or-later",
-        "match": {},
+        "match": {
+          "timing": "configuration"
+        },
         "name": "ShaderDeck",
         "paths": [
-          "src/shaderdeck/installer.py",
-          "README.md"
+          "src/shaderdeck/hdr.py",
+          "src/shaderdeck/api_detection.py"
         ],
-        "reason": "The installer deploys shader mods without reading their render passes.",
+        "reason": "Display and renderer hints support configuration, without live frame access.",
         "route": "native"
       },
       "paths": [
         "LICENSE",
         "README.md",
-        "src/shaderdeck/installer.py"
+        "src/shaderdeck/api_detection.py",
+        "src/shaderdeck/hdr.py"
       ],
       "source_commit": "21b7d710f841f3fe716652947c80a157605ed351",
       "version": 1

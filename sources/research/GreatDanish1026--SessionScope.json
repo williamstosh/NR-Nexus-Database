@@ -1,38 +1,252 @@
 {
   "commit": "b6d812d85df0fa2010f80476b9fcce3be000608f",
-  "extractor": "community_danish",
+  "extractor": "research_rendering_extras",
   "files": {
     "LICENSE": "442def8f76160582d945a2286e8fe577a1957ea052e7b7ab9618aca5d2f264aa",
-    "README.md": "5e7e2a907a554d83db972971e19e485a1751271498683c937ac98adec8ae9ffb",
-    "linux-layer/src/frames.cpp": "6c42e25ebe0f55f951837f6f6d56b36abd4ee19429aaa014a4c3537b83b1c1d4"
+    "linux-layer/src/layer.cpp": "2fa645a6bf23900ed03f27dbb217451680fff811710ea6e9545bc5199b2870fa",
+    "linux-layer/src/overlay.frag": "fe57a82dfcf0d84e4e032e23047fe606eac83571bbf7ac16f346f6047201f10b",
+    "overlay-hook/src/hdr.cpp": "a469d600c67c17c13c772d6a8a619a7e2da8253985a94d0497b52d84f0f8a88d",
+    "overlay-hook/src/overlay.cpp": "a27f1930566fe8666b8ab6dab48e2edfa6267485672918825ef802ab428220b0",
+    "src-tauri/src/framestats.rs": "3183ee241793859d6d6d43da9789bb04d0defe3f5a23cbea6137d2524250e456"
   },
   "jobs": {
-    "not-applicable": {
-      "dependency_digest": "db434e4d0e2bcf917c77ded3b1dee06e9635f217e73fa59998a9929dc29b4f42",
-      "fact_digest": "079a6c69f79b75a5b95690d55b3967e40fa713092d972a95c5ad608c8f9b160d",
+    "overlay-dxgi": {
+      "dependency_digest": "9bc6653ae9952325ab4877103d4a0f4e82bd3b9959adc7ba83137a4a24f8702b",
+      "fact_digest": "3cc052962434d89b61dec53b31ca0321fd8f32956daef11bd4bb6236e641971d",
       "facts": {
         "api": null,
         "authors": [
           "GreatDanish"
         ],
         "engine": null,
-        "fields": [],
+        "fields": [
+          {
+            "detail": {
+              "unknown_space": {
+                "10_bit_on_hdr_output": "HDR10",
+                "fp16": "scRGB"
+              },
+              "white": "output SDR white or 80 nits on SDR display, subject to override"
+            },
+            "field": "transfer",
+            "kind": "algorithm",
+            "line": 438,
+            "path": "overlay-hook/src/overlay.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "prefer-swapchain-colorspace-before-format-heuristics"
+          },
+          {
+            "detail": {
+              "HDR10": "BT.709 to BT.2020 then PQ",
+              "applies_to": "overlay RGB only",
+              "scRGB_reference_nits": 80.0
+            },
+            "field": "transfer",
+            "kind": "algorithm",
+            "line": 39,
+            "path": "overlay-hook/src/hdr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "linearize-srgb-overlay-before-scRGB-or-PQ"
+          }
+        ],
         "game_id": null,
-        "id": "not-applicable",
+        "id": "overlay-dxgi",
         "license": "MIT",
-        "match": {},
+        "match": {
+          "surface": "DXGI swap chain"
+        },
         "name": "SessionScope",
         "paths": [
-          "linux-layer/src/frames.cpp",
-          "README.md"
+          "overlay-hook/src/overlay.cpp",
+          "overlay-hook/src/hdr.cpp"
         ],
-        "reason": "Frame timing and session telemetry contain no scene images or bound temporal inputs.",
+        "reason": "DXGI overlay encoding concerns UI pixels only.",
         "route": "native"
       },
       "paths": [
         "LICENSE",
-        "README.md",
-        "linux-layer/src/frames.cpp"
+        "overlay-hook/src/hdr.cpp",
+        "overlay-hook/src/overlay.cpp"
+      ],
+      "source_commit": "b6d812d85df0fa2010f80476b9fcce3be000608f",
+      "version": 1
+    },
+    "overlay-vulkan": {
+      "dependency_digest": "72be956f8f93ce2768afbff8684d05c713978869e2319dbd4ac6e0475965b11f",
+      "fact_digest": "ba5f0d5b74c3150e39614244a33ef6a78fa6a571ccce1c9cda02cb1cfcd5442a",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "scope": "before downstream present",
+              "transport": "shared memory ring",
+              "units": "ns"
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 690,
+            "path": "linux-layer/src/layer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "first-swapchain-monotonic-timestamps"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 692,
+            "path": "linux-layer/src/layer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "wait-for-overlay-semaphore-if-drawn"
+          },
+          {
+            "detail": {
+              "HDR10": "BT.709 to BT.2020 then PQ",
+              "applies_to": "overlay RGB only",
+              "scRGB_reference_nits": 80.0
+            },
+            "field": "transfer",
+            "kind": "algorithm",
+            "line": 35,
+            "path": "linux-layer/src/overlay.frag",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "linearize-srgb-overlay-before-scRGB-or-PQ"
+          }
+        ],
+        "game_id": null,
+        "id": "overlay-vulkan",
+        "license": "MIT",
+        "match": {
+          "platform": "linux",
+          "timing": "vkQueuePresentKHR"
+        },
+        "name": "SessionScope",
+        "paths": [
+          "linux-layer/src/layer.cpp",
+          "linux-layer/src/overlay.frag"
+        ],
+        "reason": "The Linux layer timestamps queue presents before drawing its own overlay.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "linux-layer/src/layer.cpp",
+        "linux-layer/src/overlay.frag"
+      ],
+      "source_commit": "b6d812d85df0fa2010f80476b9fcce3be000608f",
+      "version": 1
+    },
+    "swapchain-pacing": {
+      "dependency_digest": "b73cdf288443df41a0891f474b3a8f27062ced1b2186f6a68dcc959ede46acc3",
+      "fact_digest": "b35e3899270e9142c44b7d4bd3cd2b01a562add4350f807b0729c733b712e5bb",
+      "facts": {
+        "api": null,
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "group": [
+                "pid",
+                "swapchain"
+              ],
+              "min_present_share": 0.8,
+              "within_same_pid": true
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 428,
+            "path": "src-tauri/src/framestats.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "prefer-displayed-frames-in-near-busiest-chain"
+          },
+          {
+            "detail": {
+              "gap_fallback": "shorter present interval below the same threshold",
+              "offscreen_gap_ms": 1000.0,
+              "otherwise": "present intervals"
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 833,
+            "path": "src-tauri/src/framestats.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "display-intervals-when-half-have-timing"
+          },
+          {
+            "field": "frame_generation",
+            "kind": "algorithm",
+            "line": 186,
+            "path": "src-tauri/src/framestats.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "classify-explicit-frame-types-first"
+          },
+          {
+            "detail": {
+              "cpu_busy_absent_or_under_ms": 1.0,
+              "exclude_all_short": true,
+              "max_consecutive": 3,
+              "min_other_median_ms": 2.5,
+              "min_ratio_to_longest_short": 4.0,
+              "min_share": 0.25,
+              "under_ms": 2.0
+            },
+            "field": "frame_generation",
+            "kind": "algorithm",
+            "line": 150,
+            "path": "src-tauri/src/framestats.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "infer-interleaved-short-presents-only-without-explicit-generated-frames"
+          }
+        ],
+        "game_id": null,
+        "id": "swapchain-pacing",
+        "license": "MIT",
+        "match": {
+          "source": "PresentMon"
+        },
+        "name": "SessionScope",
+        "paths": [
+          "src-tauri/src/framestats.rs"
+        ],
+        "reason": "Derived presentation statistics. Inferred generated frames are heuristic.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src-tauri/src/framestats.rs"
       ],
       "source_commit": "b6d812d85df0fa2010f80476b9fcce3be000608f",
       "version": 1

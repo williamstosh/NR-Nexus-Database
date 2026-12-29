@@ -13916,38 +13916,148 @@
     },
     "GreatDanish1026/DarkPicturesFX": {
       "controls-house-of-ashes": {
-        "fact_digest": "b43db03c9e5f1de27a32ee3c78cd907b19980cd2c886a37fa4bf4ec22574ecff",
-        "fields": []
+        "fact_digest": "53fcf3232a3587a7487024b004435cdf892e2c428b2df2a3f36b37d867c17cc2",
+        "fields": [
+          {
+            "id": "raw-ff4f6d680c5d3028663a5c40",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       },
       "controls-little-hope": {
-        "fact_digest": "a85cf50dbde84d0a9fc199edeb95f1d412d9616f22b7f4e5d25e3ddf72245d17",
-        "fields": []
+        "fact_digest": "e3c358373fafddcf3b8bedbae5da76f77c5289ac792f3096b0ecb3a3b13d7bc3",
+        "fields": [
+          {
+            "id": "raw-0d1fd87db6c85378cd0b4dbb",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       },
       "controls-man-of-medan": {
-        "fact_digest": "ebdc9ac77af984b836b7c184ec0b02b8139981feb718e16c0a7ea8f2a6ae2d72",
-        "fields": []
+        "fact_digest": "5ff354abc68b7a473d7f17df95896fcb6e7d3e4af9781e91ff63671c88900626",
+        "fields": [
+          {
+            "id": "raw-95fd24f229f50b92aaa224e8",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       },
       "controls-the-devil-in-me": {
-        "fact_digest": "72644bb5e2cca0c228fab30a01c622739b89eaec618cba1d1f7e4779624cd80a",
-        "fields": []
+        "fact_digest": "bbf9ecf00180ae12cd96b85c97a6112ed40492f98332e04ac7fb41e3fb6e96ca",
+        "fields": [
+          {
+            "id": "raw-d4e12f3582e11cbca1ba3cae",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-13ec018a1b033a9f097dbf77",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          }
+        ]
       }
     },
     "GreatDanish1026/DarkPicturesRayTracing": {
       "controls-house-of-ashes": {
-        "fact_digest": "f6f69a8733560bb8f6681ff24ead03895d1d6e73a7f7b03f2b40d8a63e126b0b",
-        "fields": []
+        "fact_digest": "520f37ac815e8b30979e8a9a8bf75112859cc4a765db9ff7d98092fb533a26f6",
+        "fields": [
+          {
+            "id": "raw-66626d1bace0c416e900d1b2",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-ed167bdce363b656cbe343ee",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-ab2d79e4a6a7ebeb80caca9f",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       },
       "controls-little-hope": {
-        "fact_digest": "e8cb82dd76b435e7795aeddceb3280b71f556fbd59cbf0bc7454e28c32a52c6f",
-        "fields": []
+        "fact_digest": "c85f9b14c6beb697b160ad7b8a12e77725e9fd55fe410d4eca625eb901c99517",
+        "fields": [
+          {
+            "id": "raw-bc2a2a8f6bd696c2ca6dd8b2",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-0f98fa1a0006e92fc06fefee",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-c7fa05855d542ab52c298abf",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       },
       "controls-man-of-medan": {
-        "fact_digest": "0d101632780990676a0c929a2dcc1be7bbe9d55eef6986a2a058197ac727eb89",
-        "fields": []
+        "fact_digest": "bf4d5d74e59159a0bcdd6bc1f97242b14ffc76a87a14e9202d93878eb95b84e6",
+        "fields": [
+          {
+            "id": "raw-6e43e8aa7410f42e76f22045",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-aa2e96d68e3b93df1adff5bf",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-cdd3633693a700fa1af27e41",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       },
       "controls-the-devil-in-me": {
-        "fact_digest": "ef690fd04e42e66ca9a9373e8c12cab69101d2aea4af0e73d75fa0be840ca6f3",
-        "fields": []
+        "fact_digest": "dace5c8850c66538df6d166b4479465be0c5c57e9fb30e3eb75fa4b17b10cc24",
+        "fields": [
+          {
+            "id": "raw-e9bb8b22c79bd5ec1269b634",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-1c8a19284cacd66e853ff5a0",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-e99efc158712f4a1d7c1d191",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/DeadIsland2DLSS": {
@@ -14415,8 +14525,153 @@
     },
     "GreatDanish1026/DoubleExposureTweaks": {
       "controls-life-is-strange-double-exposure": {
-        "fact_digest": "f019d43b9075656c15e7155df344629e30319e00bf43fd3a10d377e79645662b",
-        "fields": []
+        "fact_digest": "42df9ea60bfc8a887b18e7686a0948938b020b91c70d5d7e3f9fdff8958323d3",
+        "fields": [
+          {
+            "id": "raw-3a5f934789dc183798deeec7",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-6e60e9f7f841b99c3dcd4cb4",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-382ece9ce197073238e1da09",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-7fa53205d76d25884a169807",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-58a640ab053693133e607a93",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-5b80b974943bb521874ee5a0",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-e83b8f5d6a1e89e9c18159ed",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-d34e1ccb55b04c44665299bd",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-a933cd3a78165f334f995989",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-44c6ced1027d72164ed4e738",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-33c2c30eed34aa021ed9af6e",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-4bfe7944febcf3409db77d84",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-b5d44af6c33de4a8d31c4809",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-55b48ef39d18b70b40962f75",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-cf8144b49e2fe6665ba1ddc0",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-6115b5903f08273198b1bf85",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-d926fb9fb083170047c82d49",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-d30efc18421183a4cb14c6a7",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-309ae93c9deb6647ef427d2e",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-9b1a044dafb2bebf4b2883a4",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-ca61b5759f2c1d6eb78afe5e",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-4f1f8725f6ea34f78e581bff",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-f86a1089f272c556d6d9e063",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-6716c439f7daec715a2002c9",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/DyingLightDLSS": {
@@ -14574,9 +14829,28 @@
       }
     },
     "GreatDanish1026/Game-Manager": {
-      "not-applicable": {
-        "fact_digest": "9d515d22eef278d20952f1b762d4d09ac036949efaee495b4133504a54bd43de",
-        "fields": []
+      "capture-statistics": {
+        "fact_digest": "7bfa4c63a9bd83252fe32b01a24efe8d3027e64c60c9c0e33d272005f145d3bf",
+        "fields": [
+          {
+            "id": "raw-a40fa20925fad6c1f0b4a48c",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-b70558d5a1e1798b6d170e22",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-e8b100123ce7dd2ed6a1c925",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/LiS2Tweaks": {
@@ -14625,8 +14899,129 @@
     },
     "GreatDanish1026/LostRecordsTweaks": {
       "controls-lost-records": {
-        "fact_digest": "0704cea8a6fd1fe4e6419e90ed10bb1dfbbf66bd33bffd785d9669d08afa3a09",
-        "fields": []
+        "fact_digest": "e8259fcb8caa1a1ed5e355a790d52743206b35c26d118c0259b942fc628da75c",
+        "fields": [
+          {
+            "id": "raw-e8e69e8244069b5c4b1d8d52",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-b1fd12e0c37675155c92fd11",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-3130fed867d0ec5c302c69cf",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-0aafdc7e401877c680835697",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-ced673a4a2cb3dd07a8a43d0",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-4b76ff62cfb759b67011d428",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-463160bc7d69cbd20f373161",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-4a08dedf87eda0171f274e2a",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-7a546fac28866080b02a0c4e",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-1a05373f4c0fa5e3d6eee722",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-7ee14d701522af2c8923c257",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-82412357763944768ff0d96b",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-36aada88e52ef327fcc26a18",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-7ddcde78648440c7e3eb5ca9",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-11eaa47460a64e5a85f0dc1b",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-6c270c0ba4eb7c9411e8f0bd",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-36895de4359bc5d54bac407d",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-a744cc3bfecdfd791b15f910",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-8e75fb6801fba9d08ff0f0ce",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-f955a36c21c249c19efe9bf2",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/MetroExodusRR": {
@@ -14872,8 +15267,147 @@
     },
     "GreatDanish1026/NobodyTweaks": {
       "controls-nobody-wants-to-die": {
-        "fact_digest": "a88b459809446a710a8376877d71c5f049fa707ed7eaa3c551d5886648dea6f3",
-        "fields": []
+        "fact_digest": "a35afa1859bb01b0a17712f05f9ac9aed3e8bc9cf4150489110911cc838b9bfe",
+        "fields": [
+          {
+            "id": "raw-1a207cefa07973be828ce99a",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-ae2153baf235bbc9136b8d1d",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-46d44ce8d3f63678fe780c0a",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-c7c1767c000f783c29fef859",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-fbe7c0c75ba4ee7ad29c4508",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-311216944a6ba7da865b0f15",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-63d4c502a38c5af12d0e7cb0",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-3d8130e1cc460d8a95265f94",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-383e71fd194e28f41911130b",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-086e8ca996253a6078dfbabc",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-50706e44b5403e28707fbbcc",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-c47c4a45e17a703ec31197f4",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-28920d33bd69fa21c637b20b",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-6b43dd814916aeb844658680",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-6776f4f4182283d0023d44b1",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-b18889cfe79eaba1b0c05a4a",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-b45eb6a551bca4149f72a238",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-88b0803b1db219192b9de4f8",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-dd632d163cdf700983a961a4",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-3768d3d20496d5b330f046fc",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-aa5ead8bc9eecb57737a8259",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-0a897a3bb980ed534a067ce2",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-291387c5b6c191e6fd314fe7",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/RDR2FG": {
@@ -16542,8 +17076,177 @@
     },
     "GreatDanish1026/RemnantTweaks": {
       "controls-remnant-2": {
-        "fact_digest": "94dc1fa92cbfba1adeab583fb43ae9ecea23a4e768d7f8bfb1605230c2bbca9e",
-        "fields": []
+        "fact_digest": "c4f990918408f97472ebb43dbf0ebe1d6ef77dc3eb79678074b8d6bfebe124df",
+        "fields": [
+          {
+            "id": "raw-c945d6384bd31e9c5de4b9e5",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-003a7dd1a28cd6e23acf93c5",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-e34c5ac4f20de4b6bc3b6119",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-6706e3e390b8781c43cb534e",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-9ebc0234c402eb2f005fddcd",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-86a16352bf91425e51149f84",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-69132f5b284f44a81645b0e4",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-372b13806da7a043a31115c7",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-5e7ee6c55b5e5ff884972478",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-ce0cc7ac26a162749fe41960",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-ae25e234f9421491adcc64cf",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-95af3b13b202ee80b4a335f8",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-03a89a2ab127ce86af907a1d",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-281b6190e3cb598bffa33c2b",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-fd47c3a82dc9b1768a862db0",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-302ba70e8ba4382cf332cbec",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-0d56111946baae25508bd87f",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-e0b5e2d4fca8deb98003cc56",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-968fb0c6aa56ea15abacc180",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-dbcf548da95b9bbb523264ef",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-717d3d488e3179a32059da7c",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-c9265101d41ce7d8e1d8534c",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-6e70f7d61fc1a0a08743926f",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-ac4ebc9bba43db90f8b8e9ac",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-2aaf1da12bcfdc570884e48e",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-76571bdb4bdbab4b5cca7e0d",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-ec923356f00179f791dd3aa4",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-5ca96db9650a35d307072870",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/ResonanceTweaks": {
@@ -16712,8 +17415,153 @@
     },
     "GreatDanish1026/ReunionTweaks": {
       "controls-life-is-strange-reunion": {
-        "fact_digest": "ad9f7c99685f8a8e80b688fc47c560d1e0c5eea1400772ef4785975c2e4fdd23",
-        "fields": []
+        "fact_digest": "d6a5005ea55495e5bd136b6117ff1c488c91a0e81c3bea7065f7bb7db566be40",
+        "fields": [
+          {
+            "id": "raw-7a4718b5a1a8eba89dffba5a",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-c77c02c5544a3cc30dcf00a9",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-d2901c866b2461832ce2fff8",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-a45d0f0d3bf3b3ec40391561",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-5acc76602405405624ac325f",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-283b9a469e9e0361ddc233ad",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-167cb8e689b5691dc60ac7db",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-f785b7fa5649c8ed8f468a6c",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-baef702060194b54a68ceb6a",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-d27deb21623f78891356b6cb",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-25c96c4c34fcecba99614e5a",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-02b1d0e2bcda9edd1e70d60c",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-49edcbedf51ccd3590711b8d",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-81ad71c4f4c1846c085d26b7",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-13b1082818ec04164ba5c5ac",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-ef8391c725a0c70aa0d3e81d",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-288fe28db0e4d199fefb2beb",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-3dddec239381304f52f4628d",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-87af2b1987bc2b5bb3f50fef",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-45ffe34dd74945d9f48d351c",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-47095a61b70d7fa0ecaee83e",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-a1643818b56089b384eb32ad",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-b89e14ada0ae755fa7d2bc0e",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-7dc9271dc6f661e02eb8f00c",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/RoutineTweaks": {
@@ -16730,15 +17578,105 @@
       }
     },
     "GreatDanish1026/SessionScope": {
-      "not-applicable": {
-        "fact_digest": "079a6c69f79b75a5b95690d55b3967e40fa713092d972a95c5ad608c8f9b160d",
-        "fields": []
+      "overlay-dxgi": {
+        "fact_digest": "3cc052962434d89b61dec53b31ca0321fd8f32956daef11bd4bb6236e641971d",
+        "fields": [
+          {
+            "id": "raw-fc4fd09af8628abcd6573b2c",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-f7bbe2acfc7db803e8d9d92b",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "overlay-vulkan": {
+        "fact_digest": "ba5f0d5b74c3150e39614244a33ef6a78fa6a571ccce1c9cda02cb1cfcd5442a",
+        "fields": [
+          {
+            "id": "raw-e76a7889c33f0cdbf1249cd3",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-b9beb1fbe763447fc2c6ce4f",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-1a0c79254dcf5244e8d522d9",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "swapchain-pacing": {
+        "fact_digest": "b35e3899270e9142c44b7d4bd3cd2b01a562add4350f807b0729c733b712e5bb",
+        "fields": [
+          {
+            "id": "raw-00f8aac3456fae2068c9ca55",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-891410816fc99494a2520c6f",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-b0c268efb650aa1d659f8bf1",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-960dbc7ac01537828340ced5",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/ShaderDeck": {
-      "not-applicable": {
-        "fact_digest": "cb1a190b4708d69681d6fd64c65b74959ff7f9e8b3767743cf37a9907113f551",
-        "fields": []
+      "display-and-api": {
+        "fact_digest": "ba018fe07d78e8b22cdd56c5fe47802c0c233aac16b144fbb39059bccb5ab0a8",
+        "fields": [
+          {
+            "id": "raw-d199402d9b14cde380a9ff2e",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-aa347be0a0bb506948867d01",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-41f90f7aae9e49119584ecdc",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-502151886f77a00b7cf9ba11",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          }
+        ]
       }
     },
     "GreatDanish1026/StageTourDLSS": {
@@ -16798,8 +17736,57 @@
     },
     "GreatDanish1026/StillWakesTheTweaks": {
       "controls-still-wakes-the-deep": {
-        "fact_digest": "d1270d11fb6d850d8a7c7d9cc0e0bfddc965b76811b60009b186eca3b1fc76b3",
-        "fields": []
+        "fact_digest": "8912b17308ba0fb6bff457ee7afa41da27604128499e9523c26ed8c4e89e7270",
+        "fields": [
+          {
+            "id": "raw-a437913ce71688cb4691e69f",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-02760517016071cd7c908a60",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-e69f3252d10b5bb5da5c070e",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-2e7d98d729773c7c0fa241b8",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-df60ef27cbfd8f90bbb8fd1c",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-053d607a4693b58522db5e94",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-010e6671f6d825f0d6704930",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-28bf733db244c9bc79663f0f",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "GreatDanish1026/StrayDLSS": {
@@ -17160,8 +18147,165 @@
     },
     "GreatDanish1026/StrayTweaks": {
       "controls-stray": {
-        "fact_digest": "4661c848d7fd0fdf5931ec40ab689a2cb6186e60e94c834d93151d8756d3cd27",
-        "fields": []
+        "fact_digest": "2f4964fbec78e557f3c7d89f99928d63dd5980892b5f623884323ae6b38e3338",
+        "fields": [
+          {
+            "id": "raw-43cf4060ffc509c99a93ca07",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-7727013ba4bec3e0c3cae45b",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-146071fd13c5d0de408e4ae0",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-747ec7bb18f62985c346a751",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-99b2996de0329c3d2f32b8ed",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-812c388650a084f30342e9f1",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-73399f4ad44b1394b2dc92b2",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-fd7c17c746949a1588b2743b",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-7f6381624ffa308756df848d",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-89fc015a75e01957a48f2394",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-0d3490a0e03165011c1996bb",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-62fcbc23b6a6d7198bcbd90d",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-bd49735cb0c2fc67a64cec51",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-74ff236e624011fd72e6f914",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-0c3fe1bdab15e7f8d408c7c4",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-4aa7c97a54d940ae299f08ff",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-5feabf99d4d5f8764892d891",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-90d7eba38c38e951c0528931",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-28cb99d2ee8cb5c547afe4d9",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-e273eb69ebda2003b46db28a",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-4ede91e2311ecde65c2400b2",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-26af9560f3f5313c51ff39ee",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-9d8ec5aaf739a2051b03ffe7",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-f399d62dd3b356065bb3b851",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-2d709496f2fdb0a987b30810",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-1e5b2375499bf75b354081dc",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          }
+        ]
       }
     },
     "GreatDanish1026/TSC2NoReload": {

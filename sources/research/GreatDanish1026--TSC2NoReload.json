@@ -1,6 +1,6 @@
 {
   "commit": "04ce06e874c130e54c43195a2f7320b2da42fdfa",
-  "extractor": "community_danish",
+  "extractor": "research_rendering_extras",
   "files": {
     "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
     "README.md": "8cb19d6838f7da905ea08a026a67f0aba7f92b1001dbf82f08347f15cfe97b77",
@@ -8,7 +8,7 @@
   },
   "jobs": {
     "not-applicable": {
-      "dependency_digest": "7ce12cc231482f12f8df39f64835337056a6a0cb3587bbc8bb1ef30b2b395b6c",
+      "dependency_digest": "5d29d5b5ec44165d91911cb3a7d8fafb76b91cfeb1412e1c4fc00fa118f64802",
       "fact_digest": "dc01eee01084b68c3491aec7862ad19de5ed83ec54809bfc4ff92a4df0ab7b0b",
       "facts": {
         "api": null,

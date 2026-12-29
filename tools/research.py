@@ -37,6 +37,9 @@ def adapter(project):
         if project in projects:
             return "community_" + key
     db.require(project.startswith("GreatDanish1026/"), f"{project}: assign an extractor")
+    from research_rendering_extras import PROJECTS as rendering_projects
+    if project in rendering_projects:
+        return "research_rendering_extras"
     return "community_danish"
 
 

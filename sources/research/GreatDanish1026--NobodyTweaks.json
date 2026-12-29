@@ -1,6 +1,6 @@
 {
   "commit": "f53a9f688646c7ad90a5639b5551e00e75064cb2",
-  "extractor": "community_danish",
+  "extractor": "research_rendering_extras",
   "files": {
     "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
     "README.md": "26eb63753be6de8c1591decf156290d0266a836899a5067cb908b58826cbd5b9",
@@ -10,24 +10,604 @@
   "jobs": {
     "controls-nobody-wants-to-die": {
       "dependency_digest": "01e09b15a42b41717d0c6a82eee0bc552d937692f0f938dbe017c892d5aa972c",
-      "fact_digest": "a88b459809446a710a8376877d71c5f049fa707ed7eaa3c551d5886648dea6f3",
+      "fact_digest": "a35afa1859bb01b0a17712f05f9ac9aed3e8bc9cf4150489110911cc838b9bfe",
       "facts": {
         "api": null,
         "authors": [
           "Scott Dinwiddie"
         ],
         "engine": "Unreal Engine",
-        "fields": [],
+        "fields": [
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 154,
+                  "requests": {
+                    "r.Lumen.HardwareRayTracing": 1,
+                    "r.RayTracing.Enable": 1
+                  }
+                }
+              ]
+            },
+            "field": "ray-tracing",
+            "kind": "hint",
+            "line": 148,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "HwRt"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 161,
+                  "requests": {
+                    "r.Lumen.HardwareRayTracing.LightingMode": 2,
+                    "r.Lumen.Reflections.HardwareRayTracing.Retrace.HitLighting": 1
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 155,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "HitLighting"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 174,
+                  "requests": {
+                    "r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget": 1000
+                  }
+                },
+                {
+                  "choice": 2,
+                  "line": 175,
+                  "requests": {
+                    "r.Lumen.ScreenProbeGather.DownsampleFactor": 8,
+                    "r.Lumen.ScreenProbeGather.FullResolutionJitterWidth": 0.5,
+                    "r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget": 1000,
+                    "r.Lumen.ScreenProbeGather.TracingOctahedronResolution": 16
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 168,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "GiDetail"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 186,
+                  "requests": {
+                    "r.Lumen.TraceMeshSDFs": 1
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 180,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "MeshSdf"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 193,
+                  "requests": {
+                    "r.Lumen.ScreenProbeGather.ShortRangeAO": 1
+                  }
+                },
+                {
+                  "choice": 2,
+                  "line": 194,
+                  "requests": {
+                    "r.Lumen.ScreenProbeGather.ShortRangeAO": 1,
+                    "r.Lumen.ScreenProbeGather.ShortRangeAO.HardwareRayTracing": 1
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 187,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ShortAo"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 6,
+                  "line": 201,
+                  "requests": {
+                    "r.Lumen.Reflections.MaxRoughnessToTrace": 0.6
+                  }
+                },
+                {
+                  "choice": 8,
+                  "line": 203,
+                  "requests": {
+                    "r.Lumen.Reflections.MaxRoughnessToTrace": 0.8
+                  }
+                },
+                {
+                  "choice": 10,
+                  "line": 205,
+                  "requests": {
+                    "r.Lumen.Reflections.MaxRoughnessToTrace": 1
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 196,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Roughness"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 211,
+                  "requests": {
+                    "r.Lumen.TranslucencyReflections.FrontLayer.Enable": 1,
+                    "r.Lumen.TranslucencyReflections.FrontLayer.EnableForProject": 1
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 207,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "FrontLayer"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 220,
+                  "requests": {
+                    "r.Shadow.Virtual.MaxPhysicalPages": 8192,
+                    "r.Shadow.Virtual.ResolutionLodBiasLocalMoving": 0
+                  }
+                },
+                {
+                  "choice": 2,
+                  "line": 222,
+                  "requests": {
+                    "r.Shadow.Virtual.MaxPhysicalPages": 8192,
+                    "r.Shadow.Virtual.ResolutionLodBiasLocalMoving": 0,
+                    "r.Shadow.Virtual.SMRT.RayCountDirectional": 16,
+                    "r.Shadow.Virtual.SMRT.RayCountLocal": 16,
+                    "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional": 8,
+                    "r.Shadow.Virtual.SMRT.SamplesPerRayLocal": 8
+                  }
+                }
+              ]
+            },
+            "field": "shadows",
+            "kind": "hint",
+            "line": 214,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Shadows"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 6,
+                  "line": 235,
+                  "requests": {
+                    "r.VolumetricFog.GridPixelSize": 6,
+                    "r.VolumetricFog.HistoryMissSupersampleCount": 8
+                  }
+                },
+                {
+                  "choice": 4,
+                  "line": 236,
+                  "requests": {
+                    "r.VolumetricFog.GridPixelSize": 4,
+                    "r.VolumetricFog.HistoryMissSupersampleCount": 16
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 229,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "FogCells"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 4096,
+                  "line": 244,
+                  "requests": {
+                    "r.Streaming.PoolSize": 4096
+                  }
+                },
+                {
+                  "choice": 6144,
+                  "line": 245,
+                  "requests": {
+                    "r.Streaming.PoolSize": 6144
+                  }
+                },
+                {
+                  "choice": 8192,
+                  "line": 246,
+                  "requests": {
+                    "r.Streaming.PoolSize": 8192
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 239,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "TexturePool"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 16,
+                  "line": 251,
+                  "requests": {
+                    "r.MaxAnisotropy": 16,
+                    "r.VT.MaxAnisotropy": 16
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 247,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Anisotropy"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 5,
+                  "line": 257,
+                  "requests": {
+                    "r.MipMapLODBias": -0.5
+                  }
+                },
+                {
+                  "choice": 10,
+                  "line": 258,
+                  "requests": {
+                    "r.MipMapLODBias": -1
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 252,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "MipBias"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 263,
+                  "requests": {
+                    "r.Nanite.MaxPixelsPerEdge": 0.5
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 259,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "NaniteDetail"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 2,
+                  "line": 267,
+                  "requests": {
+                    "r.ViewDistanceScale": 2
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 264,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ViewDistance"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 269,
+                  "requests": {
+                    "r.FilmGrain": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 268,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "FilmGrain"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 271,
+                  "requests": {
+                    "r.LensFlareQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 270,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "LensFlares"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 273,
+                  "requests": {
+                    "r.BloomQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 272,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Bloom"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 288,
+                  "requests": {
+                    "r.HDR.Display.ColorGamut": 2,
+                    "r.HDR.EnableHDROutput": 1
+                  }
+                }
+              ]
+            },
+            "field": "transfer",
+            "kind": "hint",
+            "line": 282,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Hdr"
+          },
+          {
+            "detail": {
+              "clock": "QPC",
+              "exclude_zero": true,
+              "gpu_duration": false,
+              "max_ms": 500
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 1031,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "focused-present-interval"
+          },
+          {
+            "detail": {
+              "order": [
+                "settle_ms",
+                "sample_ms"
+              ],
+              "per_option": [
+                5000,
+                6000
+              ],
+              "per_option_baseline": "mean of game settings before and after the sweep",
+              "preset": [
+                6000,
+                8000
+              ]
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 927,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "settle-then-average-present-intervals"
+          },
+          {
+            "detail": {
+              "events": [
+                "AS build",
+                "DispatchRays"
+              ],
+              "min_interval_ms": 1000,
+              "scope": "API calls, no completion or elapsed GPU time"
+            },
+            "field": "ray-tracing",
+            "kind": "algorithm",
+            "line": 1061,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "command-count-deltas-at-present"
+          },
+          {
+            "detail": {
+              "engine_output_device": 3,
+              "formats": [
+                "r10g10b10a2_unorm",
+                "b10g10r10a2_unorm"
+              ],
+              "request": "RGB_FULL_G2084_NONE_P2020",
+              "requires_present_support": true,
+              "restore_if_owned": "RGB_FULL_G22_NONE_P709",
+              "skip_existing_hdr10": true,
+              "wait_ms": 2000
+            },
+            "field": "transfer",
+            "kind": "algorithm",
+            "line": 1120,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "present-hdr10-fallback"
+          },
+          {
+            "detail": {
+              "min_ms": 15000,
+              "reset": "no acceleration structure builds"
+            },
+            "field": "ray-tracing",
+            "kind": "algorithm",
+            "line": 1137,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "persist-hardware-rt-after-build-activity"
+          }
+        ],
         "game_id": "nobody-wants-to-die",
         "id": "controls-nobody-wants-to-die",
         "license": "MIT",
-        "match": {},
+        "match": {
+          "settings": "selectable requests",
+          "timing": "present"
+        },
         "name": "Nobody Wants to Die",
         "paths": [
           "src/main.cpp",
           "README.md"
         ],
-        "reason": "The graphics controls do not expose a scene texture or a temporal pass.",
+        "reason": "Per-choice engine requests and Present observations. Actual resource contents and GPU cost are unknown.",
         "route": "native"
       },
       "paths": [

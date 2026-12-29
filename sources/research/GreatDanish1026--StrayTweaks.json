@@ -1,6 +1,6 @@
 {
   "commit": "9da340313f9d186fd22f5f9a70c2d2fa04465142",
-  "extractor": "community_danish",
+  "extractor": "research_rendering_extras",
   "files": {
     "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
     "README.md": "2dce2687bba9b5405a2710fd589ced47cfa2c3394183ffda96ac7fd448662f27",
@@ -10,24 +10,737 @@
   "jobs": {
     "controls-stray": {
       "dependency_digest": "666866c88be02018bb9dafdc716350a94f52fe0407cc99776f22e28ce624191a",
-      "fact_digest": "4661c848d7fd0fdf5931ec40ab689a2cb6186e60e94c834d93151d8756d3cd27",
+      "fact_digest": "2f4964fbec78e557f3c7d89f99928d63dd5980892b5f623884323ae6b38e3338",
       "facts": {
         "api": null,
         "authors": [
           "Scott Dinwiddie"
         ],
         "engine": "Unreal Engine",
-        "fields": [],
+        "fields": [
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 4096,
+                  "line": 156,
+                  "requests": {
+                    "r.Shadow.CSM.MaxCascades": 6,
+                    "r.Shadow.MaxCSMResolution": 4096,
+                    "r.Shadow.MaxResolution": 4096
+                  }
+                },
+                {
+                  "choice": 8192,
+                  "line": 158,
+                  "requests": {
+                    "r.Shadow.CSM.MaxCascades": 8,
+                    "r.Shadow.MaxCSMResolution": 8192,
+                    "r.Shadow.MaxResolution": 4096
+                  }
+                }
+              ]
+            },
+            "field": "shadows",
+            "kind": "hint",
+            "line": 151,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ShadowRes"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 15,
+                  "line": 165,
+                  "requests": {
+                    "r.Shadow.DistanceScale": 1.5,
+                    "r.Shadow.RadiusThreshold": 0.01
+                  }
+                },
+                {
+                  "choice": 20,
+                  "line": 166,
+                  "requests": {
+                    "r.Shadow.DistanceScale": 2,
+                    "r.Shadow.RadiusThreshold": 0
+                  }
+                }
+              ]
+            },
+            "field": "shadows",
+            "kind": "hint",
+            "line": 160,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ShadowDistance"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 3,
+                  "line": 172,
+                  "requests": {
+                    "r.SSGI.Enable": 1,
+                    "r.SSGI.Quality": 3
+                  }
+                },
+                {
+                  "choice": 4,
+                  "line": 173,
+                  "requests": {
+                    "r.SSGI.Enable": 1,
+                    "r.SSGI.Quality": 4
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 167,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Ssgi"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 2,
+                  "line": 179,
+                  "requests": {
+                    "r.AOQuality": 2
+                  }
+                },
+                {
+                  "choice": 3,
+                  "line": 179,
+                  "requests": {
+                    "r.AOQuality": 3
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 174,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Ao"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 4,
+                  "line": 184,
+                  "requests": {
+                    "r.SSR.Quality": 4
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 180,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Ssr"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 6,
+                  "line": 190,
+                  "requests": {
+                    "r.VolumetricFog.GridPixelSize": 6
+                  }
+                },
+                {
+                  "choice": 4,
+                  "line": 191,
+                  "requests": {
+                    "r.VolumetricFog.GridPixelSize": 4,
+                    "r.VolumetricFog.HistoryMissSupersampleCount": 16
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 185,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "FogCells"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 197,
+                  "requests": {
+                    "r.EmitterSpawnRateScale": 1,
+                    "r.TranslucencyLightingVolumeDim": 64
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 192,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Particles"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 2,
+                  "line": 201,
+                  "requests": {
+                    "r.LightMaxDrawDistanceScale": 2
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 198,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "LightDistance"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 3072,
+                  "line": 209,
+                  "requests": {
+                    "r.Streaming.PoolSize": 3072
+                  }
+                },
+                {
+                  "choice": 4096,
+                  "line": 210,
+                  "requests": {
+                    "r.Streaming.PoolSize": 4096
+                  }
+                },
+                {
+                  "choice": 6144,
+                  "line": 211,
+                  "requests": {
+                    "r.Streaming.PoolSize": 6144
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 204,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "TexturePool"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 16,
+                  "line": 215,
+                  "requests": {
+                    "r.MaxAnisotropy": 16
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 212,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Anisotropy"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 5,
+                  "line": 221,
+                  "requests": {
+                    "r.MipMapLODBias": -0.5
+                  }
+                },
+                {
+                  "choice": 10,
+                  "line": 222,
+                  "requests": {
+                    "r.MipMapLODBias": -1
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 216,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "MipBias"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 2,
+                  "line": 227,
+                  "requests": {
+                    "r.DetailMode": 2
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 223,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "DetailMode"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 231,
+                  "requests": {
+                    "r.SceneColorFringeQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 230,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Fringe"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 233,
+                  "requests": {
+                    "r.LensFlareQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 232,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "LensFlares"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 235,
+                  "requests": {
+                    "r.BloomQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 234,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Bloom"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 5,
+                  "line": 239,
+                  "requests": {
+                    "r.Tonemapper.Sharpen": 0.5
+                  }
+                },
+                {
+                  "choice": 1,
+                  "line": 239,
+                  "requests": {
+                    "r.Tonemapper.Sharpen": 0
+                  }
+                }
+              ]
+            },
+            "field": "post-processing",
+            "kind": "hint",
+            "line": 236,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Sharpen"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 2,
+                  "line": 258,
+                  "requests": {
+                    "r.RayTracing.AmbientOcclusion": 0,
+                    "r.RayTracing.GlobalIllumination": 0,
+                    "r.RayTracing.Reflections": 0,
+                    "r.RayTracing.SkyLight": 0,
+                    "r.RayTracing.Translucency": 0
+                  }
+                },
+                {
+                  "choice": 1,
+                  "line": 262,
+                  "requests": {
+                    "r.RayTracing.ForceAllRayTracingEffects": 0
+                  }
+                }
+              ]
+            },
+            "field": "ray-tracing",
+            "kind": "hint",
+            "line": 250,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "RtAllOff"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 269,
+                  "requests": {
+                    "r.RayTracing.Geometry.NiagaraMeshes": 0,
+                    "r.RayTracing.Geometry.NiagaraRibbons": 0,
+                    "r.RayTracing.Geometry.NiagaraSprites": 0
+                  }
+                }
+              ]
+            },
+            "field": "ray-tracing",
+            "kind": "hint",
+            "line": 263,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "RtParticles"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 100,
+                  "line": 278,
+                  "requests": {
+                    "r.RayTracing.Shadows": 0
+                  }
+                },
+                {
+                  "choice": 1,
+                  "line": 279,
+                  "requests": {
+                    "r.RayTracing.Shadow.SamplesPerPixel": 1,
+                    "r.RayTracing.Shadows": 1
+                  }
+                },
+                {
+                  "choice": 2,
+                  "line": 280,
+                  "requests": {
+                    "r.RayTracing.Shadow.SamplesPerPixel": 2,
+                    "r.RayTracing.Shadows": 1
+                  }
+                }
+              ]
+            },
+            "field": "ray-tracing",
+            "kind": "hint",
+            "line": 272,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "RtShadows"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 289,
+                  "requests": {
+                    "r.RayTracing.Reflections": 1,
+                    "r.RayTracing.Reflections.MaxBounces": 1,
+                    "r.RayTracing.Reflections.MaxRoughness": 0.6,
+                    "r.RayTracing.Reflections.SamplesPerPixel": 1,
+                    "r.RayTracing.Reflections.ScreenPercentage": 100,
+                    "r.RayTracing.Reflections.Shadows": 1
+                  }
+                },
+                {
+                  "choice": 3,
+                  "line": 293,
+                  "requests": {
+                    "r.RayTracing.Reflections": 1,
+                    "r.RayTracing.Reflections.MaxBounces": 1,
+                    "r.RayTracing.Reflections.MaxRoughness": 0.8,
+                    "r.RayTracing.Reflections.SamplesPerPixel": 1,
+                    "r.RayTracing.Reflections.ScreenPercentage": 100,
+                    "r.RayTracing.Reflections.Shadows": 1
+                  }
+                },
+                {
+                  "choice": 2,
+                  "line": 297,
+                  "requests": {
+                    "r.RayTracing.Reflections": 1,
+                    "r.RayTracing.Reflections.MaxBounces": 2,
+                    "r.RayTracing.Reflections.MaxRoughness": 0.8,
+                    "r.RayTracing.Reflections.SamplesPerPixel": 1,
+                    "r.RayTracing.Reflections.ScreenPercentage": 100,
+                    "r.RayTracing.Reflections.Shadows": 2
+                  }
+                }
+              ]
+            },
+            "field": "ray-tracing",
+            "kind": "hint",
+            "line": 281,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "RtReflections"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 306,
+                  "requests": {
+                    "r.RayTracing.AmbientOcclusion": 1,
+                    "r.RayTracing.AmbientOcclusion.SamplesPerPixel": 1
+                  }
+                },
+                {
+                  "choice": 2,
+                  "line": 307,
+                  "requests": {
+                    "r.RayTracing.AmbientOcclusion": 1,
+                    "r.RayTracing.AmbientOcclusion.SamplesPerPixel": 2
+                  }
+                }
+              ]
+            },
+            "field": "ray-tracing",
+            "kind": "hint",
+            "line": 301,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "RtAO"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 316,
+                  "requests": {
+                    "r.RayTracing.GlobalIllumination": 1,
+                    "r.RayTracing.GlobalIllumination.MaxBounces": 1
+                  }
+                },
+                {
+                  "choice": 2,
+                  "line": 318,
+                  "requests": {
+                    "r.RayTracing.GlobalIllumination": 2
+                  }
+                }
+              ]
+            },
+            "field": "ray-tracing",
+            "kind": "hint",
+            "line": 309,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "RtGI"
+          },
+          {
+            "detail": {
+              "clock": "QPC",
+              "exclude_zero": true,
+              "gpu_duration": false,
+              "max_ms": 500
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 1006,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "focused-present-interval"
+          },
+          {
+            "detail": {
+              "order": [
+                "settle_ms",
+                "sample_ms"
+              ],
+              "per_option": [
+                5000,
+                6000
+              ],
+              "per_option_baseline": "mean of game settings before and after the sweep",
+              "preset": [
+                6000,
+                8000
+              ]
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 902,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "settle-then-average-present-intervals"
+          },
+          {
+            "detail": {
+              "events": [
+                "AS build",
+                "DispatchRays"
+              ],
+              "min_interval_ms": 1000,
+              "scope": "API calls, no completion or elapsed GPU time"
+            },
+            "field": "ray-tracing",
+            "kind": "algorithm",
+            "line": 1038,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "command-count-deltas-at-present"
+          },
+          {
+            "detail": {
+              "active_option": false,
+              "callback_line": 1101
+            },
+            "field": "transfer",
+            "kind": "hint",
+            "line": 322,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 80
+            },
+            "value": "dormant-swapchain-hdr-fallback"
+          }
+        ],
         "game_id": "stray",
         "id": "controls-stray",
         "license": "MIT",
-        "match": {},
+        "match": {
+          "settings": "selectable requests",
+          "timing": "present"
+        },
         "name": "Stray",
         "paths": [
           "src/main.cpp",
           "README.md"
         ],
-        "reason": "The graphics controls do not expose a scene texture or a temporal pass.",
+        "reason": "Per-choice engine requests and Present observations. Actual resource contents and GPU cost are unknown.",
         "route": "native"
       },
       "paths": [

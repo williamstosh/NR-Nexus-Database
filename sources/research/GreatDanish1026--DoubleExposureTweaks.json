@@ -1,6 +1,6 @@
 {
   "commit": "03e9af1930156dc05e60b8e0ca49f5babef1014a",
-  "extractor": "community_danish",
+  "extractor": "research_rendering_extras",
   "files": {
     "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
     "README.md": "60dc5dd8418aa8636a87675de88e984b64e7d2fe4bab1ecc09242846637f2022",
@@ -10,24 +10,638 @@
   "jobs": {
     "controls-life-is-strange-double-exposure": {
       "dependency_digest": "3bebcd77d9a2f673b7ddf250f40724596e516835945784fb874d900e3bfe9a37",
-      "fact_digest": "f019d43b9075656c15e7155df344629e30319e00bf43fd3a10d377e79645662b",
+      "fact_digest": "42df9ea60bfc8a887b18e7686a0948938b020b91c70d5d7e3f9fdff8958323d3",
       "facts": {
         "api": null,
         "authors": [
           "Scott Dinwiddie"
         ],
         "engine": "Unreal Engine",
-        "fields": [],
+        "fields": [
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 138,
+                  "requests": {
+                    "r.Lumen.TraceMeshSDFs.Allow": 1
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 132,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "GiTracing"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 16,
+                  "line": 146,
+                  "requests": {
+                    "r.Lumen.ScreenProbeGather.DownsampleFactor": 16,
+                    "r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget": 500
+                  }
+                },
+                {
+                  "choice": 8,
+                  "line": 149,
+                  "requests": {
+                    "r.Lumen.ScreenProbeGather.DownsampleFactor": 8,
+                    "r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget": 1000,
+                    "r.Lumen.ScreenProbeGather.TracingOctahedronResolution": 16
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 139,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "GiProbes"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 6,
+                  "line": 160,
+                  "requests": {
+                    "r.Lumen.Reflections.MaxRoughnessToTrace": 0.6
+                  }
+                },
+                {
+                  "choice": 8,
+                  "line": 161,
+                  "requests": {
+                    "r.Lumen.Reflections.MaxRoughnessToTrace": 0.8
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 153,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ReflRoughness"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 165,
+                  "requests": {
+                    "r.Lumen.TranslucencyReflections.FrontLayer.Enable": 1
+                  }
+                }
+              ]
+            },
+            "field": "lighting",
+            "kind": "hint",
+            "line": 162,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ReflGlass"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 175,
+                  "requests": {
+                    "r.Shadow.Virtual.MaxPhysicalPages": 8192,
+                    "r.Shadow.Virtual.ResolutionLodBiasDirectional": -0.5,
+                    "r.Shadow.Virtual.ResolutionLodBiasLocal": -0.5
+                  }
+                },
+                {
+                  "choice": 2,
+                  "line": 179,
+                  "requests": {
+                    "r.Shadow.Virtual.MaxPhysicalPages": 16384,
+                    "r.Shadow.Virtual.ResolutionLodBiasDirectional": -1,
+                    "r.Shadow.Virtual.ResolutionLodBiasLocal": -1
+                  }
+                }
+              ]
+            },
+            "field": "shadows",
+            "kind": "hint",
+            "line": 168,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ShadowRes"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 8,
+                  "line": 189,
+                  "requests": {
+                    "r.Shadow.Virtual.SMRT.RayCountDirectional": 8,
+                    "r.Shadow.Virtual.SMRT.RayCountLocal": 8,
+                    "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional": 4,
+                    "r.Shadow.Virtual.SMRT.SamplesPerRayLocal": 4
+                  }
+                },
+                {
+                  "choice": 16,
+                  "line": 194,
+                  "requests": {
+                    "r.Shadow.Virtual.SMRT.RayCountDirectional": 16,
+                    "r.Shadow.Virtual.SMRT.RayCountLocal": 16,
+                    "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional": 8,
+                    "r.Shadow.Virtual.SMRT.SamplesPerRayLocal": 8
+                  }
+                }
+              ]
+            },
+            "field": "shadows",
+            "kind": "hint",
+            "line": 183,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ShadowSoft"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 100,
+                  "line": 202,
+                  "requests": {
+                    "r.Shadow.DistanceScale": 1
+                  }
+                },
+                {
+                  "choice": 150,
+                  "line": 203,
+                  "requests": {
+                    "r.Shadow.DistanceScale": 1.5
+                  }
+                }
+              ]
+            },
+            "field": "shadows",
+            "kind": "hint",
+            "line": 199,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ShadowDistance"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 208,
+                  "requests": {
+                    "r.CapsuleShadowsFullResolution": 1
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 204,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "CapsuleShadows"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 216,
+                  "requests": {
+                    "r.SSS.Checkerboard": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 211,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Skin"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 223,
+                  "requests": {
+                    "r.HairStrands.DeepShadow.Resolution": 4096,
+                    "r.HairStrands.Visibility.MSAA.MeanSamplePerPixel": 1,
+                    "r.HairStrands.Visibility.MSAA.SamplePerPixel": 8
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 217,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Hair"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 4096,
+                  "line": 234,
+                  "requests": {
+                    "r.Streaming.PoolSize": 4096
+                  }
+                },
+                {
+                  "choice": 6144,
+                  "line": 235,
+                  "requests": {
+                    "r.Streaming.PoolSize": 6144
+                  }
+                },
+                {
+                  "choice": 8192,
+                  "line": 236,
+                  "requests": {
+                    "r.Streaming.PoolSize": 8192
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 229,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "TexturePool"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 16,
+                  "line": 241,
+                  "requests": {
+                    "r.MaxAnisotropy": 16,
+                    "r.VT.MaxAnisotropy": 16
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 237,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Anisotropy"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 100,
+                  "line": 246,
+                  "requests": {
+                    "foliage.DensityScale": 1,
+                    "r.ViewDistanceScale": 1
+                  }
+                },
+                {
+                  "choice": 150,
+                  "line": 247,
+                  "requests": {
+                    "foliage.DensityScale": 1,
+                    "foliage.LODDistanceScale": 1.5,
+                    "r.ViewDistanceScale": 1.5
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 242,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ViewDistance"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 254,
+                  "requests": {
+                    "r.Nanite.MaxPixelsPerEdge": 0.5
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 249,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "NaniteDetail"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 8,
+                  "line": 261,
+                  "requests": {
+                    "r.VolumetricFog.GridPixelSize": 8,
+                    "r.VolumetricFog.GridSizeZ": 128
+                  }
+                },
+                {
+                  "choice": 4,
+                  "line": 263,
+                  "requests": {
+                    "r.VolumetricFog.GridPixelSize": 4,
+                    "r.VolumetricFog.GridSizeZ": 128,
+                    "r.VolumetricFog.HistoryMissSupersampleCount": 8
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 255,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "FogCells"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 270,
+                  "requests": {
+                    "r.TSR.History.R11G11B10": 0
+                  }
+                }
+              ]
+            },
+            "field": "format-policy",
+            "kind": "hint",
+            "line": 266,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "TsrHistory"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 274,
+                  "requests": {
+                    "r.FilmGrain": 0,
+                    "r.Tonemapper.GrainQuantization": 0
+                  }
+                }
+              ]
+            },
+            "field": "post-processing",
+            "kind": "hint",
+            "line": 273,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "FilmGrain"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 276,
+                  "requests": {
+                    "r.LensFlareQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 275,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "LensFlares"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 278,
+                  "requests": {
+                    "r.DepthOfFieldQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 277,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "DepthOfField"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 280,
+                  "requests": {
+                    "r.MotionBlurQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 279,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "MotionBlur"
+          },
+          {
+            "detail": {
+              "choices": [
+                {
+                  "choice": 1,
+                  "line": 282,
+                  "requests": {
+                    "r.SceneColorFringeQuality": 0
+                  }
+                }
+              ]
+            },
+            "field": "render-settings",
+            "kind": "hint",
+            "line": 281,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Fringe"
+          },
+          {
+            "detail": {
+              "clock": "QPC",
+              "exclude_zero": true,
+              "gpu_duration": false,
+              "max_ms": 500
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 820,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "focused-present-interval"
+          },
+          {
+            "detail": {
+              "order": [
+                "settle_ms",
+                "sample_ms"
+              ],
+              "per_option": [
+                4000,
+                6000
+              ],
+              "per_option_baseline": "mean of game settings before and after the sweep",
+              "preset": [
+                5000,
+                8000
+              ]
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 718,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "settle-then-average-present-intervals"
+          },
+          {
+            "detail": {
+              "events": [
+                "AS build",
+                "DispatchRays"
+              ],
+              "min_interval_ms": 1000,
+              "scope": "API calls, no completion or elapsed GPU time"
+            },
+            "field": "ray-tracing",
+            "kind": "algorithm",
+            "line": 852,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "command-count-deltas-at-present"
+          }
+        ],
         "game_id": "life-is-strange-double-exposure",
         "id": "controls-life-is-strange-double-exposure",
         "license": "MIT",
-        "match": {},
+        "match": {
+          "settings": "selectable requests",
+          "timing": "present"
+        },
         "name": "Life is Strange: Double Exposure",
         "paths": [
           "src/main.cpp",
           "README.md"
         ],
-        "reason": "The graphics controls do not expose a scene texture or a temporal pass.",
+        "reason": "Per-choice engine requests and Present observations. Actual resource contents and GPU cost are unknown.",
         "route": "native"
       },
       "paths": [
