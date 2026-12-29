@@ -6,7 +6,8 @@ import re
 HASH_WIDTHS = {"crc32": 8, "fnv1a32": 8, "fnv1a64-short": 16, "dxbc-digest64-le": 16}
 MOTION = re.compile(r"srv(?:\.(?:xy|yz)(?:\.(?:ndc\+-\.current|ndc\+-|ndc-\+|uv\+\+|uv--|height--|ue[45]))?)?")
 CAMERA = {"vp": 2, "vp-prev": 3, "clip-to-prev": 2, "inverse-vp": 2, "clip-world-prev": 5,
-          "inverse-vp-origin": 3, "vp-prev-column-jittered": 5}
+          "inverse-vp-origin": 3, "inverse-vp-origin-xyw": 4, "inverse-vp-prev": 3,
+          "vp-prev-column-jittered": 5}
 
 
 def signature_valid(match):
@@ -100,6 +101,39 @@ def supported(api, match, field):
     if role == "reset":
         return value in {"flag", "counter", "zero-flag"} and len(words) == 2
     return api == "dx12" and role == "sr" and value == "fsr2" and len(words) == 2
+
+
+def previous_camera_recipe(cameras, item):
+    """Link a previous projection to its reader. The fragment cannot raise the reader's score."""
+    # Only a previous VP is a fragment. A three-word vp-prev is already a pair.
+    previous = [f for f in cameras if f["value"] in ("vp-prev", "vp-prev-xyw") and len(f.get("words", [])) == 2]
+    if len(previous) != 1:
+        return None
+    prev = previous[0]
+    slot, offset = prev["words"]
+    before = prev.get("detail", {})
+    pairs = []
+    for current in cameras:
+        words, value = current.get("words", []), current["value"]
+        if not words or words[0] != slot:
+            continue
+        detail = current.get("detail", {})
+        if value == "view-ray-prev-xyw" and len(words) == 5 and words[2] == offset:
+            if (prev["value"] == "vp-prev" and detail.get("order") == before.get("order") == "row-major"
+                    and detail.get("rows") == before.get("rows") == "xyw"):
+                pairs.append((current, value, words))
+        elif value == "inverse-vp-origin" and len(words) == 3:
+            if (prev["value"] == "vp-prev-xyw" and detail.get("order") == before.get("order") == "row-major"
+                    and detail.get("space") == "camera-relative" and before.get("rows") == "xyw"):
+                pairs.append((current, "inverse-vp-origin-xyw", [*words, offset]))
+        elif value == "inverse-vp" and len(words) == 2:
+            # The patched shader constants contain the same product and identity.
+            if (prev["value"] == "vp-prev" and detail.get("storage") == before.get("storage") == "column-major"
+                    and detail.get("when_patched") == "precomposed" and before.get("when_patched") == "identity"):
+                pairs.append((current, "inverse-vp-prev", [*words, offset]))
+    if len(pairs) == 1 and item is pairs[0][0]:
+        return prev, *pairs[0][1:]
+    return None
 
 
 def motion_recipe(fields, value):

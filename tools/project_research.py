@@ -16,7 +16,7 @@ from research_opportunities import render as opportunities
 import research_profiles
 import research_sessions
 from research_profiles import normalized_game, profiles
-from research_readers import signature_valid, supported, motion_recipe
+from research_readers import signature_valid, supported, motion_recipe, previous_camera_recipe
 
 VERSION = 1
 PREFIX = "program-"
@@ -107,6 +107,17 @@ def binding(item, row):
     recipe = None
     if item["field"] == "motion" and method == "shader.srv":
         reading["value"], recipe = motion_recipe(row["fields"], item["value"])
+    elif item["field"] == "camera" and method == "shader.cbv" and row.get("api") == "dx11":
+        targets = list(programs(row, item))
+        if targets:
+            compatible = [f for f in row["fields"] if f["kind"] == "binding" and f["field"] == "camera"
+                          and f.get("method") == method and list(programs(row, f)) == targets]
+            if pair := previous_camera_recipe(compatible, item):
+                previous, value, words = pair
+                # A weaker optional component must not replace an independently valid pose.
+                if value == item["value"] or grade(row, previous, targets[0], reading) >= grade(row, item, targets[0], reading):
+                    reading.update(value=value, words=words)
+                    recipe = row["fields"].index(previous)
     return reading, recipe
 
 
