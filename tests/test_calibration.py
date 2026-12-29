@@ -13,6 +13,7 @@ import calibration
 import catalog as db
 import contributions as review
 import project_research
+import research
 import research_sessions
 
 
@@ -143,6 +144,37 @@ class Evidence(unittest.TestCase):
             calibration.aggregate(data["rules"], reports, calibration.review_index(approvals, reports, {}))
             for current in [data, project_research.project(data, raw, approvals=approvals)[0]]:
                 self.assertEqual((field(current)["verified_sessions"], field(current)["score"]), (1, 88))
+
+    def test_historical_alias_does_not_add_weight_on_the_next_review(self):
+        # Three legacy captures, one identified capture exported twice, then
+        # a new independent observation. Keep both aliases for future joins.
+        rows = [self.t.observation(i) for i in (1, 2, 3)]
+        identified = self.capture(4, "a")
+        alias = deepcopy(identified)
+        alias[0]["report_id"] = "other-export"
+        ids = alias[2]["records"][0]["calibrations"]
+        ids[next(iter(ids))] = "b" * 32
+        self.t.data["reports"].append(alias[0])
+        raw = self.t.raw(*rows, identified, alias)
+        data = self.t.project(raw)[0]
+        self.assertEqual((field(data)["verified_sessions"], field(data)["score"]), (4, 97))
+        item = review.normalize(proposal("next", [("b", "proof"), ("c", "proof")], build="123"))
+        review.merge(data, item)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = research.target(root / research.DIRECTORY, research_sessions.PROJECT)
+            db.write_atomic(path, review.pretty(raw[0]))
+            generated = {}
+            requested = [e["digest"] for e in item["rules"][0]["match"]["calibrations"]]
+            review.review_calibrations(root, data, item, requested, generated)
+            approvals = db.parse(generated[str(calibration.REVIEWS)])["reviews"]
+        replayed = project_research.project(data, raw, approvals=approvals)[0]
+        for result in (data, replayed):
+            db.validate_catalog(result)
+            c = field(result)
+            self.assertEqual((c["verified_sessions"], c["score"]), (5, 98))
+            self.assertEqual(sum(k.startswith(calibration.VERIFIED) for k in c["evidence_ids"]), 3)
+        self.assertEqual(project_research.project(replayed, raw, approvals=approvals)[0], replayed)
 
     def test_independent_ids_despite_identical_metrics_and_digest_validation(self):
         a, b = self.capture(1, "a"), self.capture(2, "b")

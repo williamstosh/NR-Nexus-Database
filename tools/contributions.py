@@ -227,14 +227,15 @@ def review_calibrations(root, data, proposal, requested, generated):
     raw = [db.read_json(measured)] if measured.is_file() else []
     reports = db.index(data["reports"], "report_id")
     approvals = calibration.load(root)
-    registry = calibration.recorded_events(raw, reports)
+    recorded = {}
+    registry = calibration.recorded_events(raw, reports, readings=recorded)
     calibration.review_index(approvals, reports, registry)
     calibration.accept(proposal, requested, approvals, registry)
     indexed = calibration.review_index(approvals, reports, registry)
     before = {r["rule_id"]: deepcopy(r) for r in data["rules"]
               if db.engine_scope(r) or any(calibration.identity(r, field) in indexed for field in r["fields"])}
-    calibration.aggregate(data["rules"], reports, indexed)
-    calibration.aggregate_engines(data["rules"], db.index(data["games"], "game_id"), reports, indexed, raw)
+    calibration.aggregate(data["rules"], reports, indexed, recorded)
+    calibration.aggregate_engines(data["rules"], db.index(data["games"], "game_id"), reports, indexed, recorded)
     for rule in data["rules"]:
         old = before.get(rule["rule_id"])
         if old and old != rule:

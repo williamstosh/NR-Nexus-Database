@@ -43,9 +43,11 @@ def submit(data, approvals, name, game, build, events, *, approve=True):
 def apply(data, approvals, raw=()):
     reports = db.index(data["reports"], "report_id")
     games = db.index(data["games"], "game_id")
-    indexed = calibration.review_index(approvals, reports, calibration.recorded_events(raw, reports))
-    calibration.aggregate(data["rules"], reports, indexed)
-    calibration.aggregate_engines(data["rules"], games, reports, indexed, raw)
+    recorded = {}
+    registry = calibration.recorded_events(raw, reports, readings=recorded)
+    indexed = calibration.review_index(approvals, reports, registry)
+    calibration.aggregate(data["rules"], reports, indexed, recorded)
+    calibration.aggregate_engines(data["rules"], games, reports, indexed, recorded)
     db.validate_catalog(data)
     return confidence(data)
 

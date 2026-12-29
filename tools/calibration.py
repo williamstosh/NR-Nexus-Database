@@ -73,8 +73,8 @@ def check_observation(index, report, layout, reading, sample):
     bind(index, expected)
 
 
-def recorded_events(raw, reports):
-    """Validate identities across the entire archive, even in currently unmapped fields."""
+def recorded_events(raw, reports, *, readings=None):
+    """Validate all identities, optionally collecting reviewed events by actual reader."""
     registry = {}
     for source in raw:
         if source.get("extractor") != "research_sessions":
@@ -84,10 +84,19 @@ def recorded_events(raw, reports):
             for reading in row["fields"]:
                 if reading["kind"] != "observation":
                     continue
-                for event in reading["detail"]["samples"]:
+                detail = reading["detail"]
+                for event in detail["samples"]:
                     if event.get("event_id"):
                         db.require(event["report"] in reports, "calibration report missing")
                         check_observation(registry, reports[event["report"]], row["layout"], reading, event)
+                    if (readings is None or not event.get("reviewed", detail.get("reviewed"))
+                            or not (event["proof"] or event["conflict"])):
+                        continue
+                    report = reports.get(event["report"])
+                    if (report and report["source"] == "nexus"
+                            and all(report[k] == row[k] for k in ("game_id", "api", "route"))):
+                        key = identity(row | {"game_build": report["game_build"]}, reading)
+                        readings.setdefault(key, []).append(event)
     return registry
 
 
@@ -153,14 +162,15 @@ def measured_receipts(rules, reports):
             if key not in reports and key.startswith((VERIFIED, CONFLICT))}
 
 
-def aggregate(rules, reports, indexed):
+def aggregate(rules, reports, indexed, recorded=None):
     """Replay audited community receipts on identical fields (including recompiled Raw)."""
     if not indexed:
         return
     measured = measured_receipts(rules, reports)
     for rule in rules:
         for field in rule["fields"]:
-            events = indexed.get(identity(rule, field))
+            key = identity(rule, field)
+            events = indexed.get(key)
             if not events or not db.implemented_reader(rule, field):
                 continue
             confidence = field["confidence"]
@@ -193,8 +203,8 @@ def aggregate(rules, reports, indexed):
             if proofs and field["field"] not in rule["match"].get("reviewed_fields", {}):
                 prior = (confidence["source"] in ("mod", "upstream", "engine")
                          and not confidence["verified_sessions"] and points >= 80)
-                points = score(max(points, 95 if prior else 88), count,
-                               sum(k.startswith(VERIFIED) for k in ids if k not in reports))
+                samples = independent(recorded.get(key, ()), reports) if recorded else ()
+                points = score(max(points, 95 if prior else 88), count, identified_proofs(ids, reports, samples))
             if contradictions:
                 points = min(points, 90)
             confidence.update(source="nexus", score=points, verified_sessions=count,
@@ -210,10 +220,24 @@ def score(points, count, identified):
     return max(points, min(100, 96 + min(count - 2, identified)))
 
 
+def identified_proofs(ids, reports, samples):
+    """Retain all aliases for replay, but award at most one point per proven capture."""
+    remaining = {key for key in ids if key.startswith(VERIFIED) and key not in reports}
+    identified = 0
+    for sample in samples:
+        if not remaining.isdisjoint(sample["aliases"]):
+            remaining.difference_update(sample["aliases"])
+            identified += int(sample["proof"])
+    # Reviewed submissions without a local capture still have distinct event IDs.
+    return identified + len(remaining)
+
+
 def historical_score(confidence, reports):
     """Do not turn a previous sum into a trusted prior for its own inputs."""
     if confidence["source"] != "nexus" or confidence["state"] != "confirmed":
         return False
+    # Compare with the stamps known at the time. A later alias merge cannot
+    # turn an earlier overcount into an independently trusted legacy score.
     stamps = sum(key.startswith(VERIFIED) for key in confidence["evidence_ids"] if key not in reports)
     count = confidence["verified_sessions"]
     return count > stamps or confidence["score"] > score(88, count, stamps)
@@ -357,7 +381,7 @@ def _apply_engine_evidence(rule, field, samples, credits, reports):
                       evidence_ids=sorted(previous | credits))
 
 
-def aggregate_engines(rules, games, reports, indexed, raw=()):
+def aggregate_engines(rules, games, reports, indexed, recorded):
     """Apply independent evidence to existing, explicitly versioned engine readers only."""
     targets = defaultdict(list)
     for rule in rules:
@@ -368,24 +392,6 @@ def aggregate_engines(rules, games, reports, indexed, raw=()):
                 targets[identity(rule, field)].append((rule, field))
     if not targets:
         return
-
-    recorded = defaultdict(list)
-    for source in raw:
-        if source.get("extractor") != "research_sessions":
-            continue
-        for job in source["jobs"].values():
-            row = job["facts"]
-            for item in row["fields"]:
-                if item["kind"] != "observation":
-                    continue
-                detail = item["detail"]
-                for event in detail["samples"]:
-                    if not event.get("reviewed", detail.get("reviewed")) or not (event["proof"] or event["conflict"]):
-                        continue
-                    report = reports[event["report"]]
-                    if (report["source"] == "nexus"
-                            and all(report[k] == row[k] for k in ("game_id", "api", "route"))):
-                        recorded[identity(row | {"game_build": report["game_build"]}, item)].append(event)
 
     groups = defaultdict(lambda: defaultdict(list))
     for rule in rules:

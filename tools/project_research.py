@@ -479,17 +479,18 @@ def project(data, raw, reviewed_at=None, *, approvals=None):
     for game in games.values():
         game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in old]
     reports = db.index(data["reports"], "report_id")
-    registry = calibration.recorded_events(raw, reports)
+    recorded = {}
+    registry = calibration.recorded_events(raw, reports, readings=recorded)
     reviews = calibration.review_index(approvals or {}, reports, registry)
     rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old, reports)
-    calibration.aggregate(rules.values(), reports, reviews)
+    calibration.aggregate(rules.values(), reports, reviews, recorded)
     prior, retired = join_proposals([r for r in data["rules"] if r["rule_id"] not in old], rules, reports, reviews)
     # Projecting a preview must not mutate its input catalog. Compiled
     # recipes are already independent and get their revision in reconcile.
     engines = {r["rule_id"]: r for r in prior if db.engine_scope(r)}
     if engines:
         prior = [deepcopy(r) if r["rule_id"] in engines else r for r in prior]
-    calibration.aggregate_engines(prior + list(rules.values()), games, reports, reviews, raw)
+    calibration.aggregate_engines(prior + list(rules.values()), games, reports, reviews, recorded)
     for rule in prior:
         previous = engines.get(rule["rule_id"])
         if previous and rule != previous:
