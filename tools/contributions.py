@@ -114,10 +114,28 @@ def classify(data, proposal):
                 game_id=report["game_id"], report_id=rid, action=action, fields=comparison)
 
 
-def revise(rule, old, reason):
+def revise(rule, old, reason, *, reviewed=True):
     rule["revision"] = old["revision"] + 1
     rule["history"] = old["history"] + [dict(revision=old["revision"], reason=reason,
                                                digest=db.digest(old))]
+    if reviewed and any(s["extractor"].startswith("research/") for s in old["sources"]):
+        # A review is not a report or a new observation. Keep its revision
+        # outside evidence_ids and outside the signature used to derive layout.
+        previous = db.index(old["fields"], "field")
+        decisions = {}
+        for field in rule["fields"]:
+            role = field["field"]
+            before = previous.get(role)
+            if not before or any(field[k] != before[k] for k in READING):
+                continue
+            if any(v != before["confidence"][k] for k, v in field["confidence"].items() if k != "evidence_ids"):
+                decisions[role] = rule["revision"]
+            elif role in old["match"].get("reviewed_fields", {}):
+                decisions[role] = old["match"]["reviewed_fields"][role]
+        rule["match"] = dict(rule["match"])
+        rule["match"].pop("reviewed_fields", None)
+        if decisions:
+            rule["match"]["reviewed_fields"] = decisions
 
 
 def merge(data, proposal):
@@ -161,7 +179,7 @@ def merge(data, proposal):
             data["rules"].append(candidate)
             game["rule_ids"].append(rid)
     for rid, prior in before.items():
-        revise(rules[rid], prior, "Additional community evidence " + report_id)
+        revise(rules[rid], prior, "Additional community evidence " + report_id, reviewed=False)
     return True
 
 

@@ -163,7 +163,28 @@ def reading_choices(candidates):
         yield reading, score, links, disputed
 
 
-def compile_rules(raw, games, withdrawn, reviewed_at):
+def assign_readings(stem, field, candidates, prior, withdrawn):
+    """Rank the evidence without moving an established read to a different ID."""
+    previous = next((f for f in prior.get(stem, {}).get("fields", []) if f["field"] == field), None)
+    primary = {k: previous[k] for k in READING} if previous else None
+    choices = [(stem + "-alt-" + db.digest(choice[0])[:12], choice) for choice in reading_choices(candidates)]
+    # The unsuffixed ID predates explicit alternatives. It can take a new
+    # recipe when the old one disappears, never an existing alternative.
+    available = [choice[0] for alt, choice in choices if alt not in prior and alt not in withdrawn]
+    if primary not in available:
+        primary = available[0] if available else None
+    for alt, choice in choices:
+        if alt in prior or alt in withdrawn:
+            yield alt, choice
+        elif stem in withdrawn or choice[0] == primary:
+            # A withdrawn stem carries no readable old recipe. Keep its
+            # unassigned choices blocked, including after a ranking change.
+            yield stem, choice
+        else:
+            yield alt, choice
+
+
+def compile_rules(raw, games, withdrawn, reviewed_at, prior=None):
     groups, rules, items = {}, {}, []
     for source in raw:
         project = source["repository"]
@@ -219,11 +240,9 @@ def compile_rules(raw, games, withdrawn, reviewed_at):
         route = match["routes"][0]
         stem = f"{PREFIX}{api}-{match['stage']}-{layout}"
         variants = defaultdict(list)
-        for (_, output), candidates in sorted(group["readings"].items()):
-            for n, choice in enumerate(reading_choices(candidates)):
-                rid = stem + ("-write" if output else "")
-                if n:
-                    rid += "-alt-" + db.digest(choice[0])[:12]
+        for (field, output), candidates in sorted(group["readings"].items()):
+            base = stem + ("-write" if output else "")
+            for rid, choice in assign_readings(base, field, candidates, prior or {}, withdrawn):
                 variants[rid].append(choice)
         for rid, choices in variants.items():
             if rid in withdrawn:
@@ -268,7 +287,7 @@ def compile_rules(raw, games, withdrawn, reviewed_at):
     return rules, items
 
 
-def reconcile(rules, prior, reviewed_at):
+def reconcile(rules, prior, reviewed_at, reports=()):
     """Preserve reviewed dates and revisions of unchanged reads across incremental projections."""
     for rid, rule in rules.items():
         if rid not in prior:
@@ -277,6 +296,7 @@ def reconcile(rules, prior, reviewed_at):
         rule["revision"], rule["history"] = old["revision"], deepcopy(old["history"])
         rule["settings"] = deepcopy(old["settings"])
         old_fields = {f["field"]: f for f in old["fields"]}
+        decisions = {}
         for reading in rule["fields"]:
             previous = old_fields.get(reading["field"])
             if not previous or not all(reading[key] == previous[key] for key in READING):
@@ -285,18 +305,23 @@ def reconcile(rules, prior, reviewed_at):
             # only to an unchanged recipe. Never turn a submission count into
             # a higher score or erase a recorded contradiction on recompilation.
             before, current = previous["confidence"], reading["confidence"]
-            prior_facts = {k for k in before["evidence_ids"] if k.startswith("raw-")}
+            prior_facts = {k for k in before["evidence_ids"] if k.startswith("raw-") and k not in reports}
             facts = current["evidence_ids"]
             if prior_facts == set(facts):
                 current["evidence_ids"] = list(before["evidence_ids"])
                 if current["state"] == before["state"]:
                     current["last_verified_at"] = before["last_verified_at"]
             else:
-                facts.extend(k for k in before["evidence_ids"] if k not in prior_facts)
-            if before["verified_sessions"] or before["contradictions"]:
+                facts.extend(k for k in before["evidence_ids"] if k not in prior_facts and k not in facts)
+            role = reading["field"]
+            if role in old["match"].get("reviewed_fields", {}):
+                decisions[role] = old["match"]["reviewed_fields"][role]
+            if role in decisions or before["verified_sessions"] or before["contradictions"]:
                 reading["confidence"] = deepcopy(before) | {"evidence_ids": current["evidence_ids"]}
+        if decisions:
+            rule["match"] = rule["match"] | {"reviewed_fields": decisions}
         if rule != old:
-            revise(rule, old, "Rendering evidence or its Nexus reader changed on " + reviewed_at + ".")
+            revise(rule, old, "Rendering evidence or its Nexus reader changed on " + reviewed_at + ".", reviewed=False)
 
 
 def project(data, raw, reviewed_at=None):
@@ -309,8 +334,8 @@ def project(data, raw, reviewed_at=None):
     withdrawn = withdrawn_ids(data)
     for game in games.values():
         game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in old]
-    rules, items = compile_rules(raw, games, withdrawn, reviewed_at)
-    reconcile(rules, old, reviewed_at)
+    rules, items = compile_rules(raw, games, withdrawn, reviewed_at, old)
+    reconcile(rules, old, reviewed_at, {report["report_id"] for report in data["reports"]})
     for _, _, _, status in items:
         if status["state"] not in {"direct", "learning"}:
             continue

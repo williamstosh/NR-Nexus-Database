@@ -88,6 +88,91 @@ class TestProjection(unittest.TestCase):
         self.assertEqual(len(result["rules"]), 2)
         self.assertEqual(result, compile_raw(*reversed(rows))[0])
 
+    def test_explicit_review_follows_only_the_reviewed_reading(self):
+        initial = source(read("depth", 0), read("color", 1, score=84))
+        data, _ = compile_raw(initial)
+        rule = data["rules"][0]
+        before = deepcopy(rule)
+        depth = db.index(rule["fields"], "field")["depth"]["confidence"]
+        depth.update(state="learning", score=84, last_verified_at=None)
+        revise(rule, before, "Hold direct use pending a binding review")
+        self.assertEqual(rule["layout"], before["layout"])
+        self.assertEqual(rule["match"]["reviewed_fields"], {"depth": 2})
+        self.assertEqual(compile_raw(initial, data=data, day="2027-01-01")[0], data)
+        # A second source corroborates the held field. The unrelated color
+        # binding can independently graduate, with no review flag of its own.
+        stronger = source(read("depth", 0), read("color", 1))
+        extra = source(read("depth", 0), key="additional")
+        refreshed, statuses = compile_raw(stronger, extra, data=data)
+        rule = refreshed["rules"][0]
+        fields = db.index(rule["fields"], "field")
+        self.assertEqual([s["state"] for s in statuses], ["learning", "direct", "learning"])
+        self.assertEqual(fields["depth"]["confidence"]["score"], 84)
+        self.assertEqual(len(fields["depth"]["confidence"]["evidence_ids"]), 2)
+        self.assertEqual(fields["color"]["confidence"]["state"], "confirmed")
+        self.assertEqual(rule["match"]["reviewed_fields"], {"depth": 2})
+        self.assertEqual(compile_raw(stronger, extra, data=refreshed)[0], refreshed)
+        replaced, _ = compile_raw(source(read("depth", 3), read("color", 1)), data=refreshed)
+        self.assertNotIn("reviewed_fields", replaced["rules"][0]["match"])
+        self.assertEqual(db.index(replaced["rules"][0]["fields"], "field")["depth"]["confidence"]["score"], 96)
+
+    def test_ranking_does_not_reassign_ids_or_move_a_review(self):
+        first = source(read("depth", 0), read("depth", 2, score=90))
+        data, _ = compile_raw(first)
+        primary, alternate = data["rules"]
+        prior = deepcopy(primary)
+        primary["fields"][0]["confidence"].update(state="learning", score=80, last_verified_at=None)
+        revise(primary, prior, "Verify resource type")
+        self.assertNotIn("reviewed_fields", alternate["match"])
+        flipped = source(read("depth", 2), read("depth", 0, score=84))
+        refreshed, links = compile_raw(flipped, data=data)
+        self.assertEqual(refreshed["rules"][0], primary)
+        new_alt = refreshed["rules"][1]
+        self.assertEqual(new_alt["rule_id"], alternate["rule_id"])
+        self.assertEqual(new_alt["fields"][0]["words"], [2])
+        self.assertEqual(new_alt["fields"][0]["confidence"]["state"], "confirmed")
+        self.assertEqual([s["rules"] for s in links], [[alternate["rule_id"]], [primary["rule_id"]]])
+        self.assertEqual(compile_raw(flipped, data=refreshed)[0], refreshed)
+
+    def test_report_name_does_not_turn_it_into_a_retired_source_fact(self):
+        data, _ = compile_raw(source(read("depth", 0)))
+        rule = data["rules"][0]
+        prior = deepcopy(rule)
+        rule["fields"][0]["confidence"]["evidence_ids"].append("raw-observation")
+        revise(rule, prior, "Attach an observation", reviewed=False)
+        updated, _ = compile_raw(source(read("depth", 0), key="new-location"))
+        new = updated["rules"][0]
+        facts = list(new["fields"][0]["confidence"]["evidence_ids"])
+        project.reconcile({new["rule_id"]: new}, {rule["rule_id"]: rule}, DAY, {"raw-observation"})
+        self.assertEqual(new["fields"][0]["confidence"]["evidence_ids"], facts + ["raw-observation"])
+        self.assertNotIn("reviewed_fields", new["match"])
+
+    def test_withdrawn_alternative_never_fills_the_primary_slot(self):
+        original = source(read("depth", 0), read("depth", 2, score=90), read("color", 1))
+        data, _ = compile_raw(original)
+        primary, alternate = data["rules"]
+        revoke(data, alternate["rule_id"], 1, "Withdraw the secondary reading")
+        only_alt = source(read("depth", 2), read("color", 1))
+        refreshed, links = compile_raw(only_alt, data=data)
+        self.assertEqual([s["state"] for s in links], ["blocked", "direct"])
+        self.assertEqual([r["rule_id"] for r in refreshed["rules"]], [primary["rule_id"]])
+        self.assertEqual([f["field"] for f in refreshed["rules"][0]["fields"]], ["color"])
+        self.assertEqual(refreshed["revocations"], data["revocations"])
+        restored, links = compile_raw(original, data=refreshed)
+        self.assertEqual([s["state"] for s in links], ["direct", "blocked", "direct"])
+        self.assertEqual(restored["rules"][0]["fields"], primary["fields"])
+
+    def test_withdrawn_primary_cannot_escape_under_an_alternative_id(self):
+        data, _ = compile_raw(source(read("depth", 0), read("depth", 2, score=90)))
+        primary, alternate = data["rules"]
+        revoke(data, primary["rule_id"], 1, "Withdraw the original reading")
+        flipped = source(read("depth", 2), read("depth", 0, score=84))
+        refreshed, links = compile_raw(flipped, data=data)
+        self.assertEqual([s["state"] for s in links], ["direct", "blocked"])
+        self.assertEqual([r["rule_id"] for r in refreshed["rules"]], [alternate["rule_id"]])
+        self.assertEqual(refreshed["revocations"], data["revocations"])
+        self.assertEqual(compile_raw(flipped, data=refreshed)[0], refreshed)
+
     def test_revisions_reports_and_withdrawals_are_not_reversed_by_regeneration(self):
         record = source(read("depth", 1))
         first, _ = compile_raw(record)
