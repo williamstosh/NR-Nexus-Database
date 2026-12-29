@@ -13,6 +13,7 @@ from upstream_extractors import temporal
 VERSION = 1
 # Only the affected jobs pick up a new digest. The other games share VERSION.
 DEPTH_EVIDENCE_VERSION = 1
+SPACE_EVIDENCE_VERSION = 1
 FINDINGS = 'docs/FINDINGS.md'
 HOST = 'src/upscaler.cpp'
 COMMON = 'src/common.hpp'
@@ -784,6 +785,196 @@ def _focus_depth(r, path, code, name, detail):
     return common, constants
 
 
+def _scene_constants(code):
+    # This layout starts with 16-byte vectors and column-major matrices.
+    # Stop at any declaration with different or unknown packing.
+    block = re.search(r'cbuffer\s+\w*SceneConstantBuffer\s*:\s*register\(b(\d+),\s*space(\d+)\)\s*\{([^}]*)\}', code)
+    if not block:
+        return {}
+    offset, locations = 0, {}
+    for declaration in block[3].split(';'):
+        field = re.fullmatch(r'\s*((?:float|u?int)4|column_major\s+float4x4)\s+(\w+)(?:\[(\d+)\])?\s*', declaration)
+        if not field:
+            break
+        locations[field[2]] = dict(cbv=int(block[1]), register_space=int(block[2]), offset_bytes=offset)
+        offset += (64 if field[1].startswith('column_major') else 16) * int(field[3] or 1)
+    return locations
+
+
+def _space_depth(r, path, code, reads, info):
+    constants = _scene_constants(code)
+    sample = reads[0]
+    component = re.escape(sample[1]) + r'\.x\b'
+    if info['sample_type'] == 'uint':
+        # A uint SRV containing quantized Z and classifications is not a
+        # depth-compatible view. Keep its unpacking recipe out of DSV ranking.
+        masked = component + r'\s*&\s*16777215\b'
+        inline = masked + r'\)+'
+        split = (r'int (_\d+) = ' + masked + r';\s*float (_\d+) = float\(\(uint\)\1\);\s*'
+                 r'float _\d+ = \2')
+        normalized = re.compile('(?:' + inline + '|' + split + r')\s*\*\s*5\.960465188081798e-08f\b').search(code, sample.end())
+        if normalized:
+            info.update(encoding='packed-unorm24', channels='x', decode='(x & 0xffffff) / 16777215',
+                        decode_line=r.line(path, normalized))
+            high = re.compile(component + r'\)+\s*>>\s*24\b').search(code, sample.end())
+            if high:
+                info['upper_byte_line'] = r.line(path, high)
+        return
+    if info['sample_type'] not in ('float', 'float4'):
+        return
+    # Follow the sampled scalar into the actual inverse projection or
+    # near/Z division. A comparison with the clear value alone is ambiguous.
+    for sample in reads:
+        component = re.escape(sample[1]) + r'\.x\b'
+        start = sample.end()
+        selected = re.compile(r'\b(_\d+)\s*=\s*' + component + r'\s*;').search(code, start)
+        operand = component
+        if selected:
+            operand = '(?:' + component + '|' + selected[1] + r'\b)'
+        clamp = r'max\(1\.0000000116860974e-07f,\s*' + operand + r'\)'
+        z = re.compile(r'\bfloat\s+(_\d+)\s*=\s*' + clamp).search(code, start)
+        value = '(?:' + clamp + '|' + z[1] + r'\b)' if z else clamp
+        near = re.compile(r'_nearFarProj\.x\s*/\s*' + value).search(code, start)
+        matrix = re.compile(r'mad\(\((_invViewProj(?:Relative)?)\[3\]\.z\),\s*' + value + ',').search(code, start)
+        if near and '_nearFarProj' not in constants:
+            near = None
+        if matrix and matrix[1] not in constants:
+            matrix = None
+        if near or matrix:
+            info.update(channels='x', encoding='device-z')
+            if selected and z and z[0].endswith(selected[1] + ')'):
+                info.update(conditional=True, selection_line=r.line(path, selected),
+                            scope='The shader can substitute another depth plane before reconstruction.')
+                stencil = re.search(r'g_stencil\s*:\s*register\(t(\d+),\s*space(\d+)\)', code)
+                opaque = re.search(r'g_depthOpaque\s*:\s*register\(t(\d+),\s*space(\d+)\)', code)
+                switch = re.search(r'uint2 (_\d+) = \w*g_stencil\.Load\([^;]+;\s*int (_\d+) = \1\.x & 127;'
+                                   r'[\s\S]*?bool (_\d+) = \(\2 == 24\);\s*\[branch\]\s*if \(\3\)\s*\{\s*'
+                                   r'uint _\d+ = \w*g_depthOpaque\.Load', code)
+                if stencil and opaque and switch:
+                    info['alternate'] = dict(stencil_srv=int(stencil[1]), stencil_space=int(stencil[2]),
+                                             stencil_channel='x', when='(stencil.x & 127) == 24', srv=int(opaque[1]),
+                                             register_space=int(opaque[2]), selection_line=r.line(path, switch))
+            if near:
+                info.update(reversed_z=True, linearize='near / max(1e-7, z)', near_line=r.line(path, near))
+                info['near_x'] = constants['_nearFarProj']
+            if matrix:
+                info['inverse_projection'] = dict(constants[matrix[1]], symbol=matrix[1], major='column',
+                                                  use_line=r.line(path, matrix))
+        elif not info.get('encoding') and re.compile(component + r'\s*<\s*1\.0000000116860974e-07f').search(code, start):
+            info.update(channels='x', usage='background-test', scope='The threshold does not establish depth units.')
+
+
+def _space_motion(r, path, code, sample, info):
+    source = re.escape(sample[1])
+    tail = code[sample.end():]
+    if re.search(source + r'\.x\s*\*\s*_motionBlurParam\.x', tail):
+        info.update(usage='motion-blur', channels='x', scope='Blur strength does not establish temporal displacement.')
+        if re.search(r'(_\d+) = _textureSizeAndInvSize\.y / _textureSizeAndInvSize\.x;\s*'
+                     r'float (_\d+) = \1 \* _motionBlurParam\.x;\s*float _\d+ = \2 \* ' + source + r'\.y;', tail):
+            info.update(channels='xy', aspect_correction='height / width')
+        return
+    scale = re.match(r'\s*(_\d+)\s*=\s*\(' + source + r'\.x \* 2\.0f\);\s*'
+                     r'(_\d+)\s*=\s*\(' + source + r'\.y \* 2\.0f\);\s*\}\s*else\s*\{', tail)
+    if not scale:
+        return
+    dx, dy = scale.groups()
+    static = tail[scale.end():].partition('}')[0]
+    if not all(re.search(dst + rf' = [^;]*_projToPrevProj\[{axis}\]\.z[^;]* / _\d+\) - _\d+\);', static)
+               for axis, dst in enumerate((dx, dy))):
+        return
+    if not (re.search(r'\(' + dx + r' \* 0\.5f\) \+ _\d+', tail) and
+            re.search(r'_\d+ - \(' + dy + r' \* 0\.5f\)', tail)):
+        return
+    locations = _scene_constants(code)
+    info.update(usage='conditional-motion', channels='xy', ndc_previous_minus_current='2 * sample.xy',
+                uv_displacement=['x', '-y'], pixel_scale=['width', '-height'],
+                static_branch='project current clip into previous clip')
+    if '_projToPrevProj' in locations:
+        info['clip_to_previous'] = dict(locations['_projToPrevProj'], major='column')
+    if '_bufferSizeAndInvSize' in locations and '_bufferSizeAndInvSize.x' in tail and '_bufferSizeAndInvSize.y' in tail:
+        info['buffer_size_xy'] = locations['_bufferSizeAndInvSize']
+    stencil = re.search(r'g_stencil\s*:\s*register\(t(\d+),\s*space(\d+)\)', code)
+    packed = re.search(r'g_depthOpaque\s*:\s*register\(t(\d+),\s*space(\d+)\)', code)
+    if stencil and re.search(r'g_stencil\.Load\(', code):
+        info['selector'] = dict(srv=int(stencil[1]), register_space=int(stencil[2]), channel='x')
+    elif packed and re.search(r'g_depthOpaque\.Load\([^;]+;\s*int _\d+ = [^;]+>> 24;', code):
+        info['selector'] = dict(srv=int(packed[1]), register_space=int(packed[2]), channel='x', shift_right=24)
+    if 'selector' in info:
+        info.update(usage='stencil-selected-motion', coverage='dynamic-objects',
+                    scope='The stencil selects the source. A zero vector is not an empty-pixel marker.')
+    # Only the replacement's optional denoiser adds this term. It does not
+    # describe jitter embedded in the original object's velocity texture.
+    delta = re.search(r'if \(RT_QUALITY >= 1\.f\)\s*\{\s*'
+                      r'_rndx_jitter_delta_u = \(_temporalAAJitter\.x - _temporalAAJitter\.z\) \* 0\.5f;\s*'
+                      r'_rndx_jitter_delta_v = \(_temporalAAJitter\.y - _temporalAAJitter\.w\) \* 0\.5f;', code)
+    if delta and '_temporalAAJitter' in locations:
+        info['replacement_jitter'] = dict(locations['_temporalAAJitter'], condition='RT_QUALITY >= 1',
+                                          uv_delta='(xy - zw) / 2', line=r.line(path, delta))
+
+
+def _space_color(r, path, code, info):
+    # Typed loads alone do not identify a presentation image or a HUD-free
+    # resource. Keep the actual consumer outputs attached to the read site.
+    info['scope'] = 'Scene-color input to this effect. Output identity and HUD coverage are separate observations.'
+    targets = sorted({int(slot or 0) for slot in re.findall(r':\s*SV_Target(\d*)\b', code)})
+    if targets:
+        info['rtvs'] = targets
+    writes = []
+    for m in re.finditer(r'RWTexture2D<(\w+)>\s+(\w+)\s*:\s*register\(u(\d+),\s*space(\d+)\)', code):
+        store = re.search(r'\b' + re.escape(m[2]) + r'\[[^;\n]+\]\s*=(?!=)', code)
+        if store:
+            writes.append(dict(uav=int(m[3]), register_space=int(m[4]), symbol=m[2],
+                               store_type=m[1], write_line=r.line(path, store)))
+    if writes:
+        info['texture_writes'] = writes
+    if 'pq::DecodeSafe(color_pq' in code and 'pq::EncodeSafe(color_bt2020' in code:
+        info['replacement_processing'] = 'PQ BT.2020 decode and re-encode'
+    elif 'srgb::Decode(color_bt709)' in code and 'srgb::Encode(color_bt709)' in code:
+        info['replacement_processing'] = 'sRGB BT.709 decode and re-encode'
+    elif 'ConvertAP1ToBT709(' in code and 'EncodeLutInputPQ(' in code and 'CustomTonemap(' in code:
+        info['replacement_processing'] = 'Tone mapping with an AP1 to BT.709 lookup path'
+
+
+def _space_texture(r, path, code, declaration, role):
+    name = declaration[1]
+    info = dict(register_space=int(declaration[3]), srv=int(declaration[2]), symbol=name)
+    typed = re.match(r'Texture2D<(float[234]?|uint)>\s', declaration[0].lstrip())
+    reads = list(re.finditer(r'\b(?:float[234]?|uint)\s+(_\d+)\s*=\s*' + re.escape(name)
+                             + r'\.(Load|SampleLevel|Sample)\(([^;\n]+)\)\s*;', code))
+    if typed and reads:
+        first = reads[0]
+        args = first[3]
+        if 'SV_DispatchThreadID' in args:
+            coordinates = 'dispatch-texel'
+        elif 'SV_GroupThreadID' in args:
+            coordinates = 'tiled-texel'
+        elif first[2] == 'Load':
+            coordinates = 'integer-texel'
+            pixel = re.match(r'int3\((_\d+),\s*(_\d+),\s*0\)', args)
+            if pixel and all(re.search(r'\b' + var + r'\s*=\s*u?int\(SV_Position\.' + axis + r'\)', code)
+                             for var, axis in zip(pixel.groups(), 'xy')):
+                coordinates = 'sv-position-texel'
+        elif 'float2(TEXCOORD.x, TEXCOORD.y)' in args:
+            coordinates = 'texcoord-uv'
+        else:
+            coordinates = 'computed-uv'
+        info.update(space_evidence_version=SPACE_EVIDENCE_VERSION, sample_type=typed[1],
+                    access=sorted({m[2] for m in reads}), first_sample_line=r.line(path, first),
+                    first_coordinates=coordinates)
+        if role == 'depth':
+            _space_depth(r, path, code, reads, info)
+            if info.get('encoding') == 'device-z':
+                # Older clients read shader.srv from space zero even if an
+                # extra word is present. A distinct method stays inert there.
+                return r.field(role, path, declaration, 'srv', 'binding', 91, method='shader.srv.space',
+                               words=[info['srv'], info['register_space']], format=0, detail=info)
+        elif role == 'motion' and typed[1] == 'float2':
+            _space_motion(r, path, code, first, info)
+        elif role == 'color':
+            _space_color(r, path, code, info)
+    return r.field(role, path, declaration, 'Typed texture in a nonzero descriptor space', 'binding', 91, detail=info)
+
+
 def reno_inputs(r, path, code, dependencies=None):
     fields = []
     for m in TEXTURE.finditer(code):
@@ -796,10 +987,8 @@ def reno_inputs(r, path, code, dependencies=None):
             role = 'depth'
         if not role or not re.search(rf'\b{re.escape(name)}\s*(?:\.|\[)', code[m.end():]):
             continue
-        # Nonzero descriptor spaces need a reader with an explicit space argument.
         if m[3] and int(m[3]):
-            fields.append(r.field(role, path, m, 'Typed texture in a nonzero descriptor space', 'binding', 91,
-                                  detail={'register_space': int(m[3]), 'srv': int(m[2]), 'symbol': name}))
+            fields.append(_space_texture(r, path, code, m, role))
             continue
         exact = simple in ('scenedepthtexture', 'scenetexturesstructscenedepthtexture', 'scenecolortexture',
                            'motionvectorstexture', 'scenecolorpreviousframetexture', 'scenevelocitysampler',
