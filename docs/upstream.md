@@ -70,12 +70,29 @@ when those specific observations change.
 | direct | An exact DX11 temporal binding can identify a slot. [Stray](../sources/stray.json) and [Visage](../sources/visage.json) have separate TAA and TAAU shaders. [The Bridge Curse](../sources/ue4-observations.json) has confirmed color, history and depth slots. |
 | algorithm | [Luma](../sources/luma.json) classifies resources of UE4 TAA candidates. [MFG Unlocker](../sources/dash.json) recognizes the Dunia frame pair. Its private compute slots belong to its composer. |
 | hint | Engine-family motion readings require image verification. [RenoDX MFG Unlock](../sources/mavis.json) incorporates an earlier MFG Unlocker. FromSoftware uses NDC in that port and picture height in the newer source. |
-| blocked | An unsupported reading stays out of the executable fields. The Bridge Curse had no object-velocity samples in two independent replays. |
+| blocked | Two independent replays of [The Bridge Curse with shader CRC32 `8e2dc705`](../sources/ue4-observations.json) yielded no object-velocity pixels. That observation applies to the captured layout. |
 
 The DX11 full-layout records match declared slots, view formats and shader identities. Camera
 reconstruction, history continuity and the decision to replace a pass remain with the runtime.
 CRC32 and FNV-1a over the full DXBC use separate keys. A shader length recorded in `match`
 describes the observation. The structural key excludes pool dimensions and addresses.
+
+### One shader rule in two games
+
+In catalog v8, only Stray's profile lists the [UE4 compute shader rule](../data/rules/program-dx11-cs-16f3a47861b8970f.json)
+for FNV-1a `37876d91`. Revision 1 applies by shader, so the same reader also ran in The Bridge Curse
+when its TAAU pass matched. Both games used native DX11. The counts below include a base frame
+once when NR, SR and FG all reported direct use of depth from `t2` on that frame and output.
+
+| Game and Steam build | Actual SR input → output | Base frames with all three depth receipts | Motion from `t3` |
+| --- | --- | ---: | --- |
+| Stray · 12863654 | 3840×2160 → 3840×2160 | 8,577 | All three used sparse object input for reconstruction. |
+| The Bridge Curse · 9958263 | 2954×1662 → 3840×2160 | 968 | SR used the motion binding directly. NR and FG reported reconstructed motion. |
+
+The Bridge Curse run used a 76.92% SR request, `r.PostProcessAAQuality=3` and
+`r.TemporalAA.AllowDownsampling=0`. Two other shader variants used different depth readings.
+The receipts establish field use for the matching pass. Motion pixel coverage was unmeasured.
+Calibration scores and profile links stayed unchanged.
 
 ### Add a measured layout
 
@@ -214,9 +231,20 @@ python -B -m unittest discover -s tests -p "test_upstream*.py"
 | direct 直取 | 精确匹配后可确定 DX11 时域槽位。[迷失](../sources/stray.json)和[面容](../sources/visage.json)分别记录 TAA、TAAU 着色器。[女鬼桥](../sources/ue4-observations.json)确认了颜色、历史和深度槽。 |
 | algorithm 算法 | [Luma](../sources/luma.json)判定 UE4 时域候选的资源角色。[MFG Unlocker](../sources/dash.json)识别 Dunia 的前后帧资源对。其内部计算管线的槽位仅属于合成器。 |
 | hint 线索 | 引擎运动读法仍需画面验证。[RenoDX MFG Unlock](../sources/mavis.json)沿用较早的 MFG Unlocker，FromSoftware 的单位在该移植版中为 NDC，在新版上游中为画面高度。 |
-| blocked 不可转换 | 未得到支持的读法不进入可执行字段。女鬼桥的两次独立回放均未取得有效物体速度样本。 |
+| blocked 不可转换 | [《女鬼桥》CRC32 为 `8e2dc705` 的着色器](../sources/ue4-observations.json)在两次独立回放中均未取得有效物体速度像素。结论仅适用于采集到的布局。 |
 
 DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。相机重建、历史连续性、是否替换 Pass 仍由运行时负责。CRC32 和 FNV-1a 对完整 DXBC 分别计算，使用不同键。`match` 中的着色器长度描述样本，结构键排除资源池尺寸与地址。
+
+### 两款游戏共用一条着色器规则
+
+在 v8 中，只有《迷失》的档案列出 [FNV-1a 为 `37876d91` 的 UE4 计算着色器规则](../data/rules/program-dx11-cs-16f3a47861b8970f.json)。这条规则的第 1 版按着色器匹配，《女鬼桥》命中相同 TAAU Pass 时也复用了该读法。两款游戏均走原生 DX11。下表按基础帧去重，仅统计 NR、SR、FG 在同一输出的同一帧都有 `t2` 深度直取回执的交集。
+
+| 游戏与 Steam 构建 | SR 实际输入 → 输出 | 三路共同直取深度的基础帧数 | `t3` 运动的用途 |
+| --- | --- | ---: | --- |
+| 迷失 · 12863654 | 3840×2160 → 3840×2160 | 8,577 | 三路均使用稀疏物体运动参与重建。 |
+| 女鬼桥 · 9958263 | 2954×1662 → 3840×2160 | 968 | SR 直接使用运动绑定，NR 和 FG 回报重建运动。 |
+
+《女鬼桥》该场请求 76.92% 的 SR 渲染比例，使用 `r.PostProcessAAQuality=3` 和 `r.TemporalAA.AllowDownsampling=0`。另外两个着色器变体采用了不同的深度读法。实测仅确认命中该 Pass 时的字段消费，未测量有效运动像素覆盖率，也未调整校准分数或档案关联。
 
 ### 补充实测布局
 
