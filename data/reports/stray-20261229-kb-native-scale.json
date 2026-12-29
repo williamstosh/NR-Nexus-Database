@@ -1,0 +1,116 @@
+{
+  "api": "dx11",
+  "date": "2026-12-29",
+  "evidence_ids": [
+    "nexus-scene-feed-cost-dc16207ff59039fcb59b9791"
+  ],
+  "game_build": "12863654",
+  "game_id": "stray",
+  "hardware": {
+    "driver": "621.47",
+    "gpu": "NVIDIA GeForce RTX 5090 D"
+  },
+  "hdr": "unknown",
+  "metrics": {
+    "base_cpu_elapsed_n": 3224,
+    "base_cpu_elapsed_p999_ms": 12.0284,
+    "base_cpu_elapsed_p99_ms": 10.9718,
+    "base_excess_ms": 0.0,
+    "base_fps": 49.17378125791691,
+    "base_frames": 3225,
+    "base_intervals": 3224,
+    "base_owner_elapsed_n": 3224,
+    "base_owner_elapsed_p999_ms": 11.7414,
+    "base_owner_elapsed_p99_ms": 10.6431,
+    "base_p999_ms": 29.8084,
+    "base_p99_ms": 26.9272,
+    "base_stutter_ms": 0,
+    "base_stutters": 0,
+    "display_fps": null,
+    "excess_ms": null,
+    "fg_decode_direct": null,
+    "fg_depth_direct": null,
+    "fg_depth_discovered": 3224,
+    "fg_frames": 3224,
+    "fg_motion_direct": null,
+    "fg_motion_reconstructed": 3224,
+    "hardware_complete": 0,
+    "hardware_receipt_fraction": 0.7599255583126551,
+    "hardware_receipts": 4900,
+    "hardware_run_excess_ms": 0.0,
+    "hardware_run_fps": 89.02784679265022,
+    "hardware_run_intervals": 3353,
+    "hardware_run_p999_ms": 29.5412,
+    "hardware_run_p99_ms": 26.2,
+    "hardware_run_stutter_ms": 0,
+    "hardware_run_stutters": 0,
+    "hardware_unknown_receipts": 0,
+    "mixed_clocks": 1,
+    "nr_decode_direct": null,
+    "nr_depth_direct": null,
+    "nr_depth_discovered": 3225,
+    "nr_frames": 3225,
+    "nr_motion_direct": null,
+    "nr_motion_reconstructed": 3225,
+    "os_only_receipts": 1548,
+    "os_only_unknown_receipts": 0,
+    "p999_ms": null,
+    "p99_ms": null,
+    "sample_seconds": 65.5717497,
+    "sr_decode_direct": null,
+    "sr_depth_direct": null,
+    "sr_depth_discovered": 3225,
+    "sr_frames": 3225,
+    "sr_motion_direct": null,
+    "sr_motion_reconstructed": 3225,
+    "stutter_ms": null,
+    "stutter_threshold_ms": 33.333,
+    "stutters": null
+  },
+  "nexus_build": "2.4.0-dev.1 DEV feb57aca",
+  "notes": {
+    "en": "Built-in UE4 input path. No shared velocity binding was reported. Four still and turn cycles with full-resolution NR and XeSS-FG present pacing disabled. Capture includes screenshots.",
+    "zh": "沿用内置 UE4 输入，未收到共享运动绑定回执。原尺寸 NR、关闭 XeSS-FG 送显节奏控制，四轮静止与转镜，统计包含截图。"
+  },
+  "report_id": "stray-20261229-kb-native-scale",
+  "resolution": {
+    "output": [
+      3840,
+      2160
+    ],
+    "render": [
+      3840,
+      2160
+    ]
+  },
+  "results": {
+    "fg": {
+      "algorithm": "XeSS-FG",
+      "depth": "discovered",
+      "motion": "reconstructed",
+      "status": "passed"
+    },
+    "nr": {
+      "depth": "discovered",
+      "motion": "reconstructed",
+      "status": "passed"
+    },
+    "sr": {
+      "algorithm": "DLAA",
+      "depth": "discovered",
+      "motion": "reconstructed",
+      "path": "pre_postprocess",
+      "status": "passed"
+    }
+  },
+  "route": "native",
+  "settings": {
+    "catalog_version": 0,
+    "fg_multiplier": 2,
+    "nr_scale": 1.0,
+    "render_ratio": 1,
+    "scene_feed": true,
+    "segment": "capture"
+  },
+  "source": "nexus"
+}

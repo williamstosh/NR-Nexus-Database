@@ -26,10 +26,13 @@
         "source": "nexus",
         "evidence_ids": [
           "raw-0968a675b53fe1a171f953d7",
+          "raw-e8d8e8b96699543f9fe76d03",
           "the-forest-20261229-kb-cold",
-          "the-forest-20261229-kb-warm"
+          "the-forest-20261229-kb-learn5",
+          "the-forest-20261229-kb-warm",
+          "the-forest-20261229-kb-warm5"
         ],
-        "verified_sessions": 2,
+        "verified_sessions": 4,
         "layout": "e715836b01e8e70e",
         "last_verified_at": "2026-12-29",
         "contradictions": 0
@@ -48,11 +51,14 @@
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
+          "raw-56e4c7934e549f89e8396719",
           "raw-ecf8339b03ab10f45ac8b9c7",
           "the-forest-20261229-kb-cold",
-          "the-forest-20261229-kb-warm"
+          "the-forest-20261229-kb-learn5",
+          "the-forest-20261229-kb-warm",
+          "the-forest-20261229-kb-warm5"
         ],
-        "verified_sessions": 2,
+        "verified_sessions": 4,
         "layout": "e715836b01e8e70e",
         "last_verified_at": "2026-12-29",
         "contradictions": 0
@@ -72,19 +78,28 @@
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
+          "raw-61d3fc318365ba9824350e93",
           "raw-ee2a004bce9fddd0c964e7cb",
           "the-forest-20261229-kb-cold",
-          "the-forest-20261229-kb-warm"
+          "the-forest-20261229-kb-learn5",
+          "the-forest-20261229-kb-warm",
+          "the-forest-20261229-kb-warm5"
         ],
-        "verified_sessions": 2,
+        "verified_sessions": 4,
         "layout": "e715836b01e8e70e",
         "last_verified_at": "2026-12-29",
         "contradictions": 0
       }
     }
   ],
-  "revision": 1,
-  "history": [],
+  "revision": 2,
+  "history": [
+    {
+      "revision": 1,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-29.",
+      "digest": "529e0b4cf4687a550594692c4e8791f7b08bd61d634c53ab6c60e0e967de52b7"
+    }
+  ],
   "settings": [
     "taa"
   ],
@@ -93,6 +108,14 @@
       "project": "williamstosh/DLSS5-NR-Nexus",
       "path": "temporal/scene_rule_dx11.hpp",
       "commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    },
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_rule_dx11.hpp",
+      "commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "license": "MIT",
       "extractor": "research/research_sessions/1",
       "version": 1

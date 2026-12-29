@@ -1,0 +1,125 @@
+{
+  "api": "dx11",
+  "date": "2026-12-29",
+  "evidence_ids": [
+    "nexus-scene-feed-cost-668a5169a9639c837e3da938"
+  ],
+  "game_build": "12863654",
+  "game_id": "stray",
+  "hardware": {
+    "driver": "621.47",
+    "gpu": "NVIDIA GeForce RTX 5090 D"
+  },
+  "hdr": "unknown",
+  "metrics": {
+    "base_cpu_elapsed_n": 3297,
+    "base_cpu_elapsed_p999_ms": 11.3577,
+    "base_cpu_elapsed_p99_ms": 10.7595,
+    "base_excess_ms": 0.0,
+    "base_fps": 50.20858253810819,
+    "base_frames": 3297,
+    "base_intervals": 3296,
+    "base_owner_elapsed_n": 3297,
+    "base_owner_elapsed_p999_ms": 10.9931,
+    "base_owner_elapsed_p99_ms": 10.4494,
+    "base_p999_ms": 28.3575,
+    "base_p99_ms": 25.4518,
+    "base_stutter_ms": 0,
+    "base_stutters": 0,
+    "display_fps": null,
+    "excess_ms": null,
+    "fg_decode_direct": null,
+    "fg_depth_binding_frames": 3297,
+    "fg_depth_direct": 3297,
+    "fg_depth_discovered": 3297,
+    "fg_frames": 3297,
+    "fg_motion_direct": null,
+    "fg_motion_reconstructed": 3297,
+    "fg_object_input_binding_frames": 3297,
+    "fg_object_input_direct": 3297,
+    "hardware_complete": 0,
+    "hardware_receipt_fraction": 0.7533747914454725,
+    "hardware_receipts": 4967,
+    "hardware_run_excess_ms": 0.0,
+    "hardware_run_fps": 104.46410602845445,
+    "hardware_run_intervals": 3342,
+    "hardware_run_p999_ms": 28.7755,
+    "hardware_run_p99_ms": 25.0127,
+    "hardware_run_stutter_ms": 0,
+    "hardware_run_stutters": 0,
+    "hardware_unknown_receipts": 0,
+    "mixed_clocks": 1,
+    "nr_decode_direct": null,
+    "nr_depth_binding_frames": 3297,
+    "nr_depth_direct": 3297,
+    "nr_depth_discovered": 3297,
+    "nr_frames": 3297,
+    "nr_motion_direct": null,
+    "nr_motion_reconstructed": 3297,
+    "nr_object_input_binding_frames": 3297,
+    "nr_object_input_direct": 3297,
+    "os_only_receipts": 1626,
+    "os_only_unknown_receipts": 0,
+    "p999_ms": null,
+    "p99_ms": null,
+    "sample_seconds": 65.6597497,
+    "sr_decode_direct": null,
+    "sr_depth_binding_frames": 3296,
+    "sr_depth_direct": 3296,
+    "sr_depth_discovered": 3296,
+    "sr_frames": 3296,
+    "sr_motion_direct": null,
+    "sr_motion_reconstructed": 3296,
+    "sr_object_input_binding_frames": 3296,
+    "sr_object_input_direct": 3296,
+    "stutter_ms": null,
+    "stutter_threshold_ms": 33.333,
+    "stutters": null
+  },
+  "nexus_build": "2.4.0-dev.1 DEV feb57aca",
+  "notes": {
+    "en": "A shared binding identified object velocity. The final motion image includes reconstruction. Four still and turn cycles with full-resolution NR and XeSS-FG present pacing disabled. Capture includes screenshots.",
+    "zh": "共享绑定定位物体运动，最终运动场含重建。原尺寸 NR、关闭 XeSS-FG 送显节奏控制，四轮静止与转镜，统计包含截图。"
+  },
+  "report_id": "stray-20261229-kb-shared-scale",
+  "resolution": {
+    "output": [
+      3840,
+      2160
+    ],
+    "render": [
+      3840,
+      2160
+    ]
+  },
+  "results": {
+    "fg": {
+      "algorithm": "XeSS-FG",
+      "depth": "discovered",
+      "motion": "reconstructed",
+      "status": "passed"
+    },
+    "nr": {
+      "depth": "discovered",
+      "motion": "reconstructed",
+      "status": "passed"
+    },
+    "sr": {
+      "algorithm": "DLAA",
+      "depth": "discovered",
+      "motion": "reconstructed",
+      "path": "pre_postprocess",
+      "status": "passed"
+    }
+  },
+  "route": "native",
+  "settings": {
+    "catalog_version": 5,
+    "fg_multiplier": 2,
+    "nr_scale": 1.0,
+    "render_ratio": 1,
+    "scene_feed": true,
+    "segment": "capture"
+  },
+  "source": "nexus"
+}

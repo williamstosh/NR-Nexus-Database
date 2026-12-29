@@ -1,0 +1,141 @@
+{
+  "api": "dx11",
+  "date": "2026-12-29",
+  "evidence_ids": [
+    "nexus-scene-feed-cost-cf3f517c9e2586edb7857e15"
+  ],
+  "game_build": "20229486",
+  "game_id": "the-forest",
+  "hardware": {
+    "driver": "621.47",
+    "gpu": "NVIDIA GeForce RTX 5090 D"
+  },
+  "hdr": "unknown",
+  "metrics": {
+    "audit_depth_frames": 34316,
+    "audit_motion_checks": 17158,
+    "audit_motion_deliveries": 17158,
+    "audit_motion_losses": 0,
+    "audit_motion_receipts": 4,
+    "audit_observations": 17158,
+    "audit_watch_windows": 13,
+    "base_cpu_elapsed_n": 17227,
+    "base_cpu_elapsed_p999_ms": 3.3747,
+    "base_cpu_elapsed_p99_ms": 3.1841,
+    "base_excess_ms": 73.4333,
+    "base_fps": 119.91298460601502,
+    "base_frames": 17227,
+    "base_intervals": 17226,
+    "base_owner_elapsed_n": 17227,
+    "base_owner_elapsed_p999_ms": 3.1324,
+    "base_owner_elapsed_p99_ms": 2.9337,
+    "base_p999_ms": 10.3142,
+    "base_p99_ms": 9.5507,
+    "base_stutter_ms": 140.0993,
+    "base_stutters": 2,
+    "capture_scan_calls": 1407389,
+    "capture_scan_mean_sample_us": 1.1569763368644836,
+    "capture_scan_new_peak_us": null,
+    "capture_scan_sampled_us": 95782.6,
+    "capture_scan_samples": 82787,
+    "constant_read_calls": 17158,
+    "constant_read_mean_sample_us": 0.8979193379181722,
+    "constant_read_new_peak_us": 31.7,
+    "constant_read_sampled_us": 15406.5,
+    "constant_read_samples": 17158,
+    "dev_reads": 202,
+    "display_fps": null,
+    "dx11_attempts": 17158,
+    "dx11_commits": 17158,
+    "dx11_decode_cpu_us": 61576,
+    "dx11_decoded": 0,
+    "dx11_evaluate_cpu_us": 3865951,
+    "dx11_failed": 0,
+    "dx11_gate_cpu_us": 3,
+    "dx11_matches": 34316,
+    "dx11_write_cpu_us": 144822,
+    "excess_ms": null,
+    "hardware_complete": 0,
+    "hardware_receipt_fraction": 0.9999417487039086,
+    "hardware_receipts": 17166,
+    "hardware_run_excess_ms": 66.0625,
+    "hardware_run_fps": 119.90096738942235,
+    "hardware_run_intervals": 17164,
+    "hardware_run_p999_ms": 8.6489,
+    "hardware_run_p99_ms": 8.4155,
+    "hardware_run_stutter_ms": 99.3955,
+    "hardware_run_stutters": 1,
+    "hardware_unknown_receipts": 17166,
+    "mixed_clocks": 1,
+    "observer_calls": 17158,
+    "observer_mean_sample_us": 261.6489567548665,
+    "observer_new_peak_us": null,
+    "observer_sampled_us": 4489372.8,
+    "observer_samples": 17158,
+    "os_only_receipts": 1,
+    "os_only_unknown_receipts": 1,
+    "p999_ms": null,
+    "p99_ms": null,
+    "sample_seconds": 143.6665358,
+    "sr_decode_direct": null,
+    "sr_depth_direct": null,
+    "sr_depth_discovered": 17227,
+    "sr_frames": 17227,
+    "sr_motion_binding_frames": 17227,
+    "sr_motion_direct": 0,
+    "sr_motion_discovered": 17227,
+    "stutter_ms": null,
+    "stutter_threshold_ms": 33.333,
+    "stutters": null,
+    "unmap_calls": 0,
+    "unmap_mean_sample_us": null,
+    "unmap_new_peak_us": null,
+    "unmap_sampled_us": null,
+    "unmap_samples": 0
+  },
+  "nexus_build": "2.4.0-dev.1 DEV feb57aca",
+  "notes": {
+    "en": "Empty cache. The motion decoder learned from images. The location was still learning. Outdoor still and pan windows. Four cycles. Frame times cover this segment only.",
+    "zh": "空缓存启动，运动解码由图像校准，绑定位置仍在学习。室外静止与转镜四轮，帧时间仅统计此段。"
+  },
+  "report_id": "the-forest-20261229-kb-learn5",
+  "resolution": {
+    "output": [
+      3840,
+      2160
+    ],
+    "render": [
+      3840,
+      2160
+    ]
+  },
+  "results": {
+    "fg": {
+      "depth": null,
+      "motion": null,
+      "status": "off"
+    },
+    "nr": {
+      "depth": null,
+      "motion": null,
+      "status": "off"
+    },
+    "sr": {
+      "algorithm": "DLAA",
+      "depth": "discovered",
+      "motion": "discovered",
+      "path": "pre_postprocess",
+      "status": "passed"
+    }
+  },
+  "route": "native",
+  "settings": {
+    "aa": "TAA",
+    "cache": "cold",
+    "catalog_version": 0,
+    "render_ratio": 1,
+    "scene_feed": true,
+    "segment": "exterior"
+  },
+  "source": "nexus"
+}

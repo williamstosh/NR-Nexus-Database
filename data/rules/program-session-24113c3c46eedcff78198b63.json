@@ -25,19 +25,28 @@
         "state": "confirmed",
         "source": "nexus",
         "evidence_ids": [
+          "raw-6f3e9f5b158cdc88b9244187",
           "raw-f82b60f773827313849e7639",
           "the-forest-20261229-kb-cold",
-          "the-forest-20261229-kb-warm"
+          "the-forest-20261229-kb-learn5",
+          "the-forest-20261229-kb-warm",
+          "the-forest-20261229-kb-warm5"
         ],
-        "verified_sessions": 2,
+        "verified_sessions": 4,
         "layout": "3d9e90ea2a9491ea",
         "last_verified_at": "2026-12-29",
         "contradictions": 0
       }
     }
   ],
-  "revision": 1,
-  "history": [],
+  "revision": 2,
+  "history": [
+    {
+      "revision": 1,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-29.",
+      "digest": "731b868561e545479767851bf999eff36b0fabe9c4f1ab32fe0008878cb0ce32"
+    }
+  ],
   "settings": [
     "taa"
   ],
@@ -46,6 +55,14 @@
       "project": "williamstosh/DLSS5-NR-Nexus",
       "path": "temporal/scene_motion_profile.hpp",
       "commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    },
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_motion_profile.hpp",
+      "commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
       "license": "MIT",
       "extractor": "research/research_sessions/1",
       "version": 1
