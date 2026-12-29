@@ -110,10 +110,11 @@ def consumption(period):
         seen = set()
         for rule in stream.get("rules") or []:
             binding = rule.get("binding")
-            if binding not in ("motion", "depth", "decode"):
+            if binding not in ("motion", "depth", "decode", "object_input"):
                 continue
-            field = "motion" if binding == "decode" else binding
-            if (rule.get("field") != field or stream[field] != "discovered"
+            field = "depth" if binding == "depth" else "motion"
+            source = "reconstructed" if binding == "object_input" else "discovered"
+            if (rule.get("field") != field or stream[field] != source
                     or rule.get("source") not in ("local", "shared", "combined")
                     or type(rule.get("direct")) is not bool or not isinstance(rule.get("method"), str)
                     or not rule["method"].strip()

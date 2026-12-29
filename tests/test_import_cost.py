@@ -79,6 +79,14 @@ class CostImportTests(unittest.TestCase):
         with self.assertRaises(db.Invalid):
             self.metrics()
 
+    def test_object_input_does_not_change_the_motion_source(self):
+        rule = binding("motion", True) | {"binding": "object_input"}
+        self.sample["consumer_streams"] = [
+            stream("nr", 15, rule, motion="reconstructed"), stream("nr", 6, rule, motion="nvof")]
+        result = self.metrics()
+        self.assertEqual((result["nr_object_input_direct"], result["nr_motion_reconstructed"]), (15, 15))
+        self.assertIsNone(result["nr_motion_direct"])
+
     def test_discovery_binding_and_decode_are_independent_and_counted_once(self):
         self.sample["consumer_streams"] = [
             stream("guides", 99, binding("decode", True)),
