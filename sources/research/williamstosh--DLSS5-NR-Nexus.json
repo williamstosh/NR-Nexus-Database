@@ -14,7 +14,7 @@
   "jobs": {
     "session-177def26fe1135cc437b52c9": {
       "dependency_digest": "e04ffe9db4d1641605898dbda8ac611de7693462e9d881f8aef737f70234cc9d",
-      "fact_digest": "f5ff6587a0e5d6b1a979669911e426c6f3786fa01061bdd165eac5ddf5191969",
+      "fact_digest": "e9546ad888e6327e9c5406598ab96575fc2a31d81071688a944fba74644b4a42",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -24,6 +24,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "5ab1bc6568d93cc5565cae289d967b49b4bcc3508f32f1a303f62fb0641aaf40",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -38,6 +39,7 @@
                   "score": null
                 },
                 {
+                  "capture_digest": "83bdcad49064f4b8cdd9c1cace55c7857a4f9630c982cae3168c60010b3f67d9",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -93,7 +95,7 @@
     },
     "session-177def26fe1135cc437b52c9-feb57acae11ebc58a2788ca3e799b15028fa6266": {
       "dependency_digest": "e04ffe9db4d1641605898dbda8ac611de7693462e9d881f8aef737f70234cc9d",
-      "fact_digest": "158c4548c5eeb9f292ced39043dcf5830fe739288b9acf5c6a4dcd3cf7cc8ddc",
+      "fact_digest": "791bccbcf969f53c96b8b8470525359b131e7d841c7e686478b4dfec9c5b76d3",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -103,6 +105,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "230abd383761f8c6661bae13d6cd412cf1ce0396bbe14392dc25d404fb46e3f7",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -110,6 +113,7 @@
                   "score": 88.0
                 },
                 {
+                  "capture_digest": "b1a11f3827557a3743ee9925e97a0a1cc8930c84d2240691c28f78e036699993",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -245,7 +249,7 @@
     },
     "session-24113c3c46eedcff78198b63": {
       "dependency_digest": "3d4c070ebca6ef73423566ff4a4be8cf24a7fe36da0f9b5520734011b2854f4e",
-      "fact_digest": "2deb0386a29564f84d9a5e3459f5ab3772d0aa73d4c3635446ee976725ec4293",
+      "fact_digest": "6bc163c430921d2bb512011eea73d357d08ef907e599041127293530c001c48c",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -255,6 +259,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "a006c06452fb42c43c52156914a5684bd0c3a6f7bc3d300af5faba4d40adc318",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -271,6 +276,7 @@
                   "score": null
                 },
                 {
+                  "capture_digest": "f6f4686aa5730c99a1cb31f87812f9a5e336dff8db57f3a1f4984e3ce1f0de68",
                   "conflict": false,
                   "consumers": [
                     "sr"
@@ -334,7 +340,7 @@
     },
     "session-24113c3c46eedcff78198b63-feb57acae11ebc58a2788ca3e799b15028fa6266": {
       "dependency_digest": "3fedd17b3e4c3c7d085adff7e71e1da91ba0cb37707b4cfee1b2cf18423c4fc6",
-      "fact_digest": "f892efa60d5fab12a5096b9fdeab16b1437dd2ebf5a4ded5a85561d46fe42f6f",
+      "fact_digest": "96be6cd2555bea30d3048f496a296dc71d02bbdd6654e6a7dd7a6815a11822f6",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -524,6 +530,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "b5e9e7398b1011180fa9734a23aadde29b45e3488f4120ac6268d9ebe607db1b",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -531,6 +538,7 @@
                   "score": 88.0
                 },
                 {
+                  "capture_digest": "11c914ed2c419bbcaaeb2caec26e6cf80b15bd33bc5e9ce12386c74f998234f3",
                   "conflict": false,
                   "consumers": [
                     "sr"
@@ -591,7 +599,7 @@
     },
     "session-63d8d3959ac238edb9ef4cbc": {
       "dependency_digest": "fef7e5d3b91fe9c85690b8b12b37d35dd6ffab68881a783a10d670ef12bb6536",
-      "fact_digest": "bd2a8625cac3ece85bfd4b4991a76fc4c03c7e3f35f88cf339ef333d357e896f",
+      "fact_digest": "9139a95317919bddb361dcfb6412447c3a507a5ba3632f691f88cb9bd6f91555",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -601,6 +609,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "e7ba321c9f83b5041bdf6ed782f74104c2240a6ef8dabdcead82df480f2585d2",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -608,6 +617,7 @@
                   "score": 88.0
                 },
                 {
+                  "capture_digest": "116a7eb84d3f8c83040ed3ca0493d3d5dad0b56388fc4355d1870de753ed3b41",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -637,6 +647,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "e14309b3c2db34b13c66ee46453587db6ea7d5aef8b27c4387f58d26bc750529",
                   "conflict": false,
                   "consumers": [
                     "sr"
@@ -655,6 +666,7 @@
                   "score": null
                 },
                 {
+                  "capture_digest": "b51bd3580c4483a273868bbf95d94d3540339b900b417e42bf930aabbe943642",
                   "conflict": false,
                   "consumers": [
                     "sr"
@@ -686,6 +698,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "80b4dd693863dc02d20b7dedab580fe121faabe792df586842e75c41b1731689",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -693,6 +706,7 @@
                   "score": 88.0
                 },
                 {
+                  "capture_digest": "b6663a29d4962859864f6e8293ee869eb2c6963b012371b5b878a73f818b3de0",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -755,7 +769,7 @@
     },
     "session-63d8d3959ac238edb9ef4cbc-feb57acae11ebc58a2788ca3e799b15028fa6266": {
       "dependency_digest": "103a724fd8cdb9980adfb8c001b345400a2c62c2ea788c32aa8ce3e1193981e8",
-      "fact_digest": "72c172bab58b94c8e1732c0390e423c0200d92042c0746f5786e7a169c7b2eef",
+      "fact_digest": "4cd2a9c231531674d40846eda8e8ff2f6ccf57b995edb43b7a7bb70472f5b7f8",
       "facts": {
         "api": "dx11",
         "engine": "Unity",
@@ -795,6 +809,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "79b6a00b49aaf484327dda5acf087ba7e6fb6108644ccb9546a8e9d9c9c2296a",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -802,6 +817,7 @@
                   "score": 88.0
                 },
                 {
+                  "capture_digest": "855ce5fcfad3b9192cfcff1e3e2aa4560f997ddc797695f6c34ea4fffe3c4ef1",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -831,6 +847,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "c6c12e76d071899415dce53e32e2b10948ed83e3d26595590a90afc6f219321d",
                   "conflict": false,
                   "consumers": [
                     "sr"
@@ -840,6 +857,7 @@
                   "score": 88.0
                 },
                 {
+                  "capture_digest": "21246d70c3f309f85759646652876eae47e6ab9b776f3763413510f3d9f35a92",
                   "conflict": false,
                   "consumers": [
                     "sr"
@@ -871,6 +889,7 @@
               "reviewed": true,
               "samples": [
                 {
+                  "capture_digest": "e9a1ffbace30ff751745efbc8dc15c7cfd622f51ec8fdf3af674636010fd19f6",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
@@ -878,6 +897,7 @@
                   "score": 88.0
                 },
                 {
+                  "capture_digest": "6aa997b961e67ae9cfa0b5404348d7bcf476aa562430de973f1f2ed203892fe9",
                   "conflict": false,
                   "consumers": [],
                   "proof": true,
