@@ -53,6 +53,12 @@ def supported(api, match, field):
                      or (role == "dimensions" and value in {"float2", "render-fraction"} and len(words) == 2)))
     if api not in {"dx11", "dx12"} or stage not in {"cs", "ps"}:
         return False
+    if method == "shader.srv.space":
+        # A separate method keeps older, independently updated clients from
+        # resolving the register in space zero. The reader maps the reflected
+        # descriptor range, not the bounded arrays used for generic discovery.
+        return (api == "dx12" and role == "depth" and value == "srv"
+                and len(words) == 2 and words[0] != 0xffffffff)
     if method == "shader.srv":
         if len(words) != 1 or words[0] >= 128:
             return False

@@ -39,6 +39,23 @@ def compile_raw(*raw, data=None, day=DAY):
 
 
 class TestProjection(unittest.TestCase):
+    def test_mapped_depth_keeps_its_register_space_and_evidence_grade(self):
+        z = read("depth", 39, words=[39, 36], method="shader.srv.space", score=91)
+        for stage in ("ps", "cs"):
+            record = source(z, read("motion", 5), stage=stage, **{"pass": "scene-read"})
+            data, items = compile_raw(record)
+            rule, = data["rules"]
+            self.assertEqual(rule["match"]["routes"], ["native", "bridge"])
+            depth = next(f for f in rule["fields"] if f["field"] == "depth")
+            self.assertEqual((depth["method"], depth["words"]), ("shader.srv.space", [39, 36]))
+            self.assertEqual(depth["confidence"]["score"], 90)
+            self.assertEqual([item["state"] for item in items], ["learning", "direct"])
+        for api, modified in (("dx11", z), ("dx12", dict(z, method="shader.srv")),
+                              ("dx12", dict(z, words=[39])), ("dx12", dict(z, field="motion"))):
+            data, items = compile_raw(source(modified, api=api))
+            self.assertFalse(data["rules"])
+            self.assertEqual(items[0]["reason"], project.REASONS["unsupported"])
+
     def test_sampling_extent_joins_the_same_draw_across_sources(self):
         size = dict(read("dimensions", 0, "float2"), method="shader.cbv", words=[0, 424])
         light = source(size, key="lighting", stage="ps", **{"pass": "spotlight"})
