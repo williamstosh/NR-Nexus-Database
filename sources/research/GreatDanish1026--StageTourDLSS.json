@@ -1,0 +1,172 @@
+{
+  "commit": "25457ee720ec98c6b3977592b46c2130a51782a3",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "README.md": "99b2ee7a0f29ca1f02fafc734a5a0b9729a332ed95180fffe9dd11a72460cc71",
+    "THIRD_PARTY_NOTICES.txt": "0bf27f8aed7d46f9289c5f3fbf88907ad26bd29fb004d6bd6ec5f0ee166a9b21",
+    "src/main.cpp": "5b391680d6f83d38ad05611bda0b1019c9107c2d5427585a6f82b96adf30846b",
+    "src/render.cpp": "69955d9b3f67b2fc39f6c5eb14f5a812cb585334970005e36d03fe469d7437e3"
+  },
+  "jobs": {
+    "urp-execute-pass": {
+      "dependency_digest": "dffa904c8ceb50f822674b9f314ebbea39f6c3608cab143fec95723fa434dcb8",
+      "fact_digest": "e5f26bd2c9526d0d9d9de3544c5b0e0312f2183ccdde565f80abdd4fdead57dd",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unity",
+        "engine_version": "6000.3",
+        "executables": [
+          "StageTour.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "class": "DLSSRenderPass/PassData",
+              "resource": "TextureHandle-to-RTHandle"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 435,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "input"
+          },
+          {
+            "detail": {
+              "class": "DLSSRenderPass/PassData",
+              "resource": "TextureHandle-to-RTHandle"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 436,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth"
+          },
+          {
+            "detail": {
+              "class": "DLSSRenderPass/PassData",
+              "resource": "TextureHandle-to-RTHandle"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 437,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "motion"
+          },
+          {
+            "detail": {
+              "class": "DLSSRenderPass/PassData",
+              "resource": "TextureHandle-to-RTHandle"
+            },
+            "field": "pass",
+            "kind": "binding",
+            "line": 438,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "output"
+          },
+          {
+            "detail": {
+              "default_sign": [
+                -1,
+                -1
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 296,
+            "path": "src/render.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Scale the RG16F motion by its own extent and configured signs"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 230,
+            "path": "src/render.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Read the depth aspect and copy device Z to R32 float"
+          },
+          {
+            "detail": {
+              "default_sign": [
+                -1,
+                -1
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 407,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Use the offsets returned by UpdateJitterMatrix"
+          },
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 291,
+            "path": "src/render.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Use the smaller color and depth extents per axis"
+          }
+        ],
+        "game_id": "stage-tour",
+        "id": "urp-execute-pass",
+        "license": "MIT",
+        "match": {
+          "pass": "DLSSRenderPass.ExecutePass",
+          "timing": "render-thread-event"
+        },
+        "name": "Stage Tour",
+        "paths": [
+          "src/main.cpp",
+          "src/render.cpp",
+          "README.md"
+        ],
+        "reason": "Unity URP passes live textures to the render graph. Resolve the managed field names at runtime.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/render.cpp"
+      ],
+      "source_commit": "25457ee720ec98c6b3977592b46c2130a51782a3",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/StageTourDLSS",
+  "schema_version": 1
+}

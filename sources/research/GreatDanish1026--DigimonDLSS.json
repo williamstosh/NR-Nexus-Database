@@ -1,0 +1,313 @@
+{
+  "commit": "66ea6abccd2c9b7cb068c199400c732d41b52bd8",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "README.md": "f014386118c6c3fca351e5c942cb2b967f7de4ee997c977bd44ac7879e20119a",
+    "THIRD_PARTY_NOTICES.txt": "4c6df6bb7c79778e81eeab43f8e6c96fb98b607b28aae19bd36607472f61ec74",
+    "docs/FINDINGS.md": "87b19b83917eb850bff528b8fddade722ef6e22a474b5cf783453eb5b9c2ca1d",
+    "src/main.cpp": "a1546a9cc1d8c65575fd23dc4629306c98b9327623df1665738cf6266736e953",
+    "src/motion.hlsl": "e863f6720378671e5330091eec7ef661aa6a703ae70502705f6d0525daf48a2e",
+    "src/upscaler.cpp": "375c2a60bdf20d616d61222f0076dc5141d92de5dbe0fc60eccc809c40124c8b"
+  },
+  "jobs": {
+    "stretch": {
+      "dependency_digest": "d1f46426e422903450bafb785a2a2c91c2137b18fd52ffaf7b9511625977745e",
+      "fact_digest": "82329322fbd3df885d8f848105361192bd7896e06aaaf8ddebcfb2325624fae0",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "executables": [
+          "Digimon Story Time Stranger.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 627,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "digimon-story-time-stranger",
+        "id": "stretch",
+        "license": "MIT",
+        "match": {
+          "pass": "stretch",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "5921bc7e"
+          },
+          "stage": "ps"
+        },
+        "name": "Digimon Story: Time Stranger",
+        "paths": [
+          "src/main.cpp",
+          "README.md",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Use only the stretch fed by the same-frame scene before UI.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "66ea6abccd2c9b7cb068c199400c732d41b52bd8",
+      "version": 1
+    },
+    "taa": {
+      "dependency_digest": "bbfe03256b6257f2588c25bfc483ae4f2d127b2e6a9aecc3074ae6d8cb4d1d6e",
+      "fact_digest": "1925e74e35a713f228e11e27feb3e6ef6dd8fa7b4c00d9539f7ef4e10e7e3266",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "executables": [
+          "Digimon Story Time Stranger.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "storage_format": 26
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 568,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "encoding": "linear",
+              "projection": "current-vp",
+              "units": "view-space"
+            },
+            "field": "depth",
+            "format": 41,
+            "kind": "binding",
+            "line": 84,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv.x.linear",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 9
+            },
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 41,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 569,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "front_bytes": 64,
+              "position_bytes": 16,
+              "right_bytes": 32,
+              "source": "bound-ring-range",
+              "up_bytes": 48,
+              "vectors": "row"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 82,
+            "method": "shader.cbv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              304,
+              240
+            ]
+          },
+          {
+            "detail": {
+              "output": "previous-minus-current-pixels",
+              "reject": "nonpositive-w",
+              "y": "down"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 62,
+            "path": "src/motion.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Reproject linear-depth camera rays through previous VP, without object velocity"
+          },
+          {
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 584,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "The add-on supplies the sample offset; the game projection jitter is zero"
+          }
+        ],
+        "game_id": "digimon-story-time-stranger",
+        "id": "taa",
+        "license": "MIT",
+        "match": {
+          "history_depth_rtv": 2,
+          "history_rtv": 1,
+          "pass": "taa",
+          "previous_depth_srv": 3,
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "40e6b08f"
+          },
+          "stage": "ps"
+        },
+        "name": "Digimon Story: Time Stranger",
+        "paths": [
+          "src/main.cpp",
+          "README.md",
+          "src/upscaler.cpp",
+          "docs/FINDINGS.md",
+          "src/motion.hlsl"
+        ],
+        "reason": "The original pixel pass reconstructs motion from camera constants and linear depth.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/main.cpp",
+        "src/motion.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "66ea6abccd2c9b7cb068c199400c732d41b52bd8",
+      "version": 1
+    },
+    "tonemap": {
+      "dependency_digest": "d1f46426e422903450bafb785a2a2c91c2137b18fd52ffaf7b9511625977745e",
+      "fact_digest": "035936215916496e58d72f81feadc599917b8afb76938ecf9ca987ab0ecaa054",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "executables": [
+          "Digimon Story Time Stranger.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "rtv": 0
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 838,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Capture the color target after the matching draw"
+          }
+        ],
+        "game_id": "digimon-story-time-stranger",
+        "id": "tonemap",
+        "license": "MIT",
+        "match": {
+          "pass": "tonemap",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "f2011a7b"
+          },
+          "stage": "ps"
+        },
+        "name": "Digimon Story: Time Stranger",
+        "paths": [
+          "src/main.cpp",
+          "README.md",
+          "src/upscaler.cpp"
+        ],
+        "reason": "The HDR to display conversion precedes UI composition.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "66ea6abccd2c9b7cb068c199400c732d41b52bd8",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/DigimonDLSS",
+  "schema_version": 1
+}

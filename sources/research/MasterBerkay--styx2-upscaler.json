@@ -1,0 +1,316 @@
+{
+  "commit": "1b712d6300a958e7263c2240c7f57e51cecbcf73",
+  "extractor": "community_engines",
+  "files": {
+    "LICENSE": "f612bcc7017689ae153531303a49c2fbd5160fb2d2184ff9a1e73815fed59c83",
+    "src/addon.cpp": "918a465800f3246bfa8f14aa003c75007d2803364b628b30b6d89b3ab212c906",
+    "src/shaders/motion.hlsl": "89049c7aa1fc5a33f40a99320b304a677d5c67db6b4f2677f4baad3763dfafcc"
+  },
+  "jobs": {
+    "styx2-final": {
+      "dependency_digest": "203ad4a80255a46f7e79b816a1acd9fd241f8cc0197452f0669d65d84407297a",
+      "fact_digest": "23cc021b2a6d5b40301a0f71e661037be5162ca43e8c7c2169ff010c3513cedb",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "MasterBerkay"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.13",
+        "fields": [
+          {
+            "detail": {
+              "extent": "pending-render-size",
+              "timing": "before-ui"
+            },
+            "field": "hudless",
+            "format": 0,
+            "kind": "binding",
+            "line": 1070,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 1028,
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "deferred-after-tonemap"
+          }
+        ],
+        "game_id": "styx-shards-of-darkness",
+        "id": "styx2-final",
+        "license": "MIT",
+        "match": {
+          "pass": "final-upscale",
+          "same_frame": "styx2-taa",
+          "stage": "ps",
+          "target": "backbuffer"
+        },
+        "name": "Styx: Shards of Darkness",
+        "paths": [
+          "src/addon.cpp"
+        ],
+        "reason": "Below display resolution the same frame's TAA inputs are consumed after tone mapping.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp"
+      ],
+      "source_commit": "1b712d6300a958e7263c2240c7f57e51cecbcf73",
+      "version": 1
+    },
+    "styx2-taa": {
+      "dependency_digest": "64981cedde337fb6597f6f271eae32f064bbae3fdb27034ccb1587ab23177eb8",
+      "fact_digest": "24d3a0249d4ed92e5b921cb84b278dbe456eec150b12c11417034310cf3d97e3",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "MasterBerkay"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.13",
+        "fields": [
+          {
+            "detail": {
+              "resource_format": 44,
+              "reversed_z": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 947,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 895,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "coverage": "written-objects",
+              "resource_format": 35
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 947,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "detail": {
+              "resource_format": 10
+            },
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 785,
+            "method": "shader.output",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "jittered": true,
+              "major": "row",
+              "order": [
+                "clip-to-translated-world",
+                "previous-translated-world-to-clip",
+                "previous-pre-view-translation",
+                "pre-view-translation"
+              ]
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 935,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-world-prev",
+            "words": [
+              1,
+              512,
+              1232,
+              1584,
+              896
+            ]
+          },
+          {
+            "detail": {
+              "order": [
+                "x",
+                "y",
+                "previous-x",
+                "previous-y"
+              ]
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 941,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              1,
+              416,
+              420,
+              944,
+              948
+            ]
+          },
+          {
+            "detail": {
+              "includes_reciprocals": true
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 176,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              1,
+              1840
+            ]
+          },
+          {
+            "detail": {
+              "bias": [
+                32767,
+                65535
+              ],
+              "divisor": 0.2495,
+              "ndc_to_uv": [
+                -0.5,
+                0.5
+              ],
+              "object_when": "encoded-x-positive",
+              "subtract_jitter_difference": true
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 65,
+            "path": "src/shaders/motion.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "ue4-object-or-translated-camera"
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 976,
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "native-hdr-at-taa"
+          }
+        ],
+        "game_id": "styx-shards-of-darkness",
+        "id": "styx2-taa",
+        "license": "MIT",
+        "match": {
+          "color_extent": "same-as-rtv",
+          "draw_count": 3,
+          "dsv": true,
+          "pass": "taa",
+          "shaders": [
+            {
+              "algorithm": "fnv1a64-short",
+              "hash": "8f74141e5b1d3aa6"
+            },
+            {
+              "algorithm": "fnv1a64-short",
+              "hash": "741f2eb17664c147"
+            }
+          ],
+          "stage": "ps",
+          "view_bytes": 4096
+        },
+        "name": "Styx: Shards of Darkness",
+        "paths": [
+          "src/addon.cpp",
+          "src/shaders/motion.hlsl"
+        ],
+        "reason": "The main and responsive TAA draws share the same View buffer and source textures.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp",
+        "src/shaders/motion.hlsl"
+      ],
+      "source_commit": "1b712d6300a958e7263c2240c7f57e51cecbcf73",
+      "version": 1
+    }
+  },
+  "repository": "MasterBerkay/styx2-upscaler",
+  "schema_version": 1
+}

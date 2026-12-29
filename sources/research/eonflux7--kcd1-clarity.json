@@ -1,0 +1,302 @@
+{
+  "commit": "3f5546ff920580eb372ae99aef040b1c86cf9e3e",
+  "extractor": "community_engines",
+  "files": {
+    "LICENSE": "b4661bfeacd0962c613915e12fc572f0db7b70a4f171935bd1f1c4ee197f7d1f",
+    "src/hooks/d3d11_hooks.cpp": "f8a5ea67fe5de7b636f1dd999d2f3134bad455ea58ddd7f2b8d5e2c7d2158f28",
+    "src/renderer/taa_dlss.cpp": "f23b15bba8d68e07214f94a4eb5a0118265d75c4afdf032c7a58818fe218f50a",
+    "src/renderer/taa_dlss.h": "4c8fe4d807bf4936819986776105b64d44423b875e7b0bd7237fe0e8f632e5fc",
+    "src/renderer/velocity_format.cpp": "82235f4bc0a67def7de46b286f07059df5a4c3824fde09f3f120f5045daf3ee9",
+    "src/renderer/velocity_mask.cpp": "848b4ea19a30a66bb0c4383a2ce0361e77bffe666d099d19e630909e6ac9bdfa"
+  },
+  "jobs": {
+    "kcd1-taa": {
+      "dependency_digest": "dbe9c038abad00a91ff7c0e06a01b1c7543963294542f8937b822e998351c4be",
+      "fact_digest": "ddbf114005b1e7139ee20984b80bc60f237038d2d57bef001b70dee91436b2bc",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "KCD1 Clarity contributors"
+        ],
+        "engine": "CryEngine",
+        "fields": [
+          {
+            "detail": {
+              "optional": false,
+              "source": "reflection"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 152,
+            "path": "src/hooks/d3d11_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_tex3"
+          },
+          {
+            "detail": {
+              "optional": false,
+              "source": "reflection"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 154,
+            "path": "src/hooks/d3d11_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_tex4"
+          },
+          {
+            "detail": {
+              "optional": true,
+              "source": "reflection"
+            },
+            "field": "history",
+            "kind": "binding",
+            "line": 156,
+            "path": "src/hooks/d3d11_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_tex5"
+          },
+          {
+            "detail": {
+              "optional": false,
+              "source": "reflection"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 158,
+            "path": "src/hooks/d3d11_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "PostAA_DepthTex"
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 356,
+            "method": "shader.output",
+            "path": "src/renderer/taa_dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "input": "full-view-uv-device-z",
+              "major": "reflected",
+              "offset": "variable-start-byte",
+              "source": "reflection"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 170,
+            "path": "src/hooks/d3d11_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "mReprojection"
+          },
+          {
+            "detail": {
+              "camera_when": "object-x-zero",
+              "center": [
+                127,
+                255
+              ],
+              "factor": 2,
+              "scale": "render-over-target"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 57,
+            "path": "src/renderer/taa_dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "signed-square-or-camera"
+          },
+          {
+            "detail": {
+              "basis": "half-render-extent",
+              "byte_offsets": [
+                3872,
+                3876
+              ],
+              "default_sign": [
+                -1,
+                1
+              ],
+              "scope": "engine-renderer-state"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 388,
+            "path": "src/renderer/taa_dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "renderer-clip-to-pixels"
+          },
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 369,
+            "path": "src/renderer/taa_dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "top-left-viewport-in-target"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 402,
+            "path": "src/renderer/taa_dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "reverse-depth-cvar-or-override"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 495,
+            "path": "src/renderer/taa_dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "explicit-or-recreated"
+          }
+        ],
+        "game_id": "kingdom-come-deliverance",
+        "id": "kcd1-taa",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "srv_names": {
+              "color": "_tex4",
+              "depth": "PostAA_DepthTex",
+              "history": "_tex5",
+              "motion": "_tex3"
+            }
+          },
+          "pass": "taa",
+          "shader_markers": [
+            "mReprojection",
+            "PostAA_DepthTex"
+          ],
+          "stage": "ps"
+        },
+        "name": "Kingdom Come: Deliverance",
+        "paths": [
+          "src/hooks/d3d11_hooks.cpp",
+          "src/renderer/taa_dlss.cpp",
+          "src/renderer/taa_dlss.h"
+        ],
+        "reason": "Texture names identify reflected bind points. The reprojection matrix also needs its reflected packing.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/hooks/d3d11_hooks.cpp",
+        "src/renderer/taa_dlss.cpp",
+        "src/renderer/taa_dlss.h"
+      ],
+      "source_commit": "3f5546ff920580eb372ae99aef040b1c86cf9e3e",
+      "version": 1
+    },
+    "kcd1-velocity-mask": {
+      "dependency_digest": "aa6bf3429e64863abcd220cf317df822c3c85db68f6f1f15fd2f866a1607ac42",
+      "fact_digest": "d726865abbc4b4c771298e3e923e7ce5de39cda662b8cfeecfc135882b1f6245",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "KCD1 Clarity contributors"
+        ],
+        "engine": "CryEngine",
+        "fields": [
+          {
+            "detail": {
+              "depth_sources": [
+                "after-objects",
+                "final"
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 36,
+            "path": "src/renderer/velocity_mask.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "discard-occluded-object-velocity"
+          },
+          {
+            "detail": {
+              "input_resource_format": 51,
+              "output_resource_format": 37
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 25,
+            "path": "src/renderer/velocity_format.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "optional-precision-promotion"
+          }
+        ],
+        "game_id": "kingdom-come-deliverance",
+        "id": "kcd1-velocity-mask",
+        "license": "MIT",
+        "match": {
+          "pass": "object-velocity",
+          "resource_formats": [
+            51,
+            37
+          ]
+        },
+        "name": "Kingdom Come: Deliverance",
+        "paths": [
+          "src/renderer/velocity_mask.cpp",
+          "src/renderer/velocity_format.cpp"
+        ],
+        "reason": "A depth snapshot distinguishes visible dynamic objects from later static occluders.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/renderer/velocity_format.cpp",
+        "src/renderer/velocity_mask.cpp"
+      ],
+      "source_commit": "3f5546ff920580eb372ae99aef040b1c86cf9e3e",
+      "version": 1
+    }
+  },
+  "repository": "eonflux7/kcd1-clarity",
+  "schema_version": 1
+}

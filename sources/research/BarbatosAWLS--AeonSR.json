@@ -1,0 +1,1235 @@
+{
+  "commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+  "extractor": "community_reprojection",
+  "files": {
+    "LICENSE": "4f77d1bf0bb2f577668ba3c3091c388803c1201dd167689a15c8ed8540fa95c1",
+    "THIRD-PARTY-NOTICES.md": "681f61a44fe126ba0265f2a3b79ac5cf5c8aa78a253d481438acea7c10122822",
+    "src/core/app.cpp": "0d1484fe25840963a19c311647ec9e424c174ae76418a0f271de1bd3c7ea9278",
+    "src/core/frame_inputs.cpp": "8339961584cdddbf351c34566ad1f0b90bd65371735d6457df65869d26fd14ae",
+    "src/core/frame_plan.cpp": "f987ef7c81c03c9ccb829a1b6f4405bc255130a5dfe8fc6be69bd1ff9ab5be80",
+    "src/games/diva_mega_mix_plus.cpp": "858c5c928c59949578b876aee3acc8c4e5873587db8286cd822ca233db84ee6c",
+    "src/games/game_registry.cpp": "277e95d8859e5c30fe5a5463a4f455bc68c82d9a322469f452035601c3a14b98",
+    "src/games/scale_driver.cpp": "03fd76eeb1584c91fbdda1761583aad6c920c1e33ad089f14c6cf8279b40a05d",
+    "src/games/signature_scan.cpp": "607084b7c45d50a0c6b0d76031e591fff86b290925786eea3bb4aa6fa4d58e3d",
+    "src/interop/bridge_d3d10.cpp": "ff8dd4f5db86ed63d4d96f868940662a8c59537fce8ae1b40938656cfbfbd175",
+    "src/interop/bridge_d3d11.cpp": "64e1025e8484bdbc52cdd0469a6d288aabed30ee6b1cd234e656f47849efbfe4",
+    "src/interop/bridge_d3d9.cpp": "0ae2fabfd688e1f257428dde3e47c777c3a36cec1d5e1c2ef9961844d7755552",
+    "src/interop/bridge_opengl.cpp": "02970408bff649ace2248a9e78b6933843192af94effdc03bba1d1857a7df4f9",
+    "src/interop/bridge_staging.cpp": "747235ad97e860f75ea36f8ab3e9e22a0c393678a861cff053084177f724416b",
+    "src/interop/bridge_vulkan.cpp": "9f077e75417dd4e844c2bf2f2d397741721689dbed56130eea88501e80b6cafa",
+    "src/interop/interop_bridge_factory.cpp": "990369b5acaa49a72602bf9c592b7762d5cba285ac8065b861dcc65f1353ac41",
+    "src/motion/optical_flow.cpp": "3615d0eaf185d1b0ced0991ccc33fb2e7402d10d2951da22fd8f35ea14784014"
+  },
+  "jobs": {
+    "diva-mega-mix-plus": {
+      "dependency_digest": "f4e22d1ee32c8ec79bd62e162482d1b04d013804ad49e126cf413bd23fba202b",
+      "fact_digest": "5a4cb70d126a0bf2b7de49799c021992b3f2f61e0a22dcb8d9596fe87c6ca415",
+      "facts": {
+        "api": "dx11",
+        "engine": "in-house (SEGA, Project DIVA Arcade engine)",
+        "executables": [
+          "DivaMegaMix.exe"
+        ],
+        "fields": [
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 155,
+            "path": "src/games/diva_mega_mix_plus.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "Read the actual engine scale after the image quality request"
+          },
+          {
+            "field": "pass",
+            "kind": "hint",
+            "line": 160,
+            "path": "src/games/diva_mega_mix_plus.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 81
+            },
+            "value": "Before game AA and interface"
+          }
+        ],
+        "game_id": "diva-mega-mix-plus",
+        "id": "diva-mega-mix-plus",
+        "license": "MIT",
+        "match": {
+          "pass": "pre-game-aa",
+          "source": "game-scale-adapter"
+        },
+        "name": "Hatsune Miku: Project DIVA Mega Mix+",
+        "paths": [
+          "src/games/game_registry.cpp",
+          "src/games/diva_mega_mix_plus.cpp"
+        ],
+        "reason": "A per-game scale adapter reads the applied scale and replaces a pre-UI stretch.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/games/diva_mega_mix_plus.cpp",
+        "src/games/game_registry.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "dx10-shared": {
+      "dependency_digest": "07c1ba165c0934135631abcb3ad0312d3ca9907ca89708bd088170dc22edc4e0",
+      "fact_digest": "460aec29273ab66f38c01de2860854ff3540340a47293afc3b5d1a4a50bb033a",
+      "facts": {
+        "api": "dx10",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 385,
+            "path": "src/interop/bridge_d3d10.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "shared"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "dx10-shared",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "shared"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_d3d10.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_d3d10.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "dx10-staging": {
+      "dependency_digest": "ebce00058438a222d9695f3f4af1d8c2b38b704f55fd804b251da9cc61da8f9f",
+      "fact_digest": "014387d8bd0308f4f4e41e05123356dd9a0ef259360df937f500ac7f1d9666f6",
+      "facts": {
+        "api": "dx10",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 257,
+            "path": "src/interop/bridge_staging.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "requires_separate_engine_device": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "staging"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "dx10-staging",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "staging"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_staging.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_staging.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "dx11-shared": {
+      "dependency_digest": "30516f89130488c5427d86de4d99caa9acd5c8bde77ef1ae2c5abff93f23d3f6",
+      "fact_digest": "a459a68d5b5080eeb6d7d3e37c77c3b582d3e3869791521bc8462151918e929a",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 435,
+            "path": "src/interop/bridge_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "shared"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "dx11-shared",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "shared"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_d3d11.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_d3d11.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "dx11-staging": {
+      "dependency_digest": "ebce00058438a222d9695f3f4af1d8c2b38b704f55fd804b251da9cc61da8f9f",
+      "fact_digest": "acba48edc548f2d905f0e8f2c5994c0eb2c8eb0e99ab4600eda1c5e20c386cde",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 257,
+            "path": "src/interop/bridge_staging.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "requires_separate_engine_device": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "staging"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "dx11-staging",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "staging"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_staging.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_staging.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "dx12-direct": {
+      "dependency_digest": "30516f89130488c5427d86de4d99caa9acd5c8bde77ef1ae2c5abff93f23d3f6",
+      "fact_digest": "3d60595ab046d1d3680e10a6aee3923c066bc740112d34e9072d76188ee109aa",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 255,
+            "path": "src/interop/bridge_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": false,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "direct"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "dx12-direct",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "direct"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_d3d11.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_d3d11.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "dx12-staging": {
+      "dependency_digest": "ebce00058438a222d9695f3f4af1d8c2b38b704f55fd804b251da9cc61da8f9f",
+      "fact_digest": "52bca64e68d79172db1fccab0d8ab1734d0a805108b44e3cefeab4fae5163610",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 257,
+            "path": "src/interop/bridge_staging.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": false,
+              "requires_separate_engine_device": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "staging"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "dx12-staging",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "staging"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_staging.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_staging.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "dx9-staging": {
+      "dependency_digest": "ebce00058438a222d9695f3f4af1d8c2b38b704f55fd804b251da9cc61da8f9f",
+      "fact_digest": "7682d02fa200f983fad1b7632d56a9e522f8276f52ec9eb320d3ca348e5810bf",
+      "facts": {
+        "api": "dx9",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 257,
+            "path": "src/interop/bridge_staging.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "requires_separate_engine_device": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "staging"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "dx9-staging",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "staging"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_staging.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_staging.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "dx9ex-shared": {
+      "dependency_digest": "ec162cbb41a5716923c68f0d72eb838dd3c20d23bfd4a8a5648f82d518062248",
+      "fact_digest": "efb2bcac257f624145926cea2372cf294b2b07ac845eef3677a24927835692bf",
+      "facts": {
+        "api": "dx9ex",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 301,
+            "path": "src/interop/bridge_d3d9.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "shared"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "dx9ex-shared",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "shared"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_d3d9.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_d3d9.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "jitter-drawn": {
+      "dependency_digest": "37ccc7a0a1848f9f2930e05e57da2ee28f4fdb8972e62d75da5aafc221309a08",
+      "fact_digest": "a3acff4390617c8fe2ba35fea9e04cba8f66514aeed04d9871f8e4e29ea7f27a",
+      "facts": {
+        "api": null,
+        "engine": null,
+        "fields": [
+          {
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 151,
+            "path": "src/core/frame_plan.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "Negate applied scene offset"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 189,
+            "path": "src/core/frame_plan.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Invalidate temporal history on cut or pending reset"
+          }
+        ],
+        "game_id": null,
+        "id": "jitter-drawn",
+        "license": "MIT",
+        "match": {
+          "jitter": "drawn",
+          "pass": "frame-plan"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/core/frame_plan.cpp"
+        ],
+        "reason": "The frame plan distinguishes drawn jitter from subsequent resampling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_plan.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "jitter-resampled": {
+      "dependency_digest": "37ccc7a0a1848f9f2930e05e57da2ee28f4fdb8972e62d75da5aafc221309a08",
+      "fact_digest": "ae13b51f63560374a1a138fb31fefce8d5a17148595ede2d643e763a817961d6",
+      "facts": {
+        "api": null,
+        "engine": null,
+        "fields": [
+          {
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 179,
+            "path": "src/core/frame_plan.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "Resample using the next Halton point"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 189,
+            "path": "src/core/frame_plan.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Invalidate temporal history on cut or pending reset"
+          }
+        ],
+        "game_id": null,
+        "id": "jitter-resampled",
+        "license": "MIT",
+        "match": {
+          "jitter": "resampled",
+          "pass": "frame-plan"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/core/frame_plan.cpp"
+        ],
+        "reason": "The frame plan distinguishes drawn jitter from subsequent resampling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_plan.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "jitter-split": {
+      "dependency_digest": "37ccc7a0a1848f9f2930e05e57da2ee28f4fdb8972e62d75da5aafc221309a08",
+      "fact_digest": "0c6ca2f6e300d35373591d5c46d83d6ca40fd41ee6a0b5978ec79ad8778b5d00",
+      "facts": {
+        "api": null,
+        "engine": null,
+        "fields": [
+          {
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 161,
+            "path": "src/core/frame_plan.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "Negate paired sample offset after split shift"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 189,
+            "path": "src/core/frame_plan.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Invalidate temporal history on cut or pending reset"
+          }
+        ],
+        "game_id": null,
+        "id": "jitter-split",
+        "license": "MIT",
+        "match": {
+          "jitter": "split",
+          "pass": "frame-plan"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/core/frame_plan.cpp"
+        ],
+        "reason": "The frame plan distinguishes drawn jitter from subsequent resampling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_plan.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "opengl-shared": {
+      "dependency_digest": "2a58385c1f3c885286e14aaee95454bf59d417f24c96d242b4156fd7f2eada2f",
+      "fact_digest": "3ac64f70679e1073d4cdf37fdc7c884c5c40b062564a269aba3b3898ebd4774c",
+      "facts": {
+        "api": "opengl",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 632,
+            "path": "src/interop/bridge_opengl.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "shared"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "opengl-shared",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "shared"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_opengl.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_opengl.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "opengl-staging": {
+      "dependency_digest": "ebce00058438a222d9695f3f4af1d8c2b38b704f55fd804b251da9cc61da8f9f",
+      "fact_digest": "3136f4dfe216ec9c017ec89223387e6e1c739163ba0f0ca9468564528aff2f56",
+      "facts": {
+        "api": "opengl",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 257,
+            "path": "src/interop/bridge_staging.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "requires_separate_engine_device": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "staging"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "opengl-staging",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "staging"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_staging.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_staging.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "optical-flow": {
+      "dependency_digest": "a7afc0b8e70bb2bf39ea71cafa9f8bf9d185e1a6a2da4ab8b7601917e9e2e18a",
+      "fact_digest": "317b3839e98baa65138b3260bbe3d3bfc0c4fc0999d2ed426e8d291b87d6ec0e",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "output_format": "R16G16_FLOAT"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 1646,
+            "path": "src/core/app.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "Dense optical flow with confidence"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 1267,
+            "path": "src/core/app.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Normalize available game depth"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 1454,
+            "path": "src/motion/optical_flow.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 77
+            },
+            "value": "Optional depth from motion when the model is valid"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1451,
+            "path": "src/motion/optical_flow.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 79
+            },
+            "value": "Camera model fitted from flow"
+          }
+        ],
+        "game_id": null,
+        "id": "optical-flow",
+        "license": "MIT",
+        "match": {
+          "pass": "optical-flow",
+          "provider": "internal"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/core/app.cpp",
+          "src/motion/optical_flow.cpp"
+        ],
+        "reason": "Aeon estimates dense motion on its engine device with optional camera fitting and depth inference.",
+        "route": "carrier"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/app.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/motion/optical_flow.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "vulkan-shared": {
+      "dependency_digest": "f41b511d6c6f9950f7d5c7d599edb9856c194a110ffb0b07d61c3bde622b05a6",
+      "fact_digest": "d9278afae3c5ea3e845fe0384a04585613a8e6ef9644c9c5c59641db50f45330",
+      "facts": {
+        "api": "vulkan",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 500,
+            "path": "src/interop/bridge_vulkan.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "shared"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "vulkan-shared",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "shared"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_vulkan.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_vulkan.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    },
+    "vulkan-staging": {
+      "dependency_digest": "ebce00058438a222d9695f3f4af1d8c2b38b704f55fd804b251da9cc61da8f9f",
+      "fact_digest": "cd55772d743239e920cb049eb128d28afbfee803465a999b7ebfff2a32b6aeeb",
+      "facts": {
+        "api": "vulkan",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 91,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Finished RTV or current backbuffer"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 257,
+            "path": "src/interop/bridge_staging.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Transport color extent"
+          },
+          {
+            "detail": {
+              "dsv_fallback": true,
+              "requires_separate_engine_device": true,
+              "source": "selected_shader_resource",
+              "stale_selection": "withhold",
+              "transport": "staging"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 105,
+            "path": "src/core/frame_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ReShade selected depth while bound"
+          }
+        ],
+        "game_id": null,
+        "id": "vulkan-staging",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-inputs",
+          "transport": "staging"
+        },
+        "name": "Aeon SR",
+        "paths": [
+          "src/interop/interop_bridge_factory.cpp",
+          "src/interop/bridge_staging.cpp",
+          "src/core/frame_inputs.cpp"
+        ],
+        "reason": "ReShade supplies color and optional depth. Transport support alone does not identify game motion.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "src/core/frame_inputs.cpp",
+        "src/games/scale_driver.cpp",
+        "src/games/signature_scan.cpp",
+        "src/interop/bridge_staging.cpp",
+        "src/interop/interop_bridge_factory.cpp"
+      ],
+      "source_commit": "9ae29cc093a11aaa35b92811a6c611aff6e9fd91",
+      "version": 1
+    }
+  },
+  "repository": "BarbatosAWLS/AeonSR",
+  "schema_version": 1
+}

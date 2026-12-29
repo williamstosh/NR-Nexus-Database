@@ -1,0 +1,43 @@
+{
+  "commit": "04ce06e874c130e54c43195a2f7320b2da42fdfa",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "README.md": "8cb19d6838f7da905ea08a026a67f0aba7f92b1001dbf82f08347f15cfe97b77",
+    "src/main.cpp": "f981d239c38056f8049e340f4e5213009503b0d1d3076d0e9470c6ce4498af8f"
+  },
+  "jobs": {
+    "not-applicable": {
+      "dependency_digest": "7ce12cc231482f12f8df39f64835337056a6a0cb3587bbc8bb1ef30b2b395b6c",
+      "fact_digest": "dc01eee01084b68c3491aec7862ad19de5ed83ec54809bfc4ff92a4df0ab7b0b",
+      "facts": {
+        "api": null,
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "fields": [],
+        "game_id": "the-sinking-city-2",
+        "id": "not-applicable",
+        "license": "MIT",
+        "match": {},
+        "name": "The Sinking City 2",
+        "paths": [
+          "src/main.cpp",
+          "README.md"
+        ],
+        "reason": "The gameplay change affects ammunition and does not read the renderer.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "src/main.cpp"
+      ],
+      "source_commit": "04ce06e874c130e54c43195a2f7320b2da42fdfa",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/TSC2NoReload",
+  "schema_version": 1
+}

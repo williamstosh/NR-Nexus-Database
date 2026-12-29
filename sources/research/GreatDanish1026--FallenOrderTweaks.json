@@ -1,0 +1,207 @@
+{
+  "commit": "53a6fd0ddea22627ebaa25bb537de34f51d51428",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
+    "README.md": "87e2a5ced0b186fbeb5e4e1d898e3cfc1f76cddbcd0dcfc0ef7b4fc8d0ff356d",
+    "THIRD_PARTY_NOTICES.txt": "6b1688032013d5bad7969bee4e6590d45b86c4d2bbaf14221dc673b0eb590969",
+    "src/addon.cpp": "6e78c63277306de6946a6ed9f46896b3df62fdf65952746c3ad9bbfafd5d233a",
+    "src/shaders/gtao.hlsl": "6c3f19dc9d91a6587212dea233e1155a70c512c80e7213e77a416aec30c829c8",
+    "src/shaders/shadow.hlsl": "680901c58ae4b3a0e1d43389e47de9f2c96b04505640d38676751627612eeabb"
+  },
+  "jobs": {
+    "ao": {
+      "dependency_digest": "4a878b3046fb7ec8f859984cf74df68c8e48428908ca9286bc519d7bb3337241",
+      "fact_digest": "0a125ef940180dc90998fc3aa6c970761de0d966900d6101f23db632e6b8335f",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "detail": {
+              "encoding": "device-z"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 25,
+            "method": "shader.srv",
+            "path": "src/shaders/gtao.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "star-wars-jedi-fallen-order",
+        "id": "ao",
+        "license": "MIT",
+        "match": {
+          "pass": "ao",
+          "shaders": [
+            {
+              "algorithm": "dxbc-digest64-le",
+              "hash": "cf54bedfa8e61881"
+            },
+            {
+              "algorithm": "dxbc-digest64-le",
+              "hash": "cb710c50d19f539d"
+            },
+            {
+              "algorithm": "dxbc-digest64-le",
+              "hash": "4f2735d05241364a"
+            },
+            {
+              "algorithm": "dxbc-digest64-le",
+              "hash": "93248b44cb636c19"
+            }
+          ],
+          "stage": "ps"
+        },
+        "name": "Star Wars Jedi: Fallen Order",
+        "paths": [
+          "src/addon.cpp",
+          "README.md",
+          "src/shaders/gtao.hlsl"
+        ],
+        "reason": "The replacement reads original scene depth at the original pixel-shader register.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/addon.cpp",
+        "src/shaders/gtao.hlsl"
+      ],
+      "source_commit": "53a6fd0ddea22627ebaa25bb537de34f51d51428",
+      "version": 1
+    },
+    "controls-star-wars-jedi-fallen-order": {
+      "dependency_digest": "fdbc8363ef5c50d3af8097e28f7bf1ec27c4b98187eb2b561d6ef4e526d2d714",
+      "fact_digest": "3c6eed567eeb19d43b64a0145ddd79c02fbe2de6afc96687f67e58fd4e2f4968",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "field": "sr",
+            "kind": "hint",
+            "line": 547,
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 75
+            },
+            "value": "TAA upsampling below 100% screen percentage"
+          }
+        ],
+        "game_id": "star-wars-jedi-fallen-order",
+        "id": "controls-star-wars-jedi-fallen-order",
+        "license": "MIT",
+        "match": {},
+        "name": "Star Wars Jedi: Fallen Order",
+        "paths": [
+          "src/addon.cpp",
+          "README.md"
+        ],
+        "reason": "The graphics controls do not expose a scene texture or a temporal pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/addon.cpp"
+      ],
+      "source_commit": "53a6fd0ddea22627ebaa25bb537de34f51d51428",
+      "version": 1
+    },
+    "shadow": {
+      "dependency_digest": "5aa2a529143c38530cd43977867c5138e0cf9f9b9d9f93129f38495ac5067f60",
+      "fact_digest": "c2e91c634d4e3cd720fd8891a31cdad16bc08cb160820e3eada6e34ccdc1a8a4",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "detail": {
+              "encoding": "device-z"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 38,
+            "method": "shader.srv",
+            "path": "src/shaders/shadow.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "star-wars-jedi-fallen-order",
+        "id": "shadow",
+        "license": "MIT",
+        "match": {
+          "pass": "shadow",
+          "shaders": [
+            {
+              "algorithm": "dxbc-digest64-le",
+              "hash": "4ae761eb87254324"
+            },
+            {
+              "algorithm": "dxbc-digest64-le",
+              "hash": "d668595c0c821d96"
+            },
+            {
+              "algorithm": "dxbc-digest64-le",
+              "hash": "7568d8b70d3f93e0"
+            },
+            {
+              "algorithm": "dxbc-digest64-le",
+              "hash": "9f1e1b15ac16f317"
+            }
+          ],
+          "stage": "ps"
+        },
+        "name": "Star Wars Jedi: Fallen Order",
+        "paths": [
+          "src/addon.cpp",
+          "README.md",
+          "src/shaders/shadow.hlsl"
+        ],
+        "reason": "The replacement reads original scene depth at the original pixel-shader register.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/addon.cpp",
+        "src/shaders/shadow.hlsl"
+      ],
+      "source_commit": "53a6fd0ddea22627ebaa25bb537de34f51d51428",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/FallenOrderTweaks",
+  "schema_version": 1
+}

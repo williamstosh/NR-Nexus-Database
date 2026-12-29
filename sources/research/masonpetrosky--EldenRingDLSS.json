@@ -1,0 +1,956 @@
+{
+  "commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+  "extractor": "community_engines",
+  "files": {
+    "LICENSE": "e43d20d0d4567fae88433b7740b2996e9c52112b981011977b9cd09f4bc318d7",
+    "src/addon.cpp": "b892cc3db4c00148910655972b3cce94db1aec717ac5a4b310d0d3704590ce7c",
+    "src/ao_upscale.hlsl": "b609118d2ff5bbcf6f8fddca26e97f88da4d68252b2d2c86bd52f2c1a079b163",
+    "src/frame_generation.cpp": "620fb0d4a169805be19c669ec01fa8c7c481d23f52968bc61f14d77e2568c5da",
+    "src/rr_guides.hlsl": "f231e6fd62b5e82fbb55c9f72e6c6c3067fc3b25547b51f5eb2796e7d373e2ba",
+    "src/ui_alpha.hlsl": "1d09ed38ce5c511e5907a666146df73df2258a26a263547c044fba77b128a15b"
+  },
+  "jobs": {
+    "elden-ring-ao": {
+      "dependency_digest": "3750078e51b200c24de6e510ad1af743cbd305df40009c655aa5ea52a16bc971",
+      "fact_digest": "5e66f5c29b2608879d3d0d5c8cb71d275e4bfaeefa1b5c7de5c7a66281000c21",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "extent": "full"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 5342,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "elements": 4
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 5348,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth-parameters",
+            "words": [
+              0,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "extent": "ao-screen"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 5352,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "float2",
+            "words": [
+              2,
+              64
+            ]
+          },
+          {
+            "detail": {
+              "axes": [
+                "x",
+                "y"
+              ]
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 5356,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-fraction",
+            "words": [
+              4,
+              0
+            ]
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-ao",
+        "license": "MIT",
+        "match": {
+          "half_ao_srv": 1,
+          "pass": "ao-upscale",
+          "shader_markers": [
+            "ScreenSpaceAO2_BilateralUpScale"
+          ],
+          "stage": "ps"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp",
+          "src/ao_upscale.hlsl"
+        ],
+        "reason": "The bilateral AO upsample consumes full-size depth and scales sampling coordinates by the active fraction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp",
+        "src/ao_upscale.hlsl"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-composite": {
+      "dependency_digest": "031602a67a5230b977cd24eb9d024f04521a6de33c1f297be71d899a00e725c2",
+      "fact_digest": "58c069f4958793e9bb672f57be02a25711f97e8eb3480968bc1339e7c5c7824b",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "timing": "finished-scene"
+            },
+            "field": "hudless",
+            "format": 0,
+            "kind": "binding",
+            "line": 2516,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "alpha": "scene-transmittance",
+              "clear": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "field": "ui",
+            "format": 0,
+            "kind": "binding",
+            "line": 5457,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv.transmittance",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 14,
+            "path": "src/ui_alpha.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "invert-ui-alpha"
+          },
+          {
+            "detail": {
+              "same_frame": "elden-ring-taa"
+            },
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 2522,
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "deferred-before-ui"
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-composite",
+        "license": "MIT",
+        "match": {
+          "pass": "ui-composite",
+          "shader_markers": [
+            "GXSimple_BlendUI"
+          ],
+          "stage": "ps"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp",
+          "src/frame_generation.cpp",
+          "src/ui_alpha.hlsl"
+        ],
+        "reason": "The final composite has separate finished scene and UI inputs. Deferred SR also requires this frame's TAA data.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp",
+        "src/frame_generation.cpp",
+        "src/ui_alpha.hlsl"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-depth-half": {
+      "dependency_digest": "80d1344cb666bea7060108b6c9043a0cbca949a0f9f087068e2d13fa411a1031",
+      "fact_digest": "c052185f7dc7f1c863628f996e0a368ce1365c363890ee55af2951666b266726",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "extent": "full",
+              "resource": "depth-copy"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 4839,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-depth-half",
+        "license": "MIT",
+        "match": {
+          "output": "half-depth-dsv",
+          "pass": "depth-downsample",
+          "shader_markers": [
+            "DepthScale2x2OutputDepth"
+          ],
+          "stage": "ps"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp"
+        ],
+        "reason": "A full-depth copy is linked to its downsampled DSV for the reflection chain.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-lighting": {
+      "dependency_digest": "4d9f5e15c8aabf6e943789f3621dd6344c2fbcbdc78927343de782cc31cc22f9",
+      "fact_digest": "e4b5a1e730f444a19f412f1d97ba90872803e3d566a4401daef1742c4771c945",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "reversed_z": true,
+              "timing": "opaque-only"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 5265,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "major": "row"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 5269,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "inverse-projection",
+            "words": [
+              0,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "major": "row",
+              "rows": 3
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 5274,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "camera-rotation",
+            "words": [
+              0,
+              128
+            ]
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 55,
+            "path": "src/rr_guides.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "preserve-guide-depth-before-forward-passes"
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-lighting",
+        "license": "MIT",
+        "match": {
+          "gbuffer_srvs": [
+            0,
+            3,
+            4
+          ],
+          "pass": "directional-light",
+          "shader_markers": [
+            "GXLightAcc_DDirLightShadowed"
+          ],
+          "stage": "ps",
+          "target": "output-size"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp",
+          "src/rr_guides.hlsl"
+        ],
+        "reason": "Ray-reconstruction guides use the directional light pass before later forward geometry changes depth.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp",
+        "src/rr_guides.hlsl"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-motion-prep": {
+      "dependency_digest": "9d43d2cd027cd4749f5b4aff2430250b25b803d196834c4fb6b6aca730394eed",
+      "fact_digest": "aa108ff911dfca62768ca853572e77c16e2481aa45e0f6fdcc201dacde0418d4",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "resource": "main-depth-stencil",
+              "reversed_z": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 5515,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "alternative": true,
+              "resource": "optional-depth-copy"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 5516,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-motion-prep",
+        "license": "MIT",
+        "match": {
+          "marker_path": "normalized-separators",
+          "pass": "motion-preprocess",
+          "shader_markers": [
+            "PostProcess/StencilAndMotionVectorPreprocess"
+          ],
+          "stage": "ps"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp",
+          "src/frame_generation.cpp"
+        ],
+        "reason": "The main depth resource and optional depth copy precede TempAA.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp",
+        "src/frame_generation.cpp"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-scene": {
+      "dependency_digest": "9d43d2cd027cd4749f5b4aff2430250b25b803d196834c4fb6b6aca730394eed",
+      "fact_digest": "9aa4a9a8d6dc3b9a56ae3a9388a2dd6bba638abd7c0d2e4140686dc666357188",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "camera_relative": true,
+              "major": "column",
+              "order": [
+                "vp",
+                "previous-vp",
+                "camera-position",
+                "previous-camera-position"
+              ]
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 1025,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp-prev",
+            "words": [
+              8,
+              384,
+              464,
+              48,
+              448
+            ]
+          },
+          {
+            "detail": {
+              "alternative_to": "frame-counter",
+              "projection": 256
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 1013,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              8,
+              264,
+              280
+            ]
+          },
+          {
+            "detail": {
+              "extent": "full-or-active"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1011,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "float2",
+            "words": [
+              8,
+              16
+            ]
+          },
+          {
+            "detail": {
+              "axes": [
+                "x",
+                "y"
+              ]
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1017,
+            "method": "shader.cbv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-fraction",
+            "words": [
+              8,
+              1376
+            ]
+          },
+          {
+            "detail": {
+              "translation": "current-camera-minus-previous-camera"
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 421,
+            "path": "src/frame_generation.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "unjitter-and-translate-to-previous"
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-scene",
+        "license": "MIT",
+        "match": {
+          "bytes": 1424,
+          "main_depth": "elden-ring-motion-prep",
+          "pass": "scene",
+          "shader_markers": [
+            "_Velo"
+          ],
+          "space": 0,
+          "stage": "vs"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp",
+          "src/frame_generation.cpp"
+        ],
+        "reason": "Scene vertex constants use camera-relative coordinates. Match the main depth owner and active extent.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp",
+        "src/frame_generation.cpp"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-sharpen": {
+      "dependency_digest": "80d1344cb666bea7060108b6c9043a0cbca949a0f9f087068e2d13fa411a1031",
+      "fact_digest": "805090da20aea28e415dddaeead878a869bcfb10b086c888b42c3df22936273f",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "timing": "post-taa"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 2652,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 2653,
+            "method": "shader.output",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-sharpen",
+        "license": "MIT",
+        "match": {
+          "equal_size_and_format": true,
+          "marker_path": "normalized-separators",
+          "pass": "sharpen",
+          "shader_markers": [
+            "PostProcess/SharpenFilter"
+          ],
+          "stage": "ps"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp"
+        ],
+        "reason": "This post-temporal pass reads the resolved scene before sharpening.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-ssr-convert": {
+      "dependency_digest": "80d1344cb666bea7060108b6c9043a0cbca949a0f9f087068e2d13fa411a1031",
+      "fact_digest": "b46ec40566f8517d8df813149434b6e78324bf84162f7fd272245616f2c9a51d",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "extent": "half"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 4860,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-ssr-convert",
+        "license": "MIT",
+        "match": {
+          "pass": "ssr-convert",
+          "producer": "elden-ring-depth-half",
+          "shader_markers": [
+            "GXSsrConvertDepth"
+          ],
+          "stage": "ps"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp"
+        ],
+        "reason": "The reflection pass reads the half-size DSV from the preceding downsample.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-ssr-water": {
+      "dependency_digest": "80d1344cb666bea7060108b6c9043a0cbca949a0f9f087068e2d13fa411a1031",
+      "fact_digest": "d4eba15a08fe2cac6c2d47c4d93abe2c6c8f3ac99da464b66c1078f4f70a39f9",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "encoding": "linear"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 4950,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "srv",
+            "words": [
+              27
+            ]
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-ssr-water",
+        "license": "MIT",
+        "match": {
+          "pass": "ssr-water",
+          "producer": "elden-ring-ssr-convert",
+          "shader_markers": [
+            "_FwdSsr"
+          ],
+          "stage": "ps"
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp"
+        ],
+        "reason": "The reflection draw uses converted linear depth. Its samples are not hardware device Z.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    },
+    "elden-ring-taa": {
+      "dependency_digest": "9d43d2cd027cd4749f5b4aff2430250b25b803d196834c4fb6b6aca730394eed",
+      "fact_digest": "546783e64b1ba58077f22e7eebeeded708b65335ac414c7c3e12d02ed8162e62",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Mason Petrosky"
+        ],
+        "engine": "FromSoftware",
+        "fields": [
+          {
+            "detail": {
+              "format_matches": "target"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 2230,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "jittered": false,
+              "resource_format": 34
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 2232,
+            "method": "shader.srv",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 2233,
+            "method": "shader.output",
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "configurable_sign": true,
+              "pixel_signs": [
+                -1,
+                -1
+              ],
+              "units": "render-height"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 2436,
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "height-relative-xy"
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 2441,
+            "path": "src/addon.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "evaluate-at-taa"
+          }
+        ],
+        "game_id": "elden-ring",
+        "id": "elden-ring-taa",
+        "license": "MIT",
+        "match": {
+          "depth_pass": "elden-ring-motion-prep",
+          "instances": 1,
+          "marker_path": "normalized-separators",
+          "pass": "taa",
+          "same_extent": [
+            "color",
+            "depth",
+            "motion",
+            "target"
+          ],
+          "shader_markers": [
+            "PostProcess/TempAA"
+          ],
+          "stage": "ps",
+          "vertices": 3
+        },
+        "name": "Elden Ring",
+        "paths": [
+          "src/addon.cpp",
+          "src/frame_generation.cpp"
+        ],
+        "reason": "TempAA binds the HDR image and the two-channel velocity field. Depth comes from the earlier prep pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/addon.cpp",
+        "src/frame_generation.cpp"
+      ],
+      "source_commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "version": 1
+    }
+  },
+  "repository": "masonpetrosky/EldenRingDLSS",
+  "schema_version": 1
+}

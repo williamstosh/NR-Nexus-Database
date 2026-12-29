@@ -1,0 +1,1394 @@
+{
+  "commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "9263cc2bd019e22d9159f42d4354e44d05e290a67de8b646829ae878e7fa5a53",
+    "docs/FINDINGS.md": "fa7326232cf80b7dcc28496c653d466c04a9a5d481d178cfcd5d7600affdf305",
+    "docs/shaders/RE4DLSS-cs1cfde08a.txt": "6667f77e5aa548a83d0a84f90312ddba757a8e8055e402d198482fc8c750e1a5",
+    "docs/shaders/RE4DLSS-cs226d3330.txt": "e9c5e4a394c2ed3f6ef848e1c3d4e7263ecea210bd2867c069f4410f32679403",
+    "docs/shaders/RE4DLSS-cs26f116ba.txt": "b6c944606c4a22bd5a147b0f2b0e4561a3b17fe390e1d211cfc9a2be3d522a6b",
+    "docs/shaders/RE4DLSS-cs5469503e.txt": "fe8cb28f5290627b3119503a946f0c58b0fe6957302463be2088605c99af9cdb",
+    "docs/shaders/RE4DLSS-cs7bfbae60.txt": "92849539c3f5df1649106b561fc52e03f541d5a3be69c7f98e25d20fa9b9740b",
+    "docs/shaders/RE4DLSS-csd2efdab0.txt": "2e4581749d2262a26368d24c8c43043604518119c9b9212196ce39ad758c3689",
+    "docs/shaders/rt/cs200f44e3.txt": "c65126f366820b5ba767e95d344381e13f3478315e13566ccec6f81aeca4796e",
+    "docs/shaders/rt/cs3dd76aeb.txt": "82e32a34a3b0ac3a797cf298482168245986b8b00b7252eca37658b472e615ef",
+    "docs/shaders/rt/cs4c66de88.txt": "3948041250549b5d7d340fb10f92c0707c1e6bb045efc6758b6b4b4f84eec007",
+    "docs/shaders/rt/cs567f11a3.txt": "2d99ffe21495b353b830970ad12f6764482f14b6c103e2d11bd250028ee358b5",
+    "docs/shaders/rt/csb38899cf.txt": "b36fcdd4057e3e778f6022f76e27ee8ced7389efd5482f7d0693d9bca3dee84c",
+    "docs/shaders/rt/cse1d94131.txt": "6b3dc64e88403892390cb0c70712ab63964718929154a1d73ae3c00d38e795b0",
+    "docs/shaders/rt/csfc8ea1ae.txt": "5a4c9134706ee7fd129b0909a7d6df934a6204b6a68d1c34205ea8d0649c5b9a",
+    "src/main.cpp": "664d5ce6e31eb64554a038047b7a9ee8fad7c3f11308c4161901689b8f69851f",
+    "src/upscaler.cpp": "147fe75a013428a6cbca50a28cfcd5c3c06ab9f6c93612635f70c22173b37e44"
+  },
+  "jobs": {
+    "camera-search": {
+      "dependency_digest": "1713ca328281228c00e61d82fd1866cc8be7711040f7b07b83ce8f3ac187c432",
+      "fact_digest": "31717ea9d7e63fa5a66c0ce86273803e6d0202a95cab15f9c2233d9531512287",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "reject_mirrored_views": true,
+              "size_offset": 368
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 443,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Validate candidate buffers against render dimensions and camera geometry"
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "camera-search",
+        "license": "MIT",
+        "match": {
+          "pass": "scene-info-search"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "src/upscaler.cpp"
+        ],
+        "reason": "Fallback when a fixed camera block is unavailable.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "fsr2-accumulate": {
+      "dependency_digest": "96369ed46d8f049b66fc68289a3b7fdd048d456c51e2493ff0394972b29f3e48",
+      "fact_digest": "e25c4bf4ed0c02a287cb7285767772cd73008eed4c1b15c8c6dd40500426e534",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "display_offset": 8,
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1415,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uint2",
+            "words": [
+              0,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "units": "render pixels"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 1448,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "pixels++",
+            "words": [
+              0,
+              40
+            ]
+          },
+          {
+            "detail": {
+              "reset_on": "zero or decrease"
+            },
+            "field": "reset",
+            "format": 0,
+            "kind": "binding",
+            "line": 1445,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "counter",
+            "words": [
+              0,
+              28
+            ]
+          },
+          {
+            "detail": {
+              "cbv": 0,
+              "device_to_view_offset": 64,
+              "reversed": true,
+              "tan_half_fov_offset": 116
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1538,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Recover clip distances and vertical FOV from FSR depth and projection constants"
+          },
+          {
+            "detail": {
+              "cbv": 0,
+              "pre_exposure_offset": 112
+            },
+            "field": "color",
+            "kind": "algorithm",
+            "line": 1450,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Use positive FSR pre-exposure for the replacement"
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 83,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE4DLSS-cs226d3330.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1381,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 1838,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Discard the collected chain for a secondary view before replacement"
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "fsr2-accumulate",
+        "license": "MIT",
+        "match": {
+          "pass": "fsr2",
+          "phase": "accumulate",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "226d3330"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/shaders/RE4DLSS-cs226d3330.txt",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Use the original FSR constants for the primary view before RCAS.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE4DLSS-cs226d3330.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "fsr2-color": {
+      "dependency_digest": "f6f90954e79672c140951fbbe4bf4e142d2318ac389ffc78d386bc728f472864",
+      "fact_digest": "2303f271c86e28b427eba236abef636fa6664e0058e63ced1931993cca17281f",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "timing": "at dispatch"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1836,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "fsr2-color",
+        "license": "MIT",
+        "match": {
+          "pass": "fsr2",
+          "phase": "color",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "aa8d773e"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/FINDINGS.md",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Collect this stage on the same list before the main view accumulates.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "fsr2-depth": {
+      "dependency_digest": "f6f90954e79672c140951fbbe4bf4e142d2318ac389ffc78d386bc728f472864",
+      "fact_digest": "0ce929bcf223c534ba3e5a9888279aa4491c3b7eb7a0d2343383670852318193",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1835,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "observed_resource": "r32f",
+              "reversed": true,
+              "source_srv": 0,
+              "timing": "after dispatch"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1835,
+            "method": "shader.uav",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "fsr2-depth",
+        "license": "MIT",
+        "match": {
+          "pass": "fsr2",
+          "phase": "depth",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "d2efdab0"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/FINDINGS.md",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Collect this stage on the same list before the main view accumulates.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "fsr2-motion": {
+      "dependency_digest": "0f79633f07ff6c6af584b1d698fb5ac81698f0d3d54594c28afdc7205559ff5d",
+      "fact_digest": "254f6fa62b22bb6ffba05e83e01552b3667d29db237ce96406335d2b11432ef4",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1834,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "display_offset": 8,
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 42,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs5469503e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uint2",
+            "words": [
+              0,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "units": "render pixels"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 48,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs5469503e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "pixels++",
+            "words": [
+              0,
+              40
+            ]
+          },
+          {
+            "detail": {
+              "reset_on": "zero or decrease"
+            },
+            "field": "reset",
+            "format": 0,
+            "kind": "binding",
+            "line": 46,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs5469503e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "counter",
+            "words": [
+              0,
+              28
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "direction": "current to previous",
+              "jitter_removed": true,
+              "pixel_scale": [
+                "render width",
+                "render height"
+              ],
+              "source_srv": 0,
+              "timing": "after dispatch",
+              "units": "UV",
+              "y": "down"
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 1834,
+            "method": "shader.uav",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "fsr2-motion",
+        "license": "MIT",
+        "match": {
+          "pass": "fsr2",
+          "phase": "motion",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "5469503e"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/FINDINGS.md",
+          "docs/shaders/RE4DLSS-cs5469503e.txt",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Collect this stage on the same list before the main view accumulates.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE4DLSS-cs5469503e.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "fsr2-prepare": {
+      "dependency_digest": "46737e38b871835b34aca4e916dd11e6fd0a7d891ff8ba90b77bf2de8cce3ff6",
+      "fact_digest": "54d78de95928c709337ee3a0c01b4c89a56cdeb8429f04078715bee629a4bdaf",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "display_offset": 8,
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 46,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs26f116ba.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uint2",
+            "words": [
+              0,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "units": "render pixels"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 52,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs26f116ba.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "pixels++",
+            "words": [
+              0,
+              40
+            ]
+          },
+          {
+            "detail": {
+              "reset_on": "zero or decrease"
+            },
+            "field": "reset",
+            "format": 0,
+            "kind": "binding",
+            "line": 50,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs26f116ba.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "counter",
+            "words": [
+              0,
+              28
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 79,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE4DLSS-cs26f116ba.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "fsr2-prepare",
+        "license": "MIT",
+        "match": {
+          "pass": "fsr2",
+          "phase": "prepare",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "26f116ba"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/FINDINGS.md",
+          "docs/shaders/RE4DLSS-cs26f116ba.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original FSR resource declarations at the prepare input pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE4DLSS-cs26f116ba.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "fsr2-rcas": {
+      "dependency_digest": "a4af032fb3d7f8abd049c76437add2a6323568d3c3775f4b4c82fb386e001998",
+      "fact_digest": "1811c0fe7745d089e801b3a095082618d68cda725aa95b14689b7e86f574778a",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "display_offset": 8,
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 42,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs1cfde08a.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uint2",
+            "words": [
+              0,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "units": "render pixels"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 48,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs1cfde08a.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "pixels++",
+            "words": [
+              0,
+              40
+            ]
+          },
+          {
+            "detail": {
+              "reset_on": "zero or decrease"
+            },
+            "field": "reset",
+            "format": 0,
+            "kind": "binding",
+            "line": 46,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs1cfde08a.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "counter",
+            "words": [
+              0,
+              28
+            ]
+          },
+          {
+            "detail": {
+              "extent": "display"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 89,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE4DLSS-cs1cfde08a.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 90,
+            "method": "shader.output",
+            "path": "docs/shaders/RE4DLSS-cs1cfde08a.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "fsr2-rcas",
+        "license": "MIT",
+        "match": {
+          "pass": "fsr2",
+          "phase": "rcas",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "1cfde08a"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/FINDINGS.md",
+          "docs/shaders/RE4DLSS-cs1cfde08a.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original FSR resource declarations at the RCAS pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE4DLSS-cs1cfde08a.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "fsr2-reactive": {
+      "dependency_digest": "f6f90954e79672c140951fbbe4bf4e142d2318ac389ffc78d386bc728f472864",
+      "fact_digest": "034da0d7011c62cbe1d431d4a61dd7507c72f4866ef1c5bc2f94679b84819a9e",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1832,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "role": "reactivity",
+              "slot": 0,
+              "view": "uav"
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 1832,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Reactive mask starts a new same-list FSR input chain"
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "fsr2-reactive",
+        "license": "MIT",
+        "match": {
+          "pass": "fsr2",
+          "phase": "reactive",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "1e379886"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/FINDINGS.md",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Collect this stage on the same list before the main view accumulates.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "fsr2-reconstruct": {
+      "dependency_digest": "319c7d8fb904dbc886c08de47bf4c672e9313423ec44e1d25441935eb762ba4d",
+      "fact_digest": "2d12643b75c0f0588629c55ad734bb3079c53b59591ac50d57c6917b2951f3e1",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "display_offset": 8,
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 42,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs7bfbae60.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "uint2",
+            "words": [
+              0,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "units": "render pixels"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 48,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs7bfbae60.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "pixels++",
+            "words": [
+              0,
+              40
+            ]
+          },
+          {
+            "detail": {
+              "reset_on": "zero or decrease"
+            },
+            "field": "reset",
+            "format": 0,
+            "kind": "binding",
+            "line": 46,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE4DLSS-cs7bfbae60.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "counter",
+            "words": [
+              0,
+              28
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "direction": "current to previous",
+              "jitter_removed": true,
+              "units": "UV",
+              "y": "down"
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 75,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE4DLSS-cs7bfbae60.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv.xy.uv++",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "observed_resource": "r32f",
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 76,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE4DLSS-cs7bfbae60.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "fsr2-reconstruct",
+        "license": "MIT",
+        "match": {
+          "pass": "fsr2",
+          "phase": "reconstruct",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "7bfbae60"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/FINDINGS.md",
+          "docs/shaders/RE4DLSS-cs7bfbae60.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original FSR resource declarations at the reconstruct and dilate pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE4DLSS-cs7bfbae60.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "output-replay": {
+      "dependency_digest": "eb35990000eec9edf3099fe702fb69975fa4802ea3a4a9450b9ac99a4a8c2559",
+      "fact_digest": "f5f7733c8fb25e6595f089821f0ee06672141425b1747823d24c7b1853d42667",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "requires": [
+                "pre-HUD copy",
+                "game draw state",
+                "separate target"
+              ]
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1619,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Replay the final draw using the scene saved before the HUD"
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "output-replay",
+        "license": "MIT",
+        "match": {
+          "pass": "output",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "9d1f6421"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "The final game shader sees the composited picture.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "rt-upscale": {
+      "dependency_digest": "6e08389f9dfe8dd69fafee2fbed62f9b150fe9920f2cecb3436e7847e7342992",
+      "fact_digest": "6beb806f1ac43e1f83c81c81b4fc779bc96dce44f8a61ae00e983651a6ed9b6c",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "base_metallic_srv": 3,
+              "normal_roughness_srv": 4
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 1048,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Decode material and normal inputs for ray reconstruction"
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 206,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/cs4c66de88.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 47,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4c66de88.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 56,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4c66de88.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 50,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4c66de88.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "rt-upscale",
+        "license": "MIT",
+        "match": {
+          "pass": "rt-upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "4c66de88"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "docs/shaders/rt/cs4c66de88.txt",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Original ray-tracing resolve supplies material guides when active.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs4c66de88.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    },
+    "rt-upscale-gi": {
+      "dependency_digest": "eb35990000eec9edf3099fe702fb69975fa4802ea3a4a9450b9ac99a4a8c2559",
+      "fact_digest": "7bc786836db30ab8e164027724dc19ddcd83b23d42c07ce652253c93a3a94797",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "base_metallic_srv": 3,
+              "normal_roughness_srv": 4
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 1048,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Decode material and normal inputs for ray reconstruction"
+          },
+          {
+            "detail": {
+              "layout": "row-major float4x4"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 1055,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp",
+            "words": [
+              0,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1057,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          }
+        ],
+        "game_id": "resident-evil-4",
+        "id": "rt-upscale-gi",
+        "license": "MIT",
+        "match": {
+          "pass": "rt-upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "e0f541ce"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 4 (2023)",
+        "paths": [
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Original ray-tracing resolve supplies material guides when active.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE4DLSS-csd2efdab0.txt",
+        "docs/shaders/rt/cs200f44e3.txt",
+        "docs/shaders/rt/cs3dd76aeb.txt",
+        "docs/shaders/rt/cs567f11a3.txt",
+        "docs/shaders/rt/csb38899cf.txt",
+        "docs/shaders/rt/cse1d94131.txt",
+        "docs/shaders/rt/csfc8ea1ae.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/RE4DLSS",
+  "schema_version": 1
+}

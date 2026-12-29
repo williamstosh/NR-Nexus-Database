@@ -1,0 +1,363 @@
+{
+  "commit": "2e7faa676d7a0a0d4f97030f8025d5f008823410",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "README.md": "b6d4a433cd5757da79c79bf350574c32081a86a23d8b4ad5f35d805f280fc9a1",
+    "THIRD_PARTY_NOTICES.txt": "e4da46a2f7676e114c2b0aef239ca71bf843a27279be63d357aa322e66bfcd30",
+    "docs/FINDINGS.md": "c86b47e24c90dd843aa59753e72a2e5b7f23174064745527c20b4a56e3bfeec4",
+    "src/main.cpp": "5d307eefb8d38460f7cfda0c6a810764a204e76766ed18afb536bd21d731c46f",
+    "src/upscaler.cpp": "5b283696b57227ae13157e6b847a326c3c11d666e9520546f66c2368baf2c544"
+  },
+  "jobs": {
+    "compose": {
+      "dependency_digest": "bfd6f18cfb6af068530185c8366f142d77f312a32e9e5034d61c2fbe35a6c2ef",
+      "fact_digest": "89d02378a87653ad0cb5257181952995b66788d7d1d53da0c767f05b9ea50d19",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "executables": [
+          "DyingLightGame.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "storage_format": 26
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 19,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "dying-light",
+        "id": "compose",
+        "license": "MIT",
+        "match": {
+          "pass": "compose",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "dfdd12d2"
+          },
+          "stage": "ps"
+        },
+        "name": "Dying Light",
+        "paths": [
+          "src/upscaler.cpp",
+          "src/main.cpp",
+          "README.md",
+          "docs/FINDINGS.md"
+        ],
+        "reason": "The pre-tonemap scene and its exposure precede the SMAA stages.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "2e7faa676d7a0a0d4f97030f8025d5f008823410",
+      "version": 1
+    },
+    "edge": {
+      "dependency_digest": "19d6c734310c70972e2395e689c120b2f14a50925079b29d638d544fcdb56eee",
+      "fact_digest": "c49653c0d1bfff70f0527669f2c11dbb68ad6a5d8d6843d21160d97c994dde6f",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "executables": [
+          "DyingLightGame.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "encoding": "reversed-infinite",
+              "same_frame": true,
+              "storage_format": 19
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 1449,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "dsv"
+          }
+        ],
+        "game_id": "dying-light",
+        "id": "edge",
+        "license": "MIT",
+        "match": {
+          "pass": "edge",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "551570b8"
+          },
+          "stage": "ps"
+        },
+        "name": "Dying Light",
+        "paths": [
+          "src/upscaler.cpp",
+          "src/main.cpp",
+          "README.md"
+        ],
+        "reason": "The original scene depth is the depth-stencil target of the edge pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "2e7faa676d7a0a0d4f97030f8025d5f008823410",
+      "version": 1
+    },
+    "smaa-t2x": {
+      "dependency_digest": "bfd6f18cfb6af068530185c8366f142d77f312a32e9e5034d61c2fbe35a6c2ef",
+      "fact_digest": "189a9afccd17aa7f0d32a31245f4c3dc79c9d9bd6b1cc8009691cbbf5a91b389",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "executables": [
+          "DyingLightGame.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "storage_format": 34
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 1092,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1115,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 23,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1091,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "scale": [
+                "-width",
+                "-height"
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 1177,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Current minus previous UV to previous pixels"
+          }
+        ],
+        "game_id": "dying-light",
+        "id": "smaa-t2x",
+        "license": "MIT",
+        "match": {
+          "pass": "smaa-t2x",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "417d6be2"
+          },
+          "stage": "ps"
+        },
+        "name": "Dying Light",
+        "paths": [
+          "src/upscaler.cpp",
+          "src/main.cpp",
+          "README.md",
+          "docs/FINDINGS.md"
+        ],
+        "reason": "Read the original UV velocity, current graded color and history at temporal resolve.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "2e7faa676d7a0a0d4f97030f8025d5f008823410",
+      "version": 1
+    },
+    "weights": {
+      "dependency_digest": "19d6c734310c70972e2395e689c120b2f14a50925079b29d638d544fcdb56eee",
+      "fact_digest": "0dc2751b4973e54c2a126026b71ed68b3b89818f9aaac86e1134d0279177cb0f",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "executables": [
+          "DyingLightGame.exe"
+        ],
+        "fields": [
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 996,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc-+",
+            "words": [
+              2,
+              488,
+              504
+            ]
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 998,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              2,
+              232
+            ]
+          },
+          {
+            "detail": {
+              "cbv": 2,
+              "offset_bytes": 500
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1003,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Reciprocal projection Y scale gives tan of half vertical FOV"
+          }
+        ],
+        "game_id": "dying-light",
+        "id": "weights",
+        "license": "MIT",
+        "match": {
+          "pass": "weights",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "cc65fd3f"
+          },
+          "stage": "ps"
+        },
+        "name": "Dying Light",
+        "paths": [
+          "src/upscaler.cpp",
+          "src/main.cpp",
+          "README.md"
+        ],
+        "reason": "SMAA weights use the actual jittered projection from this frame.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "2e7faa676d7a0a0d4f97030f8025d5f008823410",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/DyingLightDLSS",
+  "schema_version": 1
+}

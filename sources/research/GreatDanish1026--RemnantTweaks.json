@@ -1,0 +1,45 @@
+{
+  "commit": "71d370571bb0300fba6114f7cc518396871d740d",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
+    "README.md": "73f826e782b3dd319c525252afd21d1cfdc61efba9286589337422f801726fcf",
+    "THIRD_PARTY_NOTICES.txt": "6129e9b65a8b302e3ba92137a78c55a1e9cf91586467c73610c61b71424ed505",
+    "src/main.cpp": "9411930501a97fc3878556040e460ecaaa184caee38678f485c284cb2c34aaa3"
+  },
+  "jobs": {
+    "controls-remnant-2": {
+      "dependency_digest": "dfe4597209b6113a5cced1fc3f26c7249cf22d1628b6c59595defba78c2a9a92",
+      "fact_digest": "94dc1fa92cbfba1adeab583fb43ae9ecea23a4e768d7f8bfb1605230c2bbca9e",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [],
+        "game_id": "remnant-2",
+        "id": "controls-remnant-2",
+        "license": "MIT",
+        "match": {},
+        "name": "Remnant II",
+        "paths": [
+          "src/main.cpp",
+          "README.md"
+        ],
+        "reason": "The graphics controls do not expose a scene texture or a temporal pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "71d370571bb0300fba6114f7cc518396871d740d",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/RemnantTweaks",
+  "schema_version": 1
+}

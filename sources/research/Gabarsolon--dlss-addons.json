@@ -1,0 +1,3746 @@
+{
+  "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+  "extractor": "community_addons",
+  "files": {
+    "LICENSE": "fd4837667729c5b7b98516c791cc921f1a335be3581bc171a2d7c2c737ea879e",
+    "README.md": "bf330cff4d1c8538e511bf8fdd31ae1d2ddee366f409a48ca630725feb8a1fad",
+    "acsyndicate/README.md": "081d9cc4069f3cf20a690cf9e8273dfed6b45455cb7cbec59e047dc09fb2c436",
+    "acsyndicate/src/camera_uploads.h": "2b905a2f2ad7651016cbeffbeda79160c8dd17bbe3e60e2c3448c46755cbd99b",
+    "acsyndicate/src/cinematic.h": "9cc58f257da755ed1672816e3e9b818081615de9ce445017697b9a0482ac53ce",
+    "acsyndicate/src/core.cpp": "0591dee573b9c2afe90b5055e27bbe603f2c43f4bddc4f05d39aa45ba5229253",
+    "acsyndicate/src/loader.cpp": "b1e0f5f1b7320b8bd788cb2734a366f01760ab6c93a0f802a6ea304cc7f038ca",
+    "docs/ac-syndicate.md": "9b7f2de060481a8af6bb6ad5ebd916bf1c016e6c133996ee4bd2a8c47b3944ff",
+    "docs/evilwithin.md": "08b39832a5a7e2b74a7f47aae73b4d307c14edd19d9cf14e48db1d9a2e88aa57",
+    "docs/evilwithin2.md": "7b273bbcc4f60f29ce52af38bd0deac6dd85e2833fed54f644a224c86369ef6e",
+    "docs/nfs-2015.md": "f14d28adcf66ebcdac85651adad7128de53145e5102a4c491a2b3bf17c3c8e8f",
+    "docs/re2.md": "1118c3b0485326d2d41d9b82f053428f6eb567931bd95e864ff85c6a6b894327",
+    "docs/re3.md": "ab93f11d36f24e545246d210cd7048d2e23cf44aff0e082a535f95cbb24e74f3",
+    "docs/thehunter.md": "6a007d986a359a0e3e287ab87c5ada198641ae29919427090a7082aba4a8a34e",
+    "docs/watch-dogs.md": "f99ed486c480480897ef15b1d3c0eb31a655c97840d167343a9e14c7efca540f",
+    "docs/wolfenstein-tno.md": "bddc9aa399be3cfa0e269d79fcba06fecab8fa24118d7b3b8bbd070428a9b5b9",
+    "evilwithin/README.md": "39de4c557b4358203b50c08002a0db03cdfa8056464f615c08d5ca6b085a7d36",
+    "evilwithin/src/camera_fallback.h": "19d5285d83fcc09acdbb69e0d77f1d569cf322d91b44e46e78ed21756d20bf6e",
+    "evilwithin/src/core.cpp": "bfcfba57361636c66684e4e1d2650ff9ab1d7c5f8db53535c55bf7a08354f9be",
+    "evilwithin/src/dlss.h": "d66451dbb70709572979d1e38af8ed6f390b9c4fd37f78abee00b60649be7863",
+    "evilwithin/src/loader.cpp": "c66ebc95abceb047a270f37f0c313e33a89f939eda9c3bdfaf89e1d0efdcf37d",
+    "evilwithin2/README.md": "4dafd781b67642341e671637824725a8048d8a7e34cb121fad76e436b6920c4c",
+    "evilwithin2/src/core.cpp": "ce16093f49892459808c3479941b2c55a718a0ac61b850668005107bc1e33614",
+    "evilwithin2/src/dlss.h": "750a52890160d6a7a49f19a55fd76aedb3d2df09254f32ab9b2de4f589e0c117",
+    "evilwithin2/src/loader.cpp": "6461c1835a88eb6d8a69ccce33f877fa66f9e7c13d2d18dc7a71dd2b3a482a35",
+    "evilwithin2/src/sampling.h": "1fdb743a9d4a73675dc1d4e0ce0174d6821baa8a42d915b6bef9e35fe447a0e2",
+    "nfs2015/README.md": "3edadb7dc115cd8f7f92426fb2567c9d206cfc4bf1f2c2778e62318d4f7402e6",
+    "nfs2015/src/dlss.cpp": "da5c160668241c1cd924c30a6080b863bdbd7775d890cceb26163371018265b6",
+    "re2/README.md": "67332659cbe087883dcc94167e2e0b9f6ab8100bf38b608cd0f7355dfc922e85",
+    "re2/src/core.cpp": "3c67335a2c51dfe2c0dea4ab6fafcae92b8b33687c198c6937c53f67688617ea",
+    "re2/src/dlss.h": "169fed381b74010e2040ca07012ece430dfa16112680bda33d4087e37d432b8d",
+    "re2/src/loader.cpp": "3abd3eb0322a23e838c1858b8fc515b7bc42ff6d765048af0274e6d042aac525",
+    "re3/README.md": "23c19d0c4a0afc2d8c530bc27fa2b32f95c4bee0c61c7acb893f5262c8e05c46",
+    "re3/src/core.cpp": "49a792dcf19c6138e901c65ed8d37b8769050a5e2d1e0174a74c7052e35eb9fd",
+    "re3/src/core_d3d12.h": "26461de23a0720943b3c02a46363020600665387b3d9c0fff174ce5ac5739e7e",
+    "re3/src/dlss.h": "b84580a79ac77ede356fe88a7ce52bba0b40e7a28f3cb6e3559bf946b906ec80",
+    "re3/src/dlss_d3d12.h": "e152483475469ccc99e8284f5ff0a87e50ff4ddfde658d511750df3678cb4080",
+    "re3/src/loader.cpp": "22f4cfc14dce21e5ceb8a7f4ccc42c1e3880584b9cc0b2585ef3eb4b0ba9124f",
+    "re3/src/loader_d3d12.h": "108bd681f1d672798ab8f0c075055a7c3b3782bec4493df40d692cacc6aa7447",
+    "thehunter/NOTICE.txt": "85a51f3e5c3671c02cf0a50f30a79d3223a2611e6f4b6aa254a2ba02d7e61447",
+    "thehunter/README.md": "2abca1f45438e898f7d8deb122b48ab032998aa6bf02e4f9b34f12b7fd61d7e6",
+    "thehunter/src/core.cpp": "38af49f9651fd520868f33673a5b993c65854ada598d807410b26d5afca9caa4",
+    "thehunter/src/dlss.h": "88f85261e197f8dea31128beea359fde65f0d1d3093f9004400c29edd1c3e45e",
+    "thehunter/src/loader.cpp": "8aa3a9b6334efb56ed606a613b8f906bd82b5807f77839ad370bd984cf646f70",
+    "watchdogs/README.md": "0f5b306827e6dca86fc1d022f11317bbb3b7dda64a97b39f7876067ecf7c8f03",
+    "watchdogs/src/wddlss.cpp": "f86443b111996c776854e497f2a1852975956da69872d17f30acff415d83cc06",
+    "wolfneworder/README.md": "3f1b56745262d0c8e68b012f0e2dcdef2a396a5adebc45cfe6e9150cbcc00370",
+    "wolfneworder/src/core.cpp": "069ad8d63ee67882e7553c250cc0dc32b8574c3cf6d851fb9b86ed3172c3bd0f",
+    "wolfneworder/src/dlss.h": "ea3dfdd2b5dc3225f350cca543e88d23e154de4575a44e30bfb9fb36320effb9",
+    "wolfneworder/src/loader.cpp": "d545d0f32ca7964121d751c58b833dcdb315b18bf2e7e1469de966ba015dde8d",
+    "wolfneworder/src/objmotion.h": "fe6e55f15c014c0d7c08b14e0d780fbb98398803768457daf62f42418344db8f"
+  },
+  "jobs": {
+    "acsyndicate-dx11-depth": {
+      "dependency_digest": "ddf4bce67145a05541bf75f4da77952fc13a72b34a8f540134185f61e650d64f",
+      "fact_digest": "31d37aae7708706314d07f58683cc50c9d5223f4137c0aab56e9fedc550e9fc5",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "AnvilNext 2",
+        "executables": [
+          "ACS.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "orientation_source": "depth clear",
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 2164,
+            "method": "shader.srv",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 2167,
+            "method": "shader.cbv",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "inverse-vp",
+            "words": [
+              2,
+              432
+            ]
+          },
+          {
+            "detail": {
+              "bias_pixels": [
+                0.25,
+                -0.25
+              ],
+              "cbv": 2,
+              "ndc_to_pixels": [
+                -0.5,
+                0.5
+              ],
+              "offsets": [
+                168,
+                184
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 318,
+            "path": "acsyndicate/src/camera_uploads.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "projection parity with a fixed center bias"
+          }
+        ],
+        "game_id": "assassins-creed-syndicate",
+        "id": "acsyndicate-dx11-depth",
+        "license": "MIT",
+        "match": {
+          "pass": "motion",
+          "shaders": [
+            {
+              "algorithm": "fnv1a32",
+              "hash": "f85dcf04"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "5eb04017"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "c4db27e6"
+            }
+          ],
+          "stage": "ps"
+        },
+        "name": "Assassin's Creed Syndicate (2015)",
+        "paths": [
+          "acsyndicate/README.md",
+          "acsyndicate/src/camera_uploads.h",
+          "acsyndicate/src/core.cpp",
+          "acsyndicate/src/loader.cpp",
+          "docs/ac-syndicate.md"
+        ],
+        "reason": "The earlier motion pass supplies the depth SRV and current inverse camera, including on deferred contexts.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "acsyndicate/README.md",
+        "acsyndicate/src/camera_uploads.h",
+        "acsyndicate/src/core.cpp",
+        "acsyndicate/src/loader.cpp",
+        "docs/ac-syndicate.md"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "acsyndicate-dx11-fxaa": {
+      "dependency_digest": "b996215ddca044ec9779530f76f59f345f5e779dd7227781c9368b0206e164ef",
+      "fact_digest": "c63bdfc864c5df07148d8a6edc8f0bf2a51e0bbcbf7a2aa5b3373f9a2a0e4dd2",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "AnvilNext 2",
+        "executables": [
+          "ACS.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "dimension": "Texture2D"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 2244,
+            "method": "shader.srv",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "srv": 0
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 2244,
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "source extent at the most detailed mip"
+          },
+          {
+            "detail": {
+              "cbv": 2,
+              "formula": "saturate(B / z - A)",
+              "offsets": [
+                200,
+                204
+              ],
+              "scope": "cinematic",
+              "srv": 2,
+              "view_format": 41
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 31,
+            "path": "acsyndicate/src/cinematic.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "cinematic linear view depth to device depth"
+          },
+          {
+            "detail": {
+              "inverse_vp": [
+                2,
+                432
+              ],
+              "order": "row-major",
+              "previous_vp": [
+                7,
+                128
+              ]
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 29,
+            "path": "acsyndicate/src/cinematic.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "cinematic camera pair"
+          }
+        ],
+        "game_id": "assassins-creed-syndicate",
+        "id": "acsyndicate-dx11-fxaa",
+        "license": "MIT",
+        "match": {
+          "pass": "fxaa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "05551a09"
+          },
+          "stage": "ps"
+        },
+        "name": "Assassin's Creed Syndicate (2015)",
+        "paths": [
+          "acsyndicate/README.md",
+          "acsyndicate/src/cinematic.h",
+          "acsyndicate/src/core.cpp",
+          "acsyndicate/src/loader.cpp",
+          "docs/ac-syndicate.md"
+        ],
+        "reason": "The FXAA source sets the render size. The cinematic branch needs fresh camera constants and linear depth when TAA is absent.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "acsyndicate/README.md",
+        "acsyndicate/src/cinematic.h",
+        "acsyndicate/src/core.cpp",
+        "acsyndicate/src/loader.cpp",
+        "docs/ac-syndicate.md"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "acsyndicate-dx11-hud": {
+      "dependency_digest": "5d9b858c7f66659047f3824e1f79452e04c9caf787f9889ca55040731483f0ef",
+      "fact_digest": "60fc987a208fad8c1a58532d09a31c045c5969861393133fd1439cae3650810f",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "AnvilNext 2",
+        "executables": [
+          "ACS.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "alpha": "premultiplied",
+              "dimension": "Texture2DMS",
+              "samples": 2
+            },
+            "field": "ui",
+            "format": 0,
+            "kind": "binding",
+            "line": 1969,
+            "method": "shader.srv",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "timing": "before draw"
+            },
+            "field": "hudless",
+            "format": 0,
+            "kind": "binding",
+            "line": 1970,
+            "method": "shader.rtv",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv-before",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "assassins-creed-syndicate",
+        "id": "acsyndicate-dx11-hud",
+        "license": "MIT",
+        "match": {
+          "pass": "hud",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "06a98a66"
+          },
+          "stage": "ps"
+        },
+        "name": "Assassin's Creed Syndicate (2015)",
+        "paths": [
+          "acsyndicate/README.md",
+          "acsyndicate/src/core.cpp",
+          "acsyndicate/src/loader.cpp",
+          "docs/ac-syndicate.md"
+        ],
+        "reason": "The multisampled overlay is distinct from the current render target just before HUD composition.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "acsyndicate/README.md",
+        "acsyndicate/src/core.cpp",
+        "acsyndicate/src/loader.cpp",
+        "docs/ac-syndicate.md"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "acsyndicate-dx11-stretch": {
+      "dependency_digest": "5d9b858c7f66659047f3824e1f79452e04c9caf787f9889ca55040731483f0ef",
+      "fact_digest": "5438b4dbd5ec722c22b6cf50e0046a955fb30d0fdc1e6a8b2f3465068d09757a",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "AnvilNext 2",
+        "executables": [
+          "ACS.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 2049,
+            "method": "shader.srv",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 2050,
+            "method": "shader.output",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "assassins-creed-syndicate",
+        "id": "acsyndicate-dx11-stretch",
+        "license": "MIT",
+        "match": {
+          "operation": "stretch or copy",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "3fc07d53"
+          },
+          "stage": "ps"
+        },
+        "name": "Assassin's Creed Syndicate (2015)",
+        "paths": [
+          "acsyndicate/README.md",
+          "acsyndicate/src/core.cpp",
+          "acsyndicate/src/loader.cpp",
+          "docs/ac-syndicate.md"
+        ],
+        "reason": "The copy is an upscale only when the render source is smaller than the matched display target.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "acsyndicate/README.md",
+        "acsyndicate/src/core.cpp",
+        "acsyndicate/src/loader.cpp",
+        "docs/ac-syndicate.md"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "acsyndicate-dx11-taa": {
+      "dependency_digest": "5d9b858c7f66659047f3824e1f79452e04c9caf787f9889ca55040731483f0ef",
+      "fact_digest": "f863be580b335377df2a9d8d5841e6fb8b82857c91480380718c4cd6e4cc481f",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "AnvilNext 2",
+        "executables": [
+          "ACS.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1611,
+            "method": "shader.srv",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 1612,
+            "method": "shader.cbv",
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp-prev",
+            "words": [
+              7,
+              128
+            ]
+          },
+          {
+            "detail": {
+              "channels": "w",
+              "scope": "non-cinematic",
+              "srv": 2,
+              "threshold": 0.5
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 1615,
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 81
+            },
+            "value": "moving object mask"
+          },
+          {
+            "detail": {
+              "depth_pass": [
+                {
+                  "algorithm": "fnv1a32",
+                  "hash": "f85dcf04"
+                },
+                {
+                  "algorithm": "fnv1a32",
+                  "hash": "5eb04017"
+                },
+                {
+                  "algorithm": "fnv1a32",
+                  "hash": "c4db27e6"
+                }
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 186,
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "cross-pass camera reprojection"
+          },
+          {
+            "detail": {
+              "cbv": 7,
+              "offsets": [
+                196,
+                200
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 674,
+            "path": "acsyndicate/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "alternate by readback age"
+          }
+        ],
+        "game_id": "assassins-creed-syndicate",
+        "id": "acsyndicate-dx11-taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shaders": [
+            {
+              "algorithm": "fnv1a32",
+              "hash": "48f1ac4e"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "c3b53fc5"
+            }
+          ],
+          "stage": "ps"
+        },
+        "name": "Assassin's Creed Syndicate (2015)",
+        "paths": [
+          "acsyndicate/README.md",
+          "acsyndicate/src/core.cpp",
+          "acsyndicate/src/loader.cpp",
+          "docs/ac-syndicate.md"
+        ],
+        "reason": "The temporal draw pairs previous camera rows with a separate depth pass. Motion alpha is a mask, not a vector field.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "acsyndicate/README.md",
+        "acsyndicate/src/core.cpp",
+        "acsyndicate/src/loader.cpp",
+        "docs/ac-syndicate.md"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "evilwithin-dx11-composite": {
+      "dependency_digest": "a74cbe01567f039493d2143e4002f28991e7d4aa23758e390d042331680764ad",
+      "fact_digest": "1522901172e788243d1ca275642341e8338f444f8eb44f7eeff8c38483e5c63c",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 5",
+        "executables": [
+          "EvilWithin.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "hdr": false
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 493,
+            "method": "shader.srv",
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "the-evil-within",
+        "id": "evilwithin-dx11-composite",
+        "license": "MIT",
+        "match": {
+          "pass": "composite",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "11e93968"
+          },
+          "stage": "ps"
+        },
+        "name": "The Evil Within (2014)",
+        "paths": [
+          "docs/evilwithin.md",
+          "evilwithin/README.md",
+          "evilwithin/src/core.cpp",
+          "evilwithin/src/loader.cpp"
+        ],
+        "reason": "Current LDR color is read here. Depth and the camera come from an earlier draw.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/evilwithin.md",
+        "evilwithin/README.md",
+        "evilwithin/src/core.cpp",
+        "evilwithin/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "evilwithin-dx11-final": {
+      "dependency_digest": "a74cbe01567f039493d2143e4002f28991e7d4aa23758e390d042331680764ad",
+      "fact_digest": "b030eb889e43744cb22e9087dbb6aaba7f3d4ee3adeced3debc1be758f8e29c4",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 5",
+        "executables": [
+          "EvilWithin.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "hdr": false
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 444,
+            "method": "shader.srv",
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "the-evil-within",
+        "id": "evilwithin-dx11-final",
+        "license": "MIT",
+        "match": {
+          "pass": "final",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "b95da120"
+          },
+          "stage": "ps"
+        },
+        "name": "The Evil Within (2014)",
+        "paths": [
+          "docs/evilwithin.md",
+          "evilwithin/README.md",
+          "evilwithin/src/core.cpp",
+          "evilwithin/src/loader.cpp"
+        ],
+        "reason": "Current LDR color is read here. Depth and the camera come from an earlier draw.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/evilwithin.md",
+        "evilwithin/README.md",
+        "evilwithin/src/core.cpp",
+        "evilwithin/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "evilwithin-dx11-lighting-fog": {
+      "dependency_digest": "bae661aef9e68cd8854ee66e50fdc950752a587e2fc860f4a5f9d2267ea85d16",
+      "fact_digest": "aef7d265299aa7b0ae84a09befe96311d42cd35ef5c885622e03f8e6f713855f",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 5",
+        "executables": [
+          "EvilWithin.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "resource_format": "R24G8",
+              "reversed": false
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 577,
+            "method": "shader.srv",
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "origin_offset": 80,
+              "space": "camera-relative"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 576,
+            "method": "shader.cbv",
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "inverse-vp-origin",
+            "words": [
+              0,
+              16,
+              80
+            ]
+          },
+          {
+            "detail": {
+              "source": "add-on",
+              "units": "pixels"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 397,
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "optional scene viewport shift"
+          },
+          {
+            "detail": {
+              "requires": "previous camera and origin delta"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 24,
+            "path": "evilwithin/src/camera_fallback.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera history reprojection"
+          }
+        ],
+        "game_id": "the-evil-within",
+        "id": "evilwithin-dx11-lighting-fog",
+        "license": "MIT",
+        "match": {
+          "pass": "lighting-fog",
+          "shaders": [
+            {
+              "algorithm": "fnv1a32",
+              "hash": "72a43206"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "654b240e"
+            }
+          ],
+          "stage": "ps"
+        },
+        "name": "The Evil Within (2014)",
+        "paths": [
+          "docs/evilwithin.md",
+          "evilwithin/README.md",
+          "evilwithin/src/camera_fallback.h",
+          "evilwithin/src/core.cpp",
+          "evilwithin/src/dlss.h",
+          "evilwithin/src/loader.cpp"
+        ],
+        "reason": "Use lighting or fog history when the camera motion pass is absent.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/evilwithin.md",
+        "evilwithin/README.md",
+        "evilwithin/src/camera_fallback.h",
+        "evilwithin/src/core.cpp",
+        "evilwithin/src/dlss.h",
+        "evilwithin/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "evilwithin-dx11-motion": {
+      "dependency_digest": "5f1cdba04b791f63e990eedf505691be107518637bf4e5a6d2422ec7f6729ede",
+      "fact_digest": "dea34d3890e12972e427facabae62deb7ee219cb661246db2b2501a5caaf67fa",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 5",
+        "executables": [
+          "EvilWithin.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "resource_format": "R24G8",
+              "reversed": false
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 379,
+            "method": "shader.srv",
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "origin_offset": 80,
+              "space": "camera-relative"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 378,
+            "method": "shader.cbv",
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "inverse-vp-origin",
+            "words": [
+              0,
+              16,
+              80
+            ]
+          },
+          {
+            "detail": {
+              "source": "add-on",
+              "units": "pixels"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 397,
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "optional scene viewport shift"
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "rows": "xyw"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 378,
+            "method": "shader.cbv",
+            "path": "evilwithin/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp-prev-xyw",
+            "words": [
+              0,
+              96
+            ]
+          },
+          {
+            "detail": {
+              "source": "native camera constants"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 21,
+            "path": "evilwithin/src/dlss.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera reprojection from depth"
+          }
+        ],
+        "game_id": "the-evil-within",
+        "id": "evilwithin-dx11-motion",
+        "license": "MIT",
+        "match": {
+          "pass": "motion",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "8a6aaa58"
+          },
+          "stage": "ps"
+        },
+        "name": "The Evil Within (2014)",
+        "paths": [
+          "docs/evilwithin.md",
+          "evilwithin/README.md",
+          "evilwithin/src/core.cpp",
+          "evilwithin/src/dlss.h",
+          "evilwithin/src/loader.cpp"
+        ],
+        "reason": "The motion blur pass supplies depth and camera rows. Reprojection does not yield object velocity.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/evilwithin.md",
+        "evilwithin/README.md",
+        "evilwithin/src/core.cpp",
+        "evilwithin/src/dlss.h",
+        "evilwithin/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "evilwithin2-dx11-taa": {
+      "dependency_digest": "bad1191b51ae3c215dbc0dc8b91bc2f6abc56c4b11539e4e8c5e8a41e6a34620",
+      "fact_digest": "f3e5cae01467c5bb2239581bd0b89017fa47f4b20718246e37f3e6abf71af16b",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": null,
+        "executables": [
+          "TEW2.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "resource_format": "R32G8X24_TYPELESS",
+              "reversed": false
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 259,
+            "method": "shader.srv",
+            "path": "evilwithin2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "content": "opaque HDR",
+              "resource_format": "R16G16B16A16_FLOAT"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 260,
+            "method": "shader.srv",
+            "path": "evilwithin2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "content": "transparent scene",
+              "resource_format": "R16G16B16A16_FLOAT"
+            },
+            "field": "layers",
+            "format": 0,
+            "kind": "binding",
+            "line": 261,
+            "method": "shader.srv",
+            "path": "evilwithin2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "direction": "current-minus-previous",
+              "encoding": "uv",
+              "resource_format": "R16G16B16A16_FLOAT",
+              "timing": "after draw",
+              "uv_scale": [
+                -1,
+                -1
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 253,
+            "method": "shader.rtv",
+            "path": "evilwithin2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "resource_format": "R16G16_FLOAT",
+              "srv": 1,
+              "timing": "before draw"
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 87,
+            "path": "docs/evilwithin2.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 75
+            },
+            "value": "object motion only"
+          },
+          {
+            "detail": {
+              "content": "opaque history",
+              "rtv": 0,
+              "timing": "after draw"
+            },
+            "field": "history",
+            "kind": "binding",
+            "line": 93,
+            "path": "docs/evilwithin2.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "rtv"
+          },
+          {
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 101,
+            "method": "shader.cbv",
+            "path": "evilwithin2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              0,
+              144
+            ]
+          },
+          {
+            "detail": {
+              "byte_offset": 32,
+              "cbv": 0,
+              "order": "row-major"
+            },
+            "field": "camera",
+            "kind": "hint",
+            "line": 113,
+            "path": "evilwithin2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 80
+            },
+            "value": "previous projection history check"
+          },
+          {
+            "detail": {
+              "cbv": 0,
+              "offsets": [
+                168,
+                164
+              ],
+              "phase_offset": 160
+            },
+            "field": "jitter",
+            "kind": "hint",
+            "line": 112,
+            "path": "evilwithin2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 82
+            },
+            "value": "native temporal parameters"
+          },
+          {
+            "detail": {
+              "source": "add-on"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 365,
+            "path": "evilwithin2/src/sampling.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "optional rendered sample offset"
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 258,
+            "method": "shader.output",
+            "path": "evilwithin2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              1
+            ]
+          }
+        ],
+        "game_id": "the-evil-within-2",
+        "id": "evilwithin2-dx11-taa",
+        "license": "MIT",
+        "match": {
+          "output_format": "R11G11B10_FLOAT",
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "b5059b1a"
+          },
+          "stage": "ps"
+        },
+        "name": "The Evil Within 2 (2017)",
+        "paths": [
+          "docs/evilwithin2.md",
+          "evilwithin2/README.md",
+          "evilwithin2/src/core.cpp",
+          "evilwithin2/src/dlss.h",
+          "evilwithin2/src/loader.cpp",
+          "evilwithin2/src/sampling.h"
+        ],
+        "reason": "The combined vector field is an output of TAA. Read it after the draw and ignore blur and depth in ZW.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/evilwithin2.md",
+        "evilwithin2/README.md",
+        "evilwithin2/src/core.cpp",
+        "evilwithin2/src/dlss.h",
+        "evilwithin2/src/loader.cpp",
+        "evilwithin2/src/sampling.h"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "nfs2015-dx11-taa": {
+      "dependency_digest": "150f81ec95258978519ef7e86db6836e3241e0562e0d4621f31fb04bd9a729e5",
+      "fact_digest": "bd3d38494936cd2d6c310f070a9d29a856d66ab87e82f3a37a4f46d37be8181c",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": null,
+        "executables": [
+          "NFS16.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 643,
+            "method": "shader.srv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "direction": "current-minus-previous",
+              "encoding": "ndc",
+              "uv_scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 644,
+            "method": "shader.srv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv.xy.ndc-+",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "hdr": true
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 645,
+            "method": "shader.srv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 646,
+            "method": "shader.output",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "jittered_offset": 192,
+              "order": "row-major",
+              "relative_to": "bound range"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 281,
+            "method": "shader.cbv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "inverse-vp",
+            "words": [
+              0,
+              128
+            ]
+          },
+          {
+            "detail": {
+              "ndc_to_pixels": [
+                0.5,
+                -0.5
+              ],
+              "order": "row-major",
+              "relative_to": "bound range"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 281,
+            "method": "shader.cbv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "inverse-vp+-",
+            "words": [
+              0,
+              192,
+              128
+            ]
+          }
+        ],
+        "game_id": "need-for-speed-2015",
+        "id": "nfs2015-dx11-taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "71d3ee44"
+          },
+          "stage": "cs",
+          "variant": "taa"
+        },
+        "name": "Need for Speed (2015)",
+        "paths": [
+          "docs/nfs-2015.md",
+          "nfs2015/README.md",
+          "nfs2015/src/dlss.cpp"
+        ],
+        "reason": "The compute resolve reads device depth, NDC velocity and HDR scene color. The UAV is the native TAA result.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/nfs-2015.md",
+        "nfs2015/README.md",
+        "nfs2015/src/dlss.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "nfs2015-dx11-taa-dof": {
+      "dependency_digest": "150f81ec95258978519ef7e86db6836e3241e0562e0d4621f31fb04bd9a729e5",
+      "fact_digest": "4560679b7d527866c7620ca369016d7b8645486b4fba0b996ecdf59227560acb",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": null,
+        "executables": [
+          "NFS16.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 643,
+            "method": "shader.srv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "direction": "current-minus-previous",
+              "encoding": "ndc",
+              "uv_scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 644,
+            "method": "shader.srv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv.xy.ndc-+",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "hdr": true
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 645,
+            "method": "shader.srv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 646,
+            "method": "shader.output",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "jittered_offset": 192,
+              "order": "row-major",
+              "relative_to": "bound range"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 281,
+            "method": "shader.cbv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "inverse-vp",
+            "words": [
+              0,
+              128
+            ]
+          },
+          {
+            "detail": {
+              "ndc_to_pixels": [
+                0.5,
+                -0.5
+              ],
+              "order": "row-major",
+              "relative_to": "bound range"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 281,
+            "method": "shader.cbv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "inverse-vp+-",
+            "words": [
+              0,
+              192,
+              128
+            ]
+          }
+        ],
+        "game_id": "need-for-speed-2015",
+        "id": "nfs2015-dx11-taa-dof",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "54e3805e"
+          },
+          "stage": "cs",
+          "variant": "taa-dof"
+        },
+        "name": "Need for Speed (2015)",
+        "paths": [
+          "docs/nfs-2015.md",
+          "nfs2015/README.md",
+          "nfs2015/src/dlss.cpp"
+        ],
+        "reason": "The compute resolve reads device depth, NDC velocity and HDR scene color. The UAV is the native TAA result.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/nfs-2015.md",
+        "nfs2015/README.md",
+        "nfs2015/src/dlss.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "nfs2015-dx11-upscale-x": {
+      "dependency_digest": "150f81ec95258978519ef7e86db6836e3241e0562e0d4621f31fb04bd9a729e5",
+      "fact_digest": "85eaaf1190ff8e6ad2c899a47bdf6b930684b7f4c758ea774006a73e42fa9141",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": null,
+        "executables": [
+          "NFS16.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "content": "composite"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1014,
+            "method": "shader.srv",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "need-for-speed-2015",
+        "id": "nfs2015-dx11-upscale-x",
+        "license": "MIT",
+        "match": {
+          "axis": "x",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "c1a6a424"
+          },
+          "stage": "ps"
+        },
+        "name": "Need for Speed (2015)",
+        "paths": [
+          "docs/nfs-2015.md",
+          "nfs2015/README.md",
+          "nfs2015/src/dlss.cpp"
+        ],
+        "reason": "The horizontal filter reads the composite, separate from the earlier temporal dispatch.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/nfs-2015.md",
+        "nfs2015/README.md",
+        "nfs2015/src/dlss.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "nfs2015-dx11-upscale-y": {
+      "dependency_digest": "150f81ec95258978519ef7e86db6836e3241e0562e0d4621f31fb04bd9a729e5",
+      "fact_digest": "c7597bbd4539ed2df36046ab477f9119824c09dee9f24d93482091520553a2d2",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": null,
+        "executables": [
+          "NFS16.exe"
+        ],
+        "fields": [
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1023,
+            "method": "shader.output",
+            "path": "nfs2015/src/dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "need-for-speed-2015",
+        "id": "nfs2015-dx11-upscale-y",
+        "license": "MIT",
+        "match": {
+          "axis": "y",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "dac5d6ef"
+          },
+          "stage": "ps"
+        },
+        "name": "Need for Speed (2015)",
+        "paths": [
+          "docs/nfs-2015.md",
+          "nfs2015/README.md",
+          "nfs2015/src/dlss.cpp"
+        ],
+        "reason": "The vertical filter writes the display target. The original composite belongs to the horizontal pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/nfs-2015.md",
+        "nfs2015/README.md",
+        "nfs2015/src/dlss.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "re2-dx11-taa": {
+      "dependency_digest": "da4e4c5a6f06913a1ad5729c68ef0129f73b23d10f6e826d75ef1b1652b7bf41",
+      "fact_digest": "6eee0ff89d03900f45c976f7d42d154058b8e6aca80d2008ee0c0fcc02310a50",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "RE Engine",
+        "executables": [
+          "re2.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 725,
+            "method": "shader.srv",
+            "path": "re2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 725,
+            "method": "shader.srv",
+            "path": "re2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "channels": "yz",
+              "direction": "previous-minus-current",
+              "encoding": "ndc",
+              "resource_format": "R16G16B16A16_SNORM",
+              "subtract_projection": [
+                0,
+                168
+              ],
+              "uv_scale": [
+                0.5,
+                -0.5
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 725,
+            "method": "shader.srv",
+            "path": "re2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv.yz.ndc+-.current",
+            "words": [
+              4
+            ]
+          },
+          {
+            "detail": {
+              "components": "xy",
+              "source": "SceneInfo"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 240,
+            "method": "shader.cbv",
+            "path": "re2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 701,
+            "method": "shader.output",
+            "path": "re2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "re2-dx11-taa",
+        "license": "MIT",
+        "match": {
+          "build": "non-rt",
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "ddfad309"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/re2.md",
+          "re2/README.md",
+          "re2/src/core.cpp",
+          "re2/src/dlss.h",
+          "re2/src/loader.cpp"
+        ],
+        "reason": "Use the matched game TAA input before replacement. Remove the signed projection offset before motion scaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/re2.md",
+        "re2/README.md",
+        "re2/src/core.cpp",
+        "re2/src/dlss.h",
+        "re2/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "re2-dx11-upscale": {
+      "dependency_digest": "da4e4c5a6f06913a1ad5729c68ef0129f73b23d10f6e826d75ef1b1652b7bf41",
+      "fact_digest": "f68b8ab503b843e465e4889e14f9dacd8c68db260b1e7958700990bb65a41be6",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "RE Engine",
+        "executables": [
+          "re2.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 791,
+            "method": "shader.srv",
+            "path": "re2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 793,
+            "method": "shader.output",
+            "path": "re2/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "re2-dx11-upscale",
+        "license": "MIT",
+        "match": {
+          "build": "non-rt",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "aff99b25"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/re2.md",
+          "re2/README.md",
+          "re2/src/core.cpp",
+          "re2/src/dlss.h",
+          "re2/src/loader.cpp"
+        ],
+        "reason": "The pre-HUD upscale reads the scene before output encoding.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/re2.md",
+        "re2/README.md",
+        "re2/src/core.cpp",
+        "re2/src/dlss.h",
+        "re2/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "re2-dx11-upscale-final": {
+      "dependency_digest": "7baabb2f2abfe69e9513e0afef89f14a1c3596f1f3c0eee20ef18d4fe0970e5b",
+      "fact_digest": "dc9634fefe5caa8e305e3066480ef0cbbaeb18d98d938981432ff71cd4335a77",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "RE Engine",
+        "executables": [
+          "re2.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "srv": 0
+            },
+            "field": "color",
+            "kind": "hint",
+            "line": 41,
+            "path": "docs/re2.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 70
+            },
+            "value": "unconfirmed post-HUD input"
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "re2-dx11-upscale-final",
+        "license": "MIT",
+        "match": {
+          "build": "non-rt",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "42caa465"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/re2.md",
+          "re2/README.md",
+          "re2/src/core.cpp",
+          "re2/src/loader.cpp"
+        ],
+        "reason": "The game-option upscale was ported from RE3 and not checked separately on RE2.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/re2.md",
+        "re2/README.md",
+        "re2/src/core.cpp",
+        "re2/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "re3-dx11-taa": {
+      "dependency_digest": "69e2dee559497b4314834451eb9ff9317d7f128e9e56613764c1d80624d9a472",
+      "fact_digest": "46b8305bec0e6ec1e0348ecc9601f68a37c19b2150db2c9ec410424e98cd155c",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "RE Engine",
+        "executables": [
+          "re3.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 886,
+            "method": "shader.srv",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 886,
+            "method": "shader.srv",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "channels": "yz",
+              "direction": "previous-minus-current",
+              "encoding": "ndc",
+              "resource_format": "R16G16B16A16_SNORM",
+              "subtract_projection": [
+                0,
+                168
+              ],
+              "uv_scale": [
+                0.5,
+                -0.5
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 886,
+            "method": "shader.srv",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv.yz.ndc+-.current",
+            "words": [
+              4
+            ]
+          },
+          {
+            "detail": {
+              "components": "xy",
+              "source": "SceneInfo"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 317,
+            "method": "shader.cbv",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 829,
+            "method": "shader.output",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-3",
+        "id": "re3-dx11-taa",
+        "license": "MIT",
+        "match": {
+          "build": "non-rt",
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "ddfad309"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 3",
+        "paths": [
+          "docs/re3.md",
+          "re3/README.md",
+          "re3/src/core.cpp",
+          "re3/src/dlss.h",
+          "re3/src/loader.cpp"
+        ],
+        "reason": "Use the matched game TAA input before replacement. Remove the signed projection offset before motion scaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/re3.md",
+        "re3/README.md",
+        "re3/src/core.cpp",
+        "re3/src/dlss.h",
+        "re3/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "re3-dx11-upscale": {
+      "dependency_digest": "69e2dee559497b4314834451eb9ff9317d7f128e9e56613764c1d80624d9a472",
+      "fact_digest": "b9ec0c36cbf6930d1f7a6a008f1bbfe4d510bb5e8436bf68f762af0bfe081340",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "RE Engine",
+        "executables": [
+          "re3.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 973,
+            "method": "shader.srv",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 975,
+            "method": "shader.output",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "content": "unwarped scene depth"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 257,
+            "method": "shader.srv",
+            "path": "re3/src/dlss.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-3",
+        "id": "re3-dx11-upscale",
+        "license": "MIT",
+        "match": {
+          "build": "non-rt",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "aff99b25"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 3",
+        "paths": [
+          "docs/re3.md",
+          "re3/README.md",
+          "re3/src/core.cpp",
+          "re3/src/dlss.h",
+          "re3/src/loader.cpp"
+        ],
+        "reason": "The pre-HUD upscale reads the scene before output encoding.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/re3.md",
+        "re3/README.md",
+        "re3/src/core.cpp",
+        "re3/src/dlss.h",
+        "re3/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "re3-dx11-upscale-final": {
+      "dependency_digest": "2dbbfb8b3baeff9306e5ae959ac90013e5e382715ce3652a5370f9b1a9ada537",
+      "fact_digest": "f742ffd05e8716d852f78fbee1678a9b47ea6eb0c56427ce0a07bd6c2bdd759e",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "RE Engine",
+        "executables": [
+          "re3.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "includes_hud": true
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 973,
+            "method": "shader.srv",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 975,
+            "method": "shader.output",
+            "path": "re3/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-3",
+        "id": "re3-dx11-upscale-final",
+        "license": "MIT",
+        "match": {
+          "build": "non-rt",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "42caa465"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 3",
+        "paths": [
+          "docs/re3.md",
+          "re3/README.md",
+          "re3/src/core.cpp",
+          "re3/src/loader.cpp"
+        ],
+        "reason": "The game-option upscale reads an encoded picture including the HUD.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/re3.md",
+        "re3/README.md",
+        "re3/src/core.cpp",
+        "re3/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "re3-dx12-taa": {
+      "dependency_digest": "43da1f3763c21b910485d63632a9be069e1b5ac51762b6b047701cbdd30119bf",
+      "fact_digest": "639fbb8dcb943964b9c68cd22e6af6fc187d34932f07234108cdd34971d2e640",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "RE Engine",
+        "executables": [
+          "re3.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 53,
+            "method": "shader.srv",
+            "path": "re3/src/core_d3d12.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "resource_formats": [
+                "R32G8X24_TYPELESS",
+                "D32_FLOAT_S8X24_UINT"
+              ],
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 53,
+            "method": "shader.srv",
+            "path": "re3/src/core_d3d12.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "direction": "previous-minus-current",
+              "encoding": "ndc",
+              "resource_format": "R16G16B16A16_SNORM",
+              "subtract_projection": [
+                0,
+                168
+              ],
+              "uv_scale": [
+                0.5,
+                -0.5
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 53,
+            "method": "shader.srv",
+            "path": "re3/src/core_d3d12.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv.xy.ndc+-.current",
+            "words": [
+              4
+            ]
+          },
+          {
+            "detail": {
+              "components": "xy",
+              "source": "SceneInfo"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 69,
+            "method": "shader.cbv",
+            "path": "re3/src/core_d3d12.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 739,
+            "method": "shader.output",
+            "path": "re3/src/core_d3d12.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-3",
+        "id": "re3-dx12-taa",
+        "license": "MIT",
+        "match": {
+          "build": "rt",
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "89b84994"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 3",
+        "paths": [
+          "docs/re3.md",
+          "re3/README.md",
+          "re3/src/core_d3d12.h",
+          "re3/src/dlss_d3d12.h",
+          "re3/src/loader.cpp",
+          "re3/src/loader_d3d12.h"
+        ],
+        "reason": "Use the matched game TAA input before replacement. Remove the signed projection offset before motion scaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/re3.md",
+        "re3/README.md",
+        "re3/src/core_d3d12.h",
+        "re3/src/dlss_d3d12.h",
+        "re3/src/loader.cpp",
+        "re3/src/loader_d3d12.h"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "re3-dx12-upscale": {
+      "dependency_digest": "c29a9cb0d42c25a091b5710554f21dfbd73302e1905cdaf9b68df19b0aef8dbf",
+      "fact_digest": "83fc8849843bde5d27e5bda5c8603007621349d109e90d244449b55bb6a05a18",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "RE Engine",
+        "executables": [
+          "re3.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 584,
+            "method": "shader.srv",
+            "path": "re3/src/core_d3d12.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 588,
+            "method": "shader.output",
+            "path": "re3/src/core_d3d12.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-3",
+        "id": "re3-dx12-upscale",
+        "license": "MIT",
+        "match": {
+          "build": "rt",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "e254af62"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 3",
+        "paths": [
+          "docs/re3.md",
+          "re3/README.md",
+          "re3/src/core_d3d12.h",
+          "re3/src/loader.cpp",
+          "re3/src/loader_d3d12.h"
+        ],
+        "reason": "The RT renderer scales a finished image with motion and depth retained from TAA.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/re3.md",
+        "re3/README.md",
+        "re3/src/core_d3d12.h",
+        "re3/src/loader.cpp",
+        "re3/src/loader_d3d12.h"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "thehunter-dx11-easu": {
+      "dependency_digest": "71c47226ad16bca51c05ae241bdd532224f1258359100cd09bd80cabfe6910b7",
+      "fact_digest": "08ffd970009634480f2f97b99ef78f3305d4f710148dc2488b60883ff5ac95e2",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": null,
+        "executables": [
+          "theHunterCotW_F.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 293,
+            "method": "shader.srv",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 294,
+            "method": "shader.output",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "thehunter-call-of-the-wild",
+        "id": "thehunter-dx11-easu",
+        "license": "MIT",
+        "match": {
+          "filter": "easu",
+          "pass": "upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "e37b3c6f"
+          },
+          "stage": "ps"
+        },
+        "name": "theHunter: Call of the Wild",
+        "paths": [
+          "docs/thehunter.md",
+          "thehunter/README.md",
+          "thehunter/src/core.cpp",
+          "thehunter/src/loader.cpp"
+        ],
+        "reason": "FSR EASU consumes the post-processed color, with motion and depth retained from the earlier temporal pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/thehunter.md",
+        "thehunter/NOTICE.txt",
+        "thehunter/README.md",
+        "thehunter/src/core.cpp",
+        "thehunter/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "thehunter-dx11-taa": {
+      "dependency_digest": "ec6dc4e028e3753e74c7de91a6677a137b9b546f74b7cfa1c17d41505fe7690c",
+      "fact_digest": "76fd5f049297eb0d4d17d926727ab0a4c44bb486fd3c8cd36033b37923a73aed",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": null,
+        "executables": [
+          "theHunterCotW_F.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "resource_format": "R11G11B10_FLOAT"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 273,
+            "method": "shader.srv",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 11,
+            "method": "shader.srv",
+            "path": "docs/thehunter.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "direction": "current-minus-previous",
+              "encoding": "uv",
+              "resource_format": "R16G16_FLOAT",
+              "uv_scale": [
+                -1,
+                -1
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 273,
+            "method": "shader.srv",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv.xy.uv--",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "orientation_source": "depth clear",
+              "resource_format": "R32G8X24_TYPELESS",
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 273,
+            "method": "shader.srv",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "detail": {
+              "scale": 0.5
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 271,
+            "method": "shader.cbv",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "half-pixels+-",
+            "words": [
+              1,
+              0
+            ]
+          },
+          {
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 249,
+            "method": "shader.cbv",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              1,
+              20
+            ]
+          },
+          {
+            "detail": {
+              "encoding": "nonzero float"
+            },
+            "field": "reset",
+            "format": 0,
+            "kind": "binding",
+            "line": 279,
+            "method": "shader.cbv",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "flag",
+            "words": [
+              1,
+              16
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 261,
+            "method": "shader.output",
+            "path": "thehunter/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "thehunter-call-of-the-wild",
+        "id": "thehunter-dx11-taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "04bebc56"
+          },
+          "stage": "ps"
+        },
+        "name": "theHunter: Call of the Wild",
+        "paths": [
+          "docs/thehunter.md",
+          "thehunter/README.md",
+          "thehunter/src/core.cpp",
+          "thehunter/src/dlss.h",
+          "thehunter/src/loader.cpp"
+        ],
+        "reason": "The FXAA plus TAA resolve supplies native motion and actual render size, including a later FSR upscale.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/thehunter.md",
+        "thehunter/NOTICE.txt",
+        "thehunter/README.md",
+        "thehunter/src/core.cpp",
+        "thehunter/src/dlss.h",
+        "thehunter/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "watchdogs-dx11-resolve": {
+      "dependency_digest": "e28cd3d711585490621921b939b6e0fc8e91815ef08dddd1d279be3ff554b49c",
+      "fact_digest": "2ac493057c3a89f7248a34d68b9adc5bd541276157563bedf08df3d0bb284906",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "Disrupt",
+        "executables": [
+          "Watch_Dogs.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "resource_format": "R24G8"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 995,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "hdr": true
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 996,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "absent_y": -1,
+              "channels": "xy",
+              "direction": "current-minus-previous",
+              "encoding": "uv",
+              "resource_format": "R16G16_FLOAT",
+              "subtract_x_if_above_one": 2,
+              "uv_scale": [
+                -1,
+                -1
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 288,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "rows": "xyw"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 314,
+            "method": "shader.cbv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              480
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "rows": "xyw"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 314,
+            "method": "shader.cbv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "view-ray-prev-xyw",
+            "words": [
+              0,
+              432,
+              480,
+              1,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "ray_and_depth_cbv": 1,
+              "sentinel_y": -1,
+              "view_to_world": [
+                0,
+                432
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 313,
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera fallback for unwritten vectors"
+          },
+          {
+            "detail": {
+              "source": "add-on"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 2602,
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "Halton viewport offset"
+          }
+        ],
+        "game_id": "watch-dogs",
+        "id": "watchdogs-dx11-resolve",
+        "license": "MIT",
+        "match": {
+          "game_history": true,
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "3b0f9412"
+          },
+          "stage": "ps"
+        },
+        "name": "Watch Dogs (2014)",
+        "paths": [
+          "docs/watch-dogs.md",
+          "watchdogs/README.md",
+          "watchdogs/src/wddlss.cpp"
+        ],
+        "reason": "Temporal SMAA uses a velocity flag and an unwritten sentinel. Missing object vectors need camera reprojection.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/watch-dogs.md",
+        "watchdogs/README.md",
+        "watchdogs/src/wddlss.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "watchdogs-dx11-upscale": {
+      "dependency_digest": "e28cd3d711585490621921b939b6e0fc8e91815ef08dddd1d279be3ff554b49c",
+      "fact_digest": "6d81b54ee037c56282e39d845f58c2d34d6f63ab9c0ea730cd6432c22869b22c",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "Disrupt",
+        "executables": [
+          "Watch_Dogs.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "resource_format": "R24G8"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 995,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "hdr": true
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 996,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "absent_y": -1,
+              "channels": "xy",
+              "direction": "current-minus-previous",
+              "encoding": "uv",
+              "resource_format": "R16G16_FLOAT",
+              "subtract_x_if_above_one": 2,
+              "uv_scale": [
+                -1,
+                -1
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 288,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "rows": "xyw"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 314,
+            "method": "shader.cbv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              480
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "rows": "xyw"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 314,
+            "method": "shader.cbv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "view-ray-prev-xyw",
+            "words": [
+              0,
+              432,
+              480,
+              1,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "ray_and_depth_cbv": 1,
+              "sentinel_y": -1,
+              "view_to_world": [
+                0,
+                432
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 313,
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera fallback for unwritten vectors"
+          },
+          {
+            "detail": {
+              "source": "add-on"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 2602,
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "Halton viewport offset"
+          }
+        ],
+        "game_id": "watch-dogs",
+        "id": "watchdogs-dx11-upscale",
+        "license": "MIT",
+        "match": {
+          "game_history": false,
+          "pass": "taa",
+          "shaders": [
+            {
+              "algorithm": "fnv1a32",
+              "hash": "679f923e"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "e7dd353d"
+            }
+          ],
+          "stage": "ps"
+        },
+        "name": "Watch Dogs (2014)",
+        "paths": [
+          "docs/watch-dogs.md",
+          "watchdogs/README.md",
+          "watchdogs/src/wddlss.cpp"
+        ],
+        "reason": "Temporal SMAA uses a velocity flag and an unwritten sentinel. Missing object vectors need camera reprojection.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/watch-dogs.md",
+        "watchdogs/README.md",
+        "watchdogs/src/wddlss.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "watchdogs-dx11-windy-resolve": {
+      "dependency_digest": "e28cd3d711585490621921b939b6e0fc8e91815ef08dddd1d279be3ff554b49c",
+      "fact_digest": "5ec621f40701464192c5d91a5afaab055487dd34798b2625d09d9d8d5b3d8ec9",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "Disrupt",
+        "executables": [
+          "Watch_Dogs.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "resource_format": "R24G8"
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 995,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "hdr": true
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 996,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "absent_y": -1,
+              "channels": "xy",
+              "direction": "current-minus-previous",
+              "encoding": "uv",
+              "resource_format": "R16G16_FLOAT",
+              "subtract_x_if_above_one": 2,
+              "uv_scale": [
+                -1,
+                -1
+              ]
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 288,
+            "method": "shader.srv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "rows": "xyw"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 314,
+            "method": "shader.cbv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              480
+            ]
+          },
+          {
+            "detail": {
+              "order": "row-major",
+              "rows": "xyw"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 314,
+            "method": "shader.cbv",
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "view-ray-prev-xyw",
+            "words": [
+              0,
+              432,
+              480,
+              1,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "ray_and_depth_cbv": 1,
+              "sentinel_y": -1,
+              "view_to_world": [
+                0,
+                432
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 313,
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera fallback for unwritten vectors"
+          },
+          {
+            "detail": {
+              "source": "add-on"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 2602,
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "Halton viewport offset"
+          }
+        ],
+        "game_id": "watch-dogs",
+        "id": "watchdogs-dx11-windy-resolve",
+        "license": "MIT",
+        "match": {
+          "game_history": true,
+          "mod": "Windy City II",
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "7578f72b"
+          },
+          "stage": "ps"
+        },
+        "name": "Watch Dogs (2014)",
+        "paths": [
+          "docs/watch-dogs.md",
+          "watchdogs/README.md",
+          "watchdogs/src/wddlss.cpp"
+        ],
+        "reason": "The add-on remaps a Windy City II shader to the original temporal resolve.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/watch-dogs.md",
+        "watchdogs/README.md",
+        "watchdogs/src/wddlss.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "watchdogs-dx11-windy-upscale": {
+      "dependency_digest": "e28cd3d711585490621921b939b6e0fc8e91815ef08dddd1d279be3ff554b49c",
+      "fact_digest": "6a8814aa75a0228c4ac1564bf45bdebcc3f15f5665a79e2eed8c463314009e34",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "Disrupt",
+        "executables": [
+          "Watch_Dogs.exe"
+        ],
+        "fields": [
+          {
+            "field": "pass",
+            "kind": "hint",
+            "line": 70,
+            "path": "watchdogs/src/wddlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 70
+            },
+            "value": "unobserved no-history equivalent"
+          }
+        ],
+        "game_id": "watch-dogs",
+        "id": "watchdogs-dx11-windy-upscale",
+        "license": "MIT",
+        "match": {
+          "game_history": false,
+          "mod": "Windy City II",
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "04eac8ec"
+          },
+          "stage": "ps"
+        },
+        "name": "Watch Dogs (2014)",
+        "paths": [
+          "docs/watch-dogs.md",
+          "watchdogs/README.md",
+          "watchdogs/src/wddlss.cpp"
+        ],
+        "reason": "The Windy City II no-history alias is a candidate, with no reported observation of the draw.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/watch-dogs.md",
+        "watchdogs/README.md",
+        "watchdogs/src/wddlss.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "wolfneworder-opengl-grade": {
+      "dependency_digest": "470cc4a6110a1f67eb367af955231f9e5c412664c5a388b7dd806209d8d67970",
+      "fact_digest": "194ca368c31dcfe486b159cf5ceba5ed06f7913b31488b710954ab57d9d42034",
+      "facts": {
+        "api": "opengl",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 5",
+        "executables": [
+          "WolfNewOrder_x64.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "hdr": false,
+              "resource_format": "RGBA8"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 431,
+            "method": "shader.sampler",
+            "path": "wolfneworder/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "samp_viewcolormap"
+          },
+          {
+            "detail": {
+              "coordinates": "window depth",
+              "reversed": false
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 431,
+            "method": "shader.sampler",
+            "path": "wolfneworder/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "samp_viewdepthmap"
+          },
+          {
+            "detail": {
+              "camera_shader": {
+                "algorithm": "fnv1a32",
+                "hash": "c038e9ce"
+              },
+              "coordinates": "previous-minus-current in source pixels",
+              "origin": "lower-left"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 41,
+            "path": "wolfneworder/src/dlss.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera reprojection"
+          },
+          {
+            "detail": {
+              "source": "add-on"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 876,
+            "path": "wolfneworder/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "viewport offset"
+          },
+          {
+            "detail": {
+              "requires": "previous mesh transforms and matching depth"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 903,
+            "path": "wolfneworder/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "optional object draw replay"
+          }
+        ],
+        "game_id": "wolfenstein-the-new-order",
+        "id": "wolfneworder-opengl-grade",
+        "license": "MIT",
+        "match": {
+          "binding": "named sampler2D",
+          "origin": "lower-left",
+          "pass": "grading",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "a8439887"
+          },
+          "shader_source": "OpenGL fragment program",
+          "stage": "ps"
+        },
+        "name": "Wolfenstein: The New Order (2014)",
+        "paths": [
+          "docs/wolfenstein-tno.md",
+          "wolfneworder/README.md",
+          "wolfneworder/src/core.cpp",
+          "wolfneworder/src/dlss.h",
+          "wolfneworder/src/loader.cpp",
+          "wolfneworder/src/objmotion.h"
+        ],
+        "reason": "Resolve sampler uniforms on the active GL program before grading. The private D3D11 interop device is not a game API.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/wolfenstein-tno.md",
+        "wolfneworder/README.md",
+        "wolfneworder/src/core.cpp",
+        "wolfneworder/src/dlss.h",
+        "wolfneworder/src/loader.cpp",
+        "wolfneworder/src/objmotion.h"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "wolfneworder-opengl-ssr": {
+      "dependency_digest": "9e7a7799370dc5711f1ba43e8b90530a898e41aac5437fc5cad7bd955b9f3b0b",
+      "fact_digest": "a699e998f40084075f84aad230aae93667c9d00c2f58574073e717744ce59b58",
+      "facts": {
+        "api": "opengl",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 5",
+        "executables": [
+          "WolfNewOrder_x64.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "byte_offset": 128,
+              "coordinates": "OpenGL",
+              "location_source": "push_constants",
+              "order": "row-major"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 958,
+            "method": "shader.constants",
+            "path": "wolfneworder/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp",
+            "words": [
+              4,
+              128
+            ]
+          },
+          {
+            "detail": {
+              "byte_offset": 16,
+              "location_source": "push_constants",
+              "order": "row-major"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 959,
+            "path": "wolfneworder/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uv-depth-to-world"
+          }
+        ],
+        "game_id": "wolfenstein-the-new-order",
+        "id": "wolfneworder-opengl-ssr",
+        "license": "MIT",
+        "match": {
+          "first_word": 0,
+          "minimum_words": 48,
+          "pass": "ssr",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "c038e9ce"
+          },
+          "shader_source": "OpenGL fragment program",
+          "stage": "ps"
+        },
+        "name": "Wolfenstein: The New Order (2014)",
+        "paths": [
+          "docs/wolfenstein-tno.md",
+          "wolfneworder/README.md",
+          "wolfneworder/src/core.cpp",
+          "wolfneworder/src/loader.cpp"
+        ],
+        "reason": "The SSR fragment program exposes a uniform upload. The add-on keeps the current world-to-clip rows for the next frame.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/wolfenstein-tno.md",
+        "wolfneworder/README.md",
+        "wolfneworder/src/core.cpp",
+        "wolfneworder/src/loader.cpp"
+      ],
+      "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    }
+  },
+  "repository": "Gabarsolon/dlss-addons",
+  "schema_version": 1
+}

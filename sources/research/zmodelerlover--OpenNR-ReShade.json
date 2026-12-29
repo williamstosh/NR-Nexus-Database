@@ -1,0 +1,1154 @@
+{
+  "commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+  "extractor": "community_reprojection",
+  "files": {
+    "LICENSE": "83f810e688ce9c5273c89f17761db9f4d6e751c0bb902458600c3b0867b9726f",
+    "core/addon/feed_provider.inc": "58dd5522be027653ec784be5f8ba015f90a5331cf6d44ff0c44a1b03eab2fdc2",
+    "core/addon/neural.cpp": "c415478de2b7c204a6ee1c77ece1f19b8a9e7528fa9e27bc6ac8a62f03c916d8",
+    "core/shaders/motion.h": "65e69d7f5b776d0ab9e90f5190dc913e9dc88a3a057c394168732d871284abb8",
+    "core/shared/d3d11_guides.h": "275869cdc4875725197a521e371187fc09058418a9156fc8e2a46b78b2b2c76b",
+    "core/shared/guide_choice.h": "1c6f2be623de9ecf15db05f9f6883e0f3a845a52dc41e1aeb63b7a42ab125714",
+    "core/temporal/motion_sources.inc": "4869a258df5be6b7f7a375500b6be9b762713ca394ec6a1c091c93bfb3ad74cf",
+    "core/temporal/optical_flow.inc": "5820c78dc6084991a3baf149531eae7c13b4922079888820d100c4649dd98f00",
+    "core/transport/d3d10/D3D10Transport.inc": "ad7a5a30271e38641563f6b5be524f241a13c64a35122488370f09aadec82507",
+    "core/transport/d3d11/D3D11Transport.inc": "13a38258745c7b307822159be5f5886e0d69c4b2691ee708c13690fe54801d5f",
+    "core/transport/d3d12/D3D12Guides.inc": "5889c038347093302721f83b7812557924de569c31e4a1782d629fa750b8eb14",
+    "core/transport/d3d12/D3D12Transport.inc": "1c1d58239e8ec1f5afd33a9489197106dd69a3db52749a9ec5269f92c04df955",
+    "core/transport/opengl/OpenGLTransport.inc": "e804e077fb4d8c5b742599aefed10aa5fc7f5707eef881154bb7049c84d712c6",
+    "core/transport/opengl/gl_frame.inc": "6322dd48b8f62c42edfd81122e66fadf11577a5e6b88e714e365670b0149ff9b",
+    "core/transport/vulkan/VulkanTransport.inc": "db90b5f2360f1c45e25b4de2cfcf6089bd21def8d0fc3c44ff0e5140857f19cd",
+    "core/transport/vulkan/vk_route.inc": "29ad20c9839aca2a695bac00ce869969daf86452c1ff541e1c33d9166719c1a0",
+    "core/x86bridge/d3d9_32.inc": "f244a541b5fcdc5e93a0dc455c897340c372115a2e0c138f2285f9ba0a3fd397",
+    "core/x86bridge/frontend32.cpp": "00096ad339b2a57e2c64ed35fa0b018c1d949dbe78765808056b197be89f35bf",
+    "core/x86bridge/host64.cpp": "86cd850aad4594eefc6a58e24be78cd30d6ff9cfdeb187a0254e4141c621608d",
+    "core/x86bridge/routes32.inc": "addd20e33b61468ec313a655b3116bc59104926860a105e2af80433cf4f2e424",
+    "effects/AMD_Neural_Feed.fx": "a11bb2fb702475adbadd6cebf9dd3961425780b497a3b909989610a954f23c40"
+  },
+  "jobs": {
+    "feed-depth": {
+      "dependency_digest": "ac21a107b173c267e3fe5a2a1fd45fc998e648b5d76d3f432fd56bbe28361986",
+      "fact_digest": "937b4b03298b43f29efa7c5e3cf311e1695529f26fc5851bdaa72fedb4812f19",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "format": "R32F",
+              "source": "ReShade linearized depth"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 260,
+            "path": "effects/AMD_Neural_Feed.fx",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_Depth"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-depth",
+        "license": "MIT",
+        "match": {
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "effects/AMD_Neural_Feed.fx"
+        ],
+        "reason": "The effect can supply depth independently of the selected motion provider.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "feed-dh_uber_motion": {
+      "dependency_digest": "454c648c803085313ae2a79bae25b540d15b12dee7c425dfa2454a339c4e2974",
+      "fact_digest": "848ebe4d152780ffe554cb71ddc444e9e769e81a88724b8765746d4bad293d23",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "convention": "previous UV minus current UV",
+              "format": "RG16F",
+              "sampler_source": "texMotionVectors",
+              "sign_override": "MV_SIGN"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 23,
+            "path": "core/addon/feed_provider.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_MV"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-dh_uber_motion",
+        "license": "MIT",
+        "match": {
+          "define": {
+            "AMDNR_MV_PROVIDER": 0
+          },
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect",
+          "provider": "dh_uber_motion.fx",
+          "technique": "DH_UBER_MOTION_020"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "effects/AMD_Neural_Feed.fx",
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "core/addon/feed_provider.inc"
+        ],
+        "reason": "Optional ReShade effect motion, subject to provider activity, ordering and guide validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/feed_provider.inc",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "feed-lumenite_kernel": {
+      "dependency_digest": "454c648c803085313ae2a79bae25b540d15b12dee7c425dfa2454a339c4e2974",
+      "fact_digest": "dca5f88eaf26eb85fa48dc10e0242618a312b100ca203122c0db3f466dbe3f80",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "convention": "previous UV minus current UV",
+              "format": "RG16F",
+              "sampler_source": "Kernel::tFlow",
+              "sign_override": "MV_SIGN"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 19,
+            "path": "core/addon/feed_provider.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_MV"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-lumenite_kernel",
+        "license": "MIT",
+        "match": {
+          "define": {
+            "AMDNR_MV_PROVIDER": 3
+          },
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect",
+          "provider": "lumenite_Kernel.fx",
+          "technique": "Lumenite_Kernel"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "effects/AMD_Neural_Feed.fx",
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "core/addon/feed_provider.inc"
+        ],
+        "reason": "Optional ReShade effect motion, subject to provider activity, ordering and guide validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/feed_provider.inc",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "feed-lumenite_quantmotion": {
+      "dependency_digest": "454c648c803085313ae2a79bae25b540d15b12dee7c425dfa2454a339c4e2974",
+      "fact_digest": "aaa121464df0de25957d7ac7df25c0240db0243beaaf8269ebf73a5255709d94",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "convention": "previous UV minus current UV",
+              "format": "RG16F",
+              "sampler_source": "QuantMotion::tFlow",
+              "sign_override": "MV_SIGN"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 21,
+            "path": "core/addon/feed_provider.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_MV"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-lumenite_quantmotion",
+        "license": "MIT",
+        "match": {
+          "define": {
+            "AMDNR_MV_PROVIDER": 4
+          },
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect",
+          "provider": "lumenite_QuantMotion.fx",
+          "technique": "Lumenite_QuantMotion"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "effects/AMD_Neural_Feed.fx",
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "core/addon/feed_provider.inc"
+        ],
+        "reason": "Optional ReShade effect motion, subject to provider activity, ordering and guide validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/feed_provider.inc",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "feed-lumenitefx_kernel": {
+      "dependency_digest": "454c648c803085313ae2a79bae25b540d15b12dee7c425dfa2454a339c4e2974",
+      "fact_digest": "1d86dd482c1a7d246b7a5c0d54d21300d6d080a3988a5c642f628aeb24179f09",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "convention": "previous UV minus current UV",
+              "format": "RG16F",
+              "sampler_source": "Kernel::tFlow",
+              "sign_override": "MV_SIGN"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 20,
+            "path": "core/addon/feed_provider.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_MV"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-lumenitefx_kernel",
+        "license": "MIT",
+        "match": {
+          "define": {
+            "AMDNR_MV_PROVIDER": 3
+          },
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect",
+          "provider": "lumenitefx_KERNEL.fx",
+          "technique": "Lumenite_Kernel"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "effects/AMD_Neural_Feed.fx",
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "core/addon/feed_provider.inc"
+        ],
+        "reason": "Optional ReShade effect motion, subject to provider activity, ordering and guide validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/feed_provider.inc",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "feed-martysmods_launchpad": {
+      "dependency_digest": "454c648c803085313ae2a79bae25b540d15b12dee7c425dfa2454a339c4e2974",
+      "fact_digest": "9c21fab40d9d26c0d7af7f39c6fe162338b59df3125f9783d5b6e62df758eb85",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "convention": "previous UV minus current UV",
+              "format": "RG16F",
+              "sampler_source": "Deferred::MotionVectorsTex",
+              "sign_override": "MV_SIGN"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 17,
+            "path": "core/addon/feed_provider.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_MV"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-martysmods_launchpad",
+        "license": "MIT",
+        "match": {
+          "define": {
+            "AMDNR_MV_PROVIDER": 1
+          },
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect",
+          "provider": "MartysMods_LAUNCHPAD.fx",
+          "technique": "MartysMods_Launchpad"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "effects/AMD_Neural_Feed.fx",
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "core/addon/feed_provider.inc"
+        ],
+        "reason": "Optional ReShade effect motion, subject to provider activity, ordering and guide validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/feed_provider.inc",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "feed-motionestimation": {
+      "dependency_digest": "454c648c803085313ae2a79bae25b540d15b12dee7c425dfa2454a339c4e2974",
+      "fact_digest": "98016f2a8766d67f0682244bbf6ac57344fc12f410179697e5a6ab3e2a5a62a3",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "convention": "previous UV minus current UV",
+              "format": "RG16F",
+              "sampler_source": "texMotionVectors",
+              "sign_override": "MV_SIGN"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 24,
+            "path": "core/addon/feed_provider.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_MV"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-motionestimation",
+        "license": "MIT",
+        "match": {
+          "define": {
+            "AMDNR_MV_PROVIDER": 0
+          },
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect",
+          "provider": "MotionEstimation.fx",
+          "technique": "DRME"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "effects/AMD_Neural_Feed.fx",
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "core/addon/feed_provider.inc"
+        ],
+        "reason": "Optional ReShade effect motion, subject to provider activity, ordering and guide validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/feed_provider.inc",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "feed-quint_motionvectors": {
+      "dependency_digest": "454c648c803085313ae2a79bae25b540d15b12dee7c425dfa2454a339c4e2974",
+      "fact_digest": "466f722cb4c32eb33ca2e4e84e4deb0c1d9bdb84d9c0ac5244c96767f25f71d9",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "convention": "previous UV minus current UV",
+              "format": "RG16F",
+              "sampler_source": "texMotionVectors",
+              "sign_override": "MV_SIGN"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 22,
+            "path": "core/addon/feed_provider.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_MV"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-quint_motionvectors",
+        "license": "MIT",
+        "match": {
+          "define": {
+            "AMDNR_MV_PROVIDER": 0
+          },
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect",
+          "provider": "qUINT_motionvectors.fx",
+          "technique": "MotionVectors"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "effects/AMD_Neural_Feed.fx",
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "core/addon/feed_provider.inc"
+        ],
+        "reason": "Optional ReShade effect motion, subject to provider activity, ordering and guide validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/feed_provider.inc",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "feed-vort_motion": {
+      "dependency_digest": "454c648c803085313ae2a79bae25b540d15b12dee7c425dfa2454a339c4e2974",
+      "fact_digest": "f574c700363bb23b3c9a83d425efb5c7f0243e57e4d6818fde059158383e2d8f",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "convention": "previous UV minus current UV",
+              "format": "RG16F",
+              "sampler_source": "MotVectTexVort",
+              "sign_override": "MV_SIGN"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 18,
+            "path": "core/addon/feed_provider.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "AMDNR_MV"
+          }
+        ],
+        "game_id": null,
+        "id": "feed-vort_motion",
+        "license": "MIT",
+        "match": {
+          "define": {
+            "AMDNR_MV_PROVIDER": 2
+          },
+          "effect": "AMD_Neural_Feed.fx",
+          "pass": "reshade-effect",
+          "provider": "vort_Motion.fx",
+          "technique": "vort_MotionEffects"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "effects/AMD_Neural_Feed.fx",
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/addon/neural.cpp",
+          "core/addon/feed_provider.inc"
+        ],
+        "reason": "Optional ReShade effect motion, subject to provider activity, ordering and guide validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/addon/feed_provider.inc",
+        "core/addon/neural.cpp",
+        "core/transport/d3d11/D3D11Transport.inc",
+        "effects/AMD_Neural_Feed.fx"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "motion-block-match": {
+      "dependency_digest": "d509db286b78ba4268d0f3f95a4feba0baff2e3291a8d43a43a3b58716760535",
+      "fact_digest": "4947ed642205b046da629d0aba0cb4b2228bac7480dd31b1c7de7fe80fab397a",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 124,
+            "path": "core/temporal/motion_sources.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Coarse and fine block match"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-block-match",
+        "license": "MIT",
+        "match": {
+          "pass": "motion-estimation",
+          "provider": "block-match",
+          "requires_ffx_build": false
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/shaders/motion.h",
+          "core/temporal/motion_sources.inc"
+        ],
+        "reason": "Estimated motion used by the processing device, separate from source API resources.",
+        "route": "carrier"
+      },
+      "paths": [
+        "LICENSE",
+        "core/shaders/motion.h",
+        "core/temporal/motion_sources.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "motion-fidelityfx": {
+      "dependency_digest": "1852d9655ecd60a35a14ec90f41376b6505b24a931fd7275451e832977d87c5c",
+      "fact_digest": "03d005c332a91cc629f5379fd0f626adf1d63c303f50c8131a2ffbd45a4e7f3d",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 52,
+            "path": "core/temporal/motion_sources.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "FidelityFX optical flow to dense RG16F"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-fidelityfx",
+        "license": "MIT",
+        "match": {
+          "pass": "motion-estimation",
+          "provider": "fidelityfx",
+          "requires_ffx_build": true
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/temporal/optical_flow.inc",
+          "core/temporal/motion_sources.inc"
+        ],
+        "reason": "Estimated motion used by the processing device, separate from source API resources.",
+        "route": "carrier"
+      },
+      "paths": [
+        "LICENSE",
+        "core/temporal/motion_sources.inc",
+        "core/temporal/optical_flow.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x64-dx10": {
+      "dependency_digest": "0f1f651d94e8c98b6f2f79908aafac6e19097dcff503e6a28bd110f4c00483d5",
+      "fact_digest": "12b739c28d6aa52ee68705977c0f2728b95c9bc72ab84db10ee6c3704c60df8f",
+      "facts": {
+        "api": "dx10",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 86,
+            "path": "core/transport/d3d10/D3D10Transport.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Presented image"
+          }
+        ],
+        "game_id": null,
+        "id": "x64-dx10",
+        "license": "MIT",
+        "match": {
+          "architecture": "x64",
+          "capabilities": [
+            "kStage",
+            "kBridge"
+          ],
+          "pass": "present"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/transport/d3d10/D3D10Transport.inc"
+        ],
+        "reason": "Transport capabilities distinguish actual game guides from later reconstruction.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/transport/d3d10/D3D10Transport.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x64-dx11": {
+      "dependency_digest": "f2d13cc0c845d5d9d36bfa74639ec2f3205fe84b21c0d0bddce117fa1980bf9a",
+      "fact_digest": "0a7db075fdb85fbdabd6996b933d576d67d15fe2e9a1c8970a0c805eef7e90dd",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 472,
+            "path": "core/transport/d3d11/D3D11Transport.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Presented image"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 188,
+            "path": "core/shared/d3d11_guides.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "D3D11 depth-stencil draw and binding tally"
+          },
+          {
+            "detail": {
+              "formats": [
+                "R16G16_FLOAT",
+                "R32G32_FLOAT",
+                "R16G16_SNORM"
+              ],
+              "minimum_extent": 256,
+              "selected_by": "binding tally",
+              "validation": "guide probe"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 207,
+            "path": "core/shared/d3d11_guides.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 83
+            },
+            "value": "D3D11 velocity render target candidates"
+          }
+        ],
+        "game_id": null,
+        "id": "x64-dx11",
+        "license": "MIT",
+        "match": {
+          "architecture": "x64",
+          "capabilities": [
+            "kDepth",
+            "kGameGuides",
+            "kFeed",
+            "kStage",
+            "kBridge"
+          ],
+          "pass": "present"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/transport/d3d11/D3D11Transport.inc",
+          "core/shared/guide_choice.h",
+          "core/shared/d3d11_guides.h"
+        ],
+        "reason": "Transport capabilities distinguish actual game guides from later reconstruction.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/shared/d3d11_guides.h",
+        "core/shared/guide_choice.h",
+        "core/transport/d3d11/D3D11Transport.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x64-dx12": {
+      "dependency_digest": "4e23e8e8cc5e6d92e942d9d8053b6fdda2fd6d50205ed82a34533103af3a5e41",
+      "fact_digest": "9461fbc4352ce92f28b509febd5326e14feafe85c91c6b195e51b20e306febe5",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 80,
+            "path": "core/transport/d3d12/D3D12Transport.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Presented image"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 84,
+            "path": "core/transport/d3d12/D3D12Guides.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "D3D12 screen-shaped depth candidate ranked by binds"
+          }
+        ],
+        "game_id": null,
+        "id": "x64-dx12",
+        "license": "MIT",
+        "match": {
+          "architecture": "x64",
+          "capabilities": [
+            "kDepth"
+          ],
+          "pass": "present"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/transport/d3d12/D3D12Transport.inc",
+          "core/transport/d3d12/D3D12Guides.inc"
+        ],
+        "reason": "Transport capabilities distinguish actual game guides from later reconstruction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "core/transport/d3d12/D3D12Guides.inc",
+        "core/transport/d3d12/D3D12Transport.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x64-opengl": {
+      "dependency_digest": "ffeee78650e12d1ed4b32a3d4945fe571e3132c9bb503472c943965e024e69f1",
+      "fact_digest": "9e4c752597ee6c4d854e8847c5d66eb7ef5dff215a178f34daad82c694e6b8e3",
+      "facts": {
+        "api": "opengl",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 35,
+            "path": "core/transport/opengl/gl_frame.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Presented image"
+          }
+        ],
+        "game_id": null,
+        "id": "x64-opengl",
+        "license": "MIT",
+        "match": {
+          "architecture": "x64",
+          "capabilities": [
+            "kStage",
+            "kBridge"
+          ],
+          "pass": "present"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/transport/opengl/OpenGLTransport.inc",
+          "core/transport/opengl/gl_frame.inc"
+        ],
+        "reason": "Transport capabilities distinguish actual game guides from later reconstruction.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/transport/opengl/OpenGLTransport.inc",
+        "core/transport/opengl/gl_frame.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x64-vulkan": {
+      "dependency_digest": "21d69e9f9fc026f4b62277befa35761fd281e038db79d57f2c1fffb41766c503",
+      "fact_digest": "1f14ed1b3359eb92eaa3d865c15bfbc5cb57a1b364fa7daecf580d2b3a5cf7cd",
+      "facts": {
+        "api": "vulkan",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 289,
+            "path": "core/transport/vulkan/vk_route.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Presented image"
+          }
+        ],
+        "game_id": null,
+        "id": "x64-vulkan",
+        "license": "MIT",
+        "match": {
+          "architecture": "x64",
+          "capabilities": [
+            "kBridge"
+          ],
+          "pass": "present"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/transport/vulkan/VulkanTransport.inc",
+          "core/transport/vulkan/vk_route.inc"
+        ],
+        "reason": "Transport capabilities distinguish actual game guides from later reconstruction.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/transport/vulkan/VulkanTransport.inc",
+        "core/transport/vulkan/vk_route.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x86-dx10": {
+      "dependency_digest": "2b69f7ba838471da8dba5dc52ea77bb318bd00218c9b35ac2a4fbade25cdcd7e",
+      "fact_digest": "5c7e18e899a05dc011f891d54fdc53aee13993af800dc1e925aeedfab2679b08",
+      "facts": {
+        "api": "dx10",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 24,
+            "path": "core/x86bridge/routes32.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "x86 frontend color"
+          }
+        ],
+        "game_id": null,
+        "id": "x86-dx10",
+        "license": "MIT",
+        "match": {
+          "architecture": "x86",
+          "pass": "present",
+          "transport": "shared-handle"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/x86bridge/frontend32.cpp",
+          "core/x86bridge/host64.cpp",
+          "core/x86bridge/routes32.inc"
+        ],
+        "reason": "The x86 frontend exports guides only for the D3D11 game route.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/x86bridge/frontend32.cpp",
+        "core/x86bridge/host64.cpp",
+        "core/x86bridge/routes32.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x86-dx11": {
+      "dependency_digest": "0abe6f657d73eb48f8791d155357c61b2f7ac9cf60db1070dd87c5af6d1510b2",
+      "fact_digest": "2f5a32f85b5547cf76cc8007f85ccb1031857d058dce9f9002e7f98d2a07eb7e",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 313,
+            "path": "core/x86bridge/frontend32.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "x86 frontend color"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 188,
+            "path": "core/shared/d3d11_guides.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "D3D11 depth-stencil draw and binding tally"
+          },
+          {
+            "detail": {
+              "formats": [
+                "R16G16_FLOAT",
+                "R32G32_FLOAT",
+                "R16G16_SNORM"
+              ],
+              "minimum_extent": 256,
+              "selected_by": "binding tally",
+              "validation": "guide probe"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 207,
+            "path": "core/shared/d3d11_guides.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 83
+            },
+            "value": "D3D11 velocity render target candidates"
+          }
+        ],
+        "game_id": null,
+        "id": "x86-dx11",
+        "license": "MIT",
+        "match": {
+          "architecture": "x86",
+          "pass": "present",
+          "transport": "shared-handle"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/x86bridge/frontend32.cpp",
+          "core/x86bridge/host64.cpp",
+          "core/shared/guide_choice.h",
+          "core/shared/d3d11_guides.h"
+        ],
+        "reason": "The x86 frontend exports guides only for the D3D11 game route.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/shared/d3d11_guides.h",
+        "core/shared/guide_choice.h",
+        "core/x86bridge/frontend32.cpp",
+        "core/x86bridge/host64.cpp"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x86-dx9": {
+      "dependency_digest": "45b066dcb434e68a72ffc3cd1925f06197f2bd778aa5a3e84cf613f8d73a5e8c",
+      "fact_digest": "e6d9d577628821ea3e53ba580147780535dbe6f1167393cc092a115abf0d1d1e",
+      "facts": {
+        "api": "dx9",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 225,
+            "path": "core/x86bridge/d3d9_32.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "x86 frontend color"
+          }
+        ],
+        "game_id": null,
+        "id": "x86-dx9",
+        "license": "MIT",
+        "match": {
+          "architecture": "x86",
+          "pass": "present",
+          "transport": "cpu-staging"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/x86bridge/frontend32.cpp",
+          "core/x86bridge/host64.cpp",
+          "core/x86bridge/d3d9_32.inc"
+        ],
+        "reason": "The x86 frontend exports guides only for the D3D11 game route.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/x86bridge/d3d9_32.inc",
+        "core/x86bridge/frontend32.cpp",
+        "core/x86bridge/host64.cpp"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x86-dx9ex": {
+      "dependency_digest": "45b066dcb434e68a72ffc3cd1925f06197f2bd778aa5a3e84cf613f8d73a5e8c",
+      "fact_digest": "cb894cd5351c7efc14e304c3c58cefc42e642e8821ac406e39ba79cdf7b9bb0a",
+      "facts": {
+        "api": "dx9ex",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 158,
+            "path": "core/x86bridge/d3d9_32.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "x86 frontend color"
+          }
+        ],
+        "game_id": null,
+        "id": "x86-dx9ex",
+        "license": "MIT",
+        "match": {
+          "architecture": "x86",
+          "pass": "present",
+          "transport": "shared-handle"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/x86bridge/frontend32.cpp",
+          "core/x86bridge/host64.cpp",
+          "core/x86bridge/d3d9_32.inc"
+        ],
+        "reason": "The x86 frontend exports guides only for the D3D11 game route.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/x86bridge/d3d9_32.inc",
+        "core/x86bridge/frontend32.cpp",
+        "core/x86bridge/host64.cpp"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    },
+    "x86-opengl": {
+      "dependency_digest": "2b69f7ba838471da8dba5dc52ea77bb318bd00218c9b35ac2a4fbade25cdcd7e",
+      "fact_digest": "b9b1e0dbe36aed5cab6a9ec39c9d75a66de7f90dae9fb30ccebe756c84600587",
+      "facts": {
+        "api": "opengl",
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 36,
+            "path": "core/x86bridge/routes32.inc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "x86 frontend color"
+          }
+        ],
+        "game_id": null,
+        "id": "x86-opengl",
+        "license": "MIT",
+        "match": {
+          "architecture": "x86",
+          "pass": "present",
+          "transport": "imported-texture"
+        },
+        "name": "OpenNR for ReShade",
+        "paths": [
+          "core/x86bridge/frontend32.cpp",
+          "core/x86bridge/host64.cpp",
+          "core/x86bridge/routes32.inc"
+        ],
+        "reason": "The x86 frontend exports guides only for the D3D11 game route.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "core/x86bridge/frontend32.cpp",
+        "core/x86bridge/host64.cpp",
+        "core/x86bridge/routes32.inc"
+      ],
+      "source_commit": "1890959f8e0ae307440a37db4ccd3d84f0671549",
+      "version": 1
+    }
+  },
+  "repository": "zmodelerlover/OpenNR-ReShade",
+  "schema_version": 1
+}

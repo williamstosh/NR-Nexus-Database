@@ -10,8 +10,9 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+import subprocess
 import tempfile
-from urllib import error, request
+from urllib import request
 from zipfile import ZipFile, ZIP_DEFLATED
 
 import catalog as db
@@ -38,6 +39,20 @@ def cache_path(cache, project):
     db.require(re.fullmatch(r'[\w.-]+/[\w.-]+', project, re.ASCII) and
                not any(p in (".", "..") for p in project.split("/")), "invalid repository")
     return cache / (project.replace("/", "--") + ".zip")
+
+
+def head(project, branch):
+    """Read public branch identities only. Never use a checkout or change refs."""
+    cache_path(Path("."), project)
+    db.require(re.fullmatch(r'[\w./-]+', branch) and ".." not in branch, "invalid branch")
+    ref = "refs/heads/" + branch
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    result = subprocess.run(["git", "-c", "credential.helper=", "ls-remote", "--refs", "--exit-code",
+                             f"https://github.com/{project}.git", ref],
+                            check=True, text=True, stdout=subprocess.PIPE, timeout=45, env=env)
+    sha, sep, actual = result.stdout.strip().partition("\t")
+    db.require(sep and actual == ref and re.fullmatch(r"[0-9a-f]{40}", sha), "invalid remote revision")
+    return sha
 
 
 def fetch(cache, project, revision, force=False):
@@ -114,10 +129,19 @@ def main():
     projects = db.read_json(PROJECTS)
     locked = db.read_json(args.revisions) if args.revisions.exists() else {}
     todo = args.project or list(projects)
+    def update(name):
+        commit = locked.get(name)
+        if args.latest:
+            revision = head(name, projects[name])
+            raw = db.ROOT / "sources/research" / cache_path(Path("."), name).with_suffix(".json")
+            if revision == commit and raw.is_file() and db.read_json(raw)["commit"] == revision:
+                return name, revision
+            commit = revision
+        return fetch(args.cache, name, commit)
+
     missing = []
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-        tasks = {pool.submit(fetch, args.cache, name, projects[name] if args.latest else locked[name]): name
-                 for name in todo}
+        tasks = {pool.submit(update, name): name for name in todo}
         for task in concurrent.futures.as_completed(tasks):
             try:
                 project, revision = task.result()
@@ -126,10 +150,10 @@ def main():
             except Exception as exc:
                 missing.append(tasks[task])
                 print("ERROR", tasks[task], str(exc), flush=True)
-    if args.out:
-        db.write_atomic(args.out, (json.dumps(locked, sort_keys=True, indent=2) + "\n").encode())
     if missing:
         raise SystemExit("Incomplete source set: " + ", ".join(sorted(missing)))
+    if args.out:
+        db.write_atomic(args.out, (json.dumps(locked, sort_keys=True, indent=2) + "\n").encode())
 
 
 if __name__ == "__main__":

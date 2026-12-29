@@ -1,0 +1,469 @@
+{
+  "commit": "74979dfe60e0181c54533af5ff387b972a49a765",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "README.md": "3b3410d1c41922f2459f536048b68ec928447dc386bae129d5add9df1a350cef",
+    "THIRD_PARTY_NOTICES.txt": "53532487f46eca7b0f16eb6e4c8df50e431beca0c4d41b446696bd41c40eeadc",
+    "docs/FINDINGS.md": "99c1fefbb847c399b3b1f62904509b9fd8227e9a5a7d16427009676edf2b6232",
+    "src/common.hpp": "90b0764dfce657e65195cd8899bfe98f1be14dc041fffae36f760eb331c1103b",
+    "src/dxbc.hpp": "97f198c3cb3e0d7c0ce6f54a5a8752c9a39666a47f033c167320cf9cbf0b8380",
+    "src/main.cpp": "4cfb49e338c7ebf672526734a06f27617ffb62b63698ce1a5402830587dc7615",
+    "src/motion11.hlsl": "da9bb919a98b1202f79ad01a747d12fa3102212becb20c7e712ea0cb9dc9e964",
+    "src/upscaler11.cpp": "09449690a8ac2287e40c2b9b7e0dcd50c0a1cd1cac306366088b496ec3843ded"
+  },
+  "jobs": {
+    "dx11-taa": {
+      "dependency_digest": "001f9ddfd54395914fb84d73fbedd3e36f84a56fd308de5449dcd2da1c88ddb6",
+      "fact_digest": "5578f0da51b2bf24ac68b78451aa7532479e1f03efd901d9ce2d66078f477cd3",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.24",
+        "executables": [
+          "Visage-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 10,
+            "kind": "binding",
+            "line": 475,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "depth",
+            "format": 21,
+            "kind": "binding",
+            "line": 475,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "motion",
+            "format": 35,
+            "kind": "binding",
+            "line": 475,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "history",
+            "format": 10,
+            "kind": "binding",
+            "line": 31,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              4
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 10,
+            "kind": "binding",
+            "line": 476,
+            "method": "shader.output",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "vectors": "row"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 131,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-prev",
+            "words": [
+              1,
+              1952
+            ]
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 131,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              1,
+              2016
+            ]
+          },
+          {
+            "detail": {
+              "origin_bytes": 2064
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 131,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              1,
+              2080
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "linear",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 36,
+            "path": "src/motion11.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          }
+        ],
+        "game_id": "visage",
+        "id": "dx11-taa",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "srv_formats": [
+              2,
+              10,
+              21,
+              35,
+              10
+            ],
+            "uav_formats": [
+              10
+            ]
+          },
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "c01cd60e"
+          },
+          "stage": "cs",
+          "steam_build": "6062332",
+          "timing": "before-dispatch"
+        },
+        "name": "Visage",
+        "paths": [
+          "src/upscaler11.cpp",
+          "src/motion11.hlsl",
+          "src/main.cpp",
+          "src/dxbc.hpp",
+          "src/common.hpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "UE4 TAA before dispatch, excluding camera-cut placeholder views.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/dxbc.hpp",
+        "src/main.cpp",
+        "src/motion11.hlsl",
+        "src/upscaler11.cpp"
+      ],
+      "source_commit": "74979dfe60e0181c54533af5ff387b972a49a765",
+      "version": 1
+    },
+    "dx11-taau": {
+      "dependency_digest": "001f9ddfd54395914fb84d73fbedd3e36f84a56fd308de5449dcd2da1c88ddb6",
+      "fact_digest": "35518a1a1139736ef7ba17c9245022b5958ffe59653f91383e28cc097df2d622",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.24",
+        "executables": [
+          "Visage-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 10,
+            "kind": "binding",
+            "line": 475,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "depth",
+            "format": 21,
+            "kind": "binding",
+            "line": 475,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "motion",
+            "format": 35,
+            "kind": "binding",
+            "line": 475,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "history",
+            "format": 10,
+            "kind": "binding",
+            "line": 31,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              4
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 10,
+            "kind": "binding",
+            "line": 476,
+            "method": "shader.output",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "vectors": "row"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 131,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-prev",
+            "words": [
+              1,
+              1952
+            ]
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 131,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              1,
+              2016
+            ]
+          },
+          {
+            "detail": {
+              "origin_bytes": 2064
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 131,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              1,
+              2080
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "linear",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 36,
+            "path": "src/motion11.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          }
+        ],
+        "game_id": "visage",
+        "id": "dx11-taau",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "srv_formats": [
+              2,
+              10,
+              21,
+              35,
+              10
+            ],
+            "uav_formats": [
+              10
+            ]
+          },
+          "pass": "taau",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "878314a0"
+          },
+          "stage": "cs",
+          "steam_build": "6062332",
+          "timing": "before-dispatch"
+        },
+        "name": "Visage",
+        "paths": [
+          "src/upscaler11.cpp",
+          "src/motion11.hlsl",
+          "src/main.cpp",
+          "src/dxbc.hpp",
+          "src/common.hpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "UE4 TAA before dispatch, excluding camera-cut placeholder views.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/dxbc.hpp",
+        "src/main.cpp",
+        "src/motion11.hlsl",
+        "src/upscaler11.cpp"
+      ],
+      "source_commit": "74979dfe60e0181c54533af5ff387b972a49a765",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/VisageDLSS",
+  "schema_version": 1
+}

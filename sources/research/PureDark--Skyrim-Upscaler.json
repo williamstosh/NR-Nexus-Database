@@ -1,0 +1,336 @@
+{
+  "commit": "fa057bb088cf399e1112c1eaba714590c881e462",
+  "extractor": "community_engines",
+  "files": {
+    "LICENSE": "01deb4157cd84361a3d7c08817243d89d1d60146a6fc6146a8fb72c457280d9d",
+    "src/DRS.cpp": "8440024d0d18ccbc16accc10d4d9332ae8f2688b7f93f86da414df5f363876d5",
+    "src/SkyrimUpscaler.cpp": "2eda8ee1e658cf53c957000ce2817dacfe3bd6c6e5bfe786d0f7fdfe0ae49fcc",
+    "src/UpscalerHooks.cpp": "53ffd9bbdfe384fceb28e7ac2b045f1172c4345fb16a834889432d17449f7215"
+  },
+  "jobs": {
+    "skyrim-desktop": {
+      "dependency_digest": "bca1a1fe580c05fb48792ea01424c81d8c61cde73c213488688a9deab57d3fb6",
+      "fact_digest": "9a33c7a976e0856d56d85380dcb8e8bfa668668a02dac53ec69e7db58b89f16e",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "PureDark",
+          "Tim"
+        ],
+        "engine": "Creation Engine",
+        "fields": [
+          {
+            "detail": {
+              "index": 0
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 275,
+            "path": "src/UpscalerHooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "swapchain-buffer"
+          },
+          {
+            "detail": {
+              "extent": "display-when-known",
+              "flags": [
+                "srv",
+                "rtv"
+              ],
+              "resource_format": 34,
+              "selection": "first-eligible"
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 51,
+            "path": "src/UpscalerHooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 67
+            },
+            "value": "creation-candidate"
+          },
+          {
+            "detail": {
+              "extent": "display",
+              "flags": [
+                "dsv"
+              ],
+              "resource_format_range": [
+                44,
+                47
+              ],
+              "skip": 0
+            },
+            "field": "depth",
+            "kind": "hint",
+            "line": 67,
+            "path": "src/UpscalerHooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 68
+            },
+            "value": "creation-candidate"
+          },
+          {
+            "detail": {
+              "x_width_divisor": 1,
+              "y_basis": "render-height"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 250,
+            "path": "src/SkyrimUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "uv-scale"
+          },
+          {
+            "detail": {
+              "evaluation_pixel_signs": [
+                -1,
+                -1
+              ],
+              "render_ndc_signs": [
+                -1,
+                1
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 338,
+            "path": "src/UpscalerHooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "generated-phase"
+          },
+          {
+            "detail": {
+              "axes": "uniform",
+              "ratio": "render-width-over-display-width"
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 248,
+            "path": "src/SkyrimUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "engine-dynamic-resolution"
+          },
+          {
+            "detail": {
+              "copy_color": true,
+              "native_aa": "dlaa",
+              "optional_mask": "transparent-objects"
+            },
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 117,
+            "path": "src/SkyrimUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "pre-ui-evaluation"
+          }
+        ],
+        "game_id": "skyrim-special-edition",
+        "id": "skyrim-desktop",
+        "license": "MIT",
+        "match": {
+          "pass": "pre-ui",
+          "stage_name": "Main_DrawWorld_MainDraw",
+          "vr": false
+        },
+        "name": "The Elder Scrolls V: Skyrim Special Edition",
+        "paths": [
+          "src/UpscalerHooks.cpp",
+          "src/SkyrimUpscaler.cpp",
+          "src/DRS.cpp"
+        ],
+        "reason": "The pre-UI owner supplies color. Creation-order candidates require independent validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/DRS.cpp",
+        "src/SkyrimUpscaler.cpp",
+        "src/UpscalerHooks.cpp"
+      ],
+      "source_commit": "fa057bb088cf399e1112c1eaba714590c881e462",
+      "version": 1
+    },
+    "skyrim-vr": {
+      "dependency_digest": "bca1a1fe580c05fb48792ea01424c81d8c61cde73c213488688a9deab57d3fb6",
+      "fact_digest": "87837038045c3d4635c6defa989d787d3238571d7cedbe44f7fbd54c6f3b16f9",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "PureDark",
+          "Tim"
+        ],
+        "engine": "Creation Engine",
+        "fields": [
+          {
+            "detail": {
+              "index": 0
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 296,
+            "path": "src/UpscalerHooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "bound-color-target"
+          },
+          {
+            "detail": {
+              "extent": "display-when-known",
+              "flags": [
+                "srv",
+                "rtv"
+              ],
+              "resource_format": 34,
+              "selection": "eligible-list"
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 51,
+            "path": "src/UpscalerHooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 67
+            },
+            "value": "creation-candidate"
+          },
+          {
+            "detail": {
+              "extent": "display",
+              "flags": [
+                "dsv"
+              ],
+              "resource_format_range": [
+                44,
+                47
+              ],
+              "skip": 3
+            },
+            "field": "depth",
+            "kind": "hint",
+            "line": 67,
+            "path": "src/UpscalerHooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 68
+            },
+            "value": "creation-candidate"
+          },
+          {
+            "detail": {
+              "x_width_divisor": 2,
+              "y_basis": "render-height"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 250,
+            "path": "src/SkyrimUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "uv-scale"
+          },
+          {
+            "detail": {
+              "evaluation_pixel_signs": [
+                -1,
+                -1
+              ],
+              "render_ndc_signs": [
+                -1,
+                1
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 338,
+            "path": "src/UpscalerHooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "generated-phase"
+          },
+          {
+            "detail": {
+              "axes": "uniform",
+              "ratio": "render-width-over-display-width"
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 248,
+            "path": "src/SkyrimUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "engine-dynamic-resolution"
+          },
+          {
+            "detail": {
+              "copy_color": true,
+              "native_aa": "dlaa",
+              "optional_mask": "transparent-objects"
+            },
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 117,
+            "path": "src/SkyrimUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "pre-ui-evaluation"
+          }
+        ],
+        "game_id": "skyrim-vr",
+        "id": "skyrim-vr",
+        "license": "MIT",
+        "match": {
+          "pass": "pre-ui",
+          "stage_name": "BSImagespaceShader_Hook_VR",
+          "vr": true
+        },
+        "name": "The Elder Scrolls V: Skyrim VR",
+        "paths": [
+          "src/UpscalerHooks.cpp",
+          "src/SkyrimUpscaler.cpp",
+          "src/DRS.cpp"
+        ],
+        "reason": "The pre-UI owner supplies color. Creation-order candidates require independent validation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/DRS.cpp",
+        "src/SkyrimUpscaler.cpp",
+        "src/UpscalerHooks.cpp"
+      ],
+      "source_commit": "fa057bb088cf399e1112c1eaba714590c881e462",
+      "version": 1
+    }
+  },
+  "repository": "PureDark/Skyrim-Upscaler",
+  "schema_version": 1
+}

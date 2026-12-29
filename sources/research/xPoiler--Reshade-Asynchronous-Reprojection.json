@@ -1,0 +1,1710 @@
+{
+  "commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+  "extractor": "community_reprojection",
+  "files": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "THIRD_PARTY_NOTICES.md": "de284ae4b145549484d43c8729445a3bf36a5e3065947330b72c4318a796969e",
+    "src/addon/addon.cpp": "0547c947b48ff30d8f1de4a694983e09131371772263b381a2c816b83308e718",
+    "src/addon/depth_choice.cpp": "b37f21318d37a1f75f29d5a91c9d9157c410ceda46800952d049420a41643035",
+    "src/addon/ffx_hooks.cpp": "0a8209ac3bda5fff323cbd0b2e63cafe14cc60fa6742c1ec9ac1ec3a0a5da359",
+    "src/addon/hud_learn.cpp": "362a01604eef94ad7a9fb5ecdbcc1ad0cee5022e3e831fc834db45ebfe10f38e",
+    "src/addon/mv_probe.cpp": "2aa86a11175b6404a81f95cf13a1ef2998bac7edaafee77bdfc58fe822dc81c0",
+    "src/addon/ngx_hooks.cpp": "758b06718c0c2bbfc3a789919a98a3f172e26896f64a61c2f4da1834deb51e60",
+    "src/addon/reshade_feed.cpp": "b2eebb6ef3c94e9f4fa8219e82294974677c3f8f51bc56bc775968d3200793a7",
+    "src/addon/sl_read.hpp": "3191dc56694bf35ea26f9571a2b17bc4c45e363c538a21494d92a3f2f4748214",
+    "src/addon/streamline_hooks.cpp": "eacb6e02c0c6a0ed3575b6473fa35afc0410b8f23ffe400d5a93802962f2efd3",
+    "src/addon/ui_layer.cpp": "933ba9116b4f7729255472f195cb74180a1127b2123d6d1fd229240464f94e8d",
+    "src/presenter/camera_estimator.hpp": "9b9d725b6966bf50b354ac9c3c03715cc35453e3e4490322c936b543478acb24",
+    "src/presenter/renderer.cpp": "89390ce4bf53fcc1c069f7e4020b22bb0e950a1bacea51c72c1053da23bdf7d6"
+  },
+  "jobs": {
+    "ffx-api": {
+      "dependency_digest": "b29ac1de552580ab824d7a9d4988dbc19a6dfc8c301dab2e6d23948ee7778527",
+      "fact_digest": "68bfd29442fe7a0fd6279ede0684f447c5b2ca64f2f68514994cae047626409d",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {},
+            "field": "depth",
+            "kind": "binding",
+            "line": 408,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "depth.resource"
+          },
+          {
+            "detail": {
+              "scale": "motionVectorScale"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 409,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "motionVectors.resource"
+          },
+          {
+            "detail": {},
+            "field": "jitter",
+            "kind": "binding",
+            "line": 412,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {},
+            "field": "camera",
+            "kind": "binding",
+            "line": 413,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "cameraFovAngleVertical"
+          },
+          {
+            "detail": {},
+            "field": "reset",
+            "kind": "binding",
+            "line": 412,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "timing": "after successful dispatch"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 410,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "output.resource"
+          },
+          {
+            "detail": {
+              "output": "upscaleSize"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 412,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "renderSize"
+          }
+        ],
+        "game_id": null,
+        "id": "ffx-api",
+        "license": "GPL-3.0-only",
+        "match": {
+          "layout": "api",
+          "pass": "fsr",
+          "protocol": "ffx"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/ffx_hooks.cpp"
+        ],
+        "reason": "D3D12 FFX dispatch layout with separate pre-dispatch guides and output.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/ffx_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "ffx-framegen": {
+      "dependency_digest": "b29ac1de552580ab824d7a9d4988dbc19a6dfc8c301dab2e6d23948ee7778527",
+      "fact_digest": "45fb74c5422ec9c69b14349db7c170666c55f4d0f82cf9242c0706f8703d22c0",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "hudless",
+            "kind": "binding",
+            "line": 350,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "HUDLessColor"
+          },
+          {
+            "field": "ui",
+            "kind": "hint",
+            "line": 367,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 81
+            },
+            "value": "UI resource observed at registration"
+          }
+        ],
+        "game_id": null,
+        "id": "ffx-framegen",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "frame-generation",
+          "protocol": "ffx"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/ffx_hooks.cpp"
+        ],
+        "reason": "Frame generation configuration exposes optional HUD-less and UI resource identities.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/ffx_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "ffx-fsr2-20": {
+      "dependency_digest": "b29ac1de552580ab824d7a9d4988dbc19a6dfc8c301dab2e6d23948ee7778527",
+      "fact_digest": "f5a24ba8aee3ebbb85805e2768a17524281b684e7d034d1a4d01099c760bc634",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {},
+            "field": "depth",
+            "kind": "binding",
+            "line": 518,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "depth.resource"
+          },
+          {
+            "detail": {
+              "scale": "motionVectorScale"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 519,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "motionVectors.resource"
+          },
+          {
+            "detail": {},
+            "field": "jitter",
+            "kind": "binding",
+            "line": 522,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {},
+            "field": "camera",
+            "kind": "binding",
+            "line": 523,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "cameraFovAngleVertical"
+          },
+          {
+            "detail": {},
+            "field": "reset",
+            "kind": "binding",
+            "line": 522,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "timing": "after successful dispatch"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 520,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "output.resource"
+          },
+          {
+            "detail": {
+              "output": "output.description"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 522,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "renderSize"
+          }
+        ],
+        "game_id": null,
+        "id": "ffx-fsr2-20",
+        "license": "GPL-3.0-only",
+        "match": {
+          "layout": "fsr2-20",
+          "pass": "fsr",
+          "protocol": "ffx"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/ffx_hooks.cpp"
+        ],
+        "reason": "D3D12 FFX dispatch layout with separate pre-dispatch guides and output.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/ffx_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "ffx-fsr2-21": {
+      "dependency_digest": "b29ac1de552580ab824d7a9d4988dbc19a6dfc8c301dab2e6d23948ee7778527",
+      "fact_digest": "6f01b9b7f649207423fece4cd86557813ca032f3236397a2fcdc02c55e551cf2",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {},
+            "field": "depth",
+            "kind": "binding",
+            "line": 518,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "depth.resource"
+          },
+          {
+            "detail": {
+              "scale": "motionVectorScale"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 519,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "motionVectors.resource"
+          },
+          {
+            "detail": {},
+            "field": "jitter",
+            "kind": "binding",
+            "line": 522,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {},
+            "field": "camera",
+            "kind": "binding",
+            "line": 523,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "cameraFovAngleVertical"
+          },
+          {
+            "detail": {},
+            "field": "reset",
+            "kind": "binding",
+            "line": 522,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "timing": "after successful dispatch"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 520,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "output.resource"
+          },
+          {
+            "detail": {
+              "output": "output.description"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 522,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "renderSize"
+          }
+        ],
+        "game_id": null,
+        "id": "ffx-fsr2-21",
+        "license": "GPL-3.0-only",
+        "match": {
+          "layout": "fsr2-21",
+          "pass": "fsr",
+          "protocol": "ffx"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/ffx_hooks.cpp"
+        ],
+        "reason": "D3D12 FFX dispatch layout with separate pre-dispatch guides and output.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/ffx_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "ffx-sdk": {
+      "dependency_digest": "b29ac1de552580ab824d7a9d4988dbc19a6dfc8c301dab2e6d23948ee7778527",
+      "fact_digest": "1c32d4c291a98ca0b67d73bb33810cf1148055e15c809921cd6a15a43862a2b6",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {},
+            "field": "depth",
+            "kind": "binding",
+            "line": 469,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "depth.resource"
+          },
+          {
+            "detail": {
+              "scale": "motionVectorScale"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 470,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "motionVectors.resource"
+          },
+          {
+            "detail": {},
+            "field": "jitter",
+            "kind": "binding",
+            "line": 473,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {},
+            "field": "camera",
+            "kind": "binding",
+            "line": 474,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "cameraFovAngleVertical"
+          },
+          {
+            "detail": {},
+            "field": "reset",
+            "kind": "binding",
+            "line": 473,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "timing": "after successful dispatch"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 471,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "output.resource"
+          },
+          {
+            "detail": {
+              "output": "output.description"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 473,
+            "path": "src/addon/ffx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "renderSize"
+          }
+        ],
+        "game_id": null,
+        "id": "ffx-sdk",
+        "license": "GPL-3.0-only",
+        "match": {
+          "layout": "sdk",
+          "pass": "fsr",
+          "protocol": "ffx"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/ffx_hooks.cpp"
+        ],
+        "reason": "D3D12 FFX dispatch layout with separate pre-dispatch guides and output.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/ffx_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "ngx-dx11": {
+      "dependency_digest": "6b949808287717a5d735dfafe08dd281137ce4b765cf824e74d0c4feaba9d913",
+      "fact_digest": "35399f248f59c205cbdc93d6ec47309d9a27768eece28a4c1127dd51c6ee40df",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 177,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors",
+                "MV_Scale_X",
+                "MV_Scale_Y"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 178,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS_Render_Subrect_Dimensions_Width",
+                "DLSS_Render_Subrect_Dimensions_Height"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 186,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "DLSS_Render_Subrect_Dimensions_Width"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Color"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 179,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Output"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 180,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter_Offset_X",
+                "Jitter_Offset_Y"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 182,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Jitter_Offset_X"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 188,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Reset"
+          },
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 72,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "Motion extent follows MVLowRes and actual motion dimensions"
+          }
+        ],
+        "game_id": null,
+        "id": "ngx-dx11",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "dlss",
+          "protocol": "ngx",
+          "resource": "texture"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/addon.cpp",
+          "src/addon/ngx_hooks.cpp"
+        ],
+        "reason": "NGX evaluation parameters. Input resources precede any successful scene output.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/addon.cpp",
+        "src/addon/ngx_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "ngx-dx12": {
+      "dependency_digest": "6b949808287717a5d735dfafe08dd281137ce4b765cf824e74d0c4feaba9d913",
+      "fact_digest": "a85e858e45bb20dd5413f8f327b0206f280da6ce17daedb82e319d9d4957c545",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 177,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors",
+                "MV_Scale_X",
+                "MV_Scale_Y"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 178,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS_Render_Subrect_Dimensions_Width",
+                "DLSS_Render_Subrect_Dimensions_Height"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 186,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "DLSS_Render_Subrect_Dimensions_Width"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Color"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 179,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Output"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 180,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter_Offset_X",
+                "Jitter_Offset_Y"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 182,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Jitter_Offset_X"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 188,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Reset"
+          },
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 72,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "Motion extent follows MVLowRes and actual motion dimensions"
+          }
+        ],
+        "game_id": null,
+        "id": "ngx-dx12",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "dlss",
+          "protocol": "ngx",
+          "resource": "texture"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/addon.cpp",
+          "src/addon/ngx_hooks.cpp"
+        ],
+        "reason": "NGX evaluation parameters. Input resources precede any successful scene output.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/addon.cpp",
+        "src/addon/ngx_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "ngx-vulkan": {
+      "dependency_digest": "6b949808287717a5d735dfafe08dd281137ce4b765cf824e74d0c4feaba9d913",
+      "fact_digest": "a55d3b5ba88e22456c0b246b85bf9766705b0fb69ece702466bd6426301d57ed",
+      "facts": {
+        "api": "vulkan",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 364,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors",
+                "MV_Scale_X",
+                "MV_Scale_Y"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 364,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS_Render_Subrect_Dimensions_Width",
+                "DLSS_Render_Subrect_Dimensions_Height"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 384,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "DLSS_Render_Subrect_Dimensions_Width"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Color"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 377,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Output"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 378,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter_Offset_X",
+                "Jitter_Offset_Y"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 380,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Jitter_Offset_X"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ],
+              "protocol": "ngx"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 386,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Reset"
+          },
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 72,
+            "path": "src/addon/ngx_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "Motion extent follows MVLowRes and actual motion dimensions"
+          }
+        ],
+        "game_id": null,
+        "id": "ngx-vulkan",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "dlss",
+          "protocol": "ngx",
+          "resource": "image"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/addon.cpp",
+          "src/addon/ngx_hooks.cpp"
+        ],
+        "reason": "NGX evaluation parameters. Input resources precede any successful scene output.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/addon.cpp",
+        "src/addon/ngx_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "presenter-estimated": {
+      "dependency_digest": "e0e20144e5d989c4e8d53b35352ac795e2eb9763ba061c310b6105288b6d6de6",
+      "fact_digest": "10274557d104c24adff264aab169c1eec0d8cc72d7f9e3f040dd7926eb05c8bc",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 12068,
+            "path": "src/presenter/renderer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "Estimate full motion"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 32,
+            "path": "src/presenter/camera_estimator.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 82
+            },
+            "value": "Fit rotation and translation from motion and depth"
+          }
+        ],
+        "game_id": null,
+        "id": "presenter-estimated",
+        "license": "GPL-3.0-only",
+        "match": {
+          "motion": "estimated",
+          "pass": "reprojection"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/presenter/renderer.cpp",
+          "src/presenter/camera_estimator.hpp"
+        ],
+        "reason": "The D3D12 presenter estimates motion from color and fits camera motion from sample correspondences.",
+        "route": "carrier"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/presenter/camera_estimator.hpp",
+        "src/presenter/renderer.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "presenter-partial": {
+      "dependency_digest": "e0e20144e5d989c4e8d53b35352ac795e2eb9763ba061c310b6105288b6d6de6",
+      "fact_digest": "4f4e2b3f68e761dff6aff105e058a10db373a8a76d7f4e112560ed694d1d5d9c",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 12042,
+            "path": "src/presenter/renderer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "Fill partial motion"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 32,
+            "path": "src/presenter/camera_estimator.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 82
+            },
+            "value": "Fit rotation and translation from motion and depth"
+          }
+        ],
+        "game_id": null,
+        "id": "presenter-partial",
+        "license": "GPL-3.0-only",
+        "match": {
+          "motion": "partial",
+          "pass": "reprojection"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/presenter/renderer.cpp",
+          "src/presenter/camera_estimator.hpp"
+        ],
+        "reason": "The D3D12 presenter estimates motion from color and fits camera motion from sample correspondences.",
+        "route": "carrier"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/presenter/camera_estimator.hpp",
+        "src/presenter/renderer.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "reshade-dx11": {
+      "dependency_digest": "bc40753cb25f0bd2ce2f9cf20d94a9539651f7faffca0012e3d352f9afd07c6d",
+      "fact_digest": "72b8aecb2a5e8decdcba723b7454acff14fbf60c3f032a92861fa8687fdeb8af",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "fallback": "far plane"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 375,
+            "path": "src/addon/reshade_feed.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ReShade depth after candidate and orientation checks"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 380,
+            "path": "src/addon/reshade_feed.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 78
+            },
+            "value": "Candidate search with probe and selected stages"
+          },
+          {
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 333,
+            "path": "src/addon/hud_learn.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 83
+            },
+            "value": "Learned pre-HUD draw boundary"
+          }
+        ],
+        "game_id": null,
+        "id": "reshade-dx11",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "reshade-feed"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/addon.cpp",
+          "src/addon/mv_probe.cpp",
+          "src/addon/depth_choice.cpp",
+          "src/addon/reshade_feed.cpp",
+          "src/addon/hud_learn.cpp"
+        ],
+        "reason": "Fallback feed when an upscaler has not provided game depth.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/addon.cpp",
+        "src/addon/depth_choice.cpp",
+        "src/addon/hud_learn.cpp",
+        "src/addon/mv_probe.cpp",
+        "src/addon/reshade_feed.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "reshade-dx12": {
+      "dependency_digest": "c65cf7744a10140f71f24023763c1519933af1754d97f8475f7c35fa1b48dcf6",
+      "fact_digest": "c8e2cc0a01caff23019b94611e117614dd28a57207017ca535857cbbf29a00ee",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "fallback": "far plane"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 387,
+            "path": "src/addon/reshade_feed.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ReShade depth after candidate and orientation checks"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 390,
+            "path": "src/addon/reshade_feed.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 78
+            },
+            "value": "Candidate search with probe and selected stages"
+          },
+          {
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 333,
+            "path": "src/addon/hud_learn.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 83
+            },
+            "value": "Learned pre-HUD draw boundary"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 485,
+            "path": "src/addon/ui_layer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 83
+            },
+            "value": "Transparent full-frame layer at composition"
+          }
+        ],
+        "game_id": null,
+        "id": "reshade-dx12",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "reshade-feed"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/addon.cpp",
+          "src/addon/mv_probe.cpp",
+          "src/addon/depth_choice.cpp",
+          "src/addon/reshade_feed.cpp",
+          "src/addon/hud_learn.cpp",
+          "src/addon/ui_layer.cpp"
+        ],
+        "reason": "Fallback feed when an upscaler has not provided game depth.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/addon.cpp",
+        "src/addon/depth_choice.cpp",
+        "src/addon/hud_learn.cpp",
+        "src/addon/mv_probe.cpp",
+        "src/addon/reshade_feed.cpp",
+        "src/addon/ui_layer.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "reshade-vulkan": {
+      "dependency_digest": "2de014c5cab87129bc54122b6d9b09c05a19fb3e449ca66745bd662df0e81695",
+      "fact_digest": "7b1cec6df5a9d904631ef9d634fe94f815ae1c7f0fdf0ee8cfa86e961df5a96a",
+      "facts": {
+        "api": "vulkan",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "fallback": "far plane"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 361,
+            "path": "src/addon/reshade_feed.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "ReShade depth after candidate and orientation checks"
+          },
+          {
+            "field": "motion",
+            "kind": "blocked",
+            "line": 295,
+            "path": "src/addon/mv_probe.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 0
+            },
+            "value": "Vulkan candidate search disabled"
+          },
+          {
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 257,
+            "path": "src/addon/ui_layer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "Before HUD draw following compute finish"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 483,
+            "path": "src/addon/ui_layer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 83
+            },
+            "value": "Transparent full-frame layer at composition"
+          }
+        ],
+        "game_id": null,
+        "id": "reshade-vulkan",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "reshade-feed"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/addon.cpp",
+          "src/addon/mv_probe.cpp",
+          "src/addon/depth_choice.cpp",
+          "src/addon/reshade_feed.cpp",
+          "src/addon/ui_layer.cpp"
+        ],
+        "reason": "Fallback feed when an upscaler has not provided game depth.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/addon.cpp",
+        "src/addon/depth_choice.cpp",
+        "src/addon/mv_probe.cpp",
+        "src/addon/reshade_feed.cpp",
+        "src/addon/ui_layer.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "streamline-dx11": {
+      "dependency_digest": "b989b59a707a099f33fe1ad7ffcb85d55f5194a020db18d833d5b61fc14019a7",
+      "fact_digest": "e2edaab9a98bd9b0fffd9e1cb36675b97ed4f7284f5ea4caf7e7ede0dab234e1",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "buffer_type": 0
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 207,
+            "path": "src/addon/streamline_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "buffer_type": 1
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 208,
+            "path": "src/addon/streamline_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "buffer_type": 2
+            },
+            "field": "hudless",
+            "kind": "binding",
+            "line": 209,
+            "path": "src/addon/streamline_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Hudless"
+          },
+          {
+            "detail": {
+              "buffer_type": 23
+            },
+            "field": "ui",
+            "kind": "binding",
+            "line": 211,
+            "path": "src/addon/streamline_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "UiColorAlpha"
+          },
+          {
+            "detail": {
+              "offset_bytes": 192,
+              "relative_to": "validated sl::Constants data"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 32,
+            "path": "src/addon/sl_read.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip_to_prev_clip"
+          },
+          {
+            "detail": {
+              "offset_bytes": 320,
+              "relative_to": "validated sl::Constants data"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 33,
+            "path": "src/addon/sl_read.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitter"
+          },
+          {
+            "detail": {
+              "offset_bytes": 328,
+              "relative_to": "validated sl::Constants data"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 34,
+            "path": "src/addon/sl_read.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "mvec_scale"
+          },
+          {
+            "detail": {
+              "offset_bytes": 415,
+              "relative_to": "validated sl::Constants data"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 44,
+            "path": "src/addon/sl_read.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "reset"
+          }
+        ],
+        "game_id": null,
+        "id": "streamline-dx11",
+        "license": "GPL-3.0-only",
+        "match": {
+          "immediate_context": true,
+          "pass": "streamline-tags",
+          "protocol": "streamline"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/streamline_hooks.cpp",
+          "src/addon/sl_read.hpp"
+        ],
+        "reason": "Tagged resource areas and camera constants use validated SDK layouts.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/sl_read.hpp",
+        "src/addon/streamline_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    },
+    "streamline-dx12": {
+      "dependency_digest": "b989b59a707a099f33fe1ad7ffcb85d55f5194a020db18d833d5b61fc14019a7",
+      "fact_digest": "372daa64acf7c5e6df2fe773c6d0ba7968dd2f28f6281f4363ff3436a600ee18",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "buffer_type": 0
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 207,
+            "path": "src/addon/streamline_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "buffer_type": 1
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 208,
+            "path": "src/addon/streamline_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "buffer_type": 2
+            },
+            "field": "hudless",
+            "kind": "binding",
+            "line": 209,
+            "path": "src/addon/streamline_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Hudless"
+          },
+          {
+            "detail": {
+              "buffer_type": 23
+            },
+            "field": "ui",
+            "kind": "binding",
+            "line": 211,
+            "path": "src/addon/streamline_hooks.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "UiColorAlpha"
+          },
+          {
+            "detail": {
+              "offset_bytes": 192,
+              "relative_to": "validated sl::Constants data"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 32,
+            "path": "src/addon/sl_read.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip_to_prev_clip"
+          },
+          {
+            "detail": {
+              "offset_bytes": 320,
+              "relative_to": "validated sl::Constants data"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 33,
+            "path": "src/addon/sl_read.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitter"
+          },
+          {
+            "detail": {
+              "offset_bytes": 328,
+              "relative_to": "validated sl::Constants data"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 34,
+            "path": "src/addon/sl_read.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "mvec_scale"
+          },
+          {
+            "detail": {
+              "offset_bytes": 415,
+              "relative_to": "validated sl::Constants data"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 44,
+            "path": "src/addon/sl_read.hpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "reset"
+          }
+        ],
+        "game_id": null,
+        "id": "streamline-dx12",
+        "license": "GPL-3.0-only",
+        "match": {
+          "immediate_context": false,
+          "pass": "streamline-tags",
+          "protocol": "streamline"
+        },
+        "name": "FrameWarp",
+        "paths": [
+          "src/addon/streamline_hooks.cpp",
+          "src/addon/sl_read.hpp"
+        ],
+        "reason": "Tagged resource areas and camera constants use validated SDK layouts.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "src/addon/sl_read.hpp",
+        "src/addon/streamline_hooks.cpp"
+      ],
+      "source_commit": "15f6e561535fde8405897c9527fb6047f28db99a",
+      "version": 1
+    }
+  },
+  "repository": "xPoiler/Reshade-Asynchronous-Reprojection",
+  "schema_version": 1
+}

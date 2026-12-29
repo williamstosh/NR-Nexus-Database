@@ -1,0 +1,395 @@
+{
+  "commit": "b28ff5ea431655f0c7a6927c09d6e132d1d3ece0",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "9f7a48b3557ea60d23d9d4622c0289f5dfc810ab655a7e8d6f01c199b0117ee8",
+    "src/main.cpp": "39e76129d59a0aff47a11cb7036b21c666cce0599c681ec89617e168787526da",
+    "src/ngx.cpp": "eefaf84d871aadd4695d04f71dac2126dfd1082b136ea370dabcd6d3598ea3ac",
+    "src/rr.cpp": "113b88861bda9d13747327b1e980f5306cae455392d59259a3ecaec1c472923f",
+    "src/rt.cpp": "009bf988c967d0fc4eeec30a0d4a456464ba7042e5a93e728e0ece81c495e919"
+  },
+  "jobs": {
+    "gi-prep": {
+      "dependency_digest": "2f395791b7f66ea7350c9de4b1229e9286aaa84077fac6bed4b6f9ebf3095b88",
+      "fact_digest": "9e31c69e302d39a21ec7f101f17169cf787d50686b8f14960d5896b2aa97e381",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "4A Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 481,
+            "method": "shader.srv",
+            "path": "src/rt.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              4
+            ]
+          },
+          {
+            "detail": {
+              "albedo_srv": 1,
+              "gloss_f0_srv": 3,
+              "normal_srv": 2
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 481,
+            "path": "src/rt.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Build material and normal guides from the game G-buffer"
+          },
+          {
+            "detail": {
+              "inverse_rotation_offset": 192,
+              "jitter_offsets": [
+                248,
+                264
+              ],
+              "projection_offset": 240,
+              "root_parameter": 1,
+              "world_to_view_offset": 144
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 519,
+            "path": "src/rt.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Validate projection and transpose camera rows"
+          }
+        ],
+        "game_id": "metro-exodus-enhanced-edition",
+        "id": "gi-prep",
+        "license": "MIT",
+        "match": {
+          "pass": "gi-prep",
+          "shaders": [
+            {
+              "algorithm": "fnv1a32",
+              "hash": "a48f6785"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "bc90d963"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "52409cbc"
+            }
+          ],
+          "stage": "cs"
+        },
+        "name": "Metro Exodus Enhanced Edition",
+        "paths": [
+          "src/main.cpp",
+          "src/rt.cpp"
+        ],
+        "reason": "Read GI preparation when the composite permutation has not been observed recently.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/rt.cpp"
+      ],
+      "source_commit": "b28ff5ea431655f0c7a6927c09d6e132d1d3ece0",
+      "version": 2
+    },
+    "ngx-rr": {
+      "dependency_digest": "b9fe06cd5a46b2009c2650a087802498a6d3e61aada5de3c70b6c452ec84fece",
+      "fact_digest": "2dd5d8ffa94b8a30c4ab4424740acb2ca0417658f4a09e02c4ce01b321ef2f36",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "4A Engine",
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ]
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 121,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors"
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 122,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX MotionVectors"
+          },
+          {
+            "detail": {
+              "also_reset_on": "replacement history invalidation",
+              "parameters": [
+                "Reset"
+              ]
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 198,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Reset"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter_Offset_X",
+                "Jitter_Offset_Y"
+              ]
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 193,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Jitter_Offset_X and Jitter_Offset_Y"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS_Render_Subrect_Dimensions_Width",
+                "DLSS_Render_Subrect_Dimensions_Height"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 124,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX DLSS_Render_Subrect_Dimensions_Width and DLSS_Render_Subrect_Dimensions_Height"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Color"
+              ]
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 119,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Color"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Output"
+              ]
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 120,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Output"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MV_Scale_X",
+                "MV_Scale_Y"
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 195,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Forward the native motion scale to ray reconstruction"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS_Pre_Exposure",
+                "DLSS_Exposure_Scale"
+              ]
+            },
+            "field": "color",
+            "kind": "algorithm",
+            "line": 199,
+            "path": "src/rr.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Preserve pre-exposure and exposure scale for replacement"
+          }
+        ],
+        "game_id": "metro-exodus-enhanced-edition",
+        "id": "ngx-rr",
+        "license": "MIT",
+        "match": {
+          "fallback": "native SR",
+          "pass": "dlss-sr",
+          "protocol": "ngx"
+        },
+        "name": "Metro Exodus Enhanced Edition",
+        "paths": [
+          "src/ngx.cpp",
+          "src/rr.cpp"
+        ],
+        "reason": "Use the game's original evaluation inputs for optional ray reconstruction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/ngx.cpp",
+        "src/rr.cpp"
+      ],
+      "source_commit": "b28ff5ea431655f0c7a6927c09d6e132d1d3ece0",
+      "version": 2
+    },
+    "rt-composite": {
+      "dependency_digest": "2f395791b7f66ea7350c9de4b1229e9286aaa84077fac6bed4b6f9ebf3095b88",
+      "fact_digest": "b5e9c0c7e5fd99e669548a7cc48cb623f9d67ac3ed61a797275550956dcc14db",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "4A Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 479,
+            "method": "shader.srv",
+            "path": "src/rt.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              8
+            ]
+          },
+          {
+            "detail": {
+              "albedo_srv": 2,
+              "gloss_f0_srv": 4,
+              "normal_srv": 3
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 479,
+            "path": "src/rt.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Build material and normal guides from the game G-buffer"
+          },
+          {
+            "detail": {
+              "inverse_rotation_offset": 160,
+              "jitter_offsets": [
+                216,
+                232
+              ],
+              "projection_offset": 208,
+              "root_parameter": 1,
+              "world_to_view_offset": 112
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 519,
+            "path": "src/rt.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Validate projection and transpose camera rows"
+          }
+        ],
+        "game_id": "metro-exodus-enhanced-edition",
+        "id": "rt-composite",
+        "license": "MIT",
+        "match": {
+          "pass": "rt-composite",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "56190203"
+          },
+          "stage": "cs"
+        },
+        "name": "Metro Exodus Enhanced Edition",
+        "paths": [
+          "src/main.cpp",
+          "src/rt.cpp"
+        ],
+        "reason": "Use the recognized RT composite before the replacement evaluates.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/rt.cpp"
+      ],
+      "source_commit": "b28ff5ea431655f0c7a6927c09d6e132d1d3ece0",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/MetroExodusRR",
+  "schema_version": 1
+}

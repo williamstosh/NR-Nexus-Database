@@ -1,0 +1,1112 @@
+{
+  "commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
+    "README.md": "f8ab4be9dafbe943a6c2f07644a48279ae520bd4d5183af662485692f7312c90",
+    "THIRD_PARTY_NOTICES.txt": "98a6d74e900013534c4685345cffa7d20021acba105a086ba647991b01be5a54",
+    "docs/FINDINGS.md": "800bcdcb6e43beec7f895a2139eb1c0663017c80250ded5bcdd2c6561f462ddb",
+    "src/common.hpp": "1788d3ed8e1ff4afccb3ffcdef60929ba54bd612a9ddc16d48b5410942f83b7f",
+    "src/dxbc.hpp": "97f198c3cb3e0d7c0ce6f54a5a8752c9a39666a47f033c167320cf9cbf0b8380",
+    "src/framegen.cpp": "d8483a18faba8b8e912d00d2e8ff73bbdfb1e538807d9e04f9636cd9777dcda7",
+    "src/guide.hlsl": "fd48dcadcd204ab648d564270003d9c836fde589c9a462efeed98b16f1dd7ee0",
+    "src/main.cpp": "ce2c5b6ee67b5ad0868aacec9389b97d058058d6014e7711192fc4654955a6d1",
+    "src/motion.hlsl": "9d22531d2a0c5a867c1fb45d651958d07cfc68f28979348384eb856aacb5035c",
+    "src/motion11.hlsl": "da9bb919a98b1202f79ad01a747d12fa3102212becb20c7e712ea0cb9dc9e964",
+    "src/upscaler.cpp": "8d293f14adca7a3e1845142995e3232db7f741727a01616bd4103faf3eadbf12",
+    "src/upscaler11.cpp": "e982f637e97e7e97b4ec376e20417e7dad10538a2908f9164ed3d8683d2e5e4d"
+  },
+  "jobs": {
+    "dx11-taa": {
+      "dependency_digest": "221f25589f53fb38b98324a7f2534c3be75b75e6f07ef03d7097555384adaaba",
+      "fact_digest": "d517f00028098248099b6b9756f1de7b00928221c1bf266d6a365b0cb250b84a",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "Stray-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 26,
+            "kind": "binding",
+            "line": 417,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "depth",
+            "format": 21,
+            "kind": "binding",
+            "line": 417,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "motion",
+            "format": 11,
+            "kind": "binding",
+            "line": 417,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "history",
+            "format": 10,
+            "kind": "binding",
+            "line": 115,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              5
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 10,
+            "kind": "binding",
+            "line": 418,
+            "method": "shader.output",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "vectors": "row"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 127,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-prev",
+            "words": [
+              1,
+              1952
+            ]
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 127,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              1,
+              2016
+            ]
+          },
+          {
+            "detail": {
+              "origin_bytes": 2064
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 128,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              1,
+              2080
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "linear",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 36,
+            "path": "src/motion11.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          }
+        ],
+        "game_id": "stray",
+        "id": "dx11-taa",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "srv_formats": [
+              2,
+              26,
+              21,
+              11,
+              22,
+              10
+            ],
+            "uav_formats": [
+              10
+            ]
+          },
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "37876d91"
+          },
+          "stage": "cs",
+          "steam_build": "12863654",
+          "timing": "before-dispatch"
+        },
+        "name": "Stray",
+        "paths": [
+          "src/upscaler11.cpp",
+          "src/motion11.hlsl",
+          "src/main.cpp",
+          "src/dxbc.hpp",
+          "src/common.hpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "UE4 TAA before dispatch, excluding camera-cut placeholder views.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/dxbc.hpp",
+        "src/main.cpp",
+        "src/motion11.hlsl",
+        "src/upscaler11.cpp"
+      ],
+      "source_commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "version": 1
+    },
+    "dx11-taau": {
+      "dependency_digest": "221f25589f53fb38b98324a7f2534c3be75b75e6f07ef03d7097555384adaaba",
+      "fact_digest": "9e802a042642407c4c02322b90a66f6b6dabb8d6be33dca770259f8b9c476aea",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "Stray-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 26,
+            "kind": "binding",
+            "line": 417,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "depth",
+            "format": 21,
+            "kind": "binding",
+            "line": 417,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "motion",
+            "format": 11,
+            "kind": "binding",
+            "line": 417,
+            "method": "shader.srv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "history",
+            "format": 10,
+            "kind": "binding",
+            "line": 115,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              5
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 10,
+            "kind": "binding",
+            "line": 418,
+            "method": "shader.output",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "vectors": "row"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 127,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-prev",
+            "words": [
+              1,
+              1952
+            ]
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 127,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              1,
+              2016
+            ]
+          },
+          {
+            "detail": {
+              "origin_bytes": 2064
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 128,
+            "method": "shader.cbv",
+            "path": "src/upscaler11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              1,
+              2080
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "linear",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 36,
+            "path": "src/motion11.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          }
+        ],
+        "game_id": "stray",
+        "id": "dx11-taau",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "srv_formats": [
+              2,
+              26,
+              21,
+              11,
+              22,
+              10
+            ],
+            "uav_formats": [
+              10
+            ]
+          },
+          "pass": "taau",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "ed0bf55b"
+          },
+          "stage": "cs",
+          "steam_build": "12863654",
+          "timing": "before-dispatch"
+        },
+        "name": "Stray",
+        "paths": [
+          "src/upscaler11.cpp",
+          "src/motion11.hlsl",
+          "src/main.cpp",
+          "src/dxbc.hpp",
+          "src/common.hpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "UE4 TAA before dispatch, excluding camera-cut placeholder views.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/dxbc.hpp",
+        "src/main.cpp",
+        "src/motion11.hlsl",
+        "src/upscaler11.cpp"
+      ],
+      "source_commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "version": 1
+    },
+    "dx12-taa": {
+      "dependency_digest": "19aef4bbf88d1fc08442b2b68ff1c572f5fff2da9527a6a7c00ab3bfff4dc1b2",
+      "fact_digest": "c9b7cf5f6c4be606cb3eb8d04e4c92099a6dd69dfb245eea601c4e71c42658bd",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "Stray-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1126,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 19
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1126,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 11
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 1127,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1127,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 10
+            },
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 115,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              5
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "linear",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 44,
+            "path": "src/motion.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 1952,
+              "root_cbv": 4
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 666,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-prev",
+            "words": [
+              4,
+              1952
+            ]
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 2080,
+              "root_cbv": 4
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 666,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              4,
+              2080,
+              2064
+            ]
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 2016,
+              "root_cbv": 4
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 666,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              4,
+              2016
+            ]
+          }
+        ],
+        "game_id": "stray",
+        "id": "dx12-taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "37876d91"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 2
+        },
+        "name": "Stray",
+        "paths": [
+          "src/common.hpp",
+          "src/main.cpp",
+          "README.md",
+          "src/upscaler.cpp",
+          "docs/FINDINGS.md",
+          "src/motion.hlsl"
+        ],
+        "reason": "UE4 active view at TAA resolve with the original output and history.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/motion.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "version": 1
+    },
+    "dx12-taau": {
+      "dependency_digest": "19aef4bbf88d1fc08442b2b68ff1c572f5fff2da9527a6a7c00ab3bfff4dc1b2",
+      "fact_digest": "7a4367d6269f7184e5c09a80a18710a1ac2ba4b77d9ab3b0b48834b24235237a",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "Stray-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1126,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 19
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1126,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 11
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 1127,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1127,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 10
+            },
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 115,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              5
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "linear",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 44,
+            "path": "src/motion.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 1952,
+              "root_cbv": 4
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 666,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-prev",
+            "words": [
+              4,
+              1952
+            ]
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 2080,
+              "root_cbv": 4
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 666,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              4,
+              2080,
+              2064
+            ]
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 2016,
+              "root_cbv": 4
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 666,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              4,
+              2016
+            ]
+          }
+        ],
+        "game_id": "stray",
+        "id": "dx12-taau",
+        "license": "MIT",
+        "match": {
+          "pass": "taau",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "ed0bf55b"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 2
+        },
+        "name": "Stray",
+        "paths": [
+          "src/common.hpp",
+          "src/main.cpp",
+          "docs/FINDINGS.md",
+          "README.md",
+          "src/upscaler.cpp",
+          "src/motion.hlsl"
+        ],
+        "reason": "Reduced-resolution TAAU uses the same registers as full resolution.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/motion.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "version": 1
+    },
+    "hdr-layers": {
+      "dependency_digest": "8b56ee9f7cac5f6bba6fdc6c15be0f38e8598e86e4a51acee2728322523fe863",
+      "fact_digest": "225bbe9676393146257fe9559043a5b375c41b3d7c5018d03829344180bde5e5",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "Stray-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "requires": "current-frame copy matching swapchain extent and format"
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1166,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Copy the source of a full-size same-format transfer before the HDR UI composite"
+          },
+          {
+            "detail": {
+              "requires": "usable alpha",
+              "rtv": 0
+            },
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 948,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Last full-size 8-bit RGBA or BGRA target on the same command list"
+          },
+          {
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 376,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Test the candidate alpha row before trusting the UI mask"
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": {
+                "RelativeWorldToClip": 64,
+                "TranslatedWorldToClip": 0,
+                "ViewToClip": 448,
+                "ViewToClipNoAA": 512,
+                "ViewToTranslatedWorld": 256
+              }
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1227,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Check coherent translated-world and projection matrices"
+          }
+        ],
+        "game_id": "stray",
+        "id": "hdr-layers",
+        "license": "MIT",
+        "match": {
+          "pass": "hdr-composite",
+          "timing": "before-copy"
+        },
+        "name": "Stray",
+        "paths": [
+          "src/upscaler.cpp",
+          "README.md",
+          "src/framegen.cpp"
+        ],
+        "reason": "The HDR copy and UI layer are dynamic evidence. An SDR frame can lack the copy.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "version": 1
+    },
+    "rr-guides": {
+      "dependency_digest": "bf8f3fb2ba00d76f6bcb5aa22fd12d0d37034963f065e06c3652474a9398b4ca",
+      "fact_digest": "e5742f7788d9c33b5e19a8d6f83962d86607ba1acd10eb6330694bf7ef385849",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "Stray-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "albedo_rtv": 3,
+              "color_rtv": 0,
+              "material_rtv": 2,
+              "normal_rtv": 1
+            },
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 911,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Associate the base pass MRTs by dimensions, typed formats and TAA view"
+          },
+          {
+            "detail": {
+              "metallic": "r",
+              "normal": "rgb-unorm-to-signed",
+              "roughness": "b",
+              "specular": "g"
+            },
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 73,
+            "path": "src/guide.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Derive reconstruction guides from world normals and material channels"
+          }
+        ],
+        "game_id": "stray",
+        "id": "rr-guides",
+        "license": "MIT",
+        "match": {
+          "pass": "base-pass",
+          "stage": "ps"
+        },
+        "name": "Stray",
+        "paths": [
+          "src/upscaler.cpp",
+          "README.md",
+          "src/guide.hlsl"
+        ],
+        "reason": "The base pass guides are associated with the live TAA view before ray reconstruction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/guide.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "74ab9ac12973f5182c1809b86be742c97be33c8e",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/StrayDLSS",
+  "schema_version": 1
+}

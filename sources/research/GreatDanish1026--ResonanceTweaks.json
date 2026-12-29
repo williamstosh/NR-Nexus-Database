@@ -1,0 +1,71 @@
+{
+  "commit": "682ac80f58173e159647617c6f4c23aaa0d3715f",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "README.md": "5b303764a43a95446627acd42af236edbdb83d16846071fb2fdaa44c856b008f",
+    "THIRD_PARTY_NOTICES.txt": "d7db7ddf0991033c5074a216b8d8dfa3ab2af2682fe020fb9ee15156f4762cc5",
+    "src/camera.h": "935bd1d7bdfa59614a5440bedf503f14fa0bf5e928618944f330045ae5bff026",
+    "src/rr.h": "5733e55afeaeaf2af1be2e6e5834d860aaad452034ec20721123b002a21ba37e"
+  },
+  "jobs": {
+    "controls-resonance-a-plague-tale-legacy": {
+      "dependency_digest": "6326f1bef70f24443c9f7f53f19033a1453c79b4bf5bdfc9812190bfd5e0c038",
+      "fact_digest": "db36f58038bafb68c18a7f51ae19d21d06cfd68467c94c76bdaa4de43e80df47",
+      "facts": {
+        "api": null,
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "camera",
+            "kind": "hint",
+            "line": 2,
+            "path": "src/camera.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 70
+            },
+            "value": "Vertical FOV in radians, without matrix or frame association"
+          },
+          {
+            "field": "sr",
+            "kind": "hint",
+            "line": 2,
+            "path": "src/rr.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 70
+            },
+            "value": "Native ray reconstruction option"
+          }
+        ],
+        "game_id": "resonance-a-plague-tale-legacy",
+        "id": "controls-resonance-a-plague-tale-legacy",
+        "license": "MIT",
+        "match": {},
+        "name": "Resonance: A Plague Tale Legacy",
+        "paths": [
+          "src/camera.h",
+          "src/rr.h",
+          "README.md"
+        ],
+        "reason": "The add-on adjusts a vertical field of view and switches native ray reconstruction via settings.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/camera.h",
+        "src/rr.h"
+      ],
+      "source_commit": "682ac80f58173e159647617c6f4c23aaa0d3715f",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/ResonanceTweaks",
+  "schema_version": 1
+}

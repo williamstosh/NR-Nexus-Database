@@ -1,0 +1,1760 @@
+{
+  "commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "66379b6e4e3b3dc0808fb5ab5c6f700ecf69319156ecb28abf0ec735d91d08e6",
+    "docs/FINDINGS.md": "3a08058e08f531a005b25b9f76100237dceea40d1685f90f6012610129b77cd4",
+    "docs/shaders/RE2DLSS-csa2614017.txt": "aceb74c480e16850fa8854731f83efd20edd0f4d3a82f4996b83c82f29036f0c",
+    "docs/shaders/RE2DLSS-ps0936c4dc.txt": "a7e168d4f85db03e0d0ab78e4d5b8631ab4d61cb5e89de47592f8191a96fe645",
+    "docs/shaders/RE2DLSS-ps1d41534e.txt": "fc26c67a8fe1f2d17414a0ca5f3100a40ac9b0274d7e9753999d70f41ad52337",
+    "docs/shaders/RE2DLSS-ps89b84994.txt": "82071d48330fbf81adc6afcc62707ab857ef97ec6ef6774190f1928a15b9f3e7",
+    "docs/shaders/RE2DLSS-psdd975721.txt": "24a76b8268bf9fc6dca585ecf5fc5e84b776359c95943104428e82ec213e0503",
+    "docs/shaders/RE2DLSS-pse9c57eca.txt": "fbaaed20e6f4a372d7a776c1a6f83c7bffbd44a169503f4e0bfcbdc7f45d8f63",
+    "docs/shaders/mv/RE2DLSS-cscfac1d07.txt": "59ae86e229119337735ff75cc43d156abe968757c58ee4c4fcb65e20cf13e750",
+    "docs/shaders/mv/RE2DLSS-csff5416f8.txt": "3b7c8b42ec608d1c1fbc03e7be18c7693a1e62ed65473593e4ad79ad842c8e89",
+    "docs/shaders/mv/RE2DLSS-ps5ad41227.txt": "77e389eaedafb69f065051446a22d1159c8999e29be23a27823efd82107e4ebf",
+    "docs/shaders/rt/RE2DLSS-cs04bec84e.txt": "436c63192f9f042fa864debd0e78dafecf6d080d34183743befba9b8f270c9f5",
+    "docs/shaders/rt/RE2DLSS-cs091f2a20.txt": "558da6502219a664e1adf17caaa711cf3b4e5fe82f22a67f3ac4bfdc2966291a",
+    "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt": "7161429fe6853fff209466daf18c4a48c3a3e03ec79fc130c5163782394492c5",
+    "docs/shaders/rt/RE2DLSS-cs1984f87a.txt": "a31aca15e0b95b88cdac71dc59ccfa3283a593a28394aad83bbab85b1de2406e",
+    "docs/shaders/rt/RE2DLSS-cs25501ade.txt": "c07fe5e00b2ad43304a41447e4a9c0646c55edcd2b144c3e9e04aa5e4ea31f1f",
+    "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt": "c3dcd13aa5049047f39f237c8255e38d08a9faa8129ec2716df133caf25f876d",
+    "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt": "56b98594ef712db0e9f2722f5215a377ceb44c265e588e15608ff1efabb4363c",
+    "docs/shaders/rt/RE2DLSS-cs5dab1903.txt": "4b481c51990100e606a85834101e33b42577a999384063d8fdfd24eb291bbc9c",
+    "docs/shaders/rt/RE2DLSS-cs6b883e38.txt": "926dc47ab6f0a022378de2b0d07968a988e49e7d0e4035474293528015120418",
+    "docs/shaders/rt/RE2DLSS-cs80d862ab.txt": "5f6a3e281747d31ab9ad4ba2033a58429e440d57041ad381ef0e29f2a1e06dd3",
+    "docs/shaders/rt/RE2DLSS-cs88078fd1.txt": "e4fb554291a44f1783aad5156a2634dedd2d2c0fab9168846a84226695a8b9e9",
+    "docs/shaders/rt/RE2DLSS-cs905f94bf.txt": "95b67ca731ce45d55e7e502cecd9eba7c2a683a37ef55db3deb92c4c3fa52ec9",
+    "docs/shaders/rt/RE2DLSS-cs940560df.txt": "bb3d75720179c7ed8520517f45ee55eccd665362204a66a9630a825ff7cca4c3",
+    "docs/shaders/rt/RE2DLSS-cs94984fd1.txt": "c8b9fcdc6b5f155bc40360a3becdb3fccefb29342c9006eb09c046d00a870a78",
+    "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt": "9aaf9a6efeacbf4cd89d1ed9d43da033a5c8262d297acc1f7de5116ccf95163c",
+    "docs/shaders/rt/RE2DLSS-csc67ec41e.txt": "ebfda78393adb280fac52f29a2ccba60c9ea89bbd47aa39c4ad0bd5f72fe49c2",
+    "docs/shaders/rt/RE2DLSS-csd2e88065.txt": "86ac21b2360132e15335cacf7c8c8f4f309ef96cb121e7a5d5d1fa14ddae4210",
+    "docs/shaders/rt/RE2DLSS-csd6792963.txt": "96025aa8715f24a9ce958b88f6dc0b16df229218f80fb8d533034f00c90e6c7b",
+    "docs/shaders/rt/RE2DLSS-csddef9834.txt": "811ef32a26caaf5ecf0bc2b1f97f205873a84ebc74a6c37449ea09a39a86bd40",
+    "docs/shaders/rt/RE2DLSS-cse120127f.txt": "6a2c48356b5268a72d72f24f4c06aa8f21cba33486df568fb265e0d5fb611576",
+    "docs/shaders/rt/RE2DLSS-cseb3ce396.txt": "00a7eac0e06d55a4e46f9151762b1b19cdf4fea9aaf081aa58b6a2c8815cf30f",
+    "docs/shaders/rt/RE2DLSS-csed7839f5.txt": "72d2aec5fb7d5fddda079026163023e815dc741cd5cd6c9b4a0b46907d54444a",
+    "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt": "0b3fa17e17dc851199f2a4951a6d56705363a52d8c4c53412e125775e9daa9e1",
+    "docs/shaders/rt/RE2DLSS-ps039793f3.txt": "a437f9d9e540286acaaf04f2df573070e33c97a6faf1264a8221f5d0201eb863",
+    "docs/shaders/rt/RE2DLSS-ps071b1371.txt": "cb72ddc034c14e52d9245252e24ded63aa1edbf4415fc29be590ae71c4edb0d7",
+    "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt": "3a0545063daf8a1cd576b2ac05cf20ec21768d06bcdcf63947c324317137db04",
+    "docs/shaders/rt/RE2DLSS-ps3110016d.txt": "493f04956c2aeb532f1ca5f625bbc8bbadb021d6c968128b8af79cdab8bad24b",
+    "docs/shaders/rt/RE2DLSS-ps415c7b65.txt": "479541566b08d22ee4a0f1f83305e26014666a9ac4e0f4d44bdf4660c6358ad4",
+    "docs/shaders/rt/RE2DLSS-ps46050905.txt": "dc786a06a08f0573f3143a74fa3719e7e4bfaecdba5b5a4377e6e6d1a36a5187",
+    "docs/shaders/rt/RE2DLSS-ps5c36e319.txt": "479541566b08d22ee4a0f1f83305e26014666a9ac4e0f4d44bdf4660c6358ad4",
+    "docs/shaders/rt/RE2DLSS-psd1a90053.txt": "4b124f51ca1cb1ec2f334f93059b739807776becbf7d40e52aebc11daa023242",
+    "docs/shaders/rt/RE2DLSS-psdfd81cc3.txt": "2eacab1d410185691a123bf09d7e9bd407cae27b8688eb863f7d1d6baaf1f988",
+    "src/dlss.cpp": "3b1db97c512f19b755d55e30070c1cc46232388b059db044ec8ccf3e1d1e9560",
+    "src/main.cpp": "1f3b3e91feec03444cb4e6afb4771c9e9651feaafe09398ec495e6e308fb58d4",
+    "src/mvfix.hlsl": "cc32fbec3990db4cede1833eb156f835d28156286d45264971c9770522859bd4",
+    "src/upscaler.cpp": "0acd022fb81de36060c8dc8b147cb32be86bd988d705774867cb0043e60ad2e0"
+  },
+  "jobs": {
+    "output-replay": {
+      "dependency_digest": "ac2f70bae8d89bf7af9c79fd018cb70b0a1aa8728adb57bb54e98ac756d662f4",
+      "fact_digest": "fbb3b2c62b235cd9cc223f7d384c4c6fca6e5aa915fa7d38a1ac21b3a2dd16d9",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "requires": [
+                "pre-HUD copy",
+                "game draw state",
+                "separate target"
+              ]
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1684,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Replay the final draw using the scene saved before the HUD"
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "output-replay",
+        "license": "MIT",
+        "match": {
+          "pass": "output",
+          "shaders": [
+            {
+              "algorithm": "fnv1a32",
+              "hash": "6769b8ed"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "4c385ccd"
+            }
+          ],
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "The final game shader sees the composited picture.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "rt-upscale": {
+      "dependency_digest": "4dfce20b1e7a701862e224d1d924f148562e00006f99c167165eda82b6100979",
+      "fact_digest": "9da2f72e63cadd165273d238727872ab6923333d7c55ca79e8c5e27dd0dfa8be",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "base_metallic_srv": 2,
+              "normal_roughness_srv": 3
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 1243,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Decode material and normal inputs for ray reconstruction"
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 176,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/RE2DLSS-cse120127f.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 46,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-cse120127f.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 55,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-cse120127f.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 49,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-cse120127f.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "rt-upscale",
+        "license": "MIT",
+        "match": {
+          "pass": "rt-upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "e120127f"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/rt/RE2DLSS-cse120127f.txt",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Original ray-tracing resolve supplies material guides when active.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cse120127f.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "scene-cscfac1d07": {
+      "dependency_digest": "f9e9f4f3981b6102038b56ba708d8833329720989d59f7d9fb132375a11d8e72",
+      "fact_digest": "273d815a7b3e96e8d8669ba70dbf1a3052965f49383688984ec6feb049c7d755",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 62,
+            "method": "shader.srv",
+            "path": "docs/shaders/mv/RE2DLSS-cscfac1d07.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 32,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-cscfac1d07.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 41,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-cscfac1d07.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 35,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-cscfac1d07.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "scene-cscfac1d07",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "cfac1d07"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/mv/RE2DLSS-cscfac1d07.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/mv/RE2DLSS-cscfac1d07.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "scene-csd2e88065": {
+      "dependency_digest": "8e5508cb7fb4db7971b22034a6de8a57864e1f219989437f7aa34915f49554ee",
+      "fact_digest": "b96b848916dc4959f2afcf8e6357ca2671fd483cb56074ebcb0d09a82b6ab22b",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 156,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/RE2DLSS-csd2e88065.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 46,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-csd2e88065.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 55,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-csd2e88065.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 49,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-csd2e88065.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "scene-csd2e88065",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "d2e88065"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/rt/RE2DLSS-csd2e88065.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd2e88065.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "scene-csff5416f8": {
+      "dependency_digest": "0d13e4cb0a475a8489b84e15ece544282588f9d2b74f2dae8487b00a75c2fd31",
+      "fact_digest": "b1500a7413bb503ba259597c245b9cb1f52db4799c5dc4638c42e2a12ce8c991",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 63,
+            "method": "shader.srv",
+            "path": "docs/shaders/mv/RE2DLSS-csff5416f8.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 32,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-csff5416f8.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 41,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-csff5416f8.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 35,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-csff5416f8.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "scene-csff5416f8",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "ff5416f8"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/mv/RE2DLSS-csff5416f8.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/mv/RE2DLSS-csff5416f8.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "scene-ps071b1371": {
+      "dependency_digest": "dbf7660f2b52adc3b79adafe667dcfa02e42e68096cbb768c15f2cc0c12ad2bc",
+      "fact_digest": "93c8815f85971bb47f491b400c98f728757a950adc5c7655f7a75206f8262915",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 104,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/RE2DLSS-ps071b1371.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 57,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-ps071b1371.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 66,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-ps071b1371.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 60,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-ps071b1371.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "scene-ps071b1371",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "071b1371"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/rt/RE2DLSS-ps071b1371.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps071b1371.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "scene-ps46050905": {
+      "dependency_digest": "8026c463438e8611a693dd781809b4acc36d67d098eef33f24add806178887c0",
+      "fact_digest": "d1bf88b87aa4218de9d0717cdddc1de7753d3c4d78f2f786869c18290c3d62ad",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 100,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/RE2DLSS-ps46050905.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 57,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-ps46050905.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 66,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-ps46050905.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 60,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-ps46050905.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "scene-ps46050905",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "46050905"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/rt/RE2DLSS-ps46050905.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps46050905.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "scene-ps5ad41227": {
+      "dependency_digest": "fbe1d12a07460e801c64a77d93cd38e06c569957498f2eef7a37246fda63e25d",
+      "fact_digest": "0041d7444e64e901a8f6ec1a6043ccd952c5483082b2ee353fcff12ad0e9ca1c",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 75,
+            "method": "shader.srv",
+            "path": "docs/shaders/mv/RE2DLSS-ps5ad41227.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 45,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-ps5ad41227.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 54,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-ps5ad41227.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 48,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/RE2DLSS-ps5ad41227.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "scene-ps5ad41227",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "5ad41227"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/mv/RE2DLSS-ps5ad41227.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/mv/RE2DLSS-ps5ad41227.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "scene-psd1a90053": {
+      "dependency_digest": "51e34404ea60177305ea1e458b0e0230b971799d7398ed0540f227fe8b66c737",
+      "fact_digest": "26bb5c06855442493b472041b406043cc17e281089877a6cb0144949d09fa8de",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 247,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/RE2DLSS-psd1a90053.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 64,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-psd1a90053.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 73,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-psd1a90053.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 67,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-psd1a90053.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "scene-psd1a90053",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "d1a90053"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/rt/RE2DLSS-psd1a90053.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "docs/shaders/rt/RE2DLSS-psd1a90053.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "scene-psdfd81cc3": {
+      "dependency_digest": "c331161211aaeff93646ca984a92d9e1b4892adb869357af804fb619d29142be",
+      "fact_digest": "f877caeaeeb7368651f005460a4de2d3b11e5d2d67a1da2265aa2d85955adc9c",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 245,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/RE2DLSS-psdfd81cc3.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 62,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-psdfd81cc3.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 71,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-psdfd81cc3.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 65,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/RE2DLSS-psdfd81cc3.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "scene-psdfd81cc3",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "dfd81cc3"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/shaders/rt/RE2DLSS-psdfd81cc3.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "docs/shaders/rt/RE2DLSS-psdfd81cc3.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    },
+    "taa": {
+      "dependency_digest": "2b49419349f5642baba1bf124f12d52b6956c7cf750e5d5577a67b02018cc4bd",
+      "fact_digest": "ae83a0df650cfe4e069a030c3f58de76fe3efecea060d93ba5c8d19b1f578d30",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "observed_resource": "r32g8x24",
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1615,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1616,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "conversion": "Add the current pixel jitter after scaling",
+              "pixel_scale": [
+                "half render width",
+                "negative half render height"
+              ],
+              "units": "NDC"
+            },
+            "field": "motion",
+            "format": 13,
+            "kind": "binding",
+            "line": 229,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE2DLSS-ps89b84994.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv.xy.ndc+-.current",
+            "words": [
+              4
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 117,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE2DLSS-ps89b84994.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1852,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "overrides": "independent axis flips",
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 1518,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1512,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 739,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "maximum_absolute_change": 1,
+              "reset_on_nonfinite": true
+            },
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 740,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Compare the upper 3x3 of the current and previous camera transforms"
+          }
+        ],
+        "game_id": "resident-evil-2",
+        "id": "taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "89b84994"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 2",
+        "paths": [
+          "docs/FINDINGS.md",
+          "docs/shaders/RE2DLSS-ps89b84994.txt",
+          "src/dlss.cpp",
+          "src/main.cpp",
+          "src/mvfix.hlsl",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Game temporal resolve at the scene draw before replacement or upscaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE2DLSS-csa2614017.txt",
+        "docs/shaders/RE2DLSS-ps0936c4dc.txt",
+        "docs/shaders/RE2DLSS-ps1d41534e.txt",
+        "docs/shaders/RE2DLSS-ps89b84994.txt",
+        "docs/shaders/RE2DLSS-psdd975721.txt",
+        "docs/shaders/RE2DLSS-pse9c57eca.txt",
+        "docs/shaders/rt/RE2DLSS-cs04bec84e.txt",
+        "docs/shaders/rt/RE2DLSS-cs091f2a20.txt",
+        "docs/shaders/rt/RE2DLSS-cs0af21e0f.txt",
+        "docs/shaders/rt/RE2DLSS-cs1984f87a.txt",
+        "docs/shaders/rt/RE2DLSS-cs25501ade.txt",
+        "docs/shaders/rt/RE2DLSS-cs2f1da6b8.txt",
+        "docs/shaders/rt/RE2DLSS-cs5cbce99d.txt",
+        "docs/shaders/rt/RE2DLSS-cs5dab1903.txt",
+        "docs/shaders/rt/RE2DLSS-cs6b883e38.txt",
+        "docs/shaders/rt/RE2DLSS-cs80d862ab.txt",
+        "docs/shaders/rt/RE2DLSS-cs88078fd1.txt",
+        "docs/shaders/rt/RE2DLSS-cs905f94bf.txt",
+        "docs/shaders/rt/RE2DLSS-cs940560df.txt",
+        "docs/shaders/rt/RE2DLSS-cs94984fd1.txt",
+        "docs/shaders/rt/RE2DLSS-csa4fd0f93.txt",
+        "docs/shaders/rt/RE2DLSS-csc67ec41e.txt",
+        "docs/shaders/rt/RE2DLSS-csd6792963.txt",
+        "docs/shaders/rt/RE2DLSS-csddef9834.txt",
+        "docs/shaders/rt/RE2DLSS-cseb3ce396.txt",
+        "docs/shaders/rt/RE2DLSS-csed7839f5.txt",
+        "docs/shaders/rt/RE2DLSS-csfc23ed5b.txt",
+        "docs/shaders/rt/RE2DLSS-ps039793f3.txt",
+        "docs/shaders/rt/RE2DLSS-ps0e7dcd43.txt",
+        "docs/shaders/rt/RE2DLSS-ps3110016d.txt",
+        "docs/shaders/rt/RE2DLSS-ps415c7b65.txt",
+        "docs/shaders/rt/RE2DLSS-ps5c36e319.txt",
+        "src/dlss.cpp",
+        "src/main.cpp",
+        "src/mvfix.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/RE2DLSS",
+  "schema_version": 1
+}

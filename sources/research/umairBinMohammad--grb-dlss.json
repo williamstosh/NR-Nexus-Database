@@ -1,0 +1,430 @@
+{
+  "commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+  "extractor": "community_engines",
+  "files": {
+    "LICENSE": "90b2d2ac56eb9261f54a78aa81bd0b2cb296ebf888331908e6f12c0c018811c4",
+    "src/log_config.cpp": "08b558e58a9c62c36f0fdbf50f2a40451d431d2c20eaebf82b0857fc25bd0f75",
+    "src/mod.cpp": "136dd630459b6213f89bfe75b881596936e6cef06ae3f339546f1fafc1466897",
+    "src/shaders.h": "66a1496eb8679398ce69a7eb6086ec533e22a14562e23e86e8de58334e623bd3",
+    "src/slcam.cpp": "04438e2d34032cb3fe49af2526156dd73516a6d9ac2c7048f75992dda4375110"
+  },
+  "jobs": {
+    "grb-frame-camera": {
+      "dependency_digest": "52ea3a37fccc2d81d5650439de4388ae85866f498badee92c7a6a0dc7fb03ef7",
+      "fact_digest": "e7b6049c6eaeba70ea8685b23b02c2a0af0076fbc4596a9e7ff7de4aaf05b266",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Umair Bin Mohammad"
+        ],
+        "engine": "AnvilNext",
+        "fields": [
+          {
+            "detail": {
+              "jittered": true,
+              "major": "row",
+              "projection": 640,
+              "requires_current_snapshot": true,
+              "vectors": "column"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 325,
+            "method": "shader.cbv",
+            "path": "src/slcam.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp-prev-column-jittered",
+            "words": [
+              2,
+              704,
+              512
+            ]
+          },
+          {
+            "detail": {
+              "major": "row",
+              "order": [
+                "position",
+                "forward",
+                "view-to-world"
+              ]
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 330,
+            "method": "shader.cbv",
+            "path": "src/slcam.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "camera-basis",
+            "words": [
+              2,
+              352,
+              368,
+              384
+            ]
+          },
+          {
+            "detail": {
+              "eye": 352,
+              "jittered": true,
+              "major": "row",
+              "previous_projection": "prior-frame",
+              "projection": 640,
+              "requires_current_snapshot": true,
+              "vectors": "column"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 325,
+            "method": "shader.cbv",
+            "path": "src/slcam.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "vp-prev-column-jittered",
+            "words": [
+              2,
+              704,
+              512,
+              640,
+              352
+            ]
+          },
+          {
+            "detail": {
+              "previous_projection": "prior-frame",
+              "reject_origin_placeholder": true,
+              "requires_invertible": true
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 357,
+            "path": "src/slcam.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "unjitter-current-and-previous-vp"
+          }
+        ],
+        "game_id": "ghost-recon-breakpoint",
+        "id": "grb-frame-camera",
+        "license": "MIT",
+        "match": {
+          "cb_origin": "bound-first-constant",
+          "pass": "taa",
+          "pass_bytes": 864,
+          "purpose": "frame-generation",
+          "shader_markers": [
+            "t_TemporalAA_ColorAccumulation",
+            "cb_g_TemporalAA_Constants"
+          ],
+          "stage": "ps"
+        },
+        "name": "Tom Clancy's Ghost Recon Breakpoint",
+        "paths": [
+          "src/mod.cpp",
+          "src/slcam.cpp",
+          "src/shaders.h"
+        ],
+        "reason": "Frame generation reads view transforms from the TAA pass buffer. They require current-frame constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/mod.cpp",
+        "src/shaders.h",
+        "src/slcam.cpp"
+      ],
+      "source_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "version": 1
+    },
+    "grb-taa": {
+      "dependency_digest": "0f6ee53834d37ab3123f104a7b4ebdeda2f7b8ddd1032a18467428c7e67e3395",
+      "fact_digest": "654af282efb9c11417011f15d03ef09c71f96134b85e59587cb5252ee7b7091e",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Umair Bin Mohammad"
+        ],
+        "engine": "AnvilNext",
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1586,
+            "method": "shader.srv",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              13
+            ]
+          },
+          {
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 1587,
+            "method": "shader.srv",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              14
+            ]
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1588,
+            "method": "shader.srv",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              15
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1622,
+            "method": "shader.output",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "output_byte_offset": 80
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1638,
+            "method": "shader.cbv",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              5,
+              96
+            ]
+          },
+          {
+            "detail": {
+              "configurable_sign": true
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 1638,
+            "method": "shader.cbv",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "pixels--",
+            "words": [
+              5,
+              112
+            ]
+          },
+          {
+            "detail": {
+              "scalar": "uint32"
+            },
+            "field": "reset",
+            "format": 0,
+            "kind": "binding",
+            "line": 1758,
+            "method": "shader.cbv",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "zero-flag",
+            "words": [
+              5,
+              64
+            ]
+          },
+          {
+            "detail": {
+              "dot_rows": [
+                0,
+                1,
+                3
+              ],
+              "input": "ndc-xy-and-view-z"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 1638,
+            "method": "shader.cbv",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "view-z-to-prev",
+            "words": [
+              5,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "clip_z_coefficients": 320,
+              "major": "row"
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 1641,
+            "method": "shader.cbv",
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "projection",
+            "words": [
+              2,
+              640
+            ]
+          },
+          {
+            "detail": {
+              "direction": "current-to-previous",
+              "disable_flag": [
+                5,
+                188
+              ],
+              "ndc_to_uv": [
+                0.5,
+                -0.5
+              ],
+              "nonzero_xy_to_uv": [
+                0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 179,
+            "path": "src/shaders.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "objects-or-view-z-reprojection"
+          },
+          {
+            "detail": {
+              "coefficients": [
+                2,
+                320
+              ],
+              "reversed_if": "absolute-view-z0-larger"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 82,
+            "path": "src/shaders.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "compare-projected-endpoints"
+          },
+          {
+            "detail": {
+              "ordering": [
+                "prefix",
+                "evaluation",
+                "recorded-resolve"
+              ]
+            },
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 2385,
+            "path": "src/mod.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "deferred-context-evaluation"
+          }
+        ],
+        "game_id": "ghost-recon-breakpoint",
+        "id": "grb-taa",
+        "license": "MIT",
+        "match": {
+          "cb_origin": "bound-first-constant",
+          "pass": "taa",
+          "responsive_srv": 16,
+          "shader_markers": [
+            "t_TemporalAA_ColorAccumulation",
+            "cb_g_TemporalAA_Constants"
+          ],
+          "stage": "ps",
+          "taa_bytes": 192
+        },
+        "name": "Tom Clancy's Ghost Recon Breakpoint",
+        "paths": [
+          "src/mod.cpp",
+          "src/shaders.h",
+          "src/log_config.cpp"
+        ],
+        "reason": "The TAA draw exposes two ranged constant buffers and mixes object motion with view-space depth.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/log_config.cpp",
+        "src/mod.cpp",
+        "src/shaders.h"
+      ],
+      "source_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "version": 1
+    }
+  },
+  "repository": "umairBinMohammad/grb-dlss",
+  "schema_version": 1
+}

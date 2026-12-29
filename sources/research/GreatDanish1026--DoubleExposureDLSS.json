@@ -1,0 +1,551 @@
+{
+  "commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
+    "README.md": "b8c613b4ecd49878ad093cb5bb0fe23f8e94a01affe70ed9602d9dd5a732878b",
+    "THIRD_PARTY_NOTICES.txt": "9cebb5df057b65106283063e2975e6049f2996538f491c012afd9fe69583b4f4",
+    "docs/FINDINGS.md": "f6a72ae727ef84f56f06fa6d726ea77bb8ef77b39e14d5d9e1d79c33934fe308",
+    "src/common.hpp": "79e60edfa9ceb434f7daa70022da3aebac69e65a1551cac356daae5721528bea",
+    "src/framegen.cpp": "a60e0f280ee40cdbd0cfb8962fed76ce25e9d7af5dde08f2eb27650e8d5a5a1b",
+    "src/main.cpp": "c24b4cd03e712bf0c7ed6426968572fc60e1701fe8ab2c556801efd684356269",
+    "src/motion.hlsl": "5bbdaf35aeecb14117f31dc84cf27c574450ed8c2598181b9de3db56f46d3878",
+    "src/upscaler.cpp": "deb9c7235aad261e71e90c64a544a0b33efcab6f7f526db7ae012946fbf1cdd7"
+  },
+  "jobs": {
+    "hdr-layers": {
+      "dependency_digest": "85e7b8b8578ab9be7cc32a09f4bfc1f344d84ec138d57fb38f3c8c436640fa0c",
+      "fact_digest": "0db5218a62ab4273859f732a4b0a3049f0fc511c11840793aa24a45dcf068961",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.2",
+        "executables": [
+          "Chronos-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "requires": "current-frame copy matching swapchain extent and format"
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1165,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Copy the source of a full-size same-format transfer before the HDR UI composite"
+          },
+          {
+            "detail": {
+              "requires": "usable alpha",
+              "rtv": 0
+            },
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 947,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Last full-size 8-bit RGBA or BGRA target on the same command list"
+          },
+          {
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 375,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Test the candidate alpha row before trusting the UI mask"
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": {
+                "RelativeWorldToClip": 128,
+                "TranslatedWorldToClip": 0,
+                "ViewToClip": 512,
+                "ViewToClipNoAA": 576,
+                "ViewToTranslatedWorld": 320
+              }
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1226,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Check coherent translated-world and projection matrices"
+          }
+        ],
+        "game_id": "life-is-strange-double-exposure",
+        "id": "hdr-layers",
+        "license": "MIT",
+        "match": {
+          "pass": "hdr-composite",
+          "timing": "before-copy"
+        },
+        "name": "Life is Strange: Double Exposure",
+        "paths": [
+          "src/upscaler.cpp",
+          "README.md",
+          "src/framegen.cpp"
+        ],
+        "reason": "The HDR copy and UI layer are dynamic evidence. An SDR frame can lack the copy.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+      "version": 1
+    },
+    "tsr-dilate": {
+      "dependency_digest": "9641f4a76637feb6edb0ad4a7d3b31f70726e1e5339c4b20ac1ffe78d2afde0d",
+      "fact_digest": "d1a2939c42d9eef9f0b545c5a0f99af966a37acda3ee737dfc11102fc203159a",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.2",
+        "executables": [
+          "Chronos-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "storage_format": 19
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 741,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 11,
+              "unwritten": "camera-reprojection"
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 742,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "signed-square-half",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 46,
+            "path": "src/motion.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          },
+          {
+            "detail": {
+              "offset_bytes": 48,
+              "root_cbv": 2
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 321,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              2,
+              48,
+              32
+            ]
+          },
+          {
+            "detail": {
+              "offset_bytes": 256,
+              "root_cbv": 2
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 616,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "pixels++",
+            "words": [
+              2,
+              256
+            ]
+          },
+          {
+            "detail": {
+              "jitter_delta_bytes": 128,
+              "root_cbv": 3
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 504,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Locate clip-to-previous by adjacent jitter rows"
+          }
+        ],
+        "game_id": "life-is-strange-double-exposure",
+        "id": "tsr-dilate",
+        "license": "MIT",
+        "match": {
+          "pass": "tsr-dilate",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "cf6ec20a"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 1
+        },
+        "name": "Life is Strange: Double Exposure",
+        "paths": [
+          "src/main.cpp",
+          "src/common.hpp",
+          "README.md",
+          "src/upscaler.cpp",
+          "src/motion.hlsl"
+        ],
+        "reason": "Read raw object velocity and depth before TSR dilation. A clear velocity needs camera motion.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/motion.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+      "version": 1
+    },
+    "tsr-link": {
+      "dependency_digest": "af69e1c355a36ec86006a3689095f0f83c9572fa9e3168edbce45d2c317c52ed",
+      "fact_digest": "ad58f556d4556af2002d9d3a26e0c197c36610a4243a41500fc64658244a8d87",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.2",
+        "executables": [
+          "Chronos-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "input_srv": 0,
+              "producer": {
+                "algorithm": "fnv1a32",
+                "hash": "cf6ec20a"
+              },
+              "producer_uav": 0
+            },
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 755,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Associate the dilation output by resource identity"
+          }
+        ],
+        "game_id": "life-is-strange-double-exposure",
+        "id": "tsr-link",
+        "license": "MIT",
+        "match": {
+          "pass": "tsr-decimatehistory",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "67aa2e5d"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 1
+        },
+        "name": "Life is Strange: Double Exposure",
+        "paths": [
+          "src/main.cpp",
+          "src/common.hpp",
+          "README.md",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Follow the same live image across command lists before accepting a TSR chain.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+      "version": 1
+    },
+    "tsr-resolve": {
+      "dependency_digest": "c1e8f378ff69a612d916026ad010cd6733c03a95ebcddbb1dea880fde0a91bbe",
+      "fact_digest": "fa9275fb3801c21bf0d3bf8e369bd61cee7e521194bd57c7326b59c9e136cc5d",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.2",
+        "executables": [
+          "Chronos-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 45,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 906,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "life-is-strange-double-exposure",
+        "id": "tsr-resolve",
+        "license": "MIT",
+        "match": {
+          "pass": "tsr-resolve",
+          "producer": {
+            "algorithm": "fnv1a32",
+            "hash": "23742aef"
+          },
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "d14da7eb"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 1
+        },
+        "name": "Life is Strange: Double Exposure",
+        "paths": [
+          "src/main.cpp",
+          "src/common.hpp",
+          "README.md",
+          "docs/FINDINGS.md",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Resolve the history into the display image, excluding the half-size copy.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+      "version": 1
+    },
+    "tsr-update": {
+      "dependency_digest": "c1e8f378ff69a612d916026ad010cd6733c03a95ebcddbb1dea880fde0a91bbe",
+      "fact_digest": "34ab08b2bc962cdb30112b14bfc979f963f1773dafe6f2bb71c26596de436e57",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.2",
+        "executables": [
+          "Chronos-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "layer": "before-translucency"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 861,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "scene_srv": 0,
+              "translucency_srv": 1
+            },
+            "field": "color",
+            "kind": "algorithm",
+            "line": 801,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Composite separate translucency over scene color"
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 44,
+            "method": "shader.uav",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "life-is-strange-double-exposure",
+        "id": "tsr-update",
+        "license": "MIT",
+        "match": {
+          "link": {
+            "algorithm": "fnv1a32",
+            "hash": "67aa2e5d"
+          },
+          "pass": "tsr-update",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "23742aef"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 1
+        },
+        "name": "Life is Strange: Double Exposure",
+        "paths": [
+          "src/main.cpp",
+          "src/common.hpp",
+          "README.md",
+          "src/upscaler.cpp",
+          "docs/FINDINGS.md"
+        ],
+        "reason": "TSR update color is valid for the matched dilation chain only.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/DoubleExposureDLSS",
+  "schema_version": 1
+}

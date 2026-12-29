@@ -1,0 +1,57 @@
+{
+  "commit": "1e74d20d00b98e33ce0490e1292886b3fabc5a1d",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
+    "README.md": "d92290dfa5c5d8b2fd46612c4fab1bf12679d276a44a58df78dcce8276aff551",
+    "THIRD_PARTY_NOTICES.txt": "a47553e6f6f50bb5cb6679387263b118a7dbe19b7773c2de7a7c84308d7e0d26",
+    "src/main.cpp": "d42739583f66e18ecf8ad1e5bf3fbe95c91bf90e67537a21e2711abef3853024"
+  },
+  "jobs": {
+    "controls-until-dawn-2024": {
+      "dependency_digest": "a931e4f0278eab71dca28d64cb941f778f0a0bbac22e4a93630fa0804920f3d3",
+      "fact_digest": "989e471726faad9e333cc313b1b01a8fc5efe1744ee3a016be1229cd96e8c412",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "field": "sr",
+            "kind": "hint",
+            "line": 319,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "r.NGX.DLSS.Preset"
+          }
+        ],
+        "game_id": "until-dawn-2024",
+        "id": "controls-until-dawn-2024",
+        "license": "MIT",
+        "match": {},
+        "name": "Until Dawn (2024)",
+        "paths": [
+          "src/main.cpp",
+          "README.md"
+        ],
+        "reason": "These are engine settings, without an observed frame value or a bound image.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "1e74d20d00b98e33ce0490e1292886b3fabc5a1d",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/UntilDawnTweaks",
+  "schema_version": 1
+}

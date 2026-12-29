@@ -1,0 +1,507 @@
+{
+  "commit": "6a253b2096d055a6901d6c68cabddf88a7ea9102",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
+    "README.md": "776224af0e544f24cff26de857fa73a7380950da5de9d941ee6e225f24602f7d",
+    "THIRD_PARTY_NOTICES.txt": "1f1af3ee7c6dc53be782ff0824cf50126ec661fe64062e4009ffab62b00c36cd",
+    "docs/FINDINGS.md": "2db4f3f1d70cff6e47409c27b10105b83e6a903961d39122105bb00967ce4b85",
+    "src/common.hpp": "e72c20c262e2fe8ac90030439345497d67d0a9fde0874c41028f3212d8c81a12",
+    "src/framegen.cpp": "b9b7c54697a985dd302c8e248bf4c9400ec670e811b5513b1afa0cac5f402869",
+    "src/guide.hlsl": "fd48dcadcd204ab648d564270003d9c836fde589c9a462efeed98b16f1dd7ee0",
+    "src/main.cpp": "0932a2b86356605476b77095926072918bd20d7c973fa2bdea21a8905f53b106",
+    "src/motion.hlsl": "9d22531d2a0c5a867c1fb45d651958d07cfc68f28979348384eb856aacb5035c",
+    "src/upscaler.cpp": "b23dcf6713901256fbf3c4f3291fcd80a27cef31c12a07296c13fa2045ecfffc"
+  },
+  "jobs": {
+    "dx12-taa": {
+      "dependency_digest": "32daf08f865b6cbe693d17b85d25a32e6a20882cca58dab004360cc041ff01aa",
+      "fact_digest": "878ed7db854e169f87d9f9c52403f24c5830a3e77be456510d97067c2f4a0fb6",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "TheCallistoProtocol-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1137,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1137,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1138,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 1139,
+            "method": "shader.uav",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 70,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              5
+            ]
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 1952,
+              "root_cbv": 4
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 677,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-prev",
+            "words": [
+              4,
+              1952
+            ]
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 2080,
+              "root_cbv": 4
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 677,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              4,
+              2080,
+              2064
+            ]
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": 2016,
+              "root_cbv": 4
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 677,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "ndc+-",
+            "words": [
+              4,
+              2016
+            ]
+          }
+        ],
+        "game_id": "the-callisto-protocol",
+        "id": "dx12-taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "1bf8ea52"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 2,
+          "velocity_source": {
+            "algorithm": "fnv1a32",
+            "hash": "1f086929"
+          }
+        },
+        "name": "The Callisto Protocol",
+        "paths": [
+          "src/common.hpp",
+          "src/main.cpp",
+          "README.md",
+          "src/upscaler.cpp",
+          "docs/FINDINGS.md"
+        ],
+        "reason": "UE4 active view at TAA resolve with the original output and history.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "6a253b2096d055a6901d6c68cabddf88a7ea9102",
+      "version": 1
+    },
+    "hdr-layers": {
+      "dependency_digest": "a47720e236feaa0176d3ea92adb373e67953018d187fd901d80dbb14cf63726e",
+      "fact_digest": "e106d23a5c0953fe746dac6c545f7c3b57379bd1f6a311b7edbca2278d746828",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "TheCallistoProtocol-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "requires": "current-frame copy matching swapchain extent and format"
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1281,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Copy the source of a full-size same-format transfer before the HDR UI composite"
+          },
+          {
+            "detail": {
+              "requires": "usable alpha",
+              "rtv": 0
+            },
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 1049,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Last full-size 8-bit RGBA or BGRA target on the same command list"
+          },
+          {
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 413,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Test the candidate alpha row before trusting the UI mask"
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": {
+                "RelativeWorldToClip": 64,
+                "TranslatedWorldToClip": 0,
+                "ViewToClip": 448,
+                "ViewToClipNoAA": 512,
+                "ViewToTranslatedWorld": 256
+              }
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1347,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Check coherent translated-world and projection matrices"
+          }
+        ],
+        "game_id": "the-callisto-protocol",
+        "id": "hdr-layers",
+        "license": "MIT",
+        "match": {
+          "pass": "hdr-composite",
+          "timing": "before-copy"
+        },
+        "name": "The Callisto Protocol",
+        "paths": [
+          "src/upscaler.cpp",
+          "README.md",
+          "src/framegen.cpp"
+        ],
+        "reason": "The HDR copy and UI layer are dynamic evidence. An SDR frame can lack the copy.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "6a253b2096d055a6901d6c68cabddf88a7ea9102",
+      "version": 1
+    },
+    "rr-guides": {
+      "dependency_digest": "578566b0938cd22314cbfd13dd90b2daa6c35034bccc3bf4284c27709e778e0b",
+      "fact_digest": "0b34e733451521ef543c7b0ab4ce6e6eec52cde4a505cea21d3ac1ce3cd0abfa",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "TheCallistoProtocol-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "albedo_rtv": 3,
+              "color_rtv": 0,
+              "material_rtv": 2,
+              "normal_rtv": 1
+            },
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 922,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Associate the base pass MRTs by dimensions, typed formats and TAA view"
+          },
+          {
+            "detail": {
+              "metallic": "r",
+              "normal": "rgb-unorm-to-signed",
+              "roughness": "b",
+              "specular": "g"
+            },
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 73,
+            "path": "src/guide.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Derive reconstruction guides from world normals and material channels"
+          }
+        ],
+        "game_id": "the-callisto-protocol",
+        "id": "rr-guides",
+        "license": "MIT",
+        "match": {
+          "pass": "base-pass",
+          "stage": "ps"
+        },
+        "name": "The Callisto Protocol",
+        "paths": [
+          "src/upscaler.cpp",
+          "README.md",
+          "src/guide.hlsl"
+        ],
+        "reason": "The base pass guides are associated with the live TAA view before ray reconstruction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/guide.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "6a253b2096d055a6901d6c68cabddf88a7ea9102",
+      "version": 1
+    },
+    "velocity": {
+      "dependency_digest": "e0edab8cbaf2b94f2f852578609283072c6a7f0380b5de298701b98d03b39f5f",
+      "fact_digest": "130a61b4ee98e3eb1d9f74b5871394a96176a8e1adb7a11309fe5e0cf2d1145f",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "4.27",
+        "executables": [
+          "TheCallistoProtocol-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 66,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 35
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 1391,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "linear",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 44,
+            "path": "src/motion.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          }
+        ],
+        "game_id": "the-callisto-protocol",
+        "id": "velocity",
+        "license": "MIT",
+        "match": {
+          "pass": "velocity-dilation",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "1f086929"
+          },
+          "srv_table": 0,
+          "stage": "cs"
+        },
+        "name": "The Callisto Protocol",
+        "paths": [
+          "src/main.cpp",
+          "src/common.hpp",
+          "README.md",
+          "docs/FINDINGS.md",
+          "src/upscaler.cpp",
+          "src/motion.hlsl"
+        ],
+        "reason": "Original engine velocity before dilation on the resolve command list.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/motion.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "6a253b2096d055a6901d6c68cabddf88a7ea9102",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/CallistoDLSS",
+  "schema_version": 1
+}

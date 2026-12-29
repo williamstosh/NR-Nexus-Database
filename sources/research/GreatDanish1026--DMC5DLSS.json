@@ -1,0 +1,847 @@
+{
+  "commit": "239dc9482e53dfc5fef8d3d0567c874567f9254d",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "75779dffbe7677cd7b40be3e345676d3f5456f9c6dac45acb6324969fa428849",
+    "docs/FINDINGS.md": "75b45138d472900bddd57db553d377560a4af24813f2c99454960d6e616a7c9c",
+    "docs/shaders/DMC5DLSS-cs527426e9.txt": "483c2d52324607418136929a414e74f372b34d0f4e6528b669493989b527561a",
+    "docs/shaders/DMC5DLSS-cs8be0eec5.txt": "6dafd8983c16b7f3c0a98f68d031633350e5a8ee68c58366110a32f098e7c9a1",
+    "docs/shaders/DMC5DLSS-csa9210538.txt": "1632dc26d460da55701dbd914724e45ebf1506a4294e75149a3a2cb4dd40cf3b",
+    "docs/shaders/DMC5DLSS-csbff83cd3.txt": "883b5b70983cbf2385342c610cc7181fcfaba9077a396088b2dc1799172b6c75",
+    "docs/shaders/DMC5DLSS-csc2e129d2.txt": "e8d33264644b496bc3b9fc6fcd1a7b234a4fa63e88536f2da8cb53daccd23b2a",
+    "docs/shaders/DMC5DLSS-csee42d8f1.txt": "5b4f5b4a2fc1c1dc5d72c2d1e4892901ab29f24712187946e6cf7ecf5883fb25",
+    "docs/shaders/DMC5DLSS-ps133ccce0.txt": "56c4e2a431f3430b933a5a4ea6fb78779664691c0847b4cf1b52f0f8f559a345",
+    "docs/shaders/DMC5DLSS-ps25016cc3.txt": "8e97f01edb37fc34e344180d0e92ead748b486c446f53cc831c117b70c16d978",
+    "docs/shaders/DMC5DLSS-ps321bf06e.txt": "51c0936a6864e1d56b652d714848774ff90dcc0b32752be8e172315023d190f5",
+    "docs/shaders/DMC5DLSS-ps58dcc2f3.txt": "28bf8f7346d747097b7ded76846611a0b5c9eba8cea24a3a03863f130de235c9",
+    "docs/shaders/DMC5DLSS-ps629a5b35.txt": "d5040bc6acdc06595ff4c6177f492069d8f95bba3ba0432e75dd0341296dd134",
+    "docs/shaders/DMC5DLSS-ps83760deb.txt": "e8806814dfbf8e6c56ea3319139686136109d6af326265e86c16e2403e5c4e86",
+    "docs/shaders/DMC5DLSS-ps8f6eaed0.txt": "1716bc4907c16caff7901d270221b810f61ae50cc8d6bd973cfd18f0dceebd4a",
+    "docs/shaders/DMC5DLSS-psae40e1ff.txt": "9e57a8807d57eab3b8d06a7f87f663bae1b8bbde35b8394c15dd9b5c5c93aa45",
+    "docs/shaders/DMC5DLSS-psaff99b25.txt": "eb025473c8240fdc78516808b9260422131ce7c8cc1b0c927ff384adeb916636",
+    "docs/shaders/mv/DMC5DLSS-ps97bf3008.txt": "420843c5e00db56613dbe4b2e783292e324e76833ece6fc75e0e214cf223c9ba",
+    "src/dlss.cpp": "3b1db97c512f19b755d55e30070c1cc46232388b059db044ec8ccf3e1d1e9560",
+    "src/main.cpp": "ddc0c63ba8f6c335c0208315e4285fa4db5abb8c2e23e6981738d5c517ef599b",
+    "src/mvfix.hlsl": "f2a1e62c8800272251ef2bccfbdf4b1796cca21fb231a750c674468d7c463e4f",
+    "src/upscaler.cpp": "accf49f27e8468ad7cacd035d6c716c8cc35132570a80f8c29f3292688996b35"
+  },
+  "jobs": {
+    "output-replay": {
+      "dependency_digest": "de6c8356cc58252f8bbb4ab7cb9e05874894193f390ed31defd1db207a16c994",
+      "fact_digest": "32367f3e91e609216e90031acb8e0f45734aa50ca31adde54d2ed9c5b267b523",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "requires": [
+                "pre-HUD copy",
+                "game draw state",
+                "separate target"
+              ]
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1601,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Replay the final draw using the scene saved before the HUD"
+          }
+        ],
+        "game_id": "devil-may-cry-5",
+        "id": "output-replay",
+        "license": "MIT",
+        "match": {
+          "pass": "output",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "ca880db5"
+          },
+          "stage": "ps"
+        },
+        "name": "Devil May Cry 5",
+        "paths": [
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "The final game shader sees the composited picture.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/DMC5DLSS-cs527426e9.txt",
+        "docs/shaders/DMC5DLSS-csa9210538.txt",
+        "docs/shaders/DMC5DLSS-csbff83cd3.txt",
+        "docs/shaders/DMC5DLSS-csee42d8f1.txt",
+        "docs/shaders/DMC5DLSS-ps133ccce0.txt",
+        "docs/shaders/DMC5DLSS-ps25016cc3.txt",
+        "docs/shaders/DMC5DLSS-ps58dcc2f3.txt",
+        "docs/shaders/DMC5DLSS-ps629a5b35.txt",
+        "docs/shaders/DMC5DLSS-ps83760deb.txt",
+        "docs/shaders/DMC5DLSS-ps8f6eaed0.txt",
+        "docs/shaders/DMC5DLSS-psae40e1ff.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "239dc9482e53dfc5fef8d3d0567c874567f9254d",
+      "version": 2
+    },
+    "scene-cs8be0eec5": {
+      "dependency_digest": "a3f5343110ab657ada2983ae08e4fceb29f21dfa49521c0a31028f9c298612c3",
+      "fact_digest": "edca9a7b9a5eef52edb8c123810f62c646008d483a2e849384e58304182ce1d0",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 52,
+            "method": "shader.srv",
+            "path": "docs/shaders/DMC5DLSS-cs8be0eec5.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 10,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-cs8be0eec5.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 19,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-cs8be0eec5.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 13,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-cs8be0eec5.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "devil-may-cry-5",
+        "id": "scene-cs8be0eec5",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "8be0eec5"
+          },
+          "stage": "cs"
+        },
+        "name": "Devil May Cry 5",
+        "paths": [
+          "docs/shaders/DMC5DLSS-cs8be0eec5.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/DMC5DLSS-cs527426e9.txt",
+        "docs/shaders/DMC5DLSS-cs8be0eec5.txt",
+        "docs/shaders/DMC5DLSS-csa9210538.txt",
+        "docs/shaders/DMC5DLSS-csbff83cd3.txt",
+        "docs/shaders/DMC5DLSS-csee42d8f1.txt",
+        "docs/shaders/DMC5DLSS-ps133ccce0.txt",
+        "docs/shaders/DMC5DLSS-ps25016cc3.txt",
+        "docs/shaders/DMC5DLSS-ps58dcc2f3.txt",
+        "docs/shaders/DMC5DLSS-ps629a5b35.txt",
+        "docs/shaders/DMC5DLSS-ps83760deb.txt",
+        "docs/shaders/DMC5DLSS-ps8f6eaed0.txt",
+        "docs/shaders/DMC5DLSS-psae40e1ff.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "239dc9482e53dfc5fef8d3d0567c874567f9254d",
+      "version": 2
+    },
+    "scene-csc2e129d2": {
+      "dependency_digest": "c858033b7532af77e2568d659ed31ea588f279badfdb4ea77fc466fb42f38b4c",
+      "fact_digest": "486faba76e5c3246a2f9a72feb2269adf5f1ae057437d376e7a9312c8bab8308",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 53,
+            "method": "shader.srv",
+            "path": "docs/shaders/DMC5DLSS-csc2e129d2.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 10,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-csc2e129d2.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 19,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-csc2e129d2.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 13,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-csc2e129d2.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "devil-may-cry-5",
+        "id": "scene-csc2e129d2",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "c2e129d2"
+          },
+          "stage": "cs"
+        },
+        "name": "Devil May Cry 5",
+        "paths": [
+          "docs/shaders/DMC5DLSS-csc2e129d2.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/DMC5DLSS-cs527426e9.txt",
+        "docs/shaders/DMC5DLSS-csa9210538.txt",
+        "docs/shaders/DMC5DLSS-csbff83cd3.txt",
+        "docs/shaders/DMC5DLSS-csc2e129d2.txt",
+        "docs/shaders/DMC5DLSS-csee42d8f1.txt",
+        "docs/shaders/DMC5DLSS-ps133ccce0.txt",
+        "docs/shaders/DMC5DLSS-ps25016cc3.txt",
+        "docs/shaders/DMC5DLSS-ps58dcc2f3.txt",
+        "docs/shaders/DMC5DLSS-ps629a5b35.txt",
+        "docs/shaders/DMC5DLSS-ps83760deb.txt",
+        "docs/shaders/DMC5DLSS-ps8f6eaed0.txt",
+        "docs/shaders/DMC5DLSS-psae40e1ff.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "239dc9482e53dfc5fef8d3d0567c874567f9254d",
+      "version": 2
+    },
+    "scene-ps97bf3008": {
+      "dependency_digest": "1fdc64b636869ede33116163811cbe498446c9bd81a740fa04dc16f2c76f1b05",
+      "fact_digest": "eae03c644db44f0b128f117ca74f88c9aab6655cfee0dc9854d8bcc2d03c81e6",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 34,
+            "method": "shader.srv",
+            "path": "docs/shaders/mv/DMC5DLSS-ps97bf3008.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 10,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/DMC5DLSS-ps97bf3008.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 19,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/DMC5DLSS-ps97bf3008.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 13,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/DMC5DLSS-ps97bf3008.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "devil-may-cry-5",
+        "id": "scene-ps97bf3008",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "97bf3008"
+          },
+          "stage": "ps"
+        },
+        "name": "Devil May Cry 5",
+        "paths": [
+          "docs/shaders/mv/DMC5DLSS-ps97bf3008.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/DMC5DLSS-cs527426e9.txt",
+        "docs/shaders/DMC5DLSS-csa9210538.txt",
+        "docs/shaders/DMC5DLSS-csbff83cd3.txt",
+        "docs/shaders/DMC5DLSS-csee42d8f1.txt",
+        "docs/shaders/DMC5DLSS-ps133ccce0.txt",
+        "docs/shaders/DMC5DLSS-ps25016cc3.txt",
+        "docs/shaders/DMC5DLSS-ps58dcc2f3.txt",
+        "docs/shaders/DMC5DLSS-ps629a5b35.txt",
+        "docs/shaders/DMC5DLSS-ps83760deb.txt",
+        "docs/shaders/DMC5DLSS-ps8f6eaed0.txt",
+        "docs/shaders/DMC5DLSS-psae40e1ff.txt",
+        "docs/shaders/mv/DMC5DLSS-ps97bf3008.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "239dc9482e53dfc5fef8d3d0567c874567f9254d",
+      "version": 2
+    },
+    "scene-psaff99b25": {
+      "dependency_digest": "75167af618d195e50fe52873a4a095648148f23c94538bb832658a460c0065d3",
+      "fact_digest": "3bc8d99054efb6199fd5dfd1f6d77ce1c120a4923b6eb7c3cfd220bf7691a03b",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 35,
+            "method": "shader.srv",
+            "path": "docs/shaders/DMC5DLSS-psaff99b25.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 10,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-psaff99b25.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 19,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-psaff99b25.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 13,
+            "method": "shader.cbv",
+            "path": "docs/shaders/DMC5DLSS-psaff99b25.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "devil-may-cry-5",
+        "id": "scene-psaff99b25",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "aff99b25"
+          },
+          "stage": "ps"
+        },
+        "name": "Devil May Cry 5",
+        "paths": [
+          "docs/shaders/DMC5DLSS-psaff99b25.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/DMC5DLSS-cs527426e9.txt",
+        "docs/shaders/DMC5DLSS-csa9210538.txt",
+        "docs/shaders/DMC5DLSS-csbff83cd3.txt",
+        "docs/shaders/DMC5DLSS-csee42d8f1.txt",
+        "docs/shaders/DMC5DLSS-ps133ccce0.txt",
+        "docs/shaders/DMC5DLSS-ps25016cc3.txt",
+        "docs/shaders/DMC5DLSS-ps58dcc2f3.txt",
+        "docs/shaders/DMC5DLSS-ps629a5b35.txt",
+        "docs/shaders/DMC5DLSS-ps83760deb.txt",
+        "docs/shaders/DMC5DLSS-ps8f6eaed0.txt",
+        "docs/shaders/DMC5DLSS-psae40e1ff.txt",
+        "docs/shaders/DMC5DLSS-psaff99b25.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "239dc9482e53dfc5fef8d3d0567c874567f9254d",
+      "version": 2
+    },
+    "taa": {
+      "dependency_digest": "f67683803029a05ec0eabe9bd900755efffb967f9c23dbb64b8552e003d90edc",
+      "fact_digest": "1eae68ea3117e90e2c06cc20e4e48be3cef7db70b539db5c628a8f9d0d8f864e",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "observed_resource": "r32_typeless",
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1532,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1533,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "channels": "yz",
+              "conversion": "Add the current pixel jitter after scaling",
+              "pixel_scale": [
+                "half render width",
+                "negative half render height"
+              ],
+              "units": "NDC"
+            },
+            "field": "motion",
+            "format": 13,
+            "kind": "binding",
+            "line": 142,
+            "method": "shader.srv",
+            "path": "docs/shaders/DMC5DLSS-ps321bf06e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv.yz.ndc+-.current",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 53,
+            "method": "shader.srv",
+            "path": "docs/shaders/DMC5DLSS-ps321bf06e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1771,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "overrides": "independent axis flips",
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 1243,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1237,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 612,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "maximum_absolute_change": 1,
+              "reset_on_nonfinite": true
+            },
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 613,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Compare the upper 3x3 of the current and previous camera transforms"
+          }
+        ],
+        "game_id": "devil-may-cry-5",
+        "id": "taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "321bf06e"
+          },
+          "stage": "ps"
+        },
+        "name": "Devil May Cry 5",
+        "paths": [
+          "docs/FINDINGS.md",
+          "docs/shaders/DMC5DLSS-ps321bf06e.txt",
+          "src/dlss.cpp",
+          "src/main.cpp",
+          "src/mvfix.hlsl",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Game temporal resolve at the scene draw before replacement or upscaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/DMC5DLSS-cs527426e9.txt",
+        "docs/shaders/DMC5DLSS-csa9210538.txt",
+        "docs/shaders/DMC5DLSS-csbff83cd3.txt",
+        "docs/shaders/DMC5DLSS-csee42d8f1.txt",
+        "docs/shaders/DMC5DLSS-ps133ccce0.txt",
+        "docs/shaders/DMC5DLSS-ps25016cc3.txt",
+        "docs/shaders/DMC5DLSS-ps321bf06e.txt",
+        "docs/shaders/DMC5DLSS-ps58dcc2f3.txt",
+        "docs/shaders/DMC5DLSS-ps629a5b35.txt",
+        "docs/shaders/DMC5DLSS-ps83760deb.txt",
+        "docs/shaders/DMC5DLSS-ps8f6eaed0.txt",
+        "docs/shaders/DMC5DLSS-psae40e1ff.txt",
+        "src/dlss.cpp",
+        "src/main.cpp",
+        "src/mvfix.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "239dc9482e53dfc5fef8d3d0567c874567f9254d",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/DMC5DLSS",
+  "schema_version": 1
+}

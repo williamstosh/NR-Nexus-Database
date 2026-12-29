@@ -1,0 +1,1077 @@
+{
+  "commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "b790474f910b1a039f68c27d0b8707fe18e1707c0fafb67f07184c86d1ff2545",
+    "docs/FINDINGS.md": "df8866abe5f9ed38bdd47c334c29a86e150daf6b022a74cc8bab26bdf2317bd3",
+    "docs/shaders/VillageDLSS-ps3cc6333b.txt": "e36cb1ace33c4faabfcd4342f1c0812d9f4ddc19ea0ada0b1015fe2abf5ef752",
+    "docs/shaders/VillageDLSS-ps48155d5e.txt": "ceea2f2638686fdd6b598f9881882fe2e722937da9d87869c3582f0b809a4dbb",
+    "docs/shaders/VillageDLSS-ps77ae4c63.txt": "6591a471cd6ecf87119640f00514d0f72fca1e7fea427be27157e3beaa916411",
+    "docs/shaders/VillageDLSS-ps8195a264.txt": "c0f1c09053cb6f9a115555cddba58238e1c291955d03cdbf0bee62a0f0d4003a",
+    "docs/shaders/VillageDLSS-pscf113c28.txt": "1a9d0f730021cea645de0b5b279c4b4e82aa180081c3920d73a38e3e11f81ded",
+    "docs/shaders/mv/VillageDLSS-psc303a118.txt": "9b562b943ed53893985dfc29c4de9ce6a4e43cfd6197b4e4d41009cb66ad1b70",
+    "docs/shaders/rt/cs01ea4198.txt": "dab8615ac82b7efb0faca5559a89617628bf53963107019664db97c442a6050f",
+    "docs/shaders/rt/cs1c0f6072.txt": "316a1baae35457efd0153c41518f85804079c3ca6b930278a70e4981df144862",
+    "docs/shaders/rt/cs1effc4be.txt": "5ddab9cfc5fe7976311e8621e7c3586dd63e46df83ac0afeabf65bdcb0f66d30",
+    "docs/shaders/rt/cs239005ae.txt": "95d6f0ab95b791c4c5bfa6a9f39e37ffdfbf6949559db80a88da1861e97c3647",
+    "docs/shaders/rt/cs244a4781.txt": "79e04f5f34ddf4de46a6412c1bc9312d9d7934f7a199a80e6b326e767a117f81",
+    "docs/shaders/rt/cs4206d838.txt": "d2acd84d497f9630fb562ddca5f97af5b1f07f14e98860ad0b5e3408d2672772",
+    "docs/shaders/rt/cs63eb6e62.txt": "e2d35f6640ff26d2b11e38f50e1a223f5209689e2df2879b8d471b0ba81cd17d",
+    "docs/shaders/rt/cs7602ef79.txt": "cb5549ffc1b7f5aed611c20afb813a3adcb9861377bb520974c5be6b928efdeb",
+    "docs/shaders/rt/cs7afe99a0.txt": "c3199e158e0295c573838e7c90b3aee2bff6bb9d431d7e20c845f96cb64ac740",
+    "docs/shaders/rt/cs7f4c08ac.txt": "d7b9e8aaf8e59228912e853a33ab0a099a723466cc7c186dd79427621882b898",
+    "docs/shaders/rt/cs8e128757.txt": "f637b46f4f4716916bba0184f6830c9d577ca09aa6bb36e7e7ab38ae9889cc51",
+    "docs/shaders/rt/cs91be48cd.txt": "72029ab1f65c9a51f5c3249f39c152f2ae87b4f2a50cbd315dc3a3e74832a071",
+    "docs/shaders/rt/cs946de26d.txt": "593764f1321d0dddf7ac0e5c20832f2343668e84daf8e3766ea2dc5b77bcce77",
+    "docs/shaders/rt/cs9514a55e.txt": "99ba626223ec1e2acb10e0aa0a29bc220a8a8fbf39b43f91814df35ed5cce8e0",
+    "docs/shaders/rt/cs9f40a58c.txt": "912b05e8eaa5a889e3bce87c2ca36034d8e8596e344d422abe7dd4a1ae4244e7",
+    "docs/shaders/rt/csabb24d19.txt": "a7f69a1b0e6cdcc333f640666f46a6d9188f2652a5eb7f8d5d3bec6cdb32b976",
+    "docs/shaders/rt/csb264638c.txt": "08fcdd11aaed9fefdd6a68869a741bbf4921e7ef87de10b234605ce101ffc814",
+    "docs/shaders/rt/csbc34cff3.txt": "bb771d7f62cb0c2a32b3177062239545506db3a20c66b7cf51db79f1e926d4c9",
+    "docs/shaders/rt/csc374e480.txt": "439394bfbfaba99cfa0c1a9ad26bcad42b9c2a09bff2fd2c71912b5d3e40eda2",
+    "docs/shaders/rt/csdbbed2d1.txt": "222ad62d387175a5c646508a0c15c987ae877156f77642809f5eb8bd56a67623",
+    "docs/shaders/rt/cseaa23a7a.txt": "767419c9bee650c632e945144d2643dc7e27e050ead8446deece6901060662d3",
+    "src/dlss.cpp": "3b1db97c512f19b755d55e30070c1cc46232388b059db044ec8ccf3e1d1e9560",
+    "src/main.cpp": "310f068d2022ebe64416c15686ec86a21c7c58e6453bd121c9ebf488fd9f85a9",
+    "src/mvfix.hlsl": "cc32fbec3990db4cede1833eb156f835d28156286d45264971c9770522859bd4",
+    "src/upscaler.cpp": "32e0c819b228958c874292ecc87bca0bd84271dc70a9f375f39133e742e2512d"
+  },
+  "jobs": {
+    "output-replay": {
+      "dependency_digest": "368a3b0590d86ff29be26c5b0cb7cdd10fb0c4fbabc8fd6d52b61aebf4958e76",
+      "fact_digest": "783531e3c597c660cc6e5d0fee94f005c6cb004fd6fc5fa48cc647e1418767a0",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "requires": [
+                "pre-HUD copy",
+                "game draw state",
+                "separate target"
+              ]
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1844,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Replay the final draw using the scene saved before the HUD"
+          }
+        ],
+        "game_id": "resident-evil-village",
+        "id": "output-replay",
+        "license": "MIT",
+        "match": {
+          "pass": "output",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "af8e9bff"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil Village",
+        "paths": [
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "The final game shader sees the composited picture.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/VillageDLSS-ps77ae4c63.txt",
+        "docs/shaders/VillageDLSS-ps8195a264.txt",
+        "docs/shaders/rt/cs01ea4198.txt",
+        "docs/shaders/rt/cs1c0f6072.txt",
+        "docs/shaders/rt/cs1effc4be.txt",
+        "docs/shaders/rt/cs244a4781.txt",
+        "docs/shaders/rt/cs63eb6e62.txt",
+        "docs/shaders/rt/cs7602ef79.txt",
+        "docs/shaders/rt/cs7afe99a0.txt",
+        "docs/shaders/rt/cs7f4c08ac.txt",
+        "docs/shaders/rt/cs8e128757.txt",
+        "docs/shaders/rt/cs91be48cd.txt",
+        "docs/shaders/rt/cs946de26d.txt",
+        "docs/shaders/rt/cs9514a55e.txt",
+        "docs/shaders/rt/cs9f40a58c.txt",
+        "docs/shaders/rt/csabb24d19.txt",
+        "docs/shaders/rt/csb264638c.txt",
+        "docs/shaders/rt/csbc34cff3.txt",
+        "docs/shaders/rt/csc374e480.txt",
+        "docs/shaders/rt/csdbbed2d1.txt",
+        "docs/shaders/rt/cseaa23a7a.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "version": 2
+    },
+    "rt-upscale": {
+      "dependency_digest": "ede895f6d4604bfb740c080cb63825429e0f24e3431ac593a47cd914585efdd5",
+      "fact_digest": "c6389c89475a628f3a535a7bdd320f93944c4249f45488714be796bf856238be",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "base_metallic_srv": 2,
+              "normal_roughness_srv": 3
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 1208,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Decode material and normal inputs for ray reconstruction"
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 166,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/cs4206d838.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 45,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4206d838.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 54,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4206d838.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 48,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4206d838.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-village",
+        "id": "rt-upscale",
+        "license": "MIT",
+        "match": {
+          "pass": "rt-upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "4206d838"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil Village",
+        "paths": [
+          "docs/shaders/rt/cs4206d838.txt",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Original ray-tracing resolve supplies material guides when active.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/VillageDLSS-ps77ae4c63.txt",
+        "docs/shaders/VillageDLSS-ps8195a264.txt",
+        "docs/shaders/rt/cs01ea4198.txt",
+        "docs/shaders/rt/cs1c0f6072.txt",
+        "docs/shaders/rt/cs1effc4be.txt",
+        "docs/shaders/rt/cs244a4781.txt",
+        "docs/shaders/rt/cs4206d838.txt",
+        "docs/shaders/rt/cs63eb6e62.txt",
+        "docs/shaders/rt/cs7602ef79.txt",
+        "docs/shaders/rt/cs7afe99a0.txt",
+        "docs/shaders/rt/cs7f4c08ac.txt",
+        "docs/shaders/rt/cs8e128757.txt",
+        "docs/shaders/rt/cs91be48cd.txt",
+        "docs/shaders/rt/cs946de26d.txt",
+        "docs/shaders/rt/cs9514a55e.txt",
+        "docs/shaders/rt/cs9f40a58c.txt",
+        "docs/shaders/rt/csabb24d19.txt",
+        "docs/shaders/rt/csb264638c.txt",
+        "docs/shaders/rt/csbc34cff3.txt",
+        "docs/shaders/rt/csc374e480.txt",
+        "docs/shaders/rt/csdbbed2d1.txt",
+        "docs/shaders/rt/cseaa23a7a.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "version": 2
+    },
+    "scene-cs239005ae": {
+      "dependency_digest": "d28b992f89eea38c1e2e5dfb5554ae498ffcc21821f9011ce7eb45a6bf46428d",
+      "fact_digest": "e701f05d6cc50e4fc4eb10502c0c0d6eee23e3967536df6a21079c8115a4db3a",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 146,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/cs239005ae.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 45,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs239005ae.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 54,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs239005ae.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 48,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs239005ae.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-village",
+        "id": "scene-cs239005ae",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "239005ae"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil Village",
+        "paths": [
+          "docs/shaders/rt/cs239005ae.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/VillageDLSS-ps77ae4c63.txt",
+        "docs/shaders/VillageDLSS-ps8195a264.txt",
+        "docs/shaders/rt/cs01ea4198.txt",
+        "docs/shaders/rt/cs1c0f6072.txt",
+        "docs/shaders/rt/cs1effc4be.txt",
+        "docs/shaders/rt/cs239005ae.txt",
+        "docs/shaders/rt/cs244a4781.txt",
+        "docs/shaders/rt/cs63eb6e62.txt",
+        "docs/shaders/rt/cs7602ef79.txt",
+        "docs/shaders/rt/cs7afe99a0.txt",
+        "docs/shaders/rt/cs7f4c08ac.txt",
+        "docs/shaders/rt/cs8e128757.txt",
+        "docs/shaders/rt/cs91be48cd.txt",
+        "docs/shaders/rt/cs946de26d.txt",
+        "docs/shaders/rt/cs9514a55e.txt",
+        "docs/shaders/rt/cs9f40a58c.txt",
+        "docs/shaders/rt/csabb24d19.txt",
+        "docs/shaders/rt/csb264638c.txt",
+        "docs/shaders/rt/csbc34cff3.txt",
+        "docs/shaders/rt/csc374e480.txt",
+        "docs/shaders/rt/csdbbed2d1.txt",
+        "docs/shaders/rt/cseaa23a7a.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "version": 2
+    },
+    "scene-ps3cc6333b": {
+      "dependency_digest": "6d323db00c386e8b30fcf4fe69df77c5ebade21b42fe6642c9b7e456814e2c6a",
+      "fact_digest": "291fdaa6eeeecc037f48f513bfae4125a49eecbfe89d8b8747377b712e974ef2",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 302,
+            "method": "shader.srv",
+            "path": "docs/shaders/VillageDLSS-ps3cc6333b.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 61,
+            "method": "shader.cbv",
+            "path": "docs/shaders/VillageDLSS-ps3cc6333b.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 70,
+            "method": "shader.cbv",
+            "path": "docs/shaders/VillageDLSS-ps3cc6333b.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 64,
+            "method": "shader.cbv",
+            "path": "docs/shaders/VillageDLSS-ps3cc6333b.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-village",
+        "id": "scene-ps3cc6333b",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "3cc6333b"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil Village",
+        "paths": [
+          "docs/shaders/VillageDLSS-ps3cc6333b.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/VillageDLSS-ps3cc6333b.txt",
+        "docs/shaders/VillageDLSS-ps77ae4c63.txt",
+        "docs/shaders/VillageDLSS-ps8195a264.txt",
+        "docs/shaders/rt/cs01ea4198.txt",
+        "docs/shaders/rt/cs1c0f6072.txt",
+        "docs/shaders/rt/cs1effc4be.txt",
+        "docs/shaders/rt/cs244a4781.txt",
+        "docs/shaders/rt/cs63eb6e62.txt",
+        "docs/shaders/rt/cs7602ef79.txt",
+        "docs/shaders/rt/cs7afe99a0.txt",
+        "docs/shaders/rt/cs7f4c08ac.txt",
+        "docs/shaders/rt/cs8e128757.txt",
+        "docs/shaders/rt/cs91be48cd.txt",
+        "docs/shaders/rt/cs946de26d.txt",
+        "docs/shaders/rt/cs9514a55e.txt",
+        "docs/shaders/rt/cs9f40a58c.txt",
+        "docs/shaders/rt/csabb24d19.txt",
+        "docs/shaders/rt/csb264638c.txt",
+        "docs/shaders/rt/csbc34cff3.txt",
+        "docs/shaders/rt/csc374e480.txt",
+        "docs/shaders/rt/csdbbed2d1.txt",
+        "docs/shaders/rt/cseaa23a7a.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "version": 2
+    },
+    "scene-ps48155d5e": {
+      "dependency_digest": "6883916b0b20fbd92fec8980b7557e01e4ba7133be577548db0be887fc7c0f64",
+      "fact_digest": "2d609a0dbcfcf1a04c4585b67548b2cb8cb8518ed16f724e2e3b7bda992b7235",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 89,
+            "method": "shader.srv",
+            "path": "docs/shaders/VillageDLSS-ps48155d5e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 59,
+            "method": "shader.cbv",
+            "path": "docs/shaders/VillageDLSS-ps48155d5e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 68,
+            "method": "shader.cbv",
+            "path": "docs/shaders/VillageDLSS-ps48155d5e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 62,
+            "method": "shader.cbv",
+            "path": "docs/shaders/VillageDLSS-ps48155d5e.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-village",
+        "id": "scene-ps48155d5e",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "48155d5e"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil Village",
+        "paths": [
+          "docs/shaders/VillageDLSS-ps48155d5e.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/VillageDLSS-ps48155d5e.txt",
+        "docs/shaders/VillageDLSS-ps77ae4c63.txt",
+        "docs/shaders/VillageDLSS-ps8195a264.txt",
+        "docs/shaders/rt/cs01ea4198.txt",
+        "docs/shaders/rt/cs1c0f6072.txt",
+        "docs/shaders/rt/cs1effc4be.txt",
+        "docs/shaders/rt/cs244a4781.txt",
+        "docs/shaders/rt/cs63eb6e62.txt",
+        "docs/shaders/rt/cs7602ef79.txt",
+        "docs/shaders/rt/cs7afe99a0.txt",
+        "docs/shaders/rt/cs7f4c08ac.txt",
+        "docs/shaders/rt/cs8e128757.txt",
+        "docs/shaders/rt/cs91be48cd.txt",
+        "docs/shaders/rt/cs946de26d.txt",
+        "docs/shaders/rt/cs9514a55e.txt",
+        "docs/shaders/rt/cs9f40a58c.txt",
+        "docs/shaders/rt/csabb24d19.txt",
+        "docs/shaders/rt/csb264638c.txt",
+        "docs/shaders/rt/csbc34cff3.txt",
+        "docs/shaders/rt/csc374e480.txt",
+        "docs/shaders/rt/csdbbed2d1.txt",
+        "docs/shaders/rt/cseaa23a7a.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "version": 2
+    },
+    "scene-psc303a118": {
+      "dependency_digest": "4d44815ae62ff63001a4f93a65c89b25895a2fde42d2ef1f9515ebcaf12a3c2c",
+      "fact_digest": "ffd5929066ded83fb849e985e83ef78c71c6324e822d0bf23395b4dbf29b75f2",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 74,
+            "method": "shader.srv",
+            "path": "docs/shaders/mv/VillageDLSS-psc303a118.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 45,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/VillageDLSS-psc303a118.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 54,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/VillageDLSS-psc303a118.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 48,
+            "method": "shader.cbv",
+            "path": "docs/shaders/mv/VillageDLSS-psc303a118.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-village",
+        "id": "scene-psc303a118",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "c303a118"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil Village",
+        "paths": [
+          "docs/shaders/mv/VillageDLSS-psc303a118.txt",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/VillageDLSS-ps77ae4c63.txt",
+        "docs/shaders/VillageDLSS-ps8195a264.txt",
+        "docs/shaders/mv/VillageDLSS-psc303a118.txt",
+        "docs/shaders/rt/cs01ea4198.txt",
+        "docs/shaders/rt/cs1c0f6072.txt",
+        "docs/shaders/rt/cs1effc4be.txt",
+        "docs/shaders/rt/cs244a4781.txt",
+        "docs/shaders/rt/cs63eb6e62.txt",
+        "docs/shaders/rt/cs7602ef79.txt",
+        "docs/shaders/rt/cs7afe99a0.txt",
+        "docs/shaders/rt/cs7f4c08ac.txt",
+        "docs/shaders/rt/cs8e128757.txt",
+        "docs/shaders/rt/cs91be48cd.txt",
+        "docs/shaders/rt/cs946de26d.txt",
+        "docs/shaders/rt/cs9514a55e.txt",
+        "docs/shaders/rt/cs9f40a58c.txt",
+        "docs/shaders/rt/csabb24d19.txt",
+        "docs/shaders/rt/csb264638c.txt",
+        "docs/shaders/rt/csbc34cff3.txt",
+        "docs/shaders/rt/csc374e480.txt",
+        "docs/shaders/rt/csdbbed2d1.txt",
+        "docs/shaders/rt/cseaa23a7a.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "version": 2
+    },
+    "taa": {
+      "dependency_digest": "62b046b082aa139ecc06d189d40b500ea7931e3790fe69190e1c96511c15a090",
+      "fact_digest": "8d7121e3049cde6925c16691ce21bdabb200836ba3f1bd98d652af3c13d296bd",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "observed_resource": "r32g8x24",
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1775,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "observed_resource": "rgba16f"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1776,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "conversion": "Add the current pixel jitter after scaling",
+              "pixel_scale": [
+                "half render width",
+                "negative half render height"
+              ],
+              "units": "NDC"
+            },
+            "field": "motion",
+            "format": 13,
+            "kind": "binding",
+            "line": 226,
+            "method": "shader.srv",
+            "path": "docs/shaders/VillageDLSS-pscf113c28.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv.xy.ndc+-.current",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 115,
+            "method": "shader.srv",
+            "path": "docs/shaders/VillageDLSS-pscf113c28.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 2014,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "overrides": "independent axis flips",
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 1510,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1504,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 747,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "maximum_absolute_change": 1,
+              "reset_on_nonfinite": true
+            },
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 748,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Compare the upper 3x3 of the current and previous camera transforms"
+          }
+        ],
+        "game_id": "resident-evil-village",
+        "id": "taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "cf113c28"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil Village",
+        "paths": [
+          "docs/FINDINGS.md",
+          "docs/shaders/VillageDLSS-pscf113c28.txt",
+          "src/dlss.cpp",
+          "src/main.cpp",
+          "src/mvfix.hlsl",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Game temporal resolve at the scene draw before replacement or upscaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/VillageDLSS-ps77ae4c63.txt",
+        "docs/shaders/VillageDLSS-ps8195a264.txt",
+        "docs/shaders/VillageDLSS-pscf113c28.txt",
+        "docs/shaders/rt/cs01ea4198.txt",
+        "docs/shaders/rt/cs1c0f6072.txt",
+        "docs/shaders/rt/cs1effc4be.txt",
+        "docs/shaders/rt/cs244a4781.txt",
+        "docs/shaders/rt/cs63eb6e62.txt",
+        "docs/shaders/rt/cs7602ef79.txt",
+        "docs/shaders/rt/cs7afe99a0.txt",
+        "docs/shaders/rt/cs7f4c08ac.txt",
+        "docs/shaders/rt/cs8e128757.txt",
+        "docs/shaders/rt/cs91be48cd.txt",
+        "docs/shaders/rt/cs946de26d.txt",
+        "docs/shaders/rt/cs9514a55e.txt",
+        "docs/shaders/rt/cs9f40a58c.txt",
+        "docs/shaders/rt/csabb24d19.txt",
+        "docs/shaders/rt/csb264638c.txt",
+        "docs/shaders/rt/csbc34cff3.txt",
+        "docs/shaders/rt/csc374e480.txt",
+        "docs/shaders/rt/csdbbed2d1.txt",
+        "docs/shaders/rt/cseaa23a7a.txt",
+        "src/dlss.cpp",
+        "src/main.cpp",
+        "src/mvfix.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/VillageDLSS",
+  "schema_version": 1
+}

@@ -1,0 +1,591 @@
+{
+  "commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "2e487614d843b6b3bdf6cc107f109c550c7de9fa09ab50653ee0839f77d55a4c",
+    "src/framegen.cpp": "e18ddfdaa25cbf2f6dbbc68a059eef4ef61f28f70a94081151fb7853fa711305",
+    "src/ngx.cpp": "d55d0912b89ccfea52645c1c0dc56045b68b72ec0bdedc3f679d07aa78783c13",
+    "src/vkprobe.cpp": "d1c5e3a680492790f25b818b31b2c778bbc34c6b91593b3c0c62955ba258d1fa"
+  },
+  "jobs": {
+    "dx12-camera": {
+      "dependency_digest": "e301f7246711fec8828017fa34ca18ed38b477b45f334b265724dc24b5f55697",
+      "fact_digest": "40f07648c968ffed376b6d9195ec728b11f627bac41a6ebc456c05046a29a88d",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RAGE",
+        "fields": [
+          {
+            "detail": {
+              "position_offset": 256,
+              "projection_jitter_offset": 160,
+              "projection_offset": 128,
+              "rotation_offset": 64
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 435,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Match a readable CBV to native evaluation jitter"
+          }
+        ],
+        "game_id": "red-dead-redemption-2",
+        "id": "dx12-camera",
+        "license": "MIT",
+        "match": {
+          "pass": "camera",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "e029bbaa"
+          },
+          "stage": "cs"
+        },
+        "name": "Red Dead Redemption 2",
+        "paths": [
+          "src/framegen.cpp"
+        ],
+        "reason": "The compute pass narrows the search to bound camera candidates.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp"
+      ],
+      "source_commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+      "version": 2
+    },
+    "dx12-encode": {
+      "dependency_digest": "e301f7246711fec8828017fa34ca18ed38b477b45f334b265724dc24b5f55697",
+      "fact_digest": "6f35affd1bfac9f6aadfb2139a6ea36060b120ee389edc6850edbaa6a15637bc",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RAGE",
+        "fields": [
+          {
+            "detail": {
+              "cbv": 18,
+              "lut_flag_offset": 64,
+              "space": 0
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1241,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Re-encode the saved scene when no game LUT is active"
+          }
+        ],
+        "game_id": "red-dead-redemption-2",
+        "id": "dx12-encode",
+        "license": "MIT",
+        "match": {
+          "pass": "encode",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "8405e2ef"
+          },
+          "stage": "ps"
+        },
+        "name": "Red Dead Redemption 2",
+        "paths": [
+          "src/framegen.cpp"
+        ],
+        "reason": "HDR HUD separation also depends on the final encode state.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp"
+      ],
+      "source_commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+      "version": 2
+    },
+    "dx12-hud-copy": {
+      "dependency_digest": "e301f7246711fec8828017fa34ca18ed38b477b45f334b265724dc24b5f55697",
+      "fact_digest": "a6c8bbd8f4db52665464218696321ed2d6c8c8341c1a487a92f1fd23e65fbb48",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RAGE",
+        "fields": [
+          {
+            "detail": {
+              "hdr": "requires final encode",
+              "sdr": "direct copy"
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1198,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Copy the draw result before UI and match it to the submitted frame"
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1174,
+            "method": "shader.output",
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "red-dead-redemption-2",
+        "id": "dx12-hud-copy",
+        "license": "MIT",
+        "match": {
+          "pass": "hud-copy",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "1af8e6ca"
+          },
+          "stage": "ps"
+        },
+        "name": "Red Dead Redemption 2",
+        "paths": [
+          "src/framegen.cpp"
+        ],
+        "reason": "Capture the scene before UI draws into this target.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp"
+      ],
+      "source_commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+      "version": 2
+    },
+    "dx12-ngx": {
+      "dependency_digest": "950b6c548817b1329597df5073ad1e6baded4709b44c45ef990906c4233519cf",
+      "fact_digest": "9d8a7bd2a2f3f72034847df132cff5fdc84ba8a452619561e6a825ecd2bb7f58",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RAGE",
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ]
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 422,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors"
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 423,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ]
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 370,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Reset"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter_Offset_X",
+                "Jitter_Offset_Y"
+              ]
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 366,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Jitter_Offset_X and Jitter_Offset_Y"
+          },
+          {
+            "detail": {
+              "fallback": [
+                "Width",
+                "Height"
+              ],
+              "parameters": [
+                "DLSS_Render_Subrect_Dimensions_Width",
+                "DLSS_Render_Subrect_Dimensions_Height"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 375,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX DLSS_Render_Subrect_Dimensions_Width and DLSS_Render_Subrect_Dimensions_Height"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MV_Scale_X",
+                "MV_Scale_Y"
+              ]
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 368,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 80
+            },
+            "value": "Motion scale is observed separately from the frame generation callback"
+          },
+          {
+            "field": "color",
+            "kind": "hint",
+            "line": 383,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 75
+            },
+            "value": "The diagnostic probe describes the color resource without passing it to FG"
+          }
+        ],
+        "game_id": "red-dead-redemption-2",
+        "id": "dx12-ngx",
+        "license": "MIT",
+        "match": {
+          "pass": "dlss-sr",
+          "protocol": "ngx",
+          "scope": "tracked super sampling feature",
+          "timing": "after successful evaluation"
+        },
+        "name": "Red Dead Redemption 2",
+        "paths": [
+          "src/ngx.cpp"
+        ],
+        "reason": "Use native evaluation parameters on the game's command list or buffer.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/ngx.cpp"
+      ],
+      "source_commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+      "version": 2
+    },
+    "vulkan-camera": {
+      "dependency_digest": "4e93a60646415eb2cb54e30d155e87703d814c71665a9e80abaa402bd660997b",
+      "fact_digest": "7d75b5f55c8357ff3bc1f6a7b06e931a69313556bdc53cf538a0c95c09786a97",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RAGE",
+        "fields": [
+          {
+            "detail": {
+              "position_offset": 256,
+              "projection_jitter_offset": 160,
+              "projection_offset": 128,
+              "rotation_offset": 64
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 377,
+            "path": "src/vkprobe.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Check the camera layout in accessible buffers"
+          }
+        ],
+        "game_id": "red-dead-redemption-2",
+        "id": "vulkan-camera",
+        "license": "MIT",
+        "match": {
+          "pass": "camera"
+        },
+        "name": "Red Dead Redemption 2",
+        "paths": [
+          "src/framegen.cpp",
+          "src/vkprobe.cpp"
+        ],
+        "reason": "Mapped camera candidates are matched against native jitter.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp",
+        "src/vkprobe.cpp"
+      ],
+      "source_commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+      "version": 2
+    },
+    "vulkan-hud-copy": {
+      "dependency_digest": "12c7067da88453d397ac71d5819eb4cf3652a1c4967f72854dbd772610624f8f",
+      "fact_digest": "28ebbf88cd55fe29c5a8f2805c16d22826a3f7d3e441e58a2bb4156d0553561a",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RAGE",
+        "fields": [
+          {
+            "detail": {
+              "attachment": 0,
+              "scope": "same command buffer"
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 678,
+            "path": "src/vkprobe.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Associate attachment zero with the scene draw and wait for pass end"
+          }
+        ],
+        "game_id": "red-dead-redemption-2",
+        "id": "vulkan-hud-copy",
+        "license": "MIT",
+        "match": {
+          "pass": "hud-copy",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "6d475d0b"
+          },
+          "stage": "ps"
+        },
+        "name": "Red Dead Redemption 2",
+        "paths": [
+          "src/vkprobe.cpp"
+        ],
+        "reason": "The scene attachment becomes accessible outside the render pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/vkprobe.cpp"
+      ],
+      "source_commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+      "version": 2
+    },
+    "vulkan-ngx": {
+      "dependency_digest": "950b6c548817b1329597df5073ad1e6baded4709b44c45ef990906c4233519cf",
+      "fact_digest": "c73425f86449f8e0284b5b0cf88e9c241d8c8e0dd7b9cf7c66d8e779ac34351b",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RAGE",
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ]
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 548,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors"
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 549,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ]
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 518,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Reset"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter_Offset_X",
+                "Jitter_Offset_Y"
+              ]
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 514,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX Jitter_Offset_X and Jitter_Offset_Y"
+          },
+          {
+            "detail": {
+              "fallback": [
+                "Width",
+                "Height"
+              ],
+              "parameters": [
+                "DLSS_Render_Subrect_Dimensions_Width",
+                "DLSS_Render_Subrect_Dimensions_Height"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 520,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX DLSS_Render_Subrect_Dimensions_Width and DLSS_Render_Subrect_Dimensions_Height"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MV_Scale_X",
+                "MV_Scale_Y"
+              ]
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 516,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 80
+            },
+            "value": "Motion scale is observed separately from the frame generation callback"
+          },
+          {
+            "field": "color",
+            "kind": "hint",
+            "line": 524,
+            "path": "src/ngx.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 75
+            },
+            "value": "The diagnostic probe describes the color resource without passing it to FG"
+          }
+        ],
+        "game_id": "red-dead-redemption-2",
+        "id": "vulkan-ngx",
+        "license": "MIT",
+        "match": {
+          "pass": "dlss-sr",
+          "protocol": "ngx",
+          "scope": "game caller",
+          "timing": "after successful evaluation"
+        },
+        "name": "Red Dead Redemption 2",
+        "paths": [
+          "src/ngx.cpp"
+        ],
+        "reason": "Use native evaluation parameters on the game's command list or buffer.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/ngx.cpp"
+      ],
+      "source_commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/RDR2FG",
+  "schema_version": 1
+}

@@ -1,0 +1,292 @@
+{
+  "commit": "9077298946f7623de7c53e8c148889d67f28d93f",
+  "extractor": "community_reprojection",
+  "files": {
+    "LICENSE": "a4c3a0d9ee97edc1b643363773cf807aba1eacde725668ddd1613a476df24638",
+    "src/fsr_context.cpp": "e4be729b4e103e4b3c41e2c1e3caaf54c5d3ae55802c3c6a0109b0683bb399d6",
+    "src/game.cpp": "ad27f96eb7d2057e7272824a130de1e4da0604e7520955e29995811aad1cc0dd",
+    "src/ngx_shim.cpp": "198cffccf4581671af15383896a3524de0294d0698cc185558ca6548c1d27b39",
+    "src/tuning.h": "47a4b68a6fab691241da8a0bbb219410fcdf2a87714a8add1d6fe50befd391cb"
+  },
+  "jobs": {
+    "dx11-unsupported": {
+      "dependency_digest": "aab3f89aca29232f864bedcee509499b5ac82b4b767b12256c936395129c9704",
+      "fact_digest": "ec9d929a8ffe1b69bc354dceac54c2f5200df703e874b7815794c2bd2badff45",
+      "facts": {
+        "api": "dx11",
+        "engine": "MT Framework",
+        "fields": [
+          {
+            "field": "sr",
+            "kind": "blocked",
+            "line": 268,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 0
+            },
+            "value": "D3D12 required"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "dx11-unsupported",
+        "license": "BSD-2-Clause",
+        "match": {
+          "pass": "taa"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "src/ngx_shim.cpp"
+        ],
+        "reason": "The temporal entry explicitly rejects D3D11.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/ngx_shim.cpp"
+      ],
+      "source_commit": "9077298946f7623de7c53e8c148889d67f28d93f",
+      "version": 1
+    },
+    "scene-resolve": {
+      "dependency_digest": "aab3f89aca29232f864bedcee509499b5ac82b4b767b12256c936395129c9704",
+      "fact_digest": "2ab7c20396a958fa2b78f6bb3bf6b36e7b51e66db03abdb6619725851db168bf",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "fields": [
+          {
+            "detail": {},
+            "field": "color",
+            "kind": "binding",
+            "line": 413,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 98
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {},
+            "field": "sr",
+            "kind": "binding",
+            "line": 414,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 98
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "fallback": "input texture size",
+              "parameters": [
+                "Rect.X",
+                "Rect.Y",
+                "Rect.W",
+                "Rect.H"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 422,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX input rectangle"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "scene-resolve",
+        "license": "BSD-2-Clause",
+        "match": {
+          "consumer": "fsr",
+          "pass": "scene-resolve",
+          "protocol": "ngx"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "src/ngx_shim.cpp"
+        ],
+        "reason": "Later scene resolve handles color and dimensions after the temporal pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/ngx_shim.cpp"
+      ],
+      "source_commit": "9077298946f7623de7c53e8c148889d67f28d93f",
+      "version": 1
+    },
+    "taa": {
+      "dependency_digest": "fc19ff65deacace9d5271d4cf379b16701b11c1e24f6276a85ab6af34473052a",
+      "fact_digest": "bf8d449f4deaf229555b8e24eb658cb2b38842fb617ad46c4c5ee37c8a52bf85",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "fields": [
+          {
+            "detail": {},
+            "field": "color",
+            "kind": "binding",
+            "line": 273,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 98
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {},
+            "field": "sr",
+            "kind": "binding",
+            "line": 274,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 98
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "inverted": true
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 276,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 98
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "fsr_scale": [
+                0.5,
+                -0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 275,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 98
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "fallback": "input texture size",
+              "parameters": [
+                "Rect.X",
+                "Rect.Y",
+                "Rect.W",
+                "Rect.H"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 287,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX input rectangle"
+          },
+          {
+            "detail": {
+              "scale_before_render_scale": [
+                0.5,
+                -0.5
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 303,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "Camera jitter paired by output texture"
+          },
+          {
+            "detail": {
+              "count": 3
+            },
+            "field": "history",
+            "kind": "algorithm",
+            "line": 312,
+            "path": "src/game.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Renderer frame plus sharpen shift modulo history count"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 319,
+            "path": "src/ngx_shim.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Initial evaluation, settings reload or camera teleport"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 234,
+            "path": "src/game.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "Lens from active viewport when available"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "taa",
+        "license": "BSD-2-Clause",
+        "match": {
+          "consumer": "fsr",
+          "pass": "taa",
+          "protocol": "ngx"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "src/tuning.h",
+          "src/fsr_context.cpp",
+          "src/ngx_shim.cpp",
+          "src/game.cpp"
+        ],
+        "reason": "FSR receives the game NGX inputs at temporal AA.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/fsr_context.cpp",
+        "src/game.cpp",
+        "src/ngx_shim.cpp",
+        "src/tuning.h"
+      ],
+      "source_commit": "9077298946f7623de7c53e8c148889d67f28d93f",
+      "version": 1
+    }
+  },
+  "repository": "kooten111/MHW-FSR",
+  "schema_version": 1
+}

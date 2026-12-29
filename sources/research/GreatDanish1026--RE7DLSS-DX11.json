@@ -1,0 +1,347 @@
+{
+  "commit": "16175b76569380407d87683ae05866f85824f964",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "f2eec8f9e7422b2bfcfe2435f506117d48a0e3c3ef734a933e1d8d8c631a69cb",
+    "docs/FINDINGS.md": "ebd52545a11e2faf4be65bde1e84cb4d43d4350bbdf79815ad10409e756a8a7c",
+    "docs/shaders/RE7DLSS-DX11-ps09af4c8f.asm": "af0749cdeb7cf08b3d1d3c28d1d7fb60708e1d146e06b158ac19cd10cf7c3f1d",
+    "docs/shaders/RE7DLSS-DX11-ps0aad5957.asm": "840028ae9d830fc0767106c85aa3f28451e959023e8e428d4588ced62122bf0e",
+    "docs/shaders/RE7DLSS-DX11-ps180ea9ae.asm": "d98f570a3a56511645cb39cee67012a9fcb8e292babd23a386af652f4647e9a6",
+    "docs/shaders/RE7DLSS-DX11-ps1828aeac.asm": "e005fdd6c0fd18fc2d5108b823bf795983b10f5026ce8e50e13a968faacc9965",
+    "docs/shaders/RE7DLSS-DX11-ps5d280918.asm": "2ca3756827663b3825ab05a9deffb34027ecf62f6aec7f9600467585097659a3",
+    "docs/shaders/RE7DLSS-DX11-psbeedaaab.asm": "a93e083bd5c22905a1b12e337e7b8d30fb59e0839a6f2b12f2bc92dd5ef8e493",
+    "docs/shaders/RE7DLSS-DX11-psffe10a4a.asm": "534e282427cc31fa21689de69e2a62533e62d7df81fea74da38612f0543940a3",
+    "src/dlss.cpp": "7383205b1361f311ac83de73438b5deffe05519cfacd209d9abe41e6063b722c",
+    "src/main.cpp": "d8c48ef23c0f394322eaec2ba45cd6e4e8b6752bcdc090c206ed5a36d8512457",
+    "src/mvfix.hlsl": "cc32fbec3990db4cede1833eb156f835d28156286d45264971c9770522859bd4",
+    "src/upscaler.cpp": "ef5103d338354ce71f10bac42f1b19df942931b7f4ed57617ed3cad8ccd67346"
+  },
+  "jobs": {
+    "scene-ps09af4c8f": {
+      "dependency_digest": "d6ac999c5161f5162b247ecfc4b0d6c53117bc0e37ea79734b3a2169d29bca29",
+      "fact_digest": "b5edf533f5b4966ea06b27747dd4e25ff408b0a01c469dce71e43ff68c3fa9ed",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 35,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE7DLSS-DX11-ps09af4c8f.asm",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 320,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 460
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 10,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE7DLSS-DX11-ps09af4c8f.asm",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              384
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 24,
+            "method": "shader.cbv",
+            "path": "docs/shaders/RE7DLSS-DX11-ps09af4c8f.asm",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              592
+            ]
+          }
+        ],
+        "game_id": "resident-evil-7",
+        "id": "scene-ps09af4c8f",
+        "license": "MIT",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "09af4c8f"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 7",
+        "paths": [
+          "docs/shaders/RE7DLSS-DX11-ps09af4c8f.asm",
+          "src/main.cpp"
+        ],
+        "reason": "Original scene pass with a named depth texture and its own camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/RE7DLSS-DX11-ps09af4c8f.asm",
+        "docs/shaders/RE7DLSS-DX11-ps0aad5957.asm",
+        "docs/shaders/RE7DLSS-DX11-ps180ea9ae.asm",
+        "docs/shaders/RE7DLSS-DX11-ps1828aeac.asm",
+        "docs/shaders/RE7DLSS-DX11-ps5d280918.asm",
+        "docs/shaders/RE7DLSS-DX11-psffe10a4a.asm",
+        "src/main.cpp"
+      ],
+      "source_commit": "16175b76569380407d87683ae05866f85824f964",
+      "version": 2
+    },
+    "taa": {
+      "dependency_digest": "c97415e037a1e8ab839df1db7ec8d1f0fbbad90d16bdd0806e97b6eebe8b9332",
+      "fact_digest": "45901b4206df570ff00e94e7f7d6524f4da737256fbacca04f3ad8725ca25cf5",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 812,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "channel_evidence": "Original game load differs from the adapter's generic XY conversion",
+              "channels": "yz",
+              "conversion": "Add the current pixel jitter after scaling",
+              "pixel_scale": [
+                "half render width",
+                "negative half render height"
+              ],
+              "units": "NDC"
+            },
+            "field": "motion",
+            "format": 13,
+            "kind": "binding",
+            "line": 98,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE7DLSS-DX11-psbeedaaab.asm",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv.yz.ndc+-.current",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 51,
+            "method": "shader.srv",
+            "path": "docs/shaders/RE7DLSS-DX11-psbeedaaab.asm",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "same_draw_srv": false,
+              "source": "previous-dsv"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 811,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Resolve the last non-null depth attachment before TAA"
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 814,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "overrides": "independent axis flips",
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 733,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              224
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 851,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              592
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 320,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 460
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 729,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              384
+            ]
+          },
+          {
+            "detail": {
+              "maximum_absolute_change": 1,
+              "reset_on_nonfinite": true
+            },
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 730,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Compare the upper 3x3 of the current and previous camera transforms"
+          }
+        ],
+        "game_id": "resident-evil-7",
+        "id": "taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "beedaaab"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 7",
+        "paths": [
+          "docs/FINDINGS.md",
+          "docs/shaders/RE7DLSS-DX11-psbeedaaab.asm",
+          "src/dlss.cpp",
+          "src/main.cpp",
+          "src/mvfix.hlsl",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Game temporal resolve at the scene draw before replacement or upscaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/RE7DLSS-DX11-ps0aad5957.asm",
+        "docs/shaders/RE7DLSS-DX11-ps180ea9ae.asm",
+        "docs/shaders/RE7DLSS-DX11-ps1828aeac.asm",
+        "docs/shaders/RE7DLSS-DX11-ps5d280918.asm",
+        "docs/shaders/RE7DLSS-DX11-psbeedaaab.asm",
+        "docs/shaders/RE7DLSS-DX11-psffe10a4a.asm",
+        "src/dlss.cpp",
+        "src/main.cpp",
+        "src/mvfix.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "16175b76569380407d87683ae05866f85824f964",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/RE7DLSS-DX11",
+  "schema_version": 1
+}

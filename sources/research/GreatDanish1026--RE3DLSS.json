@@ -1,0 +1,440 @@
+{
+  "commit": "a2c03d30c9adf30a243f0d18728f65039630f573",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "4d533e85d79f947b4be582357b8cb98fb4f4578cf418579f0fd1bfbecde57eed",
+    "docs/FINDINGS.md": "fe06d716076f4df1e8d351934b00f70ae04c22e658b44baa62c63d0abcbf439e",
+    "docs/shaders/rt/cs4e928452.txt": "26d6a140466b944c5bf283a970cfed3b351488d1910a077575e6046f3062cef6",
+    "docs/shaders/rt/csddef9834.txt": "811ef32a26caaf5ecf0bc2b1f97f205873a84ebc74a6c37449ea09a39a86bd40",
+    "docs/shaders/rt/csde6f8914.txt": "bc81720fdad0ae7d8baf4470df4cb3e6617a43b766df9578f8c41094b680c5ab",
+    "src/dlss.cpp": "3b1db97c512f19b755d55e30070c1cc46232388b059db044ec8ccf3e1d1e9560",
+    "src/main.cpp": "be9feed8a05ef43eb1bb57c415e5be773880e94c4fcb4e157e5b415b3d0daac7",
+    "src/mvfix.hlsl": "cc32fbec3990db4cede1833eb156f835d28156286d45264971c9770522859bd4",
+    "src/upscaler.cpp": "9fc13b5c0105a0a4a53495e152708923c88b13ae99fd78631e63d04f95f607df"
+  },
+  "jobs": {
+    "output-replay": {
+      "dependency_digest": "7ebc21af53eb608c66acf6bf90a4ccc5f0b244e549bb8a4bc0bb71206439c2c1",
+      "fact_digest": "fafc4c9931764461b5b7ccb55f466a9ee97bdcf73384356eb07eeeb5968bb5c4",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "requires": [
+                "pre-HUD copy",
+                "game draw state",
+                "separate target"
+              ]
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1694,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Replay the final draw using the scene saved before the HUD"
+          }
+        ],
+        "game_id": "resident-evil-3",
+        "id": "output-replay",
+        "license": "MIT",
+        "match": {
+          "pass": "output",
+          "shaders": [
+            {
+              "algorithm": "fnv1a32",
+              "hash": "4c385ccd"
+            },
+            {
+              "algorithm": "fnv1a32",
+              "hash": "40b49e09"
+            }
+          ],
+          "stage": "ps"
+        },
+        "name": "Resident Evil 3",
+        "paths": [
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "The final game shader sees the composited picture.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/rt/csddef9834.txt",
+        "docs/shaders/rt/csde6f8914.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "a2c03d30c9adf30a243f0d18728f65039630f573",
+      "version": 2
+    },
+    "rt-upscale": {
+      "dependency_digest": "95cbb2efad3173266bf5f607deb5336998d6e488ade9b54f6c3cf7593e9466b4",
+      "fact_digest": "367bd512057de32d4dff79e829580901c302db6029fd2a54fbb0ee7b9232c5e7",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "base_metallic_srv": 2,
+              "normal_roughness_srv": 3
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 1252,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Decode material and normal inputs for ray reconstruction"
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 176,
+            "method": "shader.srv",
+            "path": "docs/shaders/rt/cs4e928452.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "inverse_vp_offset": 224,
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 46,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4e928452.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 55,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4e928452.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 49,
+            "method": "shader.cbv",
+            "path": "docs/shaders/rt/cs4e928452.txt",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          }
+        ],
+        "game_id": "resident-evil-3",
+        "id": "rt-upscale",
+        "license": "MIT",
+        "match": {
+          "pass": "rt-upscale",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "4e928452"
+          },
+          "stage": "cs"
+        },
+        "name": "Resident Evil 3",
+        "paths": [
+          "docs/shaders/rt/cs4e928452.txt",
+          "src/main.cpp",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Original ray-tracing resolve supplies material guides when active.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/shaders/rt/cs4e928452.txt",
+        "docs/shaders/rt/csddef9834.txt",
+        "docs/shaders/rt/csde6f8914.txt",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "a2c03d30c9adf30a243f0d18728f65039630f573",
+      "version": 2
+    },
+    "taa": {
+      "dependency_digest": "01b28c568198ed33d6b60bfa73c915bb0d03d798e035cf883ddc94c034b1a8f2",
+      "fact_digest": "350489b6bf2b58113f4e4ae74d7cc426892acb75148a263e57d1878c5e08a34f",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "RE Engine",
+        "fields": [
+          {
+            "detail": {
+              "reversed": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 1625,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 1626,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "detail": {
+              "channels": "xy",
+              "conversion": "Add the current pixel jitter after scaling",
+              "pixel_scale": [
+                "half render width",
+                "negative half render height"
+              ],
+              "shared_layout": "Resident Evil 2 on the same API",
+              "units": "NDC"
+            },
+            "field": "motion",
+            "format": 13,
+            "kind": "binding",
+            "line": 1627,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv.xy.ndc+-.current",
+            "words": [
+              4
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 9,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 1862,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "rtv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "overrides": "independent axis flips",
+              "units": "half-render-extent"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 1528,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "ndc-+",
+            "words": [
+              0,
+              168
+            ]
+          },
+          {
+            "detail": {
+              "extent": "render"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 1522,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "float2",
+            "words": [
+              0,
+              368
+            ]
+          },
+          {
+            "detail": {
+              "layout": "two row-major float4x4 matrices",
+              "near_offset": 392
+            },
+            "field": "camera",
+            "format": 0,
+            "kind": "binding",
+            "line": 745,
+            "method": "shader.cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "vp-prev",
+            "words": [
+              0,
+              0,
+              288
+            ]
+          },
+          {
+            "detail": {
+              "maximum_absolute_change": 1,
+              "reset_on_nonfinite": true
+            },
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 746,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Compare the upper 3x3 of the current and previous camera transforms"
+          }
+        ],
+        "game_id": "resident-evil-3",
+        "id": "taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "89b84994"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 3",
+        "paths": [
+          "docs/FINDINGS.md",
+          "src/dlss.cpp",
+          "src/main.cpp",
+          "src/mvfix.hlsl",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Game temporal resolve at the scene draw before replacement or upscaling.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "docs/shaders/rt/csddef9834.txt",
+        "docs/shaders/rt/csde6f8914.txt",
+        "src/dlss.cpp",
+        "src/main.cpp",
+        "src/mvfix.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "a2c03d30c9adf30a243f0d18728f65039630f573",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/RE3DLSS",
+  "schema_version": 1
+}

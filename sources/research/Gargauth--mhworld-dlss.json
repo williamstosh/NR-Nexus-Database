@@ -1,0 +1,1396 @@
+{
+  "commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+  "extractor": "community_reprojection",
+  "files": {
+    "Cargo.toml": "57b3374b95de760578275daa1a243289e0d84b4bebe038cfce96d319a2850574",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "THIRD-PARTY-NOTICES.md": "feb93cf7cc5a8a94ab5fe1bef2176c57afa16f23d1457018a55128e074bd45f9",
+    "crates/core/src/math/jitter.rs": "97097cd9db61d544e1c036177957db4b3f4a3d36e5b0437f19527cf59a261ebd",
+    "crates/engine/README.md": "dd7ea7709b888334a67d724a2f8eeb5c122ac3f6282cb7a1e180a6b8ffda30fe",
+    "crates/engine/src/hooks/camera.rs": "a3fe7d80f42d27dc9577a6c2bfc73cf82b161366e604186af62faa34d9290681",
+    "crates/engine/src/hooks/hijack.rs": "15d3b72722e21ee6ca3913bb465d9019af4569d523384d26efed1db823b9548e",
+    "crates/engine/src/layout.rs": "80253c8b055a8a1457ad6830d48eeb81518da7a55969f9b1b7329f583bc3ca50",
+    "crates/fg/src/abi.rs": "c0f5ad286c36c43bc8758c47dbaa5609250ef85cab0a8968e75b2cc2c57a6814",
+    "crates/fg/src/constants.rs": "003d6c47ccfaeb04ec6b069923da60c9fe89c6cf328c326dcab370eae0b6319b",
+    "crates/fg/src/frame/mod.rs": "b98b0b5be8a2c4883c5207379ddfa29b60308d3072a89390c7c147b5aeb43009",
+    "crates/fg/src/tags.rs": "46c563d6399ba71859b63937149b9fa2fe428bc275125cd5729d06de3bbc3bdc",
+    "crates/mod/src/policy.rs": "2337e19b825eee5ef809060a09a34e1e9f1c833b72dca66ab5e2b8cbaf04ef78",
+    "crates/mod/src/sys/fg_glue.rs": "98c7bee09665eb1b3625853e6ffe1de580020e5e6e51f164ae1d202e2478f91c",
+    "crates/mod/src/sys/slot.rs": "6c6a8d62030436ec01b43b5f1fd9eeb0a70123a98c90103e11af3f6b683608f5",
+    "crates/ngx/src/dlss.rs": "25045ee7d8aa526d1448466ce2177c86f0b18f1b4d33c036483e025babb4aea9",
+    "crates/ngx/src/param/names.rs": "e02cc13337fc83769991c0303d64f42c9d01ee99411b695cd6226c8eaa06a735",
+    "crates/render/src/depth.rs": "a20644eb27e33fed8bade415b63552cdf3427de62688d459cda50ec2d8db28bf",
+    "crates/render/src/hudless/detect.rs": "f505d984eac783d22ace035664c0c13cf8aee243f2876c5307eb33306633d82e",
+    "crates/render/src/mvpack.rs": "b40408b7b999e6fc497893685e879f21056482de739f3d271096adf68eb7ef23",
+    "crates/render/src/names.rs": "04efa34b38be46bbf79400343967df8678ccccc9a412d1a8aabda45eeb7c738c",
+    "crates/render/src/recognise.rs": "0f9b3fc7029dc72063f2975c31c1077219bfb6489cb0a69cde7456714a83a243",
+    "crates/render/src/sys/hudless.rs": "10b44f86230369eed70b29fee2e707510693b263aff77f5b8d242f89e4d7e21d",
+    "crates/render/src/sys/list_hooks.rs": "3bc9d42ee3434fe50b02371f1466c561b429e1377773d90125d38e51fdd56a82",
+    "crates/render/src/sys/pass.rs": "766700c52dafb2213f7e2ab0e4d54372bdd69036f364aaf4998dc9dd96b0103e",
+    "crates/render/src/taa.rs": "43300827657d94791b9d4df40cc7981804fef7586db4ad21f686afa94242071d"
+  },
+  "jobs": {
+    "camera": {
+      "dependency_digest": "00d8f89c6d11de97faf3b9bdc3d989520981c75865f7aff0cf8cd79d36b90842",
+      "fact_digest": "b4e5af1e526d7dd3d1b00aee00c3df5d2d816d291d1bf7ab10245456b666429f",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 154,
+            "path": "crates/engine/src/hooks/camera.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "Main viewport camera snapshot"
+          },
+          {
+            "detail": {
+              "axes": [
+                "+x",
+                "-y"
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 83,
+            "path": "crates/core/src/math/jitter.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "Scale engine units by half the render to display ratio, then invert Y"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "camera",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "camera-update"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/mod/src/sys/slot.rs",
+          "crates/engine/src/hooks/camera.rs",
+          "crates/core/src/math/jitter.rs"
+        ],
+        "reason": "Use the matching engine frame for camera and jitter.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/core/src/math/jitter.rs",
+        "crates/engine/src/hooks/camera.rs",
+        "crates/mod/src/sys/slot.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "hudless-pq": {
+      "dependency_digest": "af33ea0cfa275c4fb7e448d125c0a74ca658f9c035c757cd81fe8399244493a7",
+      "fact_digest": "5605fc896471935cef6fe66c7eff351e35ebdc0822e850e13403982ff5fdce67",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "scene_formats": [
+                26,
+                10,
+                2,
+                24,
+                28,
+                87
+              ],
+              "stable_frames": 3
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 222,
+            "path": "crates/render/src/hudless/detect.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "Before first draw of learned GUI target binding"
+          },
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 76,
+            "path": "crates/render/src/recognise.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 95
+            },
+            "value": "tBaseMap"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "hudless-pq",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "output-encode",
+          "rtv0_equals": 24,
+          "stage": "ps",
+          "technique": "System_CopyToBackBufferPQSingle"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/render/src/sys/hudless.rs",
+          "crates/render/src/hudless/detect.rs",
+          "crates/render/src/recognise.rs"
+        ],
+        "reason": "A learned GUI draw boundary precedes the backbuffer encode.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/render/src/hudless/detect.rs",
+        "crates/render/src/recognise.rs",
+        "crates/render/src/sys/hudless.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "hudless-sdr": {
+      "dependency_digest": "af33ea0cfa275c4fb7e448d125c0a74ca658f9c035c757cd81fe8399244493a7",
+      "fact_digest": "2696801bfdf7a0b9c9b5b1f13f34109db02f5b5d0d28b8efe163637469ea92cb",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "scene_formats": [
+                26,
+                10,
+                2,
+                24,
+                28,
+                87
+              ],
+              "stable_frames": 3
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 222,
+            "path": "crates/render/src/hudless/detect.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "Before first draw of learned GUI target binding"
+          },
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 76,
+            "path": "crates/render/src/recognise.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 95
+            },
+            "value": "tBaseMap"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "hudless-sdr",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "output-encode",
+          "rtv0_excludes": 24,
+          "stage": "ps",
+          "technique": "System_CopyToBackBuffer"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/render/src/sys/hudless.rs",
+          "crates/render/src/hudless/detect.rs",
+          "crates/render/src/recognise.rs"
+        ],
+        "reason": "A learned GUI draw boundary precedes the backbuffer encode.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/render/src/hudless/detect.rs",
+        "crates/render/src/recognise.rs",
+        "crates/render/src/sys/hudless.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "ngx-dlaa-pass": {
+      "dependency_digest": "737b32eee8a6355eaf2211dc1a60b43d67614ce2a2ba33fb54ef7c587bcbbfab",
+      "fact_digest": "9daa1ac0542d4050926594ecb766d4fb5a6d4dca49f88419798cbbdf902acb80",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Color"
+              ]
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 376,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Output"
+              ]
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 377,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ]
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 378,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors",
+                "MV.Scale.X",
+                "MV.Scale.Y"
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 379,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter.Offset.X",
+                "Jitter.Offset.Y"
+              ]
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 380,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Jitter.Offset.X"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ]
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 383,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Reset"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS.Render.Subrect.Dimensions.Width",
+                "DLSS.Render.Subrect.Dimensions.Height"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 398,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "DLSS.Render.Subrect.Dimensions.Width"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "ngx-dlaa-pass",
+        "license": "GPL-3.0-only",
+        "match": {
+          "color_stage": "BeforeTonemap",
+          "default_motion_scale": [
+            1.0,
+            1.0
+          ],
+          "pass": "dlaa",
+          "protocol": "ngx",
+          "source": "Pass"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/ngx/src/param/names.rs",
+          "crates/mod/src/sys/slot.rs",
+          "crates/mod/src/policy.rs",
+          "crates/ngx/src/dlss.rs"
+        ],
+        "reason": "The NGX evaluation uses the selected guide path and both motion scale parameters.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/mod/src/policy.rs",
+        "crates/mod/src/sys/slot.rs",
+        "crates/ngx/src/dlss.rs",
+        "crates/ngx/src/param/names.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "ngx-dlaa-ss": {
+      "dependency_digest": "737b32eee8a6355eaf2211dc1a60b43d67614ce2a2ba33fb54ef7c587bcbbfab",
+      "fact_digest": "ae2248ddf541eb5aaddfe1cb52db1efb9b1c071a60a8d2ae5fa768b1ed3ec5a2",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Color"
+              ]
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 376,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Output"
+              ]
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 377,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ]
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 378,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors",
+                "MV.Scale.X",
+                "MV.Scale.Y"
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 379,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter.Offset.X",
+                "Jitter.Offset.Y"
+              ]
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 380,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Jitter.Offset.X"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ]
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 383,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Reset"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS.Render.Subrect.Dimensions.Width",
+                "DLSS.Render.Subrect.Dimensions.Height"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 398,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "DLSS.Render.Subrect.Dimensions.Width"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "ngx-dlaa-ss",
+        "license": "GPL-3.0-only",
+        "match": {
+          "color_stage": "BeforeTonemap",
+          "default_motion_scale": [
+            0.5,
+            -0.5
+          ],
+          "pass": "dlaa",
+          "protocol": "ngx",
+          "source": "Supersampling"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/ngx/src/param/names.rs",
+          "crates/mod/src/sys/slot.rs",
+          "crates/mod/src/policy.rs",
+          "crates/ngx/src/dlss.rs"
+        ],
+        "reason": "The NGX evaluation uses the selected guide path and both motion scale parameters.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/mod/src/policy.rs",
+        "crates/mod/src/sys/slot.rs",
+        "crates/ngx/src/dlss.rs",
+        "crates/ngx/src/param/names.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "ngx-sr-pass": {
+      "dependency_digest": "737b32eee8a6355eaf2211dc1a60b43d67614ce2a2ba33fb54ef7c587bcbbfab",
+      "fact_digest": "a4a38d60ef8a11cfa1ced6f8be5444456f5c1287f7b800fe5d50f8bda7aa54f3",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Color"
+              ]
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 376,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Output"
+              ]
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 377,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ]
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 378,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors",
+                "MV.Scale.X",
+                "MV.Scale.Y"
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 379,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter.Offset.X",
+                "Jitter.Offset.Y"
+              ]
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 380,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Jitter.Offset.X"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ]
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 383,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Reset"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS.Render.Subrect.Dimensions.Width",
+                "DLSS.Render.Subrect.Dimensions.Height"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 398,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "DLSS.Render.Subrect.Dimensions.Width"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "ngx-sr-pass",
+        "license": "GPL-3.0-only",
+        "match": {
+          "color_stage": "AfterTonemap",
+          "default_motion_scale": [
+            1.0,
+            1.0
+          ],
+          "pass": "sr",
+          "protocol": "ngx",
+          "source": "Pass"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/ngx/src/param/names.rs",
+          "crates/mod/src/sys/slot.rs",
+          "crates/mod/src/policy.rs",
+          "crates/ngx/src/dlss.rs"
+        ],
+        "reason": "The NGX evaluation uses the selected guide path and both motion scale parameters.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/mod/src/policy.rs",
+        "crates/mod/src/sys/slot.rs",
+        "crates/ngx/src/dlss.rs",
+        "crates/ngx/src/param/names.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "ngx-sr-ss": {
+      "dependency_digest": "737b32eee8a6355eaf2211dc1a60b43d67614ce2a2ba33fb54ef7c587bcbbfab",
+      "fact_digest": "6a7e629aeeee8d9c2c36923bfb7bf68596340356a4fe26765b11b6926ddbf0a0",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "parameters": [
+                "Color"
+              ]
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 376,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Color"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Output"
+              ]
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 377,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Output"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Depth"
+              ]
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 378,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "MotionVectors",
+                "MV.Scale.X",
+                "MV.Scale.Y"
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 379,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Jitter.Offset.X",
+                "Jitter.Offset.Y"
+              ]
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 380,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Jitter.Offset.X"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "Reset"
+              ]
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 383,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Reset"
+          },
+          {
+            "detail": {
+              "parameters": [
+                "DLSS.Render.Subrect.Dimensions.Width",
+                "DLSS.Render.Subrect.Dimensions.Height"
+              ]
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 398,
+            "path": "crates/ngx/src/dlss.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "DLSS.Render.Subrect.Dimensions.Width"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "ngx-sr-ss",
+        "license": "GPL-3.0-only",
+        "match": {
+          "color_stage": "AfterTonemap",
+          "default_motion_scale": [
+            0.5,
+            -0.5
+          ],
+          "pass": "sr",
+          "protocol": "ngx",
+          "source": "Supersampling"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/ngx/src/param/names.rs",
+          "crates/mod/src/sys/slot.rs",
+          "crates/mod/src/policy.rs",
+          "crates/ngx/src/dlss.rs"
+        ],
+        "reason": "The NGX evaluation uses the selected guide path and both motion scale parameters.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/mod/src/policy.rs",
+        "crates/mod/src/sys/slot.rs",
+        "crates/ngx/src/dlss.rs",
+        "crates/ngx/src/param/names.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "streamline-fg": {
+      "dependency_digest": "30f267b83249171b30c1d412544f1f8044ad1066297ed0a2a9f4c286341b3af3",
+      "fact_digest": "cfe9cf2cde8e4eaf5a916f66bf7c4ac892e6b0693d02e50b7325bfc7df58e7b0",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "buffer_type": 0,
+              "late": false
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 44,
+            "path": "crates/fg/src/tags.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "DEPTH"
+          },
+          {
+            "detail": {
+              "buffer_type": 1,
+              "late": false
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 45,
+            "path": "crates/fg/src/tags.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MOTION_VECTORS"
+          },
+          {
+            "detail": {
+              "buffer_type": 2,
+              "late": true
+            },
+            "field": "hudless",
+            "kind": "binding",
+            "line": 46,
+            "path": "crates/fg/src/tags.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "HUDLESS_COLOR"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 162,
+            "path": "crates/fg/src/constants.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Render pixel jitter with positive Y downward"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 158,
+            "path": "crates/fg/src/constants.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "Depth-flipped projection and clip to previous clip"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 449,
+            "path": "crates/fg/src/frame/mod.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "Frame reset or pending reset"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "streamline-fg",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "frame-generation",
+          "protocol": "streamline"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/fg/src/abi.rs",
+          "crates/mod/src/sys/fg_glue.rs",
+          "crates/fg/src/tags.rs",
+          "crates/fg/src/constants.rs",
+          "crates/fg/src/frame/mod.rs"
+        ],
+        "reason": "Depth and motion are submitted early. HUD-less color is a separate late tag.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/fg/src/abi.rs",
+        "crates/fg/src/constants.rs",
+        "crates/fg/src/frame/mod.rs",
+        "crates/fg/src/tags.rs",
+        "crates/mod/src/sys/fg_glue.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "supersampling": {
+      "dependency_digest": "e24ad5ad3e01ec63a5ad3b109d83314febe42ccc6cb38546ea486806863d63ec",
+      "fact_digest": "e0cbe2b9ec6564f7b847df236885f194ccb2af9152b3b60c3c2e784b912047e1",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "offset_bytes": 8,
+              "relative_to": "EvalSS descriptor"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 195,
+            "path": "crates/engine/src/hooks/hijack.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Supersampling descriptor colour"
+          },
+          {
+            "detail": {
+              "offset_bytes": 16,
+              "relative_to": "EvalSS descriptor"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 196,
+            "path": "crates/engine/src/hooks/hijack.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Supersampling descriptor motion"
+          },
+          {
+            "detail": {
+              "offset_bytes": 32,
+              "relative_to": "EvalSS descriptor"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 197,
+            "path": "crates/engine/src/hooks/hijack.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Supersampling descriptor depth"
+          },
+          {
+            "detail": {
+              "offset_bytes": 24,
+              "relative_to": "EvalSS descriptor"
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 198,
+            "path": "crates/engine/src/hooks/hijack.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Supersampling descriptor output"
+          },
+          {
+            "detail": {
+              "offset_bytes": 40,
+              "relative_to": "EvalSS descriptor"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 200,
+            "path": "crates/engine/src/hooks/hijack.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Nonpositive blend"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "supersampling",
+        "license": "GPL-3.0-only",
+        "match": {
+          "descriptor_bytes": 64,
+          "pass": "supersampling"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/engine/src/layout.rs",
+          "crates/engine/src/hooks/hijack.rs"
+        ],
+        "reason": "The engine supersampling descriptor carries its own motion and depth.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/engine/src/hooks/hijack.rs",
+        "crates/engine/src/layout.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "taa": {
+      "dependency_digest": "a1e393ce07c3291534baac8223d584c5041f614cf37993991060e140c2abb364",
+      "fact_digest": "38a2e74b390638d914f13a2bc2c59c72e08a6653e5315b99a9d3f74388dc69cb",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "register_fallback": 0,
+              "resource_class": "ShaderResource",
+              "table_offset_fallback": 9
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 32,
+            "path": "crates/render/src/taa.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "tBaseMap"
+          },
+          {
+            "detail": {
+              "register_fallback": 4,
+              "resource_class": "ShaderResource",
+              "resource_formats": [
+                42,
+                39
+              ],
+              "table_offset_fallback": 13
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 39,
+            "path": "crates/render/src/taa.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "tGBuffer4"
+          },
+          {
+            "detail": {
+              "register_fallback": 0,
+              "resource_class": "Unordered",
+              "table_offset_fallback": 0
+            },
+            "field": "pass",
+            "kind": "binding",
+            "line": 46,
+            "path": "crates/render/src/taa.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "rwOutput"
+          },
+          {
+            "detail": {
+              "ndc_to_pixels": [
+                "-width/2",
+                "+height/2"
+              ],
+              "output_format": "R16G16_FLOAT",
+              "x_bits": [
+                16,
+                31
+              ],
+              "y_bits": [
+                0,
+                15
+              ],
+              "y_mask_default": 65535,
+              "y_mask_optional": 65534
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 190,
+            "path": "crates/render/src/mvpack.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "R32 packed binary16 to render pixels"
+          },
+          {
+            "detail": {
+              "group": [
+                16,
+                16
+              ]
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 107,
+            "path": "crates/render/src/taa.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 91
+            },
+            "value": "Dispatch coverage clamped to output"
+          },
+          {
+            "detail": {
+              "exclude": "tDepthMap is a dummy",
+              "order": [
+                "render",
+                "output"
+              ]
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 106,
+            "path": "crates/render/src/depth.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Most recently bound live DSV at render then output size"
+          },
+          {
+            "detail": {
+              "class": "cbv",
+              "register_fallback": 0
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 53,
+            "path": "crates/render/src/taa.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "CBViewProjection"
+          },
+          {
+            "field": "history",
+            "kind": "binding",
+            "line": 64,
+            "path": "crates/render/src/recognise.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "tBlendMap"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "taa",
+        "license": "GPL-3.0-only",
+        "match": {
+          "bindings": {
+            "srv_names": [
+              "tBaseMap",
+              "tBlendMap",
+              "tDepthMap"
+            ],
+            "uav_names": [
+              "rwOutput"
+            ]
+          },
+          "pass": "taa",
+          "stage": "cs",
+          "technique": "CSTemporalAA2"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/render/src/recognise.rs",
+          "crates/render/src/sys/list_hooks.rs",
+          "crates/render/src/sys/pass.rs",
+          "crates/render/src/names.rs",
+          "crates/engine/README.md",
+          "crates/render/src/taa.rs",
+          "crates/render/src/mvpack.rs",
+          "crates/render/src/depth.rs"
+        ],
+        "reason": "DXBC reflection identifies the native temporal resolve. Packed velocity needs a decoder.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/engine/README.md",
+        "crates/render/src/depth.rs",
+        "crates/render/src/mvpack.rs",
+        "crates/render/src/names.rs",
+        "crates/render/src/recognise.rs",
+        "crates/render/src/sys/list_hooks.rs",
+        "crates/render/src/sys/pass.rs",
+        "crates/render/src/taa.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    },
+    "temporal-upsample": {
+      "dependency_digest": "fbc6648f67ec214d8e5934e806449bafacf170c500740945b3f40109a805f1b4",
+      "fact_digest": "f0450a2e47a2fbed65339317e4bca9cfc24a58058dad4e68018194fb70ee81ff",
+      "facts": {
+        "api": "dx12",
+        "engine": "MT Framework",
+        "executables": [
+          "MonsterHunterWorld.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "kind": "hint",
+            "line": 70,
+            "path": "crates/render/src/recognise.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 80
+            },
+            "value": "tInput"
+          },
+          {
+            "field": "history",
+            "kind": "hint",
+            "line": 70,
+            "path": "crates/render/src/recognise.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 80
+            },
+            "value": "tHistory"
+          },
+          {
+            "field": "pass",
+            "kind": "hint",
+            "line": 70,
+            "path": "crates/render/src/recognise.rs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 80
+            },
+            "value": "rwOuput"
+          }
+        ],
+        "game_id": "monster-hunter-world",
+        "id": "temporal-upsample",
+        "license": "GPL-3.0-only",
+        "match": {
+          "pass": "taau",
+          "stage": "cs",
+          "technique": "CSTemporalUpsample"
+        },
+        "name": "Monster Hunter: World",
+        "paths": [
+          "crates/render/src/sys/list_hooks.rs",
+          "crates/render/src/recognise.rs"
+        ],
+        "reason": "Recognized alternate dispatch. The TAA input handler is not called for temporal upsampling.",
+        "route": "native"
+      },
+      "paths": [
+        "Cargo.toml",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "crates/render/src/recognise.rs",
+        "crates/render/src/sys/list_hooks.rs"
+      ],
+      "source_commit": "c286e9d3adfb305b24e215fc47023d1a55f0d62c",
+      "version": 1
+    }
+  },
+  "repository": "Gargauth/mhworld-dlss",
+  "schema_version": 1
+}

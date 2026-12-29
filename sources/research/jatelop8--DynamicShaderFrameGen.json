@@ -1,0 +1,358 @@
+{
+  "commit": "879ab2c13404e02f352fa10515abd0fc25996d4f",
+  "extractor": "community_reprojection",
+  "files": {
+    "EXCEPTIONS.md": "f836c5f1d2021ee0daa8c43c923a1e94cebeb25f53f8a94384c6e19bb40ba1da",
+    "LICENSE": "5546ad8e1dd114ed3772a1b530d530593ef3eea748f91837120767944e22259b",
+    "README.md": "26462be0dc8562cf6d9678df58363c07a0af0dd60eaf1984fc44754289cd61fa",
+    "Shaders/Upscaling/CopyDepthToSharedBufferPS.hlsl": "e0ed8a24654e1a6207dd5b4f8b7fdb724f82df7059aee5fbab3667849397ae41",
+    "Shaders/Upscaling/CopyMvecToSharedBufferPS.hlsl": "5dacfbee6bdff6f6f71f6e8583f9323cc681cedc718899295a0b72d3b496d6ac",
+    "src/DX12SwapChain.cpp": "ceb3aaed31f28a26f4559993dec85c2950b25da7b21dc02167085f9cfeaa38c0",
+    "src/FidelityFX.cpp": "78b2bdf4e9889aeeee4f6c55a2657c8ba657193518bbd7fc3a5eb25cd2b0ccb1",
+    "src/FrameGen.cpp": "b54160bf40cdaa33a4b6e2ace363bc8ac5af13c8f4f8a96da26f09cdd92579a9",
+    "src/FrameGen.h": "e0a58ab01592340e8c374f8485ed5b2aa5ed377b360e07912ff936652ba75008",
+    "src/NeuralRendering/Renderer.cpp": "6c2125e607fcb738e55ecfe1d24be4103a1642f969af1df4d9e71e148681c867",
+    "src/Streamline.cpp": "1009e72fe97b7727d9afb77bd6cc572fb155463e59b33cedd7119423a67936fa"
+  },
+  "jobs": {
+    "dlss-g": {
+      "dependency_digest": "8bfe203f1ef7c8ad6217d1d396cf31336cc2455b98fcee4ddf6a2bbb6f7d9de2",
+      "fact_digest": "a59f95382f1c56f806448c841a0a5ecb037c2afcfc047a5cf7a2f059bff3eb11",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "depth",
+            "kind": "binding",
+            "line": 2552,
+            "path": "src/Streamline.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Depth"
+          },
+          {
+            "detail": {
+              "default_scale": "inverse render scale",
+              "override": true
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 2553,
+            "path": "src/Streamline.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "MotionVectors"
+          },
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 2550,
+            "path": "src/Streamline.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "HUDLessColor tag on post-processed input"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 1676,
+            "path": "src/Streamline.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Negated jitter XY"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 1699,
+            "path": "src/Streamline.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "Menu entry or camera loss"
+          }
+        ],
+        "game_id": "skyrim-special-edition",
+        "id": "dlss-g",
+        "license": "GPL-3.0-or-later",
+        "match": {
+          "input_api": "dx11",
+          "pass": "frame-generation",
+          "protocol": "streamline"
+        },
+        "name": "The Elder Scrolls V: Skyrim Special Edition",
+        "paths": [
+          "src/Streamline.cpp"
+        ],
+        "reason": "The proxy supplies Streamline tags and camera constants for DLSS-G.",
+        "route": "carrier"
+      },
+      "paths": [
+        "LICENSE",
+        "src/Streamline.cpp"
+      ],
+      "source_commit": "879ab2c13404e02f352fa10515abd0fc25996d4f",
+      "version": 1
+    },
+    "fsr-fg": {
+      "dependency_digest": "d5f5a8918d5db70e48490484d45ec4344fc60a92ad70d8a5d399c8e10f7b9c73",
+      "fact_digest": "e89dbd46578054bf0d7fc9dec8987b1dceb2080b429bda9903ec2144d405c8ea",
+      "facts": {
+        "api": "dx12",
+        "engine": null,
+        "fields": [
+          {
+            "field": "depth",
+            "kind": "binding",
+            "line": 192,
+            "path": "src/FidelityFX.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Shared depth"
+          },
+          {
+            "field": "motion",
+            "kind": "binding",
+            "line": 193,
+            "path": "src/FidelityFX.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Shared velocity scaled by swapchain dimensions"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 170,
+            "path": "src/FidelityFX.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Swapchain dimensions"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 175,
+            "path": "src/FidelityFX.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "Projection offsets times half swapchain dimensions"
+          }
+        ],
+        "game_id": "skyrim-special-edition",
+        "id": "fsr-fg",
+        "license": "GPL-3.0-or-later",
+        "match": {
+          "input_api": "dx11",
+          "pass": "frame-generation",
+          "protocol": "ffx"
+        },
+        "name": "The Elder Scrolls V: Skyrim Special Edition",
+        "paths": [
+          "src/FidelityFX.cpp"
+        ],
+        "reason": "The proxy submits prepared resources to FSR frame generation.",
+        "route": "carrier"
+      },
+      "paths": [
+        "LICENSE",
+        "src/FidelityFX.cpp"
+      ],
+      "source_commit": "879ab2c13404e02f352fa10515abd0fc25996d4f",
+      "version": 1
+    },
+    "neural-guides": {
+      "dependency_digest": "4794bd044034df22936bef86c7bbb0a2d8c3cdfda9866950f35508ad5498cbcc",
+      "fact_digest": "0fe77399883b0edda11c68585f5f1dd376d64aa86120c8eec8e6329aba1d427f",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 1852,
+            "path": "src/DX12SwapChain.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NR color extent"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 139,
+            "path": "src/NeuralRendering/Renderer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Convert shared depth for NR"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 156,
+            "path": "src/NeuralRendering/Renderer.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Copy shared velocity subregion"
+          }
+        ],
+        "game_id": "skyrim-special-edition",
+        "id": "neural-guides",
+        "license": "GPL-3.0-or-later",
+        "match": {
+          "pass": "nr",
+          "transport": "d3d11-to-d3d12"
+        },
+        "name": "The Elder Scrolls V: Skyrim Special Edition",
+        "paths": [
+          "src/DX12SwapChain.cpp",
+          "src/NeuralRendering/Renderer.cpp"
+        ],
+        "reason": "NR consumes the shared guides at the color extent before interop.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "src/DX12SwapChain.cpp",
+        "src/NeuralRendering/Renderer.cpp"
+      ],
+      "source_commit": "879ab2c13404e02f352fa10515abd0fc25996d4f",
+      "version": 1
+    },
+    "present-guides": {
+      "dependency_digest": "2e9e44ae8d1d967e3f26ab290b32d14b0da78caa1c5fd48c4b433c29e375da3b",
+      "fact_digest": "75efbd9ad5d32c573432adb6e2135001a78534874cbaa193714adbe4ad800d81",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "copy_extent": "output",
+              "copy_ps_srv": 0,
+              "owner": "depthStencils"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 1730,
+            "path": "src/DX12SwapChain.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "kMAIN"
+          },
+          {
+            "detail": {
+              "copy_extent": "output",
+              "copy_ps_srv": 0,
+              "owner": "renderTargets"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 372,
+            "path": "src/DX12SwapChain.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "kMOTION_VECTOR"
+          },
+          {
+            "detail": {
+              "matrices": [
+                "CameraView",
+                "CameraProj",
+                "CameraViewProj",
+                "CameraViewProjUnjittered",
+                "CameraPreviousViewProjUnjittered",
+                "CameraProjUnjittered",
+                "CameraProjUnjitteredInverse",
+                "CameraViewInverse",
+                "CameraViewProjInverse",
+                "CameraProjInverse"
+              ]
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 730,
+            "path": "src/FrameGen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "Engine per-frame snapshot before unmap"
+          },
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 1744,
+            "path": "src/DX12SwapChain.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "Present backbuffer after post-processing"
+          }
+        ],
+        "game_id": "skyrim-special-edition",
+        "id": "present-guides",
+        "license": "GPL-3.0-or-later",
+        "match": {
+          "adapter": "SKSE",
+          "pass": "present",
+          "transport": "d3d11-to-d3d12"
+        },
+        "name": "The Elder Scrolls V: Skyrim Special Edition",
+        "paths": [
+          "src/FrameGen.h",
+          "Shaders/Upscaling/CopyDepthToSharedBufferPS.hlsl",
+          "Shaders/Upscaling/CopyMvecToSharedBufferPS.hlsl",
+          "EXCEPTIONS.md",
+          "README.md",
+          "src/DX12SwapChain.cpp",
+          "src/FrameGen.cpp"
+        ],
+        "reason": "SKSE reads engine targets before sharing guides. The copy shader slots are internal to this add-on.",
+        "route": "native"
+      },
+      "paths": [
+        "EXCEPTIONS.md",
+        "LICENSE",
+        "README.md",
+        "Shaders/Upscaling/CopyDepthToSharedBufferPS.hlsl",
+        "Shaders/Upscaling/CopyMvecToSharedBufferPS.hlsl",
+        "src/DX12SwapChain.cpp",
+        "src/FrameGen.cpp",
+        "src/FrameGen.h"
+      ],
+      "source_commit": "879ab2c13404e02f352fa10515abd0fc25996d4f",
+      "version": 1
+    }
+  },
+  "repository": "jatelop8/DynamicShaderFrameGen",
+  "schema_version": 1
+}

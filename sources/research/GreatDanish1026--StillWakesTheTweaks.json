@@ -1,0 +1,41 @@
+{
+  "commit": "cf620dd2b26287a55ea6a9c4bbede6e61e77e964",
+  "extractor": "community_danish",
+  "files": {
+    "README.md": "4d0a2a420c9d3d003c965342b23976708457c52c5d7effa05cdf74707f6e6ad5",
+    "src/hdr.cpp": "9d0e4e5787b419716959b488999461a6c0adf09621be57490ffc3e63ea2d6038",
+    "src/shaders/lutbuilder.hlsl": "3a8638948f4691acac5e0e1ae2e404707a259d04cc899a8b951badeff0fd9f20"
+  },
+  "jobs": {
+    "controls-still-wakes-the-deep": {
+      "dependency_digest": "840f8cbf67ce7249c8b74e4346f5e29597511bf7c469ddb15006fba36b1721f7",
+      "fact_digest": "d1270d11fb6d850d8a7c7d9cc0e0bfddc965b76811b60009b186eca3b1fc76b3",
+      "facts": {
+        "api": "dx12",
+        "engine": "Unreal Engine",
+        "fields": [],
+        "game_id": "still-wakes-the-deep",
+        "id": "controls-still-wakes-the-deep",
+        "license": "NOASSERTION",
+        "match": {},
+        "name": "Still Wakes the Deep",
+        "paths": [
+          "src/hdr.cpp",
+          "src/shaders/lutbuilder.hlsl",
+          "README.md"
+        ],
+        "reason": "The LUT pass writes a 3D grading table, not the two-dimensional scene or its layers.",
+        "route": "native"
+      },
+      "paths": [
+        "README.md",
+        "src/hdr.cpp",
+        "src/shaders/lutbuilder.hlsl"
+      ],
+      "source_commit": "cf620dd2b26287a55ea6a9c4bbede6e61e77e964",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/StillWakesTheTweaks",
+  "schema_version": 1
+}

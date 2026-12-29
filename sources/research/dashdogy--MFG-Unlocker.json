@@ -1,0 +1,5915 @@
+{
+  "commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+  "extractor": "community_mfg",
+  "files": {
+    "LICENSE": "433da96087fd9b91afd44c6350ca92da53167c9636a0a71e428f71036d8c372f",
+    "NOTICE.md": "aea9182df81040a06cfbbaab2a07456ac85b8fa0c7d93e557ec370e309c7c5d5",
+    "source/native/game_inputs/dlss11.h": "539a69c3b28a139fc05851414485227e17eef2a1a3d9aad298b7f5e4df4e10ed",
+    "source/native/game_inputs/game_inputs.cpp": "4664fa8e1e882ed6bc318b231f8165199e63a5504c990b766fbf308757b431c1",
+    "source/native/game_inputs/game_inputs_fg.cpp": "1e229c233556c7f7674b3f3665b9875971168939526b2656d5f65ff7650852de",
+    "source/native/game_inputs/game_inputs_policy.h": "547a2bc10ab01b145517e31aa00cc1aeec8b6cb0dc14ca7c97421756f3b335b0",
+    "source/native/game_inputs/game_inputs_vk.h": "2f64b9a6c65d0d525a5b48320ff6c48af8df7c5945e2db957186befbbb393888",
+    "source/native/scene_feed/camera_only_motion.cpp": "65e0d09905d7ba984560f2ee831d97437b8e7338ad11b00784d497e182a2cec7",
+    "source/native/scene_feed/camera_only_policy.h": "c257dac54d69a7f2d14efc04b30079350077ab44d5e24a31171b9172cb58832f",
+    "source/native/scene_feed/discovery.cpp": "19ff2d36c48138a092af60e33ffcce91cd77ad22b68c996e55438cf20655c254",
+    "source/native/scene_feed/dynamic_size.h": "2e3b74c3e4913ecf0a9ecd986462584c401800cb2d4632fb21504cdab52ccb21",
+    "source/native/scene_feed/engine_fingerprint.h": "f0b6dc0b7508415b938a37ec3c77d295299d2ad77d45b0999654f8c75394265d",
+    "source/native/scene_feed/engine_motion.h": "860f581b4847b8333ad6a3040f2658d5116f7230783ba5736172e0f4a2122613",
+    "source/native/scene_feed/layer_policy.h": "96585df67f8800d0fffc8c75fd10e876ddd4dac84fee8a6e72e645a5ec3cb459",
+    "source/native/scene_feed/layer_probe.h": "672d6dda32066b9470bdf037ad62804313088aff5ae54288a07597843eedf03e",
+    "source/native/scene_feed/live.cpp": "cd3ba617420b29ebb04b38877c642ab4591bdd9c5e775ae18763fce5490012db",
+    "source/native/scene_feed/live_compose.cpp": "4cec3073442fc75d2e2918afa4f9f3b5f51a42b2366380313e5408dedfafb1c3",
+    "source/native/scene_feed/live_compose.h": "97fb1899c7c689d9c16b8a50b711f5eb6a375368591183ded1d0bb8d3cd4babd",
+    "source/native/scene_feed/live_d3d11.cpp": "befb6c430904335085fdbbc2abc07d545ff09574580f766e8fd21fd365a53602",
+    "source/native/scene_feed/live_d3d12.cpp": "3c852306d079f2f60361ec003266d4e46810d1c302015406a8bd78531332143e",
+    "source/native/scene_feed/live_policy.h": "e99bbba803e4097f697d28df6e0824aae8581bc214b54e379bbb9561b14364c4",
+    "source/native/scene_feed/mip_bias_policy.h": "1b1da7ac11e716a2160a0d78e1bec80a127ca101202ea1e30c5935b8e422b6dc",
+    "source/native/scene_feed/movers.h": "5942ad8536029e49a6a0fa1f2e311090b87fb9e33a5155a958e4696608982ffa",
+    "source/native/scene_feed/scene_graph.h": "1f5837afeb9896211e075d03a04700c01ed6f30398004d630c4395283853a231",
+    "source/native/scene_feed/shaders/camera.hlsl": "d0970e4c7e1adef7c892a19af706f7263f0e11483ccd6ad19eaff86c1377a0c6",
+    "source/native/scene_feed/shaders/compose.hlsl": "3e4486efdf26b5aff6a98f2b0c23e349c3b2684c4fd701fbaff22d3b9f7ca1ea",
+    "source/native/scene_feed/shaders/compose_layout.hlsli": "9eceddc4988f2b146a5b5186d901ea47a6a5b435b814623341f4720920ee8510",
+    "source/native/scene_feed/shaders/layers.hlsl": "57792f308a7f022d724a6d74be3aeb424150aba17f49059f4e4bd0c388e2142c",
+    "source/native/scene_feed/shaders/movers.hlsl": "414ffd974c56c8bc741abf77738aebac6b188102096307c7ec2d2e01a889d401",
+    "source/native/scene_feed/unity/UrpEvents.cs": "4d6f186c71d636fac926fe72557dfb87c4e733432aab154ac37297c2c64340f8",
+    "source/native/scene_feed/unity_screen.cpp": "cc4d3cf5ce49722796e87516f29c09b931cd04b6d24f7cc4ddc829392bfceee5",
+    "source/native/scene_feed/vulkan_camera.cpp": "ec052828f3b92cdffade0a10f5663ad6dced349d1d697d0f444cd6af5f6ec25a",
+    "source/native/scene_feed/vulkan_camera_policy.h": "9898bfa789ab6f43127be98575862fded1b4181ddd55447ab05a6738087e845f",
+    "source/native/scene_feed/vulkan_front.cpp": "b44625b61ef272340bfe15f9c9b29085c387df2d15e54f27167b460fd4f1bb68",
+    "source/native/scene_feed/vulkan_observer.cpp": "3d02a26a671b842871adf2690dcddb633ed2d6e5b56883fb4875125e8ae6170a",
+    "source/native/scene_feed/vulkan_observer_policy.h": "ad0e89db7edd33f60af83c9fb2256e5d00ffa2eceedec00c857b711e956aad75"
+  },
+  "jobs": {
+    "camera-confidence": {
+      "dependency_digest": "9d650b2682b1ea0a0c51e20fe50dde59e59b7f5038188272843e240b3a9a4255",
+      "fact_digest": "1df3bfb59c7fd8ab222849f670e0e4ff0b70e9fab0468f24c03828304e6138cd",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "against_share": 0.6,
+              "against_votes": 45,
+              "backed_share": 0.1,
+              "for_backed_share": 0.25,
+              "for_share": 0.2,
+              "max_rest_shift": 4,
+              "picture_alone_share": 1.25,
+              "picture_back_share": 0.75,
+              "picture_min_points": 64,
+              "picture_min_steps": 1.0,
+              "picture_refute_share": 0.95,
+              "rest_frames": 600,
+              "tell_share": 0.05,
+              "turning_frames": 8,
+              "turning_pixels": 2.0,
+              "votes": 60
+            },
+            "field": "camera_trust",
+            "kind": "algorithm",
+            "line": 5277,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "motion-and-picture-voting"
+          },
+          {
+            "detail": {
+              "lens_min_samples": 12,
+              "lens_min_turn": 0.006,
+              "lens_samples": 64,
+              "lens_steady_samples": 24,
+              "lens_steady_spread": 0.05
+            },
+            "field": "camera_lens",
+            "kind": "algorithm",
+            "line": 5359,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "turn-sample-estimate"
+          },
+          {
+            "detail": {
+              "max_rest_shift": 4,
+              "refused_share_above": 0.5,
+              "rest_frames": 600,
+              "votes": 60
+            },
+            "field": "camera_lens",
+            "kind": "algorithm",
+            "line": 5470,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "per-source-exponential-rest"
+          }
+        ],
+        "game_id": null,
+        "id": "camera-confidence",
+        "license": "MIT",
+        "match": {
+          "pass": "camera-validation",
+          "scope": "live-scene-feed"
+        },
+        "name": "Camera motion and lens source selection",
+        "paths": [
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/live.cpp"
+        ],
+        "reason": "Camera contradictions are evaluated against visible motion or, in the absence of vectors, picture evidence. Each lens source has an independent rest interval.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "camera-only": {
+      "dependency_digest": "0c4d6fbc684d2a04b0a98df2d56f32acfca878484292a46c2c224d8bafdb7c8b",
+      "fact_digest": "5c3273ac8989d33b722084981305075d62ff35fe452f2132b788034efc865e67",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "coordinates": "row vector, NDC with Y up",
+              "depth": "pixel center scaled to the depth extent",
+              "invalid_w_at_or_below": 1e-09,
+              "motion_component_bits": [
+                16,
+                32
+              ],
+              "output": "previous UV minus current UV"
+            },
+            "field": "motion_reprojection",
+            "kind": "algorithm",
+            "line": 28,
+            "path": "source/native/scene_feed/shaders/camera.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "clip-to-previous-clip"
+          },
+          {
+            "field": "motion_encode",
+            "kind": "algorithm",
+            "line": 82,
+            "path": "source/native/scene_feed/camera_only_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "signed-uv-divided-by-axis-scale"
+          },
+          {
+            "detail": {
+              "grid_columns": 64,
+              "grid_rows": 36,
+              "max_magnitude_ratio": 2.0,
+              "max_windows": 8,
+              "min_agreement": 0.5,
+              "min_axis_samples": 256,
+              "min_axis_uv": 0.0002,
+              "min_frame_samples": 128,
+              "min_frames": 16,
+              "min_vector_uv": 0.0005
+            },
+            "field": "motion_calibration",
+            "kind": "algorithm",
+            "line": 160,
+            "path": "source/native/scene_feed/camera_only_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "finite-vector-axis-agreement"
+          }
+        ],
+        "game_id": null,
+        "id": "camera-only",
+        "license": "MIT",
+        "match": {
+          "pass": "camera-motion",
+          "scope": "private-camera",
+          "stage": "cs"
+        },
+        "name": "Camera-only motion and axis calibration",
+        "paths": [
+          "source/native/scene_feed/shaders/camera.hlsl",
+          "source/native/scene_feed/camera_only_policy.h",
+          "source/native/scene_feed/camera_only_motion.cpp"
+        ],
+        "reason": "The host reads tagged extents and frame constants, rejects reset frames, absent camera motion, 3D vectors and invalid scales, then compares motion per axis.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/camera_only_motion.cpp",
+        "source/native/scene_feed/camera_only_policy.h",
+        "source/native/scene_feed/shaders/camera.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "camera-scheduling": {
+      "dependency_digest": "97ba9940a382ddbacc7182134afebead3da12721ea20e74649ad251b9d0a63da",
+      "fact_digest": "b9fda77ff20ec1843568e72789104037a8d797232ee630303ad02a1d7dbe6fde",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "learn_frames": 30,
+              "most": 4,
+              "steady": 240,
+              "tries": 8
+            },
+            "field": "camera_schedule",
+            "kind": "algorithm",
+            "line": 4488,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "learn-and-narrow-buffer-owners"
+          }
+        ],
+        "game_id": null,
+        "id": "camera-scheduling",
+        "license": "MIT",
+        "match": {
+          "pass": "camera-discovery"
+        },
+        "name": "Camera constant buffer scheduling",
+        "paths": [
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/live_d3d11.cpp"
+        ],
+        "reason": "A stable set of camera buffers narrows subsequent observation. Losing the active owner reopens collection, subject to the retry budget.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d11.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "compositor": {
+      "dependency_digest": "8d4883e1c8e2a6a5a3a572aee7b1c82f5052949d585a200f9c1c384314eae39f",
+      "fact_digest": "957a7b765a421ad4eea29ed96f0681c53a600097690383af3dd162974b6a87ed",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 781,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "private-compose"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 803,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "source-direction"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 89,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "prior-luma"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 1008,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "image-audit"
+          }
+        ],
+        "game_id": null,
+        "id": "compositor",
+        "license": "MIT",
+        "match": {
+          "audit_block": 8,
+          "bindings": {
+            "depthOut": "u0",
+            "image": "t2",
+            "lumaBefore": "t4",
+            "lumaNow": "t3",
+            "motionOut": "u1",
+            "sceneDepth": "t0",
+            "sceneVelocity": "t1"
+          },
+          "pass": "compose-and-audit",
+          "scope": "private-composer",
+          "stage": "cs",
+          "threads": {
+            "AuditCS": [
+              8,
+              8,
+              1
+            ],
+            "CoarseCS": [
+              8,
+              8,
+              1
+            ],
+            "ComposeCS": [
+              8,
+              8,
+              1
+            ],
+            "DecideCS": [
+              1,
+              1,
+              1
+            ],
+            "FitCS": [
+              8,
+              8,
+              1
+            ],
+            "FlowCS": [
+              8,
+              8,
+              1
+            ],
+            "GameCameraCS": [
+              1,
+              1,
+              1
+            ],
+            "JudgeCS": [
+              8,
+              8,
+              1
+            ],
+            "LayerCostCS": [
+              8,
+              8,
+              1
+            ],
+            "LayerPickCS": [
+              8,
+              8,
+              1
+            ],
+            "LayerTakeCS": [
+              64,
+              1,
+              1
+            ],
+            "LayerVoteCS": [
+              8,
+              8,
+              1
+            ],
+            "LumaCS": [
+              8,
+              8,
+              1
+            ],
+            "SolveCS": [
+              64,
+              1,
+              1
+            ],
+            "StayCS": [
+              8,
+              8,
+              1
+            ]
+          }
+        },
+        "name": "Motion composition and image audit",
+        "paths": [
+          "source/native/scene_feed/shaders/compose.hlsl",
+          "source/native/scene_feed/live_compose.cpp",
+          "source/native/scene_feed/live_compose.h",
+          "source/native/scene_feed/shaders/compose_layout.hlsli"
+        ],
+        "reason": "Internal compute registers are evidence of how source data is consumed. They do not identify a game pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_compose.cpp",
+        "source/native/scene_feed/live_compose.h",
+        "source/native/scene_feed/shaders/compose.hlsl",
+        "source/native/scene_feed/shaders/compose_layout.hlsli"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "depth-continuity": {
+      "dependency_digest": "a0631379f3b782175f916f85c01c890208ee3c9224af2618f20092f2177b0c83",
+      "fact_digest": "a69d68a8f2f5bbfc4eceddc4d9417aee8ad8257a0738f5ff3f8e4e286a265ab7",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "history": 12,
+              "proof": 6
+            },
+            "field": "depth_selection",
+            "kind": "algorithm",
+            "line": 729,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "rotating-targets"
+          },
+          {
+            "detail": {
+              "depth_deserted_draws": 24,
+              "depth_switch_frames": 24,
+              "depth_vanish_frames": 3,
+              "deserted_below_best_share": 0.5,
+              "min_scene_draws": 12,
+              "preferred_requires_scene_draws": true
+            },
+            "field": "depth_selection",
+            "kind": "algorithm",
+            "line": 778,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "draw-count-hysteresis"
+          },
+          {
+            "detail": {
+              "learned_threshold_share": 0.4,
+              "recovery": "Relax after missed captures and relearn the draw count.",
+              "selection": "busiest segment"
+            },
+            "field": "depth_segments",
+            "kind": "algorithm",
+            "line": 932,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "capture-before-clear"
+          },
+          {
+            "detail": {
+              "forward_at_or_above": 1,
+              "interior": "no update",
+              "reverse_at_or_below": 0
+            },
+            "field": "depth_direction",
+            "kind": "algorithm",
+            "line": 837,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 91
+            },
+            "value": "clear-extremes"
+          },
+          {
+            "detail": {
+              "flat_depth_frames": 24,
+              "full_depth_share": 10,
+              "varied_depth_share": 200
+            },
+            "field": "depth_validity",
+            "kind": "algorithm",
+            "line": 1839,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "flat-and-full-coverage"
+          },
+          {
+            "detail": {
+              "min_orient_edges": 200,
+              "min_orient_votes": 24,
+              "orient_majority": 3,
+              "orient_share": 1.25,
+              "orient_window_votes": 512,
+              "priority": [
+                "manual",
+                "velocity",
+                "edge votes",
+                "prior evidence"
+              ],
+              "vote_decay": 0.5
+            },
+            "field": "row_order",
+            "kind": "algorithm",
+            "line": 1801,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "image-steps-at-mirrored-depth-edges"
+          },
+          {
+            "detail": {
+              "bridge": "Known encoding for synthetic texels only.",
+              "hold": "With established encoding hold an unknown direction or the first contrary reading.",
+              "reset": [
+                "cut",
+                "nonconsecutive frame",
+                "layout change",
+                "extended loss",
+                "confirmed reversal"
+              ],
+              "short_gap": 6
+            },
+            "field": "depth_history",
+            "kind": "algorithm",
+            "line": 847,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "generator-depth-gap"
+          }
+        ],
+        "game_id": null,
+        "id": "depth-continuity",
+        "license": "MIT",
+        "match": {
+          "apis": [
+            "dx11",
+            "dx12"
+          ],
+          "pass": "scene-depth"
+        },
+        "name": "Depth selection, orientation and continuity",
+        "paths": [
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_d3d11.cpp",
+          "source/native/scene_feed/live_d3d12.cpp"
+        ],
+        "reason": "Draw history identifies rotating depth targets. Clear values indicate depth direction, while image rows have independent evidence.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_d3d11.cpp",
+        "source/native/scene_feed/live_d3d12.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dunia-temporal": {
+      "dependency_digest": "8bb864aafef79141523ab4e2ac8ec3b063b22c6f62bc1d7575bda3da70ce34fd",
+      "fact_digest": "3d4f3613340115117ebc0dc38e2a8ecc5e2201f06c44b6cc10e654b657d204ad",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Dunia",
+        "fields": [
+          {
+            "detail": {
+              "role": "current_motion"
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 138,
+            "method": "shader.srv",
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "role": "prior_motion"
+            },
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 140,
+            "method": "shader.srv",
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "role": "picture"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 139,
+            "method": "shader.srv",
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          }
+        ],
+        "game_id": null,
+        "id": "dunia-temporal",
+        "license": "MIT",
+        "match": {
+          "pass": "temporal",
+          "requirements": [
+            "distinct-same-format-and-extent-pair",
+            "scene-grid-picture-and-depth",
+            "vectors-full-or-rounded-half",
+            "mip0-single-sample-single-slice",
+            "image-audit"
+          ],
+          "stage": "ps",
+          "timing": "first-matching-draw-in-current-frame",
+          "vector_formats": [
+            49,
+            35
+          ]
+        },
+        "name": "Dunia temporal vector pair",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/live_d3d11.cpp"
+        ],
+        "reason": "The pixel draw supplies distinct current and prior vector textures. The prior texture is motion history, not color.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live_d3d11.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dx11-camera": {
+      "dependency_digest": "97ba9940a382ddbacc7182134afebead3da12721ea20e74649ad251b9d0a63da",
+      "fact_digest": "a26969b999d620f5c369f432a5cf7f6614043f6e0649cbeddb52d9a85a0a6de6",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 6262,
+            "path": "source/native/scene_feed/live_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "draw-camera"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 6385,
+            "path": "source/native/scene_feed/live_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "camera-selection"
+          }
+        ],
+        "game_id": null,
+        "id": "dx11-camera",
+        "license": "MIT",
+        "match": {
+          "forms": [
+            "vp",
+            "view-projection",
+            "projection-view"
+          ],
+          "pass": "depth",
+          "stage": "vs"
+        },
+        "name": "Scene draw camera",
+        "paths": [
+          "source/native/scene_feed/live_d3d11.cpp",
+          "source/native/scene_feed/live_policy.h"
+        ],
+        "reason": "Both matrix orders and a precomposed transform are candidates. Persist only the verified location and packing.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d11.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dx11-layers": {
+      "dependency_digest": "b6980be64c55e2f98638e460dfacb740b61a405193fd7015ca743c7601f398bb",
+      "fact_digest": "e52e589536d8ea3dda709402c525de210bdce4c057a1fc676ec603cebf2f08a3",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1910,
+            "path": "source/native/scene_feed/live_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "pre-alpha-image"
+          },
+          {
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 53,
+            "path": "source/native/scene_feed/layer_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "single-target-sequence"
+          }
+        ],
+        "game_id": null,
+        "id": "dx11-layers",
+        "license": "MIT",
+        "match": {
+          "minimum_alpha_vertices": 6,
+          "opaque_vertices": [
+            3,
+            4,
+            6
+          ],
+          "pass": "overlay"
+        },
+        "name": "Scene before alpha overlays",
+        "paths": [
+          "source/native/scene_feed/live_d3d11.cpp",
+          "source/native/scene_feed/layer_policy.h"
+        ],
+        "reason": "A first qualifying alpha draw on the same target triggers a pre-draw save. Later draws can invalidate it.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/layer_policy.h",
+        "source/native/scene_feed/live_d3d11.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dx11-pass": {
+      "dependency_digest": "8ed99cf2d939c35671347f8f2642bbbf377ae43497b0c313b29235663888e04f",
+      "fact_digest": "a03120010689922a1ef8783708898ccc5499eab9412e2661b077e0ea1b51bd20",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 4793,
+            "path": "source/native/scene_feed/live_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "display-trace"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 573,
+            "path": "source/native/scene_feed/scene_graph.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "feedback-output"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 3938,
+            "path": "source/native/scene_feed/live_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "draw-weighted-depth"
+          },
+          {
+            "detail": {
+              "format_ranks": {
+                "R16G16B16A16_SNORM": 3,
+                "R16G16B16A16_UNORM": 3,
+                "R16G16_FLOAT": 6,
+                "R16G16_SNORM": 5,
+                "R16G16_UNORM": 6,
+                "R32G32_FLOAT": 4,
+                "R8G8_SNORM": 2,
+                "R8G8_UNORM": 2
+              }
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 1558,
+            "path": "source/native/scene_feed/live_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 83
+            },
+            "value": "format-and-graph"
+          },
+          {
+            "detail": {
+              "floats_per_slot": 1024,
+              "frames": 160,
+              "min_period": 4,
+              "slots": 4
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 5886,
+            "path": "source/native/scene_feed/live_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "periodic-pair"
+          }
+        ],
+        "game_id": null,
+        "id": "dx11-pass",
+        "license": "MIT",
+        "match": {
+          "min_scene_draws": 12,
+          "pass": "temporal",
+          "timing": "submitted-path-to-display"
+        },
+        "name": "Scene attachment and display trace",
+        "paths": [
+          "source/native/scene_feed/live_d3d11.cpp",
+          "source/native/scene_feed/scene_graph.h",
+          "source/native/scene_feed/live_policy.h"
+        ],
+        "reason": "Ranks are candidates. The submitted graph and the displayed image determine the current pass and its feedback.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d11.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/scene_graph.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dx11-view": {
+      "dependency_digest": "97ba9940a382ddbacc7182134afebead3da12721ea20e74649ad251b9d0a63da",
+      "fact_digest": "8ca2d4a97fb48ca456050173d6b299092aebe9ed77ae9070ca9ac6dc539f2c37",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 5999,
+            "path": "source/native/scene_feed/live_d3d11.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "ndc+-"
+          },
+          {
+            "detail": {
+              "byte_offset": -64,
+              "relative_to": "temporal-jitter-row"
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 4740,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "clip-to-prev"
+          }
+        ],
+        "game_id": null,
+        "id": "dx11-view",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "projection_spacing_bytes": 64,
+          "stage": "cs"
+        },
+        "name": "Unreal temporal view",
+        "paths": [
+          "source/native/scene_feed/live_d3d11.cpp",
+          "source/native/scene_feed/live_policy.h"
+        ],
+        "reason": "Paired projections reveal the current offset. The previous-clip matrix depends on a matching temporal jitter row.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d11.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dx12-camera": {
+      "dependency_digest": "658408c907d5ac7812a866738c653fd598b09fb253cf385687f58a98f2cdd71a",
+      "fact_digest": "3bb037352560ebf65d1db959096c84fa895b118fa528c3cf2aa113804254caa8",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 2622,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "draw-camera"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 2651,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "camera-selection"
+          }
+        ],
+        "game_id": null,
+        "id": "dx12-camera",
+        "license": "MIT",
+        "match": {
+          "forms": [
+            "vp",
+            "view-projection",
+            "projection-view"
+          ],
+          "pass": "depth",
+          "stage": "vs"
+        },
+        "name": "Scene draw camera",
+        "paths": [
+          "source/native/scene_feed/live_d3d12.cpp",
+          "source/native/scene_feed/live_policy.h"
+        ],
+        "reason": "Both matrix orders and a precomposed transform are candidates. Persist only the verified location and packing.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d12.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dx12-layers": {
+      "dependency_digest": "19110fe843ce3824f1ce06efc4e120586d992d6cbd72709d82ad9a1dabc4f2a8",
+      "fact_digest": "34e23af699c8abea69753612f3af813f807a0becf291dc2fa229ba8a230e2fba",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 3003,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "pre-alpha-image"
+          },
+          {
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 53,
+            "path": "source/native/scene_feed/layer_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "single-target-sequence"
+          }
+        ],
+        "game_id": null,
+        "id": "dx12-layers",
+        "license": "MIT",
+        "match": {
+          "minimum_alpha_vertices": 6,
+          "opaque_vertices": [
+            3,
+            4,
+            6
+          ],
+          "pass": "overlay"
+        },
+        "name": "Scene before alpha overlays",
+        "paths": [
+          "source/native/scene_feed/live_d3d12.cpp",
+          "source/native/scene_feed/layer_policy.h"
+        ],
+        "reason": "A first qualifying alpha draw on the same target triggers a pre-draw save. Later draws can invalidate it.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/layer_policy.h",
+        "source/native/scene_feed/live_d3d12.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dx12-pass": {
+      "dependency_digest": "3f2d9b7ad21370ba20558c59b2b7f48305056ff648b533fa1f276786dcbf8874",
+      "fact_digest": "d3e18abd81aebb382a3621f6ba3a5d628cf05c5171e3a8a27a855320b5c1ecfc",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 7799,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "display-trace"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 573,
+            "path": "source/native/scene_feed/scene_graph.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "feedback-output"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 7824,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "draw-weighted-depth"
+          },
+          {
+            "detail": {
+              "format_ranks": {
+                "R16G16B16A16_SNORM": 3,
+                "R16G16B16A16_UNORM": 3,
+                "R16G16_FLOAT": 6,
+                "R16G16_SNORM": 5,
+                "R16G16_UNORM": 6,
+                "R32G32_FLOAT": 4,
+                "R8G8_SNORM": 2,
+                "R8G8_UNORM": 2
+              }
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 1361,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 83
+            },
+            "value": "format-and-graph"
+          },
+          {
+            "detail": {
+              "floats_per_slot": 1024,
+              "frames": 160,
+              "min_period": 4,
+              "slots": 4
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 8242,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "periodic-pair"
+          }
+        ],
+        "game_id": null,
+        "id": "dx12-pass",
+        "license": "MIT",
+        "match": {
+          "min_scene_draws": 12,
+          "pass": "temporal",
+          "timing": "submitted-path-to-display"
+        },
+        "name": "Scene attachment and display trace",
+        "paths": [
+          "source/native/scene_feed/live_d3d12.cpp",
+          "source/native/scene_feed/scene_graph.h",
+          "source/native/scene_feed/live_policy.h"
+        ],
+        "reason": "Ranks are candidates. The submitted graph and the displayed image determine the current pass and its feedback.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d12.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/scene_graph.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dx12-view": {
+      "dependency_digest": "658408c907d5ac7812a866738c653fd598b09fb253cf385687f58a98f2cdd71a",
+      "fact_digest": "45169befca29475a4debdc86e00eca57640150f8b8239ff2920cec2b6d6018d3",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 5148,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "ndc+-"
+          },
+          {
+            "detail": {
+              "byte_offset": -64,
+              "relative_to": "temporal-jitter-row"
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 4740,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "clip-to-prev"
+          },
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 5133,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "unreal-view-region"
+          }
+        ],
+        "game_id": null,
+        "id": "dx12-view",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "projection_spacing_bytes": 64,
+          "stage": "cs"
+        },
+        "name": "Unreal temporal view",
+        "paths": [
+          "source/native/scene_feed/live_d3d12.cpp",
+          "source/native/scene_feed/live_policy.h"
+        ],
+        "reason": "Paired projections reveal the current offset. The previous-clip matrix depends on a matching temporal jitter row.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d12.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "dynamic-resolution": {
+      "dependency_digest": "d8adc17ef33c4483cb9e127647c15ddc24b573826a50eeccb775af94f47e04da",
+      "fact_digest": "be6e65902f7254ec22fb87b697b02a53ce289ded3f3e3ae628bc137ed3142190",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "deep_percent": 33,
+              "first": 66,
+              "inputs": [
+                "rendered FPS target",
+                "half-scale target",
+                "range",
+                "frame time",
+                "GPU load",
+                "hold",
+                "upscale result"
+              ],
+              "refused": 90
+            },
+            "field": "dynamic_resolution",
+            "kind": "algorithm",
+            "line": 237,
+            "path": "source/native/scene_feed/dynamic_size.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "rendered-fps-and-load"
+          },
+          {
+            "detail": {
+              "down_over_target_time": 1.1,
+              "low_gpu_load_below": 0.88,
+              "reject_above_ms": 250,
+              "seconds": {
+                "down": 3.0,
+                "down_wait": 10.0,
+                "held": 180.0,
+                "held_most": 1440.0,
+                "settle": 2.0,
+                "up": 10.0,
+                "up_most": 240.0,
+                "up_wait": 30.0
+              },
+              "stops_percent": [
+                33,
+                50,
+                66,
+                100
+              ],
+              "undo_if_slow_and_gain_below_pixel_saving_share": 0.15,
+              "up_projected_time_limit": 0.92
+            },
+            "field": "resize_schedule",
+            "kind": "algorithm",
+            "line": 57,
+            "path": "source/native/scene_feed/dynamic_size.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "asymmetric-windows"
+          },
+          {
+            "detail": {
+              "checks": [
+                "provider range",
+                "input and feed extent",
+                "format",
+                "mixed jitter",
+                "temporal pass state"
+              ],
+              "dlss_hold_frames": 6,
+              "dlss_mixed_stops": 4,
+              "dlss_warm_frames": 8,
+              "hold": "Limited continuity for an existing session, without proving a new evaluation."
+            },
+            "field": "sr_continuity",
+            "kind": "algorithm",
+            "line": 3164,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "warmup-provider-range-and-brief-loss"
+          }
+        ],
+        "game_id": null,
+        "id": "dynamic-resolution",
+        "license": "MIT",
+        "match": {
+          "pass": "dynamic-resolution",
+          "scope": "live-scene-feed"
+        },
+        "name": "Resolution controller and resize feedback",
+        "paths": [
+          "source/native/scene_feed/dynamic_size.h",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/live.cpp"
+        ],
+        "reason": "The route distinguishes stepped or continuous controls from actual resizes. Deep scaling can be retired after repeated observed refusals.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/dynamic_size.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "fsr2-20": {
+      "dependency_digest": "658408c907d5ac7812a866738c653fd598b09fb253cf385687f58a98f2cdd71a",
+      "fact_digest": "1ff6b4d0aa6aa7df7f96c6df9ed4f9fa8c34f1c0b08084609b3f617ff94422ac",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "byte_offset": 0,
+              "group": "render",
+              "reference": "matched-constants"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 5638,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uint2"
+          },
+          {
+            "detail": {
+              "byte_offset": 8,
+              "group": "display",
+              "reference": "matched-constants"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 5639,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uint2"
+          },
+          {
+            "detail": {
+              "byte_offset": 40,
+              "group": "jitter",
+              "reference": "matched-constants"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 5640,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "pixels++"
+          },
+          {
+            "detail": {
+              "byte_offset": 88,
+              "group": "motion_scale",
+              "reference": "matched-constants"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 5640,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uv-scale"
+          }
+        ],
+        "game_id": null,
+        "id": "fsr2-20",
+        "license": "MIT",
+        "match": {
+          "layout": 20,
+          "offsets_bytes": {
+            "display": 8,
+            "jitter": 40,
+            "motion_scale": 88,
+            "ratios": 96,
+            "render": 0
+          },
+          "pass": "fsr2",
+          "requires": [
+            "matching-output-size",
+            "bounded-render-size",
+            "matching-scale-ratios"
+          ],
+          "stage": "cs"
+        },
+        "name": "Embedded FSR 2.0 constants",
+        "paths": [
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/live_d3d12.cpp"
+        ],
+        "reason": "Only after matching accumulation and the output pass. Offsets are relative to the identified buffer, with no fixed CBV slot.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d12.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "fsr2-21": {
+      "dependency_digest": "658408c907d5ac7812a866738c653fd598b09fb253cf385687f58a98f2cdd71a",
+      "fact_digest": "b58014642c607836d85d71778764b0f9211ddcd535e52e2486b1380b20268abc",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "byte_offset": 0,
+              "group": "render",
+              "reference": "matched-constants"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 5638,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uint2"
+          },
+          {
+            "detail": {
+              "byte_offset": 16,
+              "group": "display",
+              "reference": "matched-constants"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 5639,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uint2"
+          },
+          {
+            "detail": {
+              "byte_offset": 64,
+              "group": "jitter",
+              "reference": "matched-constants"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 5640,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "pixels++"
+          },
+          {
+            "detail": {
+              "byte_offset": 72,
+              "group": "motion_scale",
+              "reference": "matched-constants"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 5640,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uv-scale"
+          }
+        ],
+        "game_id": null,
+        "id": "fsr2-21",
+        "license": "MIT",
+        "match": {
+          "layout": 21,
+          "offsets_bytes": {
+            "display": 16,
+            "jitter": 64,
+            "motion_scale": 72,
+            "ratios": 80,
+            "render": 0
+          },
+          "pass": "fsr2",
+          "requires": [
+            "matching-output-size",
+            "bounded-render-size",
+            "matching-scale-ratios"
+          ],
+          "stage": "cs"
+        },
+        "name": "Embedded FSR 2.1 constants",
+        "paths": [
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/live_d3d12.cpp"
+        ],
+        "reason": "Only after matching accumulation and the output pass. Offsets are relative to the identified buffer, with no fixed CBV slot.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d12.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "fsr2-chain": {
+      "dependency_digest": "658408c907d5ac7812a866738c653fd598b09fb253cf385687f58a98f2cdd71a",
+      "fact_digest": "5fb05fb967a2144d88ced994fd43343efa3c79db76d050c529972d66b55bb643",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "color",
+            "kind": "algorithm",
+            "line": 5441,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "exposure-input"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 5462,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "scene-vectors"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 5463,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "scene-depth"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 5483,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "accumulated-image"
+          },
+          {
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 5650,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 79
+            },
+            "value": "halton-and-ratio"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 5549,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "output-sequence-gap"
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 5527,
+            "path": "source/native/scene_feed/live_d3d12.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "fsr2"
+          }
+        ],
+        "game_id": null,
+        "id": "fsr2-chain",
+        "license": "MIT",
+        "match": {
+          "ordering": [
+            "exposure",
+            "vectors-depth",
+            "accumulation",
+            "output"
+          ],
+          "pass": "fsr2",
+          "stage": "cs",
+          "timing": "same-command-list"
+        },
+        "name": "Embedded FSR2 accumulation and output",
+        "paths": [
+          "source/native/scene_feed/live_d3d12.cpp",
+          "source/native/scene_feed/live_policy.h"
+        ],
+        "reason": "The pass chain and nonstandard offsets are learned dynamically. The custom reader does not expose an SDK frame counter.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_d3d12.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-electron": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "5fbc2784548440ef49fe6699ed44c29390045dea37dd4eab27c78d5f508737c6",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Electron",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-electron",
+        "license": "MIT",
+        "match": {
+          "engine": "electron",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "v8_context_snapshot.bin"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "chrome_100_percent.pak"
+              ]
+            ]
+          }
+        },
+        "name": "Electron",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-gamemaker": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "142cfa38bdfb94a4281e0e4e05c846d316445c8ba8d42789e596afb093f9c871",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "GameMaker",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-gamemaker",
+        "license": "MIT",
+        "match": {
+          "engine": "gamemaker",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "data.win"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "audiogroup*.dat"
+              ]
+            ]
+          }
+        },
+        "name": "GameMaker",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-godot": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "af347741ab8a6f95529fd42af9e0779d27efe2bfa0d3d39069645fb349405a89",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Godot",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-godot",
+        "license": "MIT",
+        "match": {
+          "engine": "godot",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "{stem}.pck"
+              ]
+            ]
+          }
+        },
+        "name": "Godot",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-love": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "891fc5fb100f7e364f8329469df29311156dc4524d6b12d31217fae8190bce4f",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "LOVE",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-love",
+        "license": "MIT",
+        "match": {
+          "engine": "love",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "love.dll"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "lua51.dll"
+              ]
+            ]
+          }
+        },
+        "name": "LOVE",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-python": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "b4295064b62b6553206f0f69cf2d6785573b3a27aae0b8ccc8cdd0c9e60a62c4",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Python",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-python",
+        "license": "MIT",
+        "match": {
+          "engine": "python",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "python3*.dll"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "*.pyd"
+              ]
+            ]
+          }
+        },
+        "name": "Python",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-rage": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "572597c75b4176bc16360980361a572d849057ce30be09b0c0f63cf94692ac50",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "RAGE",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-rage",
+        "license": "MIT",
+        "match": {
+          "engine": "rage",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "*.rpf"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "common.rpf"
+              ]
+            ]
+          }
+        },
+        "name": "RAGE",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-re": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "0e78b63b92c74a42c6e92b7d59250a006b8145eac6f8b565feebf719f2864dc1",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "RE Engine",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-re",
+        "license": "MIT",
+        "match": {
+          "engine": "re",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "re_chunk_000.pak"
+              ]
+            ]
+          }
+        },
+        "name": "RE Engine",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-redengine3": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "2ffe09ac416c1a22109c7fe36da76e3d172cc258690cd6a7be5c4aa7e4e724c5",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "REDengine 3",
+        "executables": [
+          "witcher3.exe"
+        ],
+        "fields": [],
+        "game_id": "the-witcher-3",
+        "id": "identity-redengine3",
+        "license": "MIT",
+        "match": {
+          "engine": "redengine3",
+          "evidence": {
+            "strong": [
+              [
+                "exe",
+                "witcher3.exe"
+              ]
+            ],
+            "weak": [
+              [
+                "root",
+                "content\\"
+              ],
+              [
+                "root",
+                "dlc\\"
+              ]
+            ]
+          }
+        },
+        "name": "The Witcher 3",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-redengine4": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "f4f86812b6addb9991858b9d1d9a14d376185f27aa30370127616a9102e3d668",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "REDengine 4",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-redengine4",
+        "license": "MIT",
+        "match": {
+          "engine": "redengine4",
+          "evidence": {
+            "strong": [
+              [
+                "root",
+                "r6\\"
+              ],
+              [
+                "root",
+                "archive\\"
+              ]
+            ],
+            "weak": [
+              [
+                "root",
+                "engine\\"
+              ]
+            ]
+          }
+        },
+        "name": "REDengine 4",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "identity-source2": {
+      "dependency_digest": "dcc6f935ec51e6c90fc2e17c43b5ba7c2ff9f687160d5a5733a4283974dab9d8",
+      "fact_digest": "f4a1b65ff37f2d0a6759cea99534bfa92e4eaba3a4f9724b022b5c8f32e30178",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Source 2",
+        "fields": [],
+        "game_id": null,
+        "id": "identity-source2",
+        "license": "MIT",
+        "match": {
+          "engine": "source2",
+          "evidence": {
+            "strong": [
+              [
+                "module",
+                "engine2.dll"
+              ]
+            ],
+            "weak": [
+              [
+                "module",
+                "rendersystem*.dll"
+              ]
+            ]
+          }
+        },
+        "name": "Source 2",
+        "paths": [
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/engine_motion.h"
+        ],
+        "reason": "The detector identifies the runtime. Its motion decoder table has no matching family.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-dx11-dlss": {
+      "dependency_digest": "f3a667f61727807473efd1c095be334f309cbbcedd317f070dc0ea7a88070a42",
+      "fact_digest": "0d0a75dea74b769dcc2f226b368e6e893ebf8b7ab2db1ac4fc500b9074d559e5",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "DLSS",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 49,
+            "path": "source/native/game_inputs/dlss11.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.Depth"
+          },
+          {
+            "detail": {
+              "interface": "DLSS",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 50,
+            "path": "source/native/game_inputs/dlss11.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.MotionVectors"
+          },
+          {
+            "detail": {
+              "interface": "DLSS",
+              "scope": "call-parameter"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 46,
+            "path": "source/native/game_inputs/dlss11.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.Color"
+          },
+          {
+            "detail": {
+              "interface": "DLSS",
+              "parameters": [
+                "Jitter_Offset_X",
+                "Jitter_Offset_Y"
+              ],
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 91,
+            "path": "source/native/game_inputs/dlss11.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.Jitter_Offset"
+          },
+          {
+            "detail": {
+              "interface": "DLSS",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 94,
+            "path": "source/native/game_inputs/dlss11.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.Reset"
+          }
+        ],
+        "game_id": null,
+        "id": "input-dx11-dlss",
+        "license": "MIT",
+        "match": {
+          "interface": "DLSS",
+          "pass": "upscale"
+        },
+        "name": "DLSS DX11 inputs",
+        "paths": [
+          "source/native/game_inputs/dlss11.h",
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/dlss11.h",
+        "source/native/game_inputs/game_inputs.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-dx11-xess": {
+      "dependency_digest": "cca7f3692d2aa63f1cd6b3a4a1cb71e256f11f9c5f79e6bbd6f4b256ce7ba839",
+      "fact_digest": "f455be000fe96889d297f1fef4d772c907fc53526e4ddcf42d2500577d642281",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 779,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 780,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "velocity"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 798,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 800,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "resetHistory"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 782,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "input-size"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 778,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "color"
+          }
+        ],
+        "game_id": null,
+        "id": "input-dx11-xess",
+        "license": "MIT",
+        "match": {
+          "interface": "XeSS",
+          "pass": "upscale"
+        },
+        "name": "XeSS DX11 inputs",
+        "paths": [
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-dx12-dlss": {
+      "dependency_digest": "cca7f3692d2aa63f1cd6b3a4a1cb71e256f11f9c5f79e6bbd6f4b256ce7ba839",
+      "fact_digest": "ec28bf85fd9720274d3c8a9400c55f026ded898047c338bf746e4fe65b0581b6",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "DLSS",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 1039,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.Depth"
+          },
+          {
+            "detail": {
+              "interface": "DLSS",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 1040,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.MotionVectors"
+          },
+          {
+            "detail": {
+              "interface": "DLSS",
+              "scope": "call-parameter"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 1041,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.Color"
+          },
+          {
+            "detail": {
+              "interface": "DLSS",
+              "parameters": [
+                "Jitter_Offset_X",
+                "Jitter_Offset_Y"
+              ],
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 1090,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.Jitter_Offset"
+          },
+          {
+            "detail": {
+              "interface": "DLSS",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 1093,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX.Reset"
+          }
+        ],
+        "game_id": null,
+        "id": "input-dx12-dlss",
+        "license": "MIT",
+        "match": {
+          "interface": "DLSS",
+          "pass": "upscale"
+        },
+        "name": "DLSS DX12 inputs",
+        "paths": [
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-dx12-ffx": {
+      "dependency_digest": "cca7f3692d2aa63f1cd6b3a4a1cb71e256f11f9c5f79e6bbd6f4b256ce7ba839",
+      "fact_digest": "379073759127c353fc16ded9f0dcaa69162f9ef18be537d7b21ba13420ad95eb",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 258,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 259,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "motionVectors"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 269,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 271,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 254,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "renderSize"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 257,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "color"
+          }
+        ],
+        "game_id": null,
+        "id": "input-dx12-ffx",
+        "license": "MIT",
+        "match": {
+          "interface": "FFX",
+          "pass": "upscale"
+        },
+        "name": "FFX DX12 inputs",
+        "paths": [
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-dx12-ffx-fg": {
+      "dependency_digest": "a67745081358a24215d4c31d4616cb1f2cef8dad283fc96050caa5c4d6807de8",
+      "fact_digest": "9edaee12b5067af624426bc32d212c2f456dfbb29b7c3c0e82b5871ef00d4ca6",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "depth",
+            "kind": "binding",
+            "line": 887,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "prepare.depth"
+          },
+          {
+            "field": "motion",
+            "kind": "binding",
+            "line": 867,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "prepare.motionVectors"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 889,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "prepare.jitterOffset"
+          },
+          {
+            "field": "hudless",
+            "kind": "binding",
+            "line": 804,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "config.hudlessColor"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 902,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "camera-axes"
+          }
+        ],
+        "game_id": null,
+        "id": "input-dx12-ffx-fg",
+        "license": "MIT",
+        "match": {
+          "interface": "FFX",
+          "pass": "fg"
+        },
+        "name": "FFX frame generation preparation",
+        "paths": [
+          "source/native/game_inputs/game_inputs_fg.cpp"
+        ],
+        "reason": "The prepare dispatch and configuration supply different resources. The axes-based camera is an optional extension.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs_fg.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-dx12-fsr2-fsr3": {
+      "dependency_digest": "cca7f3692d2aa63f1cd6b3a4a1cb71e256f11f9c5f79e6bbd6f4b256ce7ba839",
+      "fact_digest": "d1d34907857200d9d83fea67fe422cbf021d753bb8ee242d10de360c35c1c1ff",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "FSR2-FSR3",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 549,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth"
+          },
+          {
+            "detail": {
+              "interface": "FSR2-FSR3",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 550,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "motionVectors"
+          },
+          {
+            "detail": {
+              "interface": "FSR2-FSR3",
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 557,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {
+              "interface": "FSR2-FSR3",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 559,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "interface": "FSR2-FSR3",
+              "scope": "call-parameter"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 545,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "renderSize"
+          },
+          {
+            "detail": {
+              "interface": "FSR2-FSR3",
+              "scope": "call-parameter"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 548,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "color"
+          }
+        ],
+        "game_id": null,
+        "id": "input-dx12-fsr2-fsr3",
+        "license": "MIT",
+        "match": {
+          "interface": "FSR2-FSR3",
+          "pass": "upscale"
+        },
+        "name": "FSR2-FSR3 DX12 inputs",
+        "paths": [
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-dx12-xefg": {
+      "dependency_digest": "a67745081358a24215d4c31d4616cb1f2cef8dad283fc96050caa5c4d6807de8",
+      "fact_digest": "a75a8520714d9a3c95b8e84c668df7b93f09704175f98e8b82651692312cd25c",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "depth",
+            "kind": "binding",
+            "line": 481,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "XEFG_SWAPCHAIN_RES_DEPTH"
+          },
+          {
+            "field": "motion",
+            "kind": "binding",
+            "line": 486,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "XEFG_SWAPCHAIN_RES_MOTION_VECTOR"
+          },
+          {
+            "field": "hudless",
+            "kind": "binding",
+            "line": 491,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "XEFG_SWAPCHAIN_RES_HUDLESS_COLOR"
+          },
+          {
+            "field": "ui",
+            "kind": "binding",
+            "line": 495,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "XEFG_SWAPCHAIN_RES_UI"
+          },
+          {
+            "field": "reset",
+            "kind": "binding",
+            "line": 520,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "resetHistory"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 518,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 533,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "matrix-pair"
+          }
+        ],
+        "game_id": null,
+        "id": "input-dx12-xefg",
+        "license": "MIT",
+        "match": {
+          "immediate_copy": "only-now",
+          "interface": "XeSS-FG",
+          "pass": "fg"
+        },
+        "name": "XeSS-FG resource tags",
+        "paths": [
+          "source/native/game_inputs/game_inputs_fg.cpp"
+        ],
+        "reason": "Resource tags carry a lifetime and a presentation identifier. A previous camera is usable only across continuous history.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs_fg.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-dx12-xess": {
+      "dependency_digest": "cca7f3692d2aa63f1cd6b3a4a1cb71e256f11f9c5f79e6bbd6f4b256ce7ba839",
+      "fact_digest": "5d79beec88bb1ff8a4b3fe9cdd3f4e33bd09a36ece540aeecc65d1410a2ee7ea",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 735,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 736,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "velocity"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 744,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 746,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "resetHistory"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 728,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "input-size"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 734,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "color"
+          }
+        ],
+        "game_id": null,
+        "id": "input-dx12-xess",
+        "license": "MIT",
+        "match": {
+          "interface": "XeSS",
+          "pass": "upscale"
+        },
+        "name": "XeSS DX12 inputs",
+        "paths": [
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-motion-scale": {
+      "dependency_digest": "d6536ba8c689e64c08c79d7ebc1d0959f0408cf0db170a28378a101161d46d6d",
+      "fact_digest": "8f52764dfb9fbe4cc1c4d1b3144f4d6279c72b27bcec7d4fc1eef2c9b155f3cd",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "extent": "motion grid",
+              "ndc_axis_factors": [
+                0.5,
+                -0.5
+              ],
+              "pixel_mode": "preserve game scales"
+            },
+            "field": "motion_units",
+            "kind": "algorithm",
+            "line": 109,
+            "path": "source/native/game_inputs/game_inputs_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 91
+            },
+            "value": "xess-ndc-to-pixels"
+          },
+          {
+            "detail": {
+              "api": "dx12",
+              "clamp": "Constrain each axis to its known texture dimension.",
+              "fallback": "Only infer display scale if output exceeds render width and fits the motion texture width."
+            },
+            "field": "motion_extent",
+            "kind": "algorithm",
+            "line": 123,
+            "path": "source/native/game_inputs/game_inputs_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "fsr-display-or-render"
+          },
+          {
+            "detail": {
+              "api": "dx12",
+              "flags": [
+                "inverted depth",
+                "low resolution motion",
+                "HDR",
+                "automatic exposure",
+                "jittered motion"
+              ],
+              "input_priority": [
+                "render subrect",
+                "width and height",
+                "depth resource"
+              ],
+              "limitation": "Resource fallback alone cannot establish an active viewport.",
+              "motion": "Render grid for low resolution motion, otherwise output grid.",
+              "output_priority": [
+                "output parameters",
+                "output resource"
+              ]
+            },
+            "field": "sdk_dimensions",
+            "kind": "algorithm",
+            "line": 1076,
+            "path": "source/native/game_inputs/game_inputs.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "ngx-dimensions-and-fallbacks"
+          }
+        ],
+        "game_id": null,
+        "id": "input-motion-scale",
+        "license": "MIT",
+        "match": {
+          "apis": [
+            "dx11",
+            "dx12"
+          ],
+          "pass": "upscale",
+          "scope": "sdk-input"
+        },
+        "name": "SDK motion grid and pixel units",
+        "paths": [
+          "source/native/game_inputs/game_inputs_policy.h",
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Motion buffer size and scale depend on the SDK flags. The texture width test is a fallback for FSR calls without known flags.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp",
+        "source/native/game_inputs/game_inputs_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-vulkan-ffx": {
+      "dependency_digest": "d76630338bb35c0e1a6c67bb5df41998b0f36c18948dc1ac0c02e8407815062f",
+      "fact_digest": "9a12930229488efaac7b53decfbc5cdc9628005315ef63eb85adf03fc8472070",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 177,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 179,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "motionVectors"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 160,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 162,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "interface": "FFX",
+              "scope": "call-parameter"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 146,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "renderSize"
+          }
+        ],
+        "game_id": null,
+        "id": "input-vulkan-ffx",
+        "license": "MIT",
+        "match": {
+          "interface": "FFX",
+          "pass": "upscale"
+        },
+        "name": "FFX VULKAN inputs",
+        "paths": [
+          "source/native/game_inputs/game_inputs_vk.h",
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp",
+        "source/native/game_inputs/game_inputs_vk.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-vulkan-fsr2": {
+      "dependency_digest": "d76630338bb35c0e1a6c67bb5df41998b0f36c18948dc1ac0c02e8407815062f",
+      "fact_digest": "118c2e64bc0c6434aca77777d7222bd56bf09803e83a3e048e8ab4c91383da77",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "FSR2",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 197,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth"
+          },
+          {
+            "detail": {
+              "interface": "FSR2",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 199,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "motionVectors"
+          },
+          {
+            "detail": {
+              "interface": "FSR2",
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 160,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {
+              "interface": "FSR2",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 162,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "interface": "FSR2",
+              "scope": "call-parameter"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 146,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "renderSize"
+          }
+        ],
+        "game_id": null,
+        "id": "input-vulkan-fsr2",
+        "license": "MIT",
+        "match": {
+          "interface": "FSR2",
+          "pass": "upscale"
+        },
+        "name": "FSR2 VULKAN inputs",
+        "paths": [
+          "source/native/game_inputs/game_inputs_vk.h",
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp",
+        "source/native/game_inputs/game_inputs_vk.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "input-vulkan-xess": {
+      "dependency_digest": "d76630338bb35c0e1a6c67bb5df41998b0f36c18948dc1ac0c02e8407815062f",
+      "fact_digest": "b10ce425ff07684a873304754e46ab936a268113d0fde972c0882edf872be232",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 66,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 67,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "velocity"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 68,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitterOffset"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 70,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "resetHistory"
+          },
+          {
+            "detail": {
+              "interface": "XeSS",
+              "scope": "call-parameter"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 57,
+            "path": "source/native/game_inputs/game_inputs_vk.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "input-size"
+          }
+        ],
+        "game_id": null,
+        "id": "input-vulkan-xess",
+        "license": "MIT",
+        "match": {
+          "interface": "XeSS",
+          "pass": "upscale"
+        },
+        "name": "XeSS VULKAN inputs",
+        "paths": [
+          "source/native/game_inputs/game_inputs_vk.h",
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "Explicit interface parameters are scoped to the application's matching call. Flags, extents and image validity remain live.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp",
+        "source/native/game_inputs/game_inputs_vk.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "mip-bias": {
+      "dependency_digest": "05f41ed8e7f0efec1019db19f6139e0c3f61fec23988dfed93206d48f6e75c2e",
+      "fact_digest": "fa4078c8b6767a94066914dd6e6971354fb692cf5b69703ab26d9c4b1fed1dba",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "apply": "Add to the existing sampler bias, then clamp to native LOD bias limits.",
+              "lod_bias_max": 15.99,
+              "lod_bias_min": -16.0,
+              "modes": [
+                "auto",
+                "sharp",
+                "fixed",
+                "off"
+              ],
+              "settle_frames": 30,
+              "sharp_centi": -100,
+              "unit": "hundredth of a mip level"
+            },
+            "field": "mip_bias",
+            "kind": "algorithm",
+            "line": 106,
+            "path": "source/native/scene_feed/mip_bias_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "log2-render-to-output-width"
+          },
+          {
+            "detail": {
+              "exclude": [
+                "comparison",
+                "minimum or maximum reduction",
+                "unnormalized",
+                "point minification",
+                "no mip range",
+                "both axes clamped"
+              ]
+            },
+            "field": "sampler_selection",
+            "kind": "algorithm",
+            "line": 285,
+            "path": "source/native/scene_feed/mip_bias_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "linear-repeating-mipmapped-materials"
+          },
+          {
+            "detail": {
+              "rest_frames": 300,
+              "retry_frames": 60,
+              "tries": 5,
+              "wait_frames": 30
+            },
+            "field": "sampler_refresh",
+            "kind": "algorithm",
+            "line": 193,
+            "path": "source/native/scene_feed/mip_bias_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "settle-and-renew"
+          }
+        ],
+        "game_id": null,
+        "id": "mip-bias",
+        "license": "MIT",
+        "match": {
+          "apis": [
+            "dx11",
+            "dx12"
+          ],
+          "pass": "texture-sampling"
+        },
+        "name": "Upscale-aware texture sampler bias",
+        "paths": [
+          "source/native/scene_feed/mip_bias_policy.h",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_d3d11.cpp",
+          "source/native/scene_feed/live_d3d12.cpp"
+        ],
+        "reason": "Material sampler adjustment is conditional on active upscaling. The upstream excludes competing upscalers and Unreal from this adjustment.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_d3d11.cpp",
+        "source/native/scene_feed/live_d3d12.cpp",
+        "source/native/scene_feed/mip_bias_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-creation": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "b696644150d3e40d15eab127024faa473b091fcc8ae82615aacb8346f597e54a",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Creation Engine",
+        "fields": [
+          {
+            "detail": {
+              "bias": "None",
+              "flip_rows": false,
+              "formats": [
+                34
+              ],
+              "sign": [
+                1,
+                1
+              ],
+              "units": "Uv"
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 88,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          },
+          {
+            "field": "motion",
+            "format": 35,
+            "kind": "blocked",
+            "line": 112,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 0
+            },
+            "value": "excluded-by-engine-policy"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-creation",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "creation",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "*.ccc"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "creations\\"
+              ],
+              [
+                "exedir",
+                "*_default.ini"
+              ]
+            ]
+          },
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "Creation Engine motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-dunia": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "7871c9dc9d5c41c075111d8e2e4e695c5dd6f22994a72778e95d9a5aa4f2f66c",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Dunia",
+        "fields": [
+          {
+            "detail": {
+              "bias": "Dunia",
+              "curve": "dunia",
+              "flip_rows": false,
+              "formats": [
+                35,
+                49
+              ],
+              "sign": [
+                1,
+                1
+              ],
+              "span": 0.1,
+              "units": "Uv",
+              "zero": [
+                127,
+                255
+              ]
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 91,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-dunia",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "dunia",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "fc_m64.dll"
+              ]
+            ],
+            "weak": [
+              [
+                "root",
+                "data_final\\"
+              ]
+            ]
+          },
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "Dunia motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-fit": {
+      "dependency_digest": "3b43b7f237b20e60de499ffecc9a40311e50b0f3fa6d3fd4f647cc4ac1956aeb",
+      "fact_digest": "4266196555e9be3468cb2e3e39b5a9554eff5fbb3e1ffcf4b9d944753129a264",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "AuditCS": [
+                8,
+                8,
+                1
+              ],
+              "CoarseCS": [
+                8,
+                8,
+                1
+              ],
+              "ComposeCS": [
+                8,
+                8,
+                1
+              ],
+              "DecideCS": [
+                1,
+                1,
+                1
+              ],
+              "FitCS": [
+                8,
+                8,
+                1
+              ],
+              "FlowCS": [
+                8,
+                8,
+                1
+              ],
+              "GameCameraCS": [
+                1,
+                1,
+                1
+              ],
+              "JudgeCS": [
+                8,
+                8,
+                1
+              ],
+              "LayerCostCS": [
+                8,
+                8,
+                1
+              ],
+              "LayerPickCS": [
+                8,
+                8,
+                1
+              ],
+              "LayerTakeCS": [
+                64,
+                1,
+                1
+              ],
+              "LayerVoteCS": [
+                8,
+                8,
+                1
+              ],
+              "LumaCS": [
+                8,
+                8,
+                1
+              ],
+              "SolveCS": [
+                64,
+                1,
+                1
+              ],
+              "StayCS": [
+                8,
+                8,
+                1
+              ]
+            },
+            "field": "compute_groups",
+            "kind": "algorithm",
+            "line": 600,
+            "path": "source/native/scene_feed/live_compose.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 91
+            },
+            "value": "threads-per-group"
+          },
+          {
+            "detail": {
+              "audit_block": 8,
+              "fit_columns": 128,
+              "fit_rounds": 4,
+              "fit_rows": 72,
+              "fit_words": 81,
+              "hypothesis_word": 8,
+              "judge_columns": 160,
+              "judge_rows": 90,
+              "layer_again": 18,
+              "layer_columns": 480,
+              "layer_rows": 270,
+              "layer_second": 32,
+              "layer_start": 16,
+              "layer_tell": 17,
+              "layer_tile": 4,
+              "layers": 6,
+              "max_hypotheses": 32,
+              "model_words": 16,
+              "orient_edge": 0.15,
+              "truth_bins": 8
+            },
+            "field": "motion_grid",
+            "kind": "algorithm",
+            "line": 13,
+            "path": "source/native/scene_feed/shaders/compose_layout.hlsli",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "fit-flow-judge-and-layer-grids"
+          },
+          {
+            "detail": {
+              "dispatch": [
+                "coarse",
+                "flow"
+              ],
+              "inputs": [
+                "luma",
+                "previous luma"
+              ]
+            },
+            "field": "motion_flow",
+            "kind": "algorithm",
+            "line": 1234,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "coarse-to-fine-picture-flow"
+          },
+          {
+            "detail": {
+              "controls": {
+                "along_least": 2.0,
+                "along_most": 32.0,
+                "detail_places": 2,
+                "detail_steps": 3.5,
+                "fade_frames": 4,
+                "far_share": 1.5,
+                "fit_min_points": 64.0,
+                "fit_min_spread": 0.025,
+                "fit_ridge": 0.0001,
+                "flow_block": 8,
+                "flow_max_share": 0.6,
+                "flow_min_texture": 1.5,
+                "flow_reach": 8,
+                "game_nearest": 2.0,
+                "hidden_tile": 64,
+                "hold_frames": 4,
+                "judge_min_points": 64,
+                "layer_close": 0.5,
+                "layer_fitted": 0.6,
+                "layer_min_votes": 12,
+                "layer_never": 65535,
+                "layer_off": 4.0,
+                "layer_share": 0.8,
+                "layer_steps": 1.0,
+                "layer_still": 0.25,
+                "layer_taken": 1.0,
+                "layer_tells": 0.3,
+                "layer_together": 0.75,
+                "light_share": 0.5,
+                "light_steps": 4.0,
+                "rigid_apart": 0.35,
+                "rigid_apart_first": 4.0,
+                "rigid_apart_share": 0.5,
+                "rigid_min_points": 24.0,
+                "rigid_min_spread": 0.004,
+                "rigid_ridge": 1e-05,
+                "rigid_steps": 4,
+                "stay_gain": 0.25,
+                "stay_on": 0.5,
+                "stay_parts": 16,
+                "stay_reach": 0.25,
+                "stay_share": 0.5,
+                "stay_steps": 3.0,
+                "truth_most": 32.0,
+                "vector_share": 0.5,
+                "vector_steps": 4.0,
+                "veto_frames": 8,
+                "veto_reach": 8.0
+              },
+              "stages": [
+                "fit",
+                "solve",
+                "judge",
+                "decide"
+              ],
+              "synchronization": "UAV ordering between reductions and dependent passes."
+            },
+            "field": "motion_fit",
+            "kind": "algorithm",
+            "line": 1355,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "iterative-rigid-solve"
+          },
+          {
+            "detail": {
+              "model": "game camera",
+              "skips": "iterative fitting"
+            },
+            "field": "motion_fit",
+            "kind": "algorithm",
+            "line": 2210,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "game-camera-bypass"
+          },
+          {
+            "detail": {
+              "moved_to_still_ratio_below": {
+                "otherwise": 1.1,
+                "previously_on": 1.25
+              },
+              "scope": "Judged non-game model with enough points. Hold, reach and veto history also affect acceptance."
+            },
+            "field": "motion_acceptance",
+            "kind": "algorithm",
+            "line": 1939,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "photometric-agreement-and-veto"
+          },
+          {
+            "detail": {
+              "dispatch": [
+                "initial vote",
+                "elect",
+                "support",
+                "revote",
+                "elect again",
+                "tile cost",
+                "pick",
+                "refine"
+              ],
+              "pick_neighborhood": [
+                3,
+                3
+              ]
+            },
+            "field": "motion_layers",
+            "kind": "algorithm",
+            "line": 1469,
+            "path": "source/native/scene_feed/live_compose.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "two-elections-and-neighborhood-cost"
+          },
+          {
+            "detail": {
+              "scope": "Judged picture mode with the light option and history surface."
+            },
+            "field": "motion_history",
+            "kind": "algorithm",
+            "line": 482,
+            "path": "source/native/scene_feed/shaders/compose.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "persistent-image-detail"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-fit",
+        "license": "MIT",
+        "match": {
+          "pass": "motion-fit",
+          "scope": "private-composer",
+          "stage": "cs"
+        },
+        "name": "Image motion, rigid fitting and competing layers",
+        "paths": [
+          "source/native/scene_feed/live_compose.cpp",
+          "source/native/scene_feed/shaders/compose_layout.hlsli",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "The private compositor can use a game camera or iteratively fit motion. Layer selection is conditional on judged picture flow without a game camera or fresh depth.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_compose.cpp",
+        "source/native/scene_feed/shaders/compose.hlsl",
+        "source/native/scene_feed/shaders/compose_layout.hlsli"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-fromsoftware": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "c7f772d552154b1aeea7de82e28bc51cfb9c2457ddb6f1b7b26637d3c98daff6",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "FromSoftware engine",
+        "fields": [
+          {
+            "detail": {
+              "bias": "None",
+              "flip_rows": false,
+              "formats": [
+                34
+              ],
+              "sign": [
+                -1,
+                -1
+              ],
+              "units": "Height"
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 77,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-fromsoftware",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "fromsoftware",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "*.bdt"
+              ],
+              [
+                "exedir",
+                "*.bhd"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "regulation.bin"
+              ]
+            ]
+          },
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "FromSoftware engine motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-frostbite": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "cdde7e4501eff8c22a0005c0b80d7ffcf0ecefe8a34697bce24072a8b58b37b0",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Frostbite",
+        "fields": [
+          {
+            "detail": {
+              "bias": "None",
+              "flip_rows": false,
+              "formats": [
+                34
+              ],
+              "sign": [
+                -1,
+                1
+              ],
+              "units": "Ndc"
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 85,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-frostbite",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "frostbite",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "engine.*retail.dll"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "data\\"
+              ]
+            ]
+          },
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "Frostbite motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-local": {
+      "dependency_digest": "a2db69e2ae0a2c02733b41186ed2d354305637d5fd1a239065639d45c91f9c04",
+      "fact_digest": "bc4fc50ad5408a5f6fb17349e250f52224ad3d96ce19437a70c3cb9baa4b5c58",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "dispatch": [
+                "prepare",
+                "judge",
+                "seek",
+                "spread",
+                "settle",
+                "take",
+                "fill",
+                "pick",
+                "tidy",
+                "apply"
+              ],
+              "inputs": [
+                "luma",
+                "reversed depth flag",
+                "jitter step",
+                "history continuity",
+                "optional velocity decoder"
+              ]
+            },
+            "field": "motion_refinement",
+            "kind": "algorithm",
+            "line": 1575,
+            "path": "source/native/scene_feed/live_compose.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "depth-aware-block-and-tile-estimation"
+          },
+          {
+            "detail": {
+              "MoverApplyCS": [
+                8,
+                8,
+                1
+              ],
+              "MoverFillCS": [
+                8,
+                8,
+                1
+              ],
+              "MoverJudgeCS": [
+                32,
+                1,
+                1
+              ],
+              "MoverPickCS": [
+                8,
+                8,
+                1
+              ],
+              "MoverPrepareCS": [
+                8,
+                8,
+                1
+              ],
+              "MoverSeekCS": [
+                32,
+                1,
+                1
+              ],
+              "MoverSettleCS": [
+                32,
+                1,
+                1
+              ],
+              "MoverSpreadCS": [
+                32,
+                1,
+                1
+              ],
+              "MoverTakeCS": [
+                32,
+                1,
+                1
+              ],
+              "MoverTidyCS": [
+                8,
+                8,
+                1
+              ]
+            },
+            "field": "compute_groups",
+            "kind": "algorithm",
+            "line": 413,
+            "path": "source/native/scene_feed/movers.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 91
+            },
+            "value": "threads-per-group"
+          },
+          {
+            "detail": {
+              "block": 2,
+              "fills": 3,
+              "least_across": 64,
+              "least_down": 36,
+              "most_across": 640,
+              "tile": 6
+            },
+            "field": "motion_tiles",
+            "kind": "algorithm",
+            "line": 51,
+            "path": "source/native/scene_feed/movers.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "working-grid"
+          },
+          {
+            "detail": {
+              "agrees": 1.0,
+              "among_better": 0.85,
+              "among_left_better": 0.95,
+              "among_left_steps": 0.25,
+              "among_steps": 1.0,
+              "better": 0.6,
+              "better_exact": 0.2,
+              "better_steps": 3.0,
+              "block": 2,
+              "cap": 9.0,
+              "close": 5,
+              "close_across": 12,
+              "close_cap": 8.0,
+              "close_samples": 25,
+              "depth_share": 0.1,
+              "depth_steps": 12.0,
+              "enough_steps": 4.0,
+              "exact_share": 0.004,
+              "few_steps": 0.5,
+              "fit_hold": 0.02,
+              "fit_soft": 2.0,
+              "flag_steps": 4.0,
+              "foreseen_steps": 6.0,
+              "given_back": 2.0,
+              "given_reach": 0.5,
+              "given_steps": 2.0,
+              "guesses": 4,
+              "hidden_better": 0.3,
+              "kept": 576,
+              "lanes": 32,
+              "last_fill": 2,
+              "least_inside": 0.1,
+              "least_nearness": 0.0005,
+              "left_better": 0.85,
+              "left_flag": 1.0,
+              "left_steps": 0.75,
+              "light_unit": 40.0,
+              "maybe": 3.0,
+              "maybe_better": 0.95,
+              "maybe_left_steps": 0.25,
+              "maybe_standing": 0.8,
+              "maybe_steps": 0.5,
+              "mean_share": 0.25,
+              "most_asked": 16,
+              "most_parts": 17,
+              "most_turn": 0.35,
+              "moved_better": 0.85,
+              "moved_steps": 8.0,
+              "moves": 2.0,
+              "nearer_share": 0.06,
+              "outside_steps": 20.0,
+              "own_reach": 0.25,
+              "own_surface": 0.06,
+              "reach_share": 0.055,
+              "same_plane": 0.01,
+              "same_surface": 0.03,
+              "settle_better": 1.3,
+              "stands": 1.0,
+              "sure_steps": 2.5,
+              "texel_plane": 0.015,
+              "tidy": 25,
+              "tile": 6,
+              "unknown": 0.0,
+              "verdict_hidden": 3,
+              "verdict_left": 6,
+              "verdict_moved": 2,
+              "verdict_nearer": 5,
+              "verdict_none": 0,
+              "verdict_outside": 4,
+              "verdict_stands": 1,
+              "window_search": 3,
+              "window_tile": 1,
+              "window_wide": 2
+            },
+            "field": "motion_surfaces",
+            "kind": "algorithm",
+            "line": 1049,
+            "path": "source/native/scene_feed/shaders/movers.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "visibility-surface-and-fit-controls"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-local",
+        "license": "MIT",
+        "match": {
+          "pass": "moving-regions",
+          "scope": "private-composer",
+          "stage": "cs"
+        },
+        "name": "Independently moving regions",
+        "paths": [
+          "source/native/scene_feed/live_compose.cpp",
+          "source/native/scene_feed/movers.h",
+          "source/native/scene_feed/shaders/movers.hlsl"
+        ],
+        "reason": "The optional final motion stage needs current depth, known depth convention and luma. It receives the composed motion, the fitted models and available scene vectors.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live_compose.cpp",
+        "source/native/scene_feed/movers.h",
+        "source/native/scene_feed/shaders/movers.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-respawn": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "86e01b1ff22633a1e205facc0b30eea22b2b2d85dd40eb9efc8b67ba54938985",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Source",
+        "fields": [
+          {
+            "detail": {
+              "bias": "Respawn",
+              "bias_scale": -1024,
+              "flip_rows": false,
+              "formats": [
+                34
+              ],
+              "reference": "live-offset",
+              "sign": [
+                -1,
+                -1
+              ],
+              "span": [
+                1,
+                1024
+              ],
+              "units": "Uv"
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 94,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-respawn",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "source",
+          "evidence": {
+            "strong": [
+              [
+                "module",
+                "engine.dll"
+              ],
+              [
+                "module",
+                "shaderapidx*.dll"
+              ]
+            ],
+            "weak": [
+              [
+                "module",
+                "tier0.dll"
+              ],
+              [
+                "exedir",
+                "platform\\"
+              ]
+            ]
+          },
+          "flavour": "respawn",
+          "module": "materialsystem_dx11.dll",
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "Source motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-unitybuiltin": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "55c2793434fede473dc4ede21fa130da6446f874f0ce5dd8988cd7c65c3cbf2c",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "bias": "None",
+              "flip_rows": true,
+              "formats": [
+                34
+              ],
+              "sign": [
+                -1,
+                1
+              ],
+              "units": "Uv"
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 82,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-unitybuiltin",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "unity",
+          "evidence": {
+            "strong": [
+              [
+                "exedir",
+                "{stem}_data\\"
+              ],
+              [
+                "module",
+                "unityplayer.dll"
+              ],
+              [
+                "data",
+                "globalgamemanagers"
+              ],
+              [
+                "data",
+                "data.unity3d"
+              ]
+            ],
+            "weak": [
+              [
+                "exedir",
+                "unitycrashhandler*.exe"
+              ],
+              [
+                "exedir",
+                "monobleedingedge\\"
+              ],
+              [
+                "data",
+                "il2cpp_data\\"
+              ]
+            ]
+          },
+          "pipeline": "built-in",
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "Unity motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-unreal": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "26a8e5dd16076dfbb832fe991d56db478f46ec690e9c4d548edc706c67c5f0bf",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "detail": {
+              "bias": "Unreal",
+              "curve": "linear",
+              "flip_rows": false,
+              "formats": [
+                35
+              ],
+              "sign": [
+                -1,
+                1
+              ],
+              "span": "inverse-0.2495",
+              "units": "Ndc",
+              "zero": [
+                32767,
+                65535
+              ]
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 73,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-unreal",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "unreal",
+          "evidence": {
+            "strong": [
+              [
+                "layout",
+                "binaries"
+              ],
+              [
+                "exe",
+                "*-win64-shipping.exe"
+              ],
+              [
+                "exe",
+                "*-wingdk-shipping.exe"
+              ],
+              [
+                "window",
+                "unrealwindow"
+              ],
+              [
+                "branch",
+                "++ue*"
+              ]
+            ],
+            "weak": [
+              [
+                "project",
+                "content\\"
+              ],
+              [
+                "project",
+                "engine\\"
+              ],
+              [
+                "install",
+                "engine\\"
+              ]
+            ]
+          },
+          "flavour": "unspecified",
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "Unreal Engine motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-unreal4": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "7a9c45c26eb299b6a6a069041be1e16c274bb1ce215b5aa2af4f1975c3115d37",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "detail": {
+              "bias": "Unreal",
+              "curve": "linear",
+              "flip_rows": false,
+              "formats": [
+                35,
+                11
+              ],
+              "sign": [
+                -1,
+                1
+              ],
+              "span": "inverse-0.2495",
+              "units": "Ndc",
+              "zero": [
+                32767,
+                65535
+              ]
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 67,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-unreal4",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "unreal",
+          "evidence": {
+            "strong": [
+              [
+                "layout",
+                "binaries"
+              ],
+              [
+                "exe",
+                "*-win64-shipping.exe"
+              ],
+              [
+                "exe",
+                "*-wingdk-shipping.exe"
+              ],
+              [
+                "window",
+                "unrealwindow"
+              ],
+              [
+                "branch",
+                "++ue*"
+              ]
+            ],
+            "weak": [
+              [
+                "project",
+                "content\\"
+              ],
+              [
+                "project",
+                "engine\\"
+              ],
+              [
+                "install",
+                "engine\\"
+              ]
+            ]
+          },
+          "flavour": "ue4",
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "Unreal Engine motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "motion-unreal5": {
+      "dependency_digest": "717cf79c6e37e845ae9b13af265b4de6bc0d4d7e287b777146a514838fecfcb2",
+      "fact_digest": "bff8e3380a575783ed103eb1f0a460ba0e9208eaa1292616e744d68ba652eefe",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Unreal Engine",
+        "fields": [
+          {
+            "detail": {
+              "bias": "Unreal5",
+              "curve": "signed-square",
+              "flip_rows": false,
+              "formats": [
+                35,
+                11
+              ],
+              "sign": [
+                -1,
+                1
+              ],
+              "span": "0.5-over-0.2495-squared",
+              "units": "Ndc",
+              "zero": [
+                32767,
+                65535
+              ]
+            },
+            "field": "motion",
+            "kind": "hint",
+            "line": 70,
+            "path": "source/native/scene_feed/engine_motion.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 72
+            },
+            "value": "audit-seed"
+          }
+        ],
+        "game_id": null,
+        "id": "motion-unreal5",
+        "license": "MIT",
+        "match": {
+          "coordinates": "presented-image",
+          "engine": "unreal",
+          "evidence": {
+            "strong": [
+              [
+                "layout",
+                "binaries"
+              ],
+              [
+                "exe",
+                "*-win64-shipping.exe"
+              ],
+              [
+                "exe",
+                "*-wingdk-shipping.exe"
+              ],
+              [
+                "window",
+                "unrealwindow"
+              ],
+              [
+                "branch",
+                "++ue*"
+              ]
+            ],
+            "weak": [
+              [
+                "project",
+                "content\\"
+              ],
+              [
+                "project",
+                "engine\\"
+              ],
+              [
+                "install",
+                "engine\\"
+              ]
+            ]
+          },
+          "flavour": "ue5",
+          "timing": "learning-without-prior-hint"
+        },
+        "name": "Unreal Engine motion hint",
+        "paths": [
+          "source/native/scene_feed/engine_motion.h",
+          "source/native/scene_feed/engine_fingerprint.h",
+          "source/native/scene_feed/discovery.cpp",
+          "source/native/scene_feed/live.cpp",
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/shaders/compose.hlsl"
+        ],
+        "reason": "A fingerprint and matching view format seed the first image audit. No texture slot is implied.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/discovery.cpp",
+        "source/native/scene_feed/engine_fingerprint.h",
+        "source/native/scene_feed/engine_motion.h",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h",
+        "source/native/scene_feed/shaders/compose.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "sdk-transfer": {
+      "dependency_digest": "05fb922de8e7aa13be8ef8f745beeea7487b80340a9d1191f39c8f06b0da6b64",
+      "fact_digest": "7110bc6d98fdb2f2d30d1582e567ea5f898c50eafaac9c4664a2c70cb3b2c516",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "input_mask_to_d3d12": {
+                "1": 0,
+                "12": 192,
+                "128": 0,
+                "16": 2048,
+                "2": 8,
+                "20": 2755,
+                "256": 4,
+                "32": 1024,
+                "4": 64,
+                "64": 512,
+                "8": 128
+              },
+              "unknown": "reject"
+            },
+            "field": "resource_state",
+            "kind": "algorithm",
+            "line": 57,
+            "path": "source/native/game_inputs/game_inputs_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 91
+            },
+            "value": "FfxState"
+          },
+          {
+            "detail": {
+              "input_mask_to_d3d12": {
+                "1": 8,
+                "2": 64,
+                "4": 2048,
+                "6": 2755,
+                "8": 1024
+              },
+              "unknown": "reject"
+            },
+            "field": "resource_state",
+            "kind": "algorithm",
+            "line": 75,
+            "path": "source/native/game_inputs/game_inputs_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 91
+            },
+            "value": "Fsr2State"
+          },
+          {
+            "detail": {
+              "copy": "Copy subresource zero, restore source state and leave the destination compute readable.",
+              "immediate": "Only-now tag and usable graphics command list.",
+              "resources": [
+                "depth",
+                "motion",
+                "hudless",
+                "ui"
+              ]
+            },
+            "field": "tag_lifetime",
+            "kind": "algorithm",
+            "line": 479,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "xefg-tag-or-present-copy"
+          },
+          {
+            "detail": {
+              "normalized_coefficients": 11,
+              "requires": [
+                "known camera",
+                "consecutive IDs",
+                "no reset"
+              ],
+              "transform": "Current inverse view-projection followed by previous view-projection."
+            },
+            "field": "camera_history",
+            "kind": "algorithm",
+            "line": 213,
+            "path": "source/native/game_inputs/game_inputs_fg.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "consecutive-frame-pair"
+          }
+        ],
+        "game_id": null,
+        "id": "sdk-transfer",
+        "license": "MIT",
+        "match": {
+          "pass": "sdk-transfer"
+        },
+        "name": "Resource state translation and FG tag lifetime",
+        "paths": [
+          "source/native/game_inputs/game_inputs_policy.h",
+          "source/native/game_inputs/game_inputs_fg.cpp",
+          "source/native/game_inputs/game_inputs.cpp"
+        ],
+        "reason": "FFX and FSR2 use distinct state masks. For XeSS-FG, tag lifetime determines whether a copy is recorded immediately or at presentation.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/game_inputs/game_inputs.cpp",
+        "source/native/game_inputs/game_inputs_fg.cpp",
+        "source/native/game_inputs/game_inputs_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "temporal-timing": {
+      "dependency_digest": "9d650b2682b1ea0a0c51e20fe50dde59e59b7f5038188272843e240b3a9a4255",
+      "fact_digest": "f37be65a4e4433b78ad6afb93837be2d9645b6e4f2e0a81efcf682ccf75b82a4",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "bases": [
+                2,
+                3
+              ],
+              "center": 0.5,
+              "first_step": 1,
+              "phase_range": [
+                8,
+                96
+              ],
+              "phases": "Ceiling of eight times the squared output to render width ratio."
+            },
+            "field": "jitter_sequence",
+            "kind": "algorithm",
+            "line": 2982,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 91
+            },
+            "value": "centered-halton"
+          },
+          {
+            "detail": {
+              "excludes": [
+                "declared jitter",
+                "omitted TAA",
+                "no applied jitter",
+                "mixed offsets"
+              ]
+            },
+            "field": "jitter_ownership",
+            "kind": "algorithm",
+            "line": 3001,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "own-offset-requires-unmixed-fresh-depth"
+          },
+          {
+            "detail": {
+              "hitch": "Restart the stability timer and retain the interval average.",
+              "new_interval_weight": 0.1,
+              "pace_hitch_factor": 3.0,
+              "pace_hitch_min_ms": 50
+            },
+            "field": "frame_pace",
+            "kind": "algorithm",
+            "line": 2790,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "steady-presentation-window"
+          },
+          {
+            "detail": {
+              "retry_multiplier": 2,
+              "scene_ask_max_ms": 8000,
+              "scene_ask_ms": 2000,
+              "unity_steady_ms": 2000
+            },
+            "field": "scene_request",
+            "kind": "algorithm",
+            "line": 2835,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "unity-event-retry"
+          },
+          {
+            "detail": {
+              "milliseconds": {
+                "pause": 2000.0,
+                "slow": 50.0
+              }
+            },
+            "field": "frame_timing",
+            "kind": "algorithm",
+            "line": 4548,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "frame-and-own-processing-time"
+          }
+        ],
+        "game_id": null,
+        "id": "temporal-timing",
+        "license": "MIT",
+        "match": {
+          "pass": "frame-timing",
+          "scope": "live-scene-feed"
+        },
+        "name": "Projection jitter and scene request timing",
+        "paths": [
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/live.cpp"
+        ],
+        "reason": "Projection offsets use the render and output widths. The Unity scene request follows stable presentation with a bounded retry delay.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "ui-composition": {
+      "dependency_digest": "8c0764785f52c544f9f97c0afc9a232d8cfb8de2eda07f22f8d0a375c2964186",
+      "fact_digest": "606588fd5f52bbb7a94b2f7a93c4ecf1f835977f0b833f3a4e2b71ca0e3bdcc3",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "sure_apart": 3
+            },
+            "field": "ui_separation",
+            "kind": "algorithm",
+            "line": 76,
+            "path": "source/native/scene_feed/layer_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "cleared-layer-draw-score"
+          },
+          {
+            "detail": {
+              "changed_min": 3,
+              "changed_share_below": 0.25,
+              "columns": 128,
+              "common_min_share_of_sum": 0.3333333333333333,
+              "maximum_gap_frames": 12,
+              "moving_min_share": 0.025,
+              "ready_votes": 3,
+              "rows": 72
+            },
+            "field": "ui_mask",
+            "kind": "algorithm",
+            "line": 200,
+            "path": "source/native/scene_feed/layer_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "sparse-overlap-and-motion"
+          },
+          {
+            "detail": {
+              "minimum_scale": 1,
+              "relative_threshold": 0.00024
+            },
+            "field": "ui_difference",
+            "kind": "algorithm",
+            "line": 24,
+            "path": "source/native/scene_feed/shaders/layers.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "relative-rgb-difference"
+          },
+          {
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 96,
+            "path": "source/native/scene_feed/shaders/layers.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "replace-interface-with-pre-ui-pixels"
+          },
+          {
+            "field": "ui_restore",
+            "kind": "algorithm",
+            "line": 104,
+            "path": "source/native/scene_feed/shaders/layers.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "restore-only-changed-interface-pixels"
+          }
+        ],
+        "game_id": null,
+        "id": "ui-composition",
+        "license": "MIT",
+        "match": {
+          "pass": "ui-composition",
+          "scope": "private-layer-probe"
+        },
+        "name": "Interface validation, cleaning and restoration",
+        "paths": [
+          "source/native/scene_feed/layer_policy.h",
+          "source/native/scene_feed/shaders/layers.hlsl",
+          "source/native/scene_feed/layer_probe.h"
+        ],
+        "reason": "Sampled RGB differences identify a sparse persistent overlay over moving scenery. The comparison can also accept a quiet frame.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/layer_policy.h",
+        "source/native/scene_feed/layer_probe.h",
+        "source/native/scene_feed/shaders/layers.hlsl"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "unity-urp": {
+      "dependency_digest": "b1fc02a3bcefd9b59ca340debd023247953fe6910a222d66b361b9cad1449a75",
+      "fact_digest": "62ebd0d16bb6388c55baea73efee48a867d132334961511acf8aa7c44262513a",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": "Unity",
+        "fields": [
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 24,
+            "path": "source/native/scene_feed/unity/UrpEvents.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 79
+            },
+            "value": "request-motion-pass"
+          }
+        ],
+        "game_id": null,
+        "id": "unity-urp",
+        "license": "MIT",
+        "match": {
+          "camera": "full-primary-display",
+          "pipeline": "urp",
+          "runtime": "mono",
+          "timing": "before-postprocessing"
+        },
+        "name": "Unity URP motion request",
+        "paths": [
+          "source/native/scene_feed/unity/UrpEvents.cs",
+          "source/native/scene_feed/unity_screen.cpp"
+        ],
+        "reason": "The managed render feature requests motion for a game camera. A request does not establish a bound texture.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/unity/UrpEvents.cs",
+        "source/native/scene_feed/unity_screen.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "velocity-learning": {
+      "dependency_digest": "9d650b2682b1ea0a0c51e20fe50dde59e59b7f5038188272843e240b3a9a4255",
+      "fact_digest": "1b646af408f06704190af4d5ddda218c07faf273975f4786be0a65247695ba0b",
+      "facts": {
+        "api": null,
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "camera_moved_pixels": 1.5,
+              "dominant_margin": 1.2,
+              "dominant_ratio": 0.85,
+              "dominant_win_share": 0.9,
+              "hint_pairs": 4,
+              "min_audit_pairs": 12,
+              "min_audit_samples": 2000,
+              "min_still_cost": 1.5,
+              "neutral_share": 0.02,
+              "proven_ratio": 0.72,
+              "reject_audit_pairs": 48,
+              "reproven_ratio": 0.85,
+              "tie_share": 1.005,
+              "win_share": 0.75
+            },
+            "field": "motion_validation",
+            "kind": "algorithm",
+            "line": 1517,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 89
+            },
+            "value": "warped-cost-and-win-share"
+          },
+          {
+            "detail": {
+              "max_mover_pairs": 64,
+              "min_mover_pairs": 16,
+              "min_movers": 400,
+              "mover_share": 0.85,
+              "mover_still_share": 1.05,
+              "movers_empty": 0.7,
+              "movers_lost": 1.1,
+              "movers_over": 0.5
+            },
+            "field": "motion_sparse",
+            "kind": "algorithm",
+            "line": 1646,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "moving-regions-without-dense-vectors"
+          },
+          {
+            "detail": {
+              "lost_ratio": 1.0,
+              "lost_windows": 2,
+              "retry": "Double rejected wait up to the cap, with a separate delay for a held reading.",
+              "retry_frames": 900,
+              "retry_frames_max": 7200,
+              "retry_held_frames": 60,
+              "watch_every_frames": 32,
+              "watch_window_pairs": 8
+            },
+            "field": "motion_monitor",
+            "kind": "algorithm",
+            "line": 1505,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "watch-loss-and-retry"
+          },
+          {
+            "detail": {
+              "carry": "On the same texture and route, allow the same, unknown or previously seen pass layout.",
+              "kept": 8,
+              "recheck_frames": 120,
+              "signature": [
+                "route",
+                "pass",
+                "depth format",
+                "same grid",
+                "offset"
+              ]
+            },
+            "field": "motion_layout",
+            "kind": "algorithm",
+            "line": 1938,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "route-and-pass-continuity"
+          },
+          {
+            "detail": {
+              "match": [
+                "texture key",
+                "width",
+                "height",
+                "format",
+                "bias",
+                "route"
+              ],
+              "remove_on_lookup": true
+            },
+            "field": "motion_cache",
+            "kind": "algorithm",
+            "line": 2124,
+            "path": "source/native/scene_feed/live_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "proven-transient-resource"
+          },
+          {
+            "detail": {
+              "excludes": "Game-declared readings are not written back.",
+              "identity": [
+                "velocity format",
+                "screen orientation convention",
+                "render layout"
+              ],
+              "requires_new_evidence": true
+            },
+            "field": "motion_hint",
+            "kind": "algorithm",
+            "line": 1491,
+            "path": "source/native/scene_feed/live.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "cross-run-screen-reading"
+          }
+        ],
+        "game_id": null,
+        "id": "velocity-learning",
+        "license": "MIT",
+        "match": {
+          "pass": "motion-validation",
+          "scope": "live-scene-feed"
+        },
+        "name": "Motion decoding evidence and reuse",
+        "paths": [
+          "source/native/scene_feed/live_policy.h",
+          "source/native/scene_feed/live.cpp"
+        ],
+        "reason": "Successive warped and unwarped image costs test the decoder. Engine and saved readings only seed the audit.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/live.cpp",
+        "source/native/scene_feed/live_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "vk-attachments": {
+      "dependency_digest": "bab2228558544d8bdbaf2ef5185939e82a9e11b98769bf30f84c613dbd00d807",
+      "fact_digest": "24ee5d0bc5e6b809b7666b80e9d44672ed6b54108d0105ffbd6c1d0017492a6c",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "allowed_formats": [
+                124,
+                125,
+                126,
+                128,
+                129,
+                130
+              ]
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 10,
+            "path": "source/native/scene_feed/vulkan_observer_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "depth-attachment"
+          },
+          {
+            "detail": {
+              "ranks": {
+                "103": 4,
+                "83": 6
+              }
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 13,
+            "path": "source/native/scene_feed/vulkan_observer_policy.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 80
+            },
+            "value": "color-attachment"
+          }
+        ],
+        "game_id": null,
+        "id": "vk-attachments",
+        "license": "MIT",
+        "match": {
+          "format_namespace": "VkFormat",
+          "pass": "attachments"
+        },
+        "name": "Vulkan attachment selection",
+        "paths": [
+          "source/native/scene_feed/vulkan_observer_policy.h",
+          "source/native/scene_feed/vulkan_observer.cpp"
+        ],
+        "reason": "The observed draw sequence and image usage determine copy candidates. Format numbers are Vulkan enumerants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/vulkan_observer.cpp",
+        "source/native/scene_feed/vulkan_observer_policy.h"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    },
+    "vk-camera": {
+      "dependency_digest": "28d119d8ca257ef0933fe55a1af22fc4db3d805bf53c3a33f3b2c43587acc434",
+      "fact_digest": "2aaf3363b5b0057a3753fc91585d86ffb551d729f385cb61c13af321b983d0b9",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "Michael Robles"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 944,
+            "path": "source/native/scene_feed/vulkan_camera.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "bound-view"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 1088,
+            "path": "source/native/scene_feed/vulkan_camera.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 84
+            },
+            "value": "motion-agreement"
+          },
+          {
+            "detail": {
+              "scope": "tagged-upscale-call"
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 1230,
+            "path": "source/native/scene_feed/vulkan_front.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 95
+            },
+            "value": "frame-reset"
+          }
+        ],
+        "game_id": null,
+        "id": "vk-camera",
+        "license": "MIT",
+        "match": {
+          "compare": [
+            "plain",
+            "jittered"
+          ],
+          "sources": [
+            "Uniform",
+            "Storage",
+            "Push",
+            "Address"
+          ]
+        },
+        "name": "Vulkan camera and reprojection",
+        "paths": [
+          "source/native/scene_feed/vulkan_camera.cpp",
+          "source/native/scene_feed/vulkan_front.cpp",
+          "source/native/scene_feed/vulkan_camera_policy.h"
+        ],
+        "reason": "The producer compares the camera's own motion against reprojection, both with and without jitter.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "NOTICE.md",
+        "source/native/scene_feed/vulkan_camera.cpp",
+        "source/native/scene_feed/vulkan_camera_policy.h",
+        "source/native/scene_feed/vulkan_front.cpp"
+      ],
+      "source_commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "version": 1
+    }
+  },
+  "repository": "dashdogy/MFG-Unlocker",
+  "schema_version": 1
+}

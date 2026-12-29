@@ -1,0 +1,310 @@
+{
+  "commit": "7ce3862b55f1449aa456fadc84c9f6cc5eef5aef",
+  "extractor": "community_engines",
+  "files": {
+    "LICENSE": "2ba5dbb74924a08b294a960fb51b3f03b1adbf5f34aa7e2850649de3320a9cbc",
+    "docs/taa.md": "609755a4177a7a8d584f47dbe585e9a7f46a507c87ffd0e27110698e0b753120",
+    "src/renderer/dlss_pass.cpp": "ae2c81c055dc899d205988624fb3fab07219ed61fba9a049fe3a9ee602f2d8c6",
+    "src/renderer/dlss_pass.h": "221a19ea6908d594a3e5556679635d907cccd2fe800a2f9e5751846e2b56866e",
+    "src/renderer/jitter.cpp": "37919f435b6b479473a72fa41c9645a84de941e90599423b2e5d290bd10d1a7f",
+    "src/renderer/taa.cpp": "e4beee1238fb6bcb2758fb340323a9ed796063d03c6740f38f78ad0719982410",
+    "src/upscaler/dlss.cpp": "24a2939e547f02254ab9240bc71fcc73b41b2edc451e589110f31b8c3f2fbbc2"
+  },
+  "jobs": {
+    "catalyst-compute": {
+      "dependency_digest": "8a49b813d34a9b6a3cec0a2416462f85eec363a0d64d0f56ff4a15ffaca42af6",
+      "fact_digest": "1a7b9ffce0589185958a0b9ad2d4b53f99b650195c89050b80bbd2e47c25ff70",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Catalyst Clarity contributors"
+        ],
+        "engine": "Frostbite",
+        "fields": [
+          {
+            "detail": {
+              "reason": "Only the pixel path is consumed by the replacement."
+            },
+            "field": "pass",
+            "kind": "blocked",
+            "line": 16,
+            "path": "docs/taa.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 40
+            },
+            "value": "compute-layout-unresolved"
+          }
+        ],
+        "game_id": "mirrors-edge-catalyst",
+        "id": "catalyst-compute",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader_label": "TAAResolve",
+          "stage": "cs"
+        },
+        "name": "Mirror's Edge Catalyst",
+        "paths": [
+          "src/renderer/taa.cpp",
+          "docs/taa.md"
+        ],
+        "reason": "The alternate compute branch has no equivalent verified binding table in the mod.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "docs/taa.md",
+        "src/renderer/taa.cpp"
+      ],
+      "source_commit": "7ce3862b55f1449aa456fadc84c9f6cc5eef5aef",
+      "version": 1
+    },
+    "catalyst-taa": {
+      "dependency_digest": "8062969cfb0cb06f6c54797e63226967f74ee42fc00bdca4dcf8e1b53714ea2a",
+      "fact_digest": "0d104fa21370f1f9c736345235e7d31bede8896fce2228ee929386db84b94954",
+      "facts": {
+        "api": "dx11",
+        "authors": [
+          "Catalyst Clarity contributors"
+        ],
+        "engine": "Frostbite",
+        "fields": [
+          {
+            "detail": {
+              "reversed_z": true
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 20,
+            "method": "shader.srv",
+            "path": "src/renderer/dlss_pass.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 20,
+            "method": "shader.srv",
+            "path": "src/renderer/dlss_pass.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 20,
+            "method": "shader.srv",
+            "path": "src/renderer/dlss_pass.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "detail": {
+              "history_rtv": 2
+            },
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 21,
+            "method": "shader.output",
+            "path": "src/renderer/dlss_pass.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "rtv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "basis": "frame-capture"
+            },
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 34,
+            "method": "shader.srv",
+            "path": "docs/taa.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 90
+            },
+            "value": "srv",
+            "words": [
+              4
+            ]
+          },
+          {
+            "detail": {
+              "coverage": "full",
+              "jittered": false,
+              "ndc_to_uv": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 249,
+            "path": "src/renderer/dlss_pass.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "ndc-current-minus-previous"
+          },
+          {
+            "detail": {
+              "default_sign": [
+                -1,
+                1
+              ],
+              "index_offset": 0
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 22,
+            "path": "src/renderer/jitter.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "engine-phase-table"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 236,
+            "path": "src/renderer/dlss_pass.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "explicit-or-recreated-or-frame-gap"
+          },
+          {
+            "detail": {
+              "output": "display-or-larger-taa-target"
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 198,
+            "path": "src/renderer/dlss_pass.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "viewport-limited-by-color"
+          },
+          {
+            "detail": {
+              "rtv": [
+                3,
+                4
+              ],
+              "srv": [
+                5,
+                6
+              ]
+            },
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 20,
+            "path": "src/renderer/dlss_pass.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "runners-vision-temporal-mask"
+          },
+          {
+            "detail": {
+              "bytes": 1120,
+              "convention": "row-vector",
+              "offsets": {
+                "cameraPos": 720,
+                "crViewProjMatrix": 224,
+                "prevViewProjMatrix": 288,
+                "projMatrix": 96,
+                "viewMatrix": 32,
+                "viewProjMatrix": 160
+              }
+            },
+            "field": "camera",
+            "kind": "hint",
+            "line": 80,
+            "path": "docs/taa.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 78
+            },
+            "value": "viewConstants"
+          }
+        ],
+        "game_id": "mirrors-edge-catalyst",
+        "id": "catalyst-taa",
+        "license": "MIT",
+        "match": {
+          "hdr_formats": [
+            10,
+            26
+          ],
+          "hdr_rtv": 1,
+          "hdr_srv": 3,
+          "pass": "taa",
+          "shader_label": "TAAResolvePs",
+          "stage": "ps"
+        },
+        "name": "Mirror's Edge Catalyst",
+        "paths": [
+          "src/renderer/taa.cpp",
+          "src/renderer/dlss_pass.cpp",
+          "src/renderer/dlss_pass.h",
+          "src/upscaler/dlss.cpp",
+          "docs/taa.md",
+          "src/renderer/jitter.cpp"
+        ],
+        "reason": "The HDR color resolve excludes the single-channel mask pass. Its shader label is from frame captures.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "docs/taa.md",
+        "src/renderer/dlss_pass.cpp",
+        "src/renderer/dlss_pass.h",
+        "src/renderer/jitter.cpp",
+        "src/renderer/taa.cpp",
+        "src/upscaler/dlss.cpp"
+      ],
+      "source_commit": "7ce3862b55f1449aa456fadc84c9f6cc5eef5aef",
+      "version": 1
+    }
+  },
+  "repository": "eonflux7/catalyst-clarity",
+  "schema_version": 1
+}

@@ -1,0 +1,361 @@
+{
+  "commit": "82d2d81e00ef07ebd0a7633506a326361b3237bd",
+  "extractor": "community_re",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "THIRD_PARTY_NOTICES.txt": "1d8b88bd59f584d6e1f63797698f23b5ab6a8ce213bde9dda2a4df375e6ba4c9",
+    "src/helper.cpp": "f0672f52a01008c6345f42e2c4313cc83ff7da7c446da1803ec1dae1cb0b3984",
+    "src/jitter.inl": "a3c32d51e40a5e170d01792f845da8fb5e22f0d0ea831c998fa54e0815ae25c3",
+    "src/main.cpp": "df47e15b8ba14bcba29cf8e674d5c39e54d3c3c48aaa8ba4aabc05a763c1215f",
+    "src/objects.inl": "fb67982dc3beba9aeb862ce5ea47be5a23f375a73f0dc0472cd950946450981a",
+    "src/roundtrip.inl": "7c368912356afb78fd3efb93d8f9b8b4700a551057f8783105b40e2d712bf079"
+  },
+  "jobs": {
+    "dx9-camera": {
+      "dependency_digest": "c8c1dd690f5507398119f1cf6691c11da953baf62bd7f9128487f6d44959c673",
+      "fact_digest": "698b9860977ffe663d29f2174f4675ae8a58ff08f60863dc024e25828b649178",
+      "facts": {
+        "api": "dx9",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "MT Framework",
+        "fields": [
+          {
+            "detail": {
+              "layout": "row-major",
+              "minimum_registers": 4,
+              "register_set": "float4",
+              "selection": "first valid scene transform"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 242,
+            "method": "shader.ctab",
+            "path": "src/objects.inl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "fViewProj"
+          }
+        ],
+        "game_id": "resident-evil-6",
+        "id": "dx9-camera",
+        "license": "MIT",
+        "match": {
+          "ctab": "fViewProj",
+          "pass": "scene",
+          "stage": "vs"
+        },
+        "name": "Resident Evil 6",
+        "paths": [
+          "src/main.cpp",
+          "src/objects.inl"
+        ],
+        "reason": "Find the named vertex constant in each shader's own table.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/objects.inl"
+      ],
+      "source_commit": "82d2d81e00ef07ebd0a7633506a326361b3237bd",
+      "version": 2
+    },
+    "dx9-tonemap": {
+      "dependency_digest": "44a4b0c5b95b3f9c891292b25ac0c3273b51f7519a43d2f7b0db9278897b6f86",
+      "fact_digest": "754607bf8bf343319b37cf89bf2b5bfe11a32a9e0a39edf64e22a66f577f4976",
+      "facts": {
+        "api": "dx9",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "MT Framework",
+        "fields": [
+          {
+            "detail": {
+              "timing": "before tonemap"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 841,
+            "method": "shader.srv",
+            "path": "src/objects.inl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-6",
+        "id": "dx9-tonemap",
+        "license": "MIT",
+        "match": {
+          "pass": "tonemap",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "1009a8dd"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 6",
+        "paths": [
+          "src/main.cpp",
+          "src/objects.inl",
+          "src/roundtrip.inl"
+        ],
+        "reason": "The first tone mapping draw identifies the scene input.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/objects.inl",
+        "src/roundtrip.inl"
+      ],
+      "source_commit": "82d2d81e00ef07ebd0a7633506a326361b3237bd",
+      "version": 2
+    },
+    "dx9ex-camera": {
+      "dependency_digest": "c8c1dd690f5507398119f1cf6691c11da953baf62bd7f9128487f6d44959c673",
+      "fact_digest": "6dd7b7d4f9bfbaf6c990f52a2cca6e61d262d2bed2396858ce66880a64a18f10",
+      "facts": {
+        "api": "dx9ex",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "MT Framework",
+        "fields": [
+          {
+            "detail": {
+              "layout": "row-major",
+              "minimum_registers": 4,
+              "register_set": "float4",
+              "selection": "first valid scene transform"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 242,
+            "method": "shader.ctab",
+            "path": "src/objects.inl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "fViewProj"
+          }
+        ],
+        "game_id": "resident-evil-6",
+        "id": "dx9ex-camera",
+        "license": "MIT",
+        "match": {
+          "ctab": "fViewProj",
+          "pass": "scene",
+          "stage": "vs"
+        },
+        "name": "Resident Evil 6",
+        "paths": [
+          "src/main.cpp",
+          "src/objects.inl"
+        ],
+        "reason": "Find the named vertex constant in each shader's own table.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/objects.inl"
+      ],
+      "source_commit": "82d2d81e00ef07ebd0a7633506a326361b3237bd",
+      "version": 2
+    },
+    "dx9ex-tonemap": {
+      "dependency_digest": "44a4b0c5b95b3f9c891292b25ac0c3273b51f7519a43d2f7b0db9278897b6f86",
+      "fact_digest": "a38c316ef01bd470b2997b7512dd307b918d1e767c9a6af4a4716eef919f04aa",
+      "facts": {
+        "api": "dx9ex",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "MT Framework",
+        "fields": [
+          {
+            "detail": {
+              "timing": "before tonemap"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 841,
+            "method": "shader.srv",
+            "path": "src/objects.inl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 97
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "resident-evil-6",
+        "id": "dx9ex-tonemap",
+        "license": "MIT",
+        "match": {
+          "pass": "tonemap",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "1009a8dd"
+          },
+          "stage": "ps"
+        },
+        "name": "Resident Evil 6",
+        "paths": [
+          "src/main.cpp",
+          "src/objects.inl",
+          "src/roundtrip.inl"
+        ],
+        "reason": "The first tone mapping draw identifies the scene input.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp",
+        "src/objects.inl",
+        "src/roundtrip.inl"
+      ],
+      "source_commit": "82d2d81e00ef07ebd0a7633506a326361b3237bd",
+      "version": 2
+    },
+    "shared-helper": {
+      "dependency_digest": "05f170fd29368187a2505dca29b185f2c74fe60f602581f7881d3bc4d16186ba",
+      "fact_digest": "b6769352784ac83cb5a99a1e14f7ace0c589e030b7ba5bb074f18596222b6c3b",
+      "facts": {
+        "api": "dx9ex",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "MT Framework",
+        "fields": [
+          {
+            "detail": {
+              "divisors": [
+                1,
+                255,
+                65025
+              ],
+              "encoding": "packed RGB",
+              "reversed": false
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 709,
+            "path": "src/objects.inl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Decode the first full-size color target before tone mapping"
+          },
+          {
+            "detail": {
+              "source": "camera reconstruction",
+              "units": "render pixels"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 109,
+            "path": "src/helper.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Reproject decoded depth with unjittered current and previous transforms"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 902,
+            "path": "src/objects.inl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Optional object replay needs world or skinning history and depth writes"
+          },
+          {
+            "detail": {
+              "bases": [
+                2,
+                3
+              ],
+              "phases": 16
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 48,
+            "path": "src/jitter.inl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Generate and apply projection offsets"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 208,
+            "path": "src/roundtrip.inl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 88
+            },
+            "value": "Invalidate history on a mode change, a camera cut or missing prior transform"
+          }
+        ],
+        "game_id": "resident-evil-6",
+        "id": "shared-helper",
+        "license": "MIT",
+        "match": {
+          "destination": "dx11",
+          "pass": "pre-tonemap"
+        },
+        "name": "Resident Evil 6",
+        "paths": [
+          "src/helper.cpp",
+          "src/jitter.inl",
+          "src/main.cpp",
+          "src/objects.inl",
+          "src/roundtrip.inl"
+        ],
+        "reason": "The optional shared-texture path sends the scene to a D3D11 helper.",
+        "route": "bridge"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/helper.cpp",
+        "src/jitter.inl",
+        "src/main.cpp",
+        "src/objects.inl",
+        "src/roundtrip.inl"
+      ],
+      "source_commit": "82d2d81e00ef07ebd0a7633506a326361b3237bd",
+      "version": 2
+    }
+  },
+  "repository": "GreatDanish1026/RE6DLSS",
+  "schema_version": 1
+}

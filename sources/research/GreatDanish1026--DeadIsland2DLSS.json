@@ -1,0 +1,858 @@
+{
+  "commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "README.md": "9e986a618101c3b93fb404df6d21067215f7ba7d7a2b55c4dd57c5042c1f4274",
+    "THIRD_PARTY_NOTICES.txt": "1a29abbfe20381f881077c4e82c1752a955c655f8ef2ccae046d93dbb7777439",
+    "docs/FINDINGS.md": "50b11c165157097b9c6a306adb26e81999bbbcfe538d38bd235f2572b3d90142",
+    "src/framegen.cpp": "b5145fc67f1f4c87a0b55c1ad74e4f363a1585461e85455a8f157a23598a27f5",
+    "src/fsr2dlss.cpp": "e61792e17e3f2d237e6b0fc97a13f6ead5af6a9a6ccc11b982fcf9df00d4515d",
+    "src/main.cpp": "d4bc2e67d9c66399508cdfeb541bc30355919930402d5b52512f1af59dd5e7ac"
+  },
+  "jobs": {
+    "fsr-off-taa": {
+      "dependency_digest": "f1d813bf1a90cf112b71eec2a660cdb36698bf6a9a7c749175095b94aacbd66c",
+      "fact_digest": "62838bf0a30d86718ad78e0308dfbf8d4bd5dac87055908e13741538cb1f1a76",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 124,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 124,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 124,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 125,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              6
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 125,
+            "method": "shader.output",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "fsr-off-taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "3e816dfc"
+          },
+          "stage": "cs"
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/main.cpp",
+          "README.md",
+          "docs/FINDINGS.md"
+        ],
+        "reason": "Native TAA with FSR disabled. The View buffer was not identified on this path.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/main.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    },
+    "fsr2-accumulate": {
+      "dependency_digest": "93c3ef3c000cf516facaf787450cefeff865f652a95765fd8ccc401aa8e13a38",
+      "fact_digest": "47d5c60db1ea7caa8e8943102887c41fece7297e08490c2ffd2ff5fac9f74cb7",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 536,
+            "method": "shader.output",
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              2
+            ]
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 108,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              3
+            ]
+          },
+          {
+            "detail": {
+              "dwords": 37,
+              "root_constants": 2
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 61,
+            "method": "shader.root-cbv",
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "fsr2",
+            "words": [
+              2,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "display_offset_bytes": 8,
+              "render_offset_bytes": 0,
+              "root_constants": 2
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 527,
+            "method": "shader.root-cbv",
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uint2",
+            "words": [
+              2,
+              0
+            ]
+          },
+          {
+            "detail": {
+              "offset_bytes": 40,
+              "root_constants": 2
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 529,
+            "method": "shader.root-cbv",
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "pixels++",
+            "words": [
+              2,
+              40
+            ]
+          },
+          {
+            "detail": {
+              "root_constants": 2
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 530,
+            "method": "shader.root-cbv",
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "counter",
+            "words": [
+              2,
+              28
+            ]
+          },
+          {
+            "detail": {
+              "offset_bytes": 28,
+              "root_constants": 2
+            },
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 583,
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Reset on counter wrap, zero or changed extent"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 605,
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Scale UV velocity by the active render size unless configured for pixels"
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "fsr2-accumulate",
+        "license": "MIT",
+        "match": {
+          "index": 5,
+          "pass": "fsr2-accumulate",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "fbd2dd5b"
+          },
+          "srv_table": 1,
+          "stage": "cs",
+          "uav_table": 0
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/main.cpp",
+          "src/fsr2dlss.cpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "Captured FSR 2 permutation in command-list order, correlated by constants and active sizes.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/fsr2dlss.cpp",
+        "src/main.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    },
+    "fsr2-depth-clip": {
+      "dependency_digest": "93c3ef3c000cf516facaf787450cefeff865f652a95765fd8ccc401aa8e13a38",
+      "fact_digest": "523917ba468b53d68c423bc18d8b3f0ae4d5565ad337dcf75c7da3d01d2e80d0",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "pass",
+            "kind": "hint",
+            "line": 106,
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 80
+            },
+            "value": "Intermediate FSR 2 depth-clip stage"
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "fsr2-depth-clip",
+        "license": "MIT",
+        "match": {
+          "index": 3,
+          "pass": "fsr2-depth-clip",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "089f5b7b"
+          },
+          "srv_table": 1,
+          "stage": "cs",
+          "uav_table": 0
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/main.cpp",
+          "src/fsr2dlss.cpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "Captured FSR 2 permutation in command-list order, correlated by constants and active sizes.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/fsr2dlss.cpp",
+        "src/main.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    },
+    "fsr2-lock": {
+      "dependency_digest": "93c3ef3c000cf516facaf787450cefeff865f652a95765fd8ccc401aa8e13a38",
+      "fact_digest": "8f17c218ce9b5e9af0f8e14e16964bfd907e1ac130a973d8cabfa9ab4ce1ab94",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "pass",
+            "kind": "hint",
+            "line": 107,
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 80
+            },
+            "value": "Intermediate FSR 2 lock stage"
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "fsr2-lock",
+        "license": "MIT",
+        "match": {
+          "index": 4,
+          "pass": "fsr2-lock",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "3a8b05d2"
+          },
+          "srv_table": 1,
+          "stage": "cs",
+          "uav_table": 0
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/main.cpp",
+          "src/fsr2dlss.cpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "Captured FSR 2 permutation in command-list order, correlated by constants and active sizes.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/fsr2dlss.cpp",
+        "src/main.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    },
+    "fsr2-luminance": {
+      "dependency_digest": "93c3ef3c000cf516facaf787450cefeff865f652a95765fd8ccc401aa8e13a38",
+      "fact_digest": "c271ad794b52aed684c0b3a4e80f6bc25634195b925a3f1072bb1f018ebb9004",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 684,
+            "method": "shader.srv",
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "fsr2-luminance",
+        "license": "MIT",
+        "match": {
+          "index": 0,
+          "pass": "fsr2-luminance",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "07e74148"
+          },
+          "srv_table": 1,
+          "stage": "cs",
+          "uav_table": 0
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/main.cpp",
+          "src/fsr2dlss.cpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "Captured FSR 2 permutation in command-list order, correlated by constants and active sizes.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/fsr2dlss.cpp",
+        "src/main.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    },
+    "fsr2-prepare": {
+      "dependency_digest": "93c3ef3c000cf516facaf787450cefeff865f652a95765fd8ccc401aa8e13a38",
+      "fact_digest": "6357952123d94ce74904b16e66e7362e6089305311dddfd12e9e15b83d46da6e",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 104,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "fsr2-prepare",
+        "license": "MIT",
+        "match": {
+          "index": 1,
+          "pass": "fsr2-prepare",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "78b5ccfe"
+          },
+          "srv_table": 1,
+          "stage": "cs",
+          "uav_table": 0
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/main.cpp",
+          "src/fsr2dlss.cpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "Captured FSR 2 permutation in command-list order, correlated by constants and active sizes.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/fsr2dlss.cpp",
+        "src/main.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    },
+    "fsr2-reconstruct": {
+      "dependency_digest": "93c3ef3c000cf516facaf787450cefeff865f652a95765fd8ccc401aa8e13a38",
+      "fact_digest": "f0a254ce926cc7a6857fe187654bc5d549f8e610cbf619490be9b7cc1f416f28",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 690,
+            "method": "shader.srv",
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 691,
+            "method": "shader.srv",
+            "path": "src/fsr2dlss.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "fsr2-reconstruct",
+        "license": "MIT",
+        "match": {
+          "index": 2,
+          "pass": "fsr2-reconstruct",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "240d257d"
+          },
+          "srv_table": 1,
+          "stage": "cs",
+          "uav_table": 0
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/main.cpp",
+          "src/fsr2dlss.cpp",
+          "docs/FINDINGS.md",
+          "README.md"
+        ],
+        "reason": "Captured FSR 2 permutation in command-list order, correlated by constants and active sizes.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/fsr2dlss.cpp",
+        "src/main.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    },
+    "hdr-layers": {
+      "dependency_digest": "bbe68e6a1fbc51c7471abbb0e2e5e4ae237ccb3878e05d296d561b8360e33919",
+      "fact_digest": "14771e93d7d48ac2cc96c214ac35d105c638c594b923d4464c6a3aa42337cdec",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "requires": "current-frame copy matching swapchain extent and format"
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1287,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Copy the source of a full-size same-format transfer before the HDR UI composite"
+          },
+          {
+            "detail": {
+              "requires": "usable alpha",
+              "rtv": 0
+            },
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 1057,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Last full-size 8-bit RGBA or BGRA target on the same command list"
+          },
+          {
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 420,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Test the candidate alpha row before trusting the UI mask"
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": {
+                "RelativeWorldToClip": 64,
+                "TranslatedWorldToClip": 0,
+                "ViewToClip": 448,
+                "ViewToClipNoAA": 512,
+                "ViewToTranslatedWorld": 256
+              }
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1372,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Check coherent translated-world and projection matrices"
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "hdr-layers",
+        "license": "MIT",
+        "match": {
+          "pass": "hdr-composite",
+          "timing": "before-copy"
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/fsr2dlss.cpp",
+          "README.md",
+          "src/framegen.cpp"
+        ],
+        "reason": "The HDR copy and UI layer are dynamic evidence. An SDR frame can lack the copy.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp",
+        "src/fsr2dlss.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    },
+    "ue-velocity": {
+      "dependency_digest": "f1d813bf1a90cf112b71eec2a660cdb36698bf6a9a7c749175095b94aacbd66c",
+      "fact_digest": "fd4effe0d2f687383ef4075965b4898c4454ac8540703ee06cfbc13b20a1efb8",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": "Unreal Engine",
+        "executables": [
+          "DeadIsland-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 111,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 35
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 111,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 34
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 111,
+            "method": "shader.uav",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "dead-island-2",
+        "id": "ue-velocity",
+        "license": "MIT",
+        "match": {
+          "pass": "velocity-conversion",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "c7e3dbe7"
+          },
+          "stage": "cs"
+        },
+        "name": "Dead Island 2",
+        "paths": [
+          "src/main.cpp",
+          "README.md",
+          "docs/FINDINGS.md"
+        ],
+        "reason": "The game converts object velocity and camera depth to the FSR input before reconstruction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/main.cpp"
+      ],
+      "source_commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/DeadIsland2DLSS",
+  "schema_version": 1
+}

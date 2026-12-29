@@ -1,0 +1,1029 @@
+{
+  "commit": "8caffabe3d7865cd32f02562285001d37222469b",
+  "extractor": "community_unity",
+  "files": {
+    "LICENSE": "2cc388e156d47de5811c1f1d45a811c69c23f79be44bc6313eea737d4d1e2918",
+    "THIRD_PARTY_NOTICES.md": "d6dfe8e29981c35a14aed4d5051cac592dc17a51161440355f053d49d338b8c5",
+    "dlss-bridge/src/bridge.cpp": "cf6a97cd142f08263ab6e0b784b6b075949662afe9d67685bfbe4038afdc2ccf",
+    "dlss-bridge/src/bridge.h": "93403d852311bd657479e5aea176e8f28b6ce0a168dc1457054bfbeeb750bf52",
+    "dlss-bridge/src/jni.cpp": "1729936416891ac17e331a917efc91154a9ce57b22c505aa3ecb4612d2a4184a",
+    "mod/src/main/java/com/siris/DepthConvention.java": "2d94ddb85156bba3b57a27f7d3e8907deb3249264f2ad671c66b8e3f8bfe8e9b",
+    "mod/src/main/java/com/siris/DlssConfig.java": "40a1325819d5963c39e4240bf32c657113edd0c90050d70ed0ad08e34bd6c9b5",
+    "mod/src/main/java/com/siris/DlssUpscaler.java": "ac29e69595fb46a9643d8861b3063124835edf7a4c7c5d0fdfe3a73e6e580a76",
+    "mod/src/main/java/com/siris/EntityMotion.java": "5bca22911a956b220646945ab59131325e7d73de970b7bae54a56468c6ef3899",
+    "mod/src/main/java/com/siris/VulkanAccess.java": "fe4ff156cf2fda7c85db99e0af11ebe89c8911aaab78fe64a22e5875c2be924a",
+    "mod/src/main/java/com/siris/VulkanPresenter.java": "5b2e3e42db1d543c47c1170ad710022b91402ddc6335643fd6df3fc4e86c4906",
+    "mod/src/main/java/com/siris/WorldAnchoredHud.java": "904772076910eeaa263299ca9d92aed9abadab8cfd1297cbefa36158e8d1aa3f",
+    "mod/src/main/java/com/siris/mixin/CameraMixin.java": "e535bc5c30f8443fc55c4c46b0f9a343e3bf3824a61095b9e1a0aa5658e78ff6",
+    "mod/src/main/java/com/siris/mixin/GameRendererMixin.java": "76adb11e5e3f350708e2ffec9030f1d2c29a8df719010063172a3cc4ceea9ffd",
+    "mod/src/main/java/com/siris/mixin/LevelExtractorMixin.java": "b8ec5638422e1ef3542f1e42e3748f03912064086f757715650fb0bf57a7d50c",
+    "mod/src/main/java/com/siris/mixin/ModelFeatureRendererMixin.java": "c6ec41ffcafccf1873d2fd7a830e9b555e109c60243a13fb9fbb44d398328cd1",
+    "mod/src/main/java/com/siris/mixin/VitrailRenderScaleMixin.java": "685a13c6e6d0d2a60d44313561f99fb251c5072ef4256a399d799e8157b7bc9f",
+    "mod/src/main/java/com/siris/mixin/VulkanGpuSurfaceMixin.java": "5b618d899f875c1a19a433128ca552fcb7e65216253a9782a2e5e721794e77ba",
+    "mod/src/main/java/com/siris/mixin/WWaypointsOverlayMixin.java": "76b55ca7d2ae36d90ab2cba7b11073f44651886d040ac2745ad73cb5bb0d2b2c",
+    "mod/src/main/resources/fabric.mod.json": "56a310ecd17b097aabe44c23ac105ee2861ae010d7c274f2a6a1bdb304c8dad0"
+  },
+  "jobs": {
+    "siris-frame-generation": {
+      "dependency_digest": "2782b3a4da362e693b5ae41ebb0cf26c8d5a8d303a2fe4dc6b170c289c2cade0",
+      "fact_digest": "a18db9417b0df9b9614521cfd53addbc974569c20fcd664e7a8a5381b3fab974",
+      "facts": {
+        "api": "vulkan",
+        "engine": "RenderPearl",
+        "fields": [
+          {
+            "detail": {
+              "byte_offset": 0,
+              "float_index": 0
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 93,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "view-to-clip"
+          },
+          {
+            "detail": {
+              "byte_offset": 64,
+              "float_index": 16
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 94,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-view"
+          },
+          {
+            "detail": {
+              "byte_offset": 128,
+              "float_index": 32
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 95,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "clip-to-prev-clip"
+          },
+          {
+            "detail": {
+              "byte_offset": 192,
+              "float_index": 48
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 96,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "prev-clip-to-clip"
+          },
+          {
+            "detail": {
+              "byte_offset": 256,
+              "float_index": 64
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 97,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "jitter"
+          },
+          {
+            "detail": {
+              "byte_offset": 264,
+              "float_index": 66
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 98,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "mvec-scale"
+          },
+          {
+            "detail": {
+              "byte_offset": 272,
+              "float_index": 68
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 99,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "camera-pos"
+          },
+          {
+            "detail": {
+              "byte_offset": 284,
+              "float_index": 71
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 100,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "camera-up"
+          },
+          {
+            "detail": {
+              "byte_offset": 296,
+              "float_index": 74
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 101,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "camera-right"
+          },
+          {
+            "detail": {
+              "byte_offset": 308,
+              "float_index": 77
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 102,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "camera-fwd"
+          },
+          {
+            "detail": {
+              "byte_offset": 320,
+              "float_index": 80
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 103,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "near"
+          },
+          {
+            "detail": {
+              "byte_offset": 324,
+              "float_index": 81
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 104,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "far"
+          },
+          {
+            "detail": {
+              "byte_offset": 328,
+              "float_index": 82
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 105,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "fov"
+          },
+          {
+            "detail": {
+              "byte_offset": 332,
+              "float_index": 83
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 106,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "aspect"
+          },
+          {
+            "detail": {
+              "byte_offset": 336,
+              "float_index": 84
+            },
+            "field": "reset",
+            "kind": "binding",
+            "line": 107,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "reset"
+          },
+          {
+            "detail": {
+              "byte_offset": 340,
+              "float_index": 85
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 108,
+            "path": "dlss-bridge/src/bridge.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth-inverted"
+          },
+          {
+            "detail": {
+              "image_index": 0
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 2229,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "combined-depth"
+          },
+          {
+            "detail": {
+              "image_index": 1
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 2230,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-pixels"
+          },
+          {
+            "detail": {
+              "image_index": 2
+            },
+            "field": "hudless",
+            "kind": "binding",
+            "line": 2231,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "upscaled-world"
+          },
+          {
+            "detail": {
+              "image_index": 3
+            },
+            "field": "ui",
+            "kind": "binding",
+            "line": 2235,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "optional-recomposition"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 993,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "flip-clip-y-and-normalize-depth"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 568,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "consume-parameters-once"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 569,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "reset-after-menu-or-missing-frame"
+          },
+          {
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 69,
+            "path": "mod/src/main/java/com/siris/mixin/VulkanGpuSurfaceMixin.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "own-swapchain-only-or-return-to-engine"
+          }
+        ],
+        "game_id": "minecraft-java-edition",
+        "id": "siris-frame-generation",
+        "license": "MIT",
+        "match": {
+          "image_descriptor": {
+            "lanes": [
+              "image",
+              "image-view",
+              "format",
+              "width",
+              "height"
+            ],
+            "stride_bytes": 40
+          },
+          "integration": "Fabric",
+          "minecraft": "26.3",
+          "parameter_float_count": 86,
+          "pass": "dlss-g"
+        },
+        "name": "Minecraft: Java Edition",
+        "paths": [
+          "dlss-bridge/src/jni.cpp",
+          "mod/src/main/java/com/siris/VulkanPresenter.java",
+          "mod/src/main/java/com/siris/VulkanAccess.java",
+          "dlss-bridge/src/bridge.h",
+          "dlss-bridge/src/bridge.cpp",
+          "mod/src/main/java/com/siris/DlssUpscaler.java",
+          "mod/src/main/java/com/siris/mixin/VulkanGpuSurfaceMixin.java"
+        ],
+        "reason": "Vulkan presentation pairs image views with the current frame camera constants.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "dlss-bridge/src/bridge.cpp",
+        "dlss-bridge/src/bridge.h",
+        "dlss-bridge/src/jni.cpp",
+        "mod/src/main/java/com/siris/DlssUpscaler.java",
+        "mod/src/main/java/com/siris/VulkanAccess.java",
+        "mod/src/main/java/com/siris/VulkanPresenter.java",
+        "mod/src/main/java/com/siris/mixin/VulkanGpuSurfaceMixin.java",
+        "mod/src/main/resources/fabric.mod.json"
+      ],
+      "source_commit": "8caffabe3d7865cd32f02562285001d37222469b",
+      "version": 1
+    },
+    "siris-gui": {
+      "dependency_digest": "dcfcf9b1dfc0b472f8b773226d11c791110881081892eeaa5cf13207f28c0e4a",
+      "fact_digest": "a36d7072f365cddbe32694107b32b3f89abc1a38dc113b0c1ced863f9f0e7bdc",
+      "facts": {
+        "api": "vulkan",
+        "engine": "RenderPearl",
+        "fields": [
+          {
+            "field": "layers",
+            "kind": "binding",
+            "line": 154,
+            "path": "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "world-anchored-overlay"
+          },
+          {
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 72,
+            "path": "mod/src/main/java/com/siris/WorldAnchoredHud.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "refresh-after-world-anchored-elements"
+          },
+          {
+            "detail": {
+              "max_rectangles": 64
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 521,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "projected-waypoint-motion-in-icon-rectangles"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 250,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "recover-premultiplied-ui-from-frame-and-world"
+          },
+          {
+            "detail": {
+              "extent": "output",
+              "format": "RGBA8_UNORM"
+            },
+            "field": "ui",
+            "kind": "binding",
+            "line": 686,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "gui-alpha-output"
+          }
+        ],
+        "game_id": "minecraft-java-edition",
+        "id": "siris-gui",
+        "license": "MIT",
+        "match": {
+          "integration": "Fabric",
+          "minecraft": "26.3",
+          "pass": "ui",
+          "stage": "ps"
+        },
+        "name": "Minecraft: Java Edition",
+        "paths": [
+          "mod/src/main/java/com/siris/DlssUpscaler.java",
+          "mod/src/main/java/com/siris/mixin/WWaypointsOverlayMixin.java",
+          "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+          "mod/src/main/java/com/siris/WorldAnchoredHud.java"
+        ],
+        "reason": "World-space icons and ordinary GUI pixels use different presentation inputs.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "mod/src/main/java/com/siris/DlssUpscaler.java",
+        "mod/src/main/java/com/siris/WorldAnchoredHud.java",
+        "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+        "mod/src/main/java/com/siris/mixin/WWaypointsOverlayMixin.java",
+        "mod/src/main/resources/fabric.mod.json"
+      ],
+      "source_commit": "8caffabe3d7865cd32f02562285001d37222469b",
+      "version": 1
+    },
+    "siris-motion": {
+      "dependency_digest": "c3ecfc960be4b57d44768e56f0fc9bb70df901667af9fd3ad9b61209034605d7",
+      "fact_digest": "fdaa5b03f3e1bb0902fadd5b4a43170a91d3b810d5a3f0b4f6bcf188460133f7",
+      "facts": {
+        "api": "vulkan",
+        "engine": "RenderPearl",
+        "fields": [
+          {
+            "field": "depth",
+            "kind": "binding",
+            "line": 139,
+            "path": "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "world-before-hand"
+          },
+          {
+            "detail": {
+              "attachment": 1,
+              "extent": "render",
+              "format": "R32_FLOAT"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 88,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "combined-reversed-depth"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 97,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "select-hand-only-if-depth-valid"
+          },
+          {
+            "detail": {
+              "byte_offsets": {
+                "CameraDelta": 128,
+                "Cubes": 1712,
+                "DepthInverted": 156,
+                "Entities": 176,
+                "EntityCount": 164,
+                "HandDistance": 140,
+                "HandInDepth": 160,
+                "InvCurrent": 0,
+                "Previous": 64,
+                "RenderSize": 144,
+                "ZeroToOne": 152
+              },
+              "matrix_order": [
+                "inverse-current",
+                "previous"
+              ]
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 72,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "std140-reprojection"
+          },
+          {
+            "detail": {
+              "attachment": 0,
+              "extent": "render",
+              "format": "RG16_FLOAT"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 87,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "previous-minus-current-render-pixels"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 141,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "sky-rotation-only-and-hand-zero"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 200,
+            "path": "mod/src/main/java/com/siris/EntityMotion.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "nearest-entities-with-stable-model-and-cube-count"
+          },
+          {
+            "detail": {
+              "limits": {
+                "cube_vec4s": 8,
+                "max": 32,
+                "max_cubes": 256,
+                "max_cubes_per_entity": 64,
+                "vec4s": 3
+              }
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 131,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "previous-cube-or-entity-yaw-and-translation"
+          }
+        ],
+        "game_id": "minecraft-java-edition",
+        "id": "siris-motion",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "combinedDepth": {
+              "extent": "render",
+              "format": "R32_FLOAT"
+            },
+            "motion": {
+              "extent": "render",
+              "format": "RG16_FLOAT"
+            },
+            "output": {
+              "extent": "output",
+              "format": "RGBA8_UNORM"
+            },
+            "uiAlpha": {
+              "extent": "output",
+              "format": "RGBA8_UNORM"
+            },
+            "worldDepth": {
+              "extent": "render",
+              "format": "D32_FLOAT"
+            }
+          },
+          "integration": "Fabric",
+          "minecraft": "26.3",
+          "pass": "motion",
+          "stage": "ps",
+          "uniform": "MotionInfo"
+        },
+        "name": "Minecraft: Java Edition",
+        "paths": [
+          "mod/src/main/java/com/siris/EntityMotion.java",
+          "mod/src/main/java/com/siris/DepthConvention.java",
+          "mod/src/main/java/com/siris/mixin/LevelExtractorMixin.java",
+          "mod/src/main/java/com/siris/mixin/ModelFeatureRendererMixin.java",
+          "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+          "mod/src/main/java/com/siris/DlssUpscaler.java"
+        ],
+        "reason": "World and hand depths are sampled separately in the reprojection pass.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "mod/src/main/java/com/siris/DepthConvention.java",
+        "mod/src/main/java/com/siris/DlssUpscaler.java",
+        "mod/src/main/java/com/siris/EntityMotion.java",
+        "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+        "mod/src/main/java/com/siris/mixin/LevelExtractorMixin.java",
+        "mod/src/main/java/com/siris/mixin/ModelFeatureRendererMixin.java",
+        "mod/src/main/resources/fabric.mod.json"
+      ],
+      "source_commit": "8caffabe3d7865cd32f02562285001d37222469b",
+      "version": 1
+    },
+    "siris-sr": {
+      "dependency_digest": "f79f3c470153e4811fb82f28e8d65e138512ee143543b27edc5a62871fb26c4b",
+      "fact_digest": "200aae0ad6d9ca4b1079cdec606302eacfc6809d40e775ff30f740e933acfb39",
+      "facts": {
+        "api": "vulkan",
+        "engine": "RenderPearl",
+        "fields": [
+          {
+            "detail": {
+              "image_index": 0
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 833,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "low-color"
+          },
+          {
+            "detail": {
+              "image_index": 1
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 835,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "combined-depth"
+          },
+          {
+            "detail": {
+              "image_index": 2,
+              "scale": [
+                1,
+                1
+              ]
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 836,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-pixels"
+          },
+          {
+            "detail": {
+              "image_index": 3
+            },
+            "field": "sr",
+            "kind": "binding",
+            "line": 834,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "full-output"
+          },
+          {
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 839,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "color-extent"
+          },
+          {
+            "field": "reset",
+            "kind": "binding",
+            "line": 840,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "world-history-reset"
+          },
+          {
+            "field": "jitter",
+            "kind": "binding",
+            "line": 837,
+            "path": "dlss-bridge/src/bridge.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "signed-render-pixel-jitter"
+          }
+        ],
+        "game_id": "minecraft-java-edition",
+        "id": "siris-sr",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "combinedDepth": {
+              "extent": "render",
+              "format": "R32_FLOAT"
+            },
+            "motion": {
+              "extent": "render",
+              "format": "RG16_FLOAT"
+            },
+            "output": {
+              "extent": "output",
+              "format": "RGBA8_UNORM"
+            },
+            "uiAlpha": {
+              "extent": "output",
+              "format": "RGBA8_UNORM"
+            },
+            "worldDepth": {
+              "extent": "render",
+              "format": "D32_FLOAT"
+            }
+          },
+          "image_descriptor": {
+            "lanes": [
+              "image",
+              "image-view",
+              "format",
+              "width",
+              "height"
+            ],
+            "stride_bytes": 40
+          },
+          "integration": "Fabric",
+          "minecraft": "26.3",
+          "pass": "dlss"
+        },
+        "name": "Minecraft: Java Edition",
+        "paths": [
+          "mod/src/main/java/com/siris/DlssUpscaler.java",
+          "dlss-bridge/src/jni.cpp",
+          "mod/src/main/java/com/siris/VulkanAccess.java",
+          "dlss-bridge/src/bridge.cpp"
+        ],
+        "reason": "The render-thread JNI image array is converted to NGX Vulkan resources in order.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "dlss-bridge/src/bridge.cpp",
+        "dlss-bridge/src/jni.cpp",
+        "mod/src/main/java/com/siris/DlssUpscaler.java",
+        "mod/src/main/java/com/siris/VulkanAccess.java",
+        "mod/src/main/resources/fabric.mod.json"
+      ],
+      "source_commit": "8caffabe3d7865cd32f02562285001d37222469b",
+      "version": 1
+    },
+    "siris-world": {
+      "dependency_digest": "47f2a5808db39504733ffdd50386dbd393474922817236d6ce5dd0bb7f52bf08",
+      "fact_digest": "2db4a716a79970f382476d3946ba9161d8ebcb931eb0fb139f3d8bf0c8a69a43",
+      "facts": {
+        "api": "vulkan",
+        "engine": "RenderPearl",
+        "fields": [
+          {
+            "field": "pass",
+            "kind": "binding",
+            "line": 166,
+            "path": "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "world-before-gui"
+          },
+          {
+            "detail": {
+              "custom_percent": [
+                33,
+                100
+              ]
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 705,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "NGX-optimal-or-custom-rounded-extent"
+          },
+          {
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 26,
+            "path": "mod/src/main/java/com/siris/mixin/VitrailRenderScaleMixin.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "skip-secondary-vitrail-downscale-when-active"
+          },
+          {
+            "detail": {
+              "default_signs": [
+                1.0,
+                1.0
+              ],
+              "zero_during_world_reset": true
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 791,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "centered-halton-2-3"
+          },
+          {
+            "field": "camera",
+            "kind": "binding",
+            "line": 146,
+            "path": "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-level-projection"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 816,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "remove-jitter-retain-view-bobbing"
+          },
+          {
+            "detail": {
+              "distance_squared": 256.0,
+              "load_frames": 60
+            },
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 860,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "level-load-camera-cut-or-position-jump"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 877,
+            "path": "mod/src/main/java/com/siris/DlssUpscaler.java",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "seed-previous-view-and-position-from-current"
+          }
+        ],
+        "game_id": "minecraft-java-edition",
+        "id": "siris-world",
+        "license": "MIT",
+        "match": {
+          "boundary": "FogRenderer.endFrame",
+          "integration": "Fabric",
+          "minecraft": "26.3",
+          "pass": "world"
+        },
+        "name": "Minecraft: Java Edition",
+        "paths": [
+          "mod/src/main/java/com/siris/mixin/CameraMixin.java",
+          "mod/src/main/java/com/siris/DlssConfig.java",
+          "mod/src/main/java/com/siris/DepthConvention.java",
+          "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+          "mod/src/main/java/com/siris/DlssUpscaler.java",
+          "mod/src/main/java/com/siris/mixin/VitrailRenderScaleMixin.java"
+        ],
+        "reason": "A low-resolution world target is replaced with the full-resolution target before GUI drawing.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "mod/src/main/java/com/siris/DepthConvention.java",
+        "mod/src/main/java/com/siris/DlssConfig.java",
+        "mod/src/main/java/com/siris/DlssUpscaler.java",
+        "mod/src/main/java/com/siris/mixin/CameraMixin.java",
+        "mod/src/main/java/com/siris/mixin/GameRendererMixin.java",
+        "mod/src/main/java/com/siris/mixin/VitrailRenderScaleMixin.java",
+        "mod/src/main/resources/fabric.mod.json"
+      ],
+      "source_commit": "8caffabe3d7865cd32f02562285001d37222469b",
+      "version": 1
+    }
+  },
+  "repository": "laurensanp/siris",
+  "schema_version": 1
+}

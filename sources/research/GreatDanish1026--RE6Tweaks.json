@@ -1,0 +1,63 @@
+{
+  "commit": "14077bc606f719712e689e9fc7ed4b78cc82c689",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "b81bc0fd6ac43573b35f4ad9c69a826afae950ae46769d3fa4a27fe0aa587ca4",
+    "README.md": "1c56e4e12ed336aa33f801dac9a32ea90279f449d60d5d7c1d22669c7561a958",
+    "THIRD_PARTY_NOTICES.txt": "d35d9341423c3538cb7b365d43c935a46f33fd99bf2dc94e7e2efa119d669304",
+    "src/main.cpp": "7fd6862e22cad22a3271fc90c18be0b80f68131c6a5ffab186e2fecb2f809e43"
+  },
+  "jobs": {
+    "controls-resident-evil-6": {
+      "dependency_digest": "6b0cf7a89146e3efa0142a36b2c7d325548c0ed5b6bb7f3f1539ca307f04d5c6",
+      "fact_digest": "b8dc50199762790b184715ca543d674c8e8bda5444904ad9107dd8013f4cb207",
+      "facts": {
+        "api": "dx9",
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "fov_bytes": 76,
+              "object": "uCameraCtrl",
+              "position_bytes": 80,
+              "target_bytes": 112
+            },
+            "field": "camera",
+            "kind": "hint",
+            "line": 767,
+            "path": "src/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 74
+            },
+            "value": "Camera-controller fields"
+          }
+        ],
+        "game_id": "resident-evil-6",
+        "id": "controls-resident-evil-6",
+        "license": "MIT",
+        "match": {},
+        "name": "Resident Evil 6",
+        "paths": [
+          "src/main.cpp",
+          "README.md"
+        ],
+        "reason": "The camera inspection reports FoV, position and target. It does not supply a projection matrix.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/main.cpp"
+      ],
+      "source_commit": "14077bc606f719712e689e9fc7ed4b78cc82c689",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/RE6Tweaks",
+  "schema_version": 1
+}

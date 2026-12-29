@@ -1,0 +1,1462 @@
+{
+  "commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+  "extractor": "community_unity",
+  "files": {
+    "LICENSE": "230d502d6ebd27904a9f371dd51c7758467f53f82fbc68b7ecf37d93c18325ef",
+    "README.md": "11bf3991e7f834c87b5c038a7a50b9205e2c56128d8ed4029cffd01a35298a1c",
+    "THIRD-PARTY-NOTICES.md": "e30b7ed05123da6048b2511972d5fbfe9d7e51b4021f5067fe20fde4780b6cfe",
+    "managed/DecalMatrices.cs": "69b70ba749fd8e45c21d6173e3aafc9a9861d5772cad0406f5855c73a4cf8c02",
+    "managed/Dlss.cs": "c44c0b1b0bedcdad6edac86b43be4d0f632551f600fe952318c7789662a5120a",
+    "managed/GrassMv.cs": "1fd04d205d4f7a7b4fc1937abaf486bc04459ac8f34adb7378e8e79bf1ebb071",
+    "managed/Highlight.cs": "8868f2b688c7100a5d27b2aa66332417deb0ce05c59aca4c67eddfdd899d2a41",
+    "managed/Jitter.cs": "42deffd9971c66866559a503da377ac2839e6e7207191b3b0104be2a19a0b9ef",
+    "managed/Main.cs": "66bca49494b5519dd6108d595b4444917fe4e7f5e27a1c72d47ce67dd870c3c3",
+    "managed/ObjectMv.cs": "af99197758bc1488b9867eb5b61b9390de88958939502bbcdeca20f5acf70541",
+    "managed/PbdMotion.cs": "1f15c4a11af787528e04ecf249410c6a399f54e1e06c9c0b0438177a8929958e",
+    "managed/PixelSize.cs": "80aa890a7bd6fc02f185fdfa29b8b255d07e606533e032fc515221a867d9ca5a",
+    "managed/Preview.cs": "0ee86e58e7d2e187c74918330d2ea0c4a6ae3d43017a24a405458458411e8435",
+    "managed/Scaler.cs": "bd201df758624698ccfc49ca851240e252cbf7d47579b7da689c8b3174e6db33",
+    "managed/Taa.cs": "cb87a14605773e093aad9d7773a27301737e39a0aa9bc686114ee943acf4c815",
+    "managed/Upscale.cs": "c0230d3114c6df85167dca4a75d60c5e5cfa987e5041807fb21d660b19d3043c",
+    "native/WotRUpscaler.cpp": "6e156f51fe5c9b84a79bf36d8bc3fcaf6c36529da43cf7b371308b548e675809",
+    "unity/Assets/Shaders/WotRDepthUpscale.shader": "b7928c41da3968712e5be8bb01e3e948d541edd2812e80609a0ec6ee2826a95c",
+    "unity/Assets/Shaders/WotRObjectMV.shader": "653005fbc8dcb976c2e21ee43793b4140713ddf4ddbec2d41ba6c2187c9e0e4c",
+    "unity/Assets/Shaders/WotRTaa.shader": "1a4cf60329a2e2b941d124ecc7733770bd6c7169c1a0cb24b79cb27e26b99935"
+  },
+  "jobs": {
+    "wotr-after-post": {
+      "dependency_digest": "6bd32a436ef37c8c7249672d06b3dcf3a461c2b7d954cbaab2fc4445aaf0f959",
+      "fact_digest": "f3553512175fa1436491768c3cef21b029f65099bd4ce09cdb93ca95e7cf4d79",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 25,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_AfterPostProcessColorRT"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 27,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_CameraDepthRT"
+          },
+          {
+            "detail": {
+              "scale_range": [
+                0.33,
+                1.0
+              ]
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 79,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "descriptor-to-camera-pixel-size"
+          },
+          {
+            "detail": {
+              "distance_from_native": 0.05
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 21,
+            "path": "managed/PixelSize.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "snap-near-native-size-before-upscale"
+          },
+          {
+            "detail": {
+              "phase_driver": "squared-output-to-render-width-ratio",
+              "phase_factor": 8,
+              "phase_range": [
+                8,
+                96
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 46,
+            "path": "managed/Jitter.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "centered-halton-2-3"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 133,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "camera-reset-or-skipped-frame"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 30,
+            "path": "managed/Scaler.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "exclude-ui-and-offscreen-cameras"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-after-post",
+        "license": "MIT",
+        "match": {
+          "pass": "after-post",
+          "pipeline": "Owlcat Render Pipeline",
+          "target": "game-camera-screen"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Upscale.cs",
+          "managed/Scaler.cs",
+          "managed/Jitter.cs",
+          "managed/PixelSize.cs"
+        ],
+        "reason": "World camera inputs after post-processing. The UI camera stays unscaled.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Jitter.cs",
+        "managed/PixelSize.cs",
+        "managed/Scaler.cs",
+        "managed/Upscale.cs"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-camera": {
+      "dependency_digest": "b7575e377f55c0213877ce962f230eb773883497d9c4eb20689ab6b69cc7edd6",
+      "fact_digest": "a73e141f5c612624416114c25f194f8181a45899d00491ea244cd7a96160be2c",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "detail": {
+              "bank": "srv",
+              "view_formats": [
+                "R32_FLOAT",
+                "R24_UNORM_X8_TYPELESS",
+                "R32_FLOAT_X8X24_TYPELESS",
+                "R16_UNORM"
+              ]
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 268,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-depth",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "bank": "uav",
+              "direction": "previous-minus-current",
+              "y_axis": "down"
+            },
+            "field": "motion",
+            "format": 34,
+            "kind": "binding",
+            "line": 269,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-pixel-motion",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "bank": "constant-buffer",
+              "byte_offsets": [
+                0,
+                64,
+                128
+              ],
+              "matrix_order": [
+                "invVPj",
+                "vpCur",
+                "vpPrev"
+              ],
+              "size_byte_offset": 192
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 262,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "row-major-view-projections",
+            "words": [
+              0,
+              0,
+              64,
+              128
+            ]
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 135,
+            "path": "managed/Jitter.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "reuse-current-on-reset-or-frame-gap"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 277,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "jittered-depth-to-unjittered-camera-delta"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-camera",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "b": {
+              "C": 0
+            },
+            "t": {
+              "depthTex": 0
+            },
+            "u": {
+              "mvOut": 0
+            }
+          },
+          "pass": "camera-motion",
+          "pipeline": "Owlcat Render Pipeline",
+          "stage": "cs",
+          "workgroup": [
+            8,
+            8,
+            1
+          ]
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Upscale.cs",
+          "managed/Dlss.cs",
+          "native/WotRUpscaler.cpp",
+          "managed/Jitter.cs"
+        ],
+        "reason": "Depth reprojection precedes the optional object overlay and temporal resolve.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Dlss.cs",
+        "managed/Jitter.cs",
+        "managed/Upscale.cs",
+        "native/WotRUpscaler.cpp"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-character-mask": {
+      "dependency_digest": "d69849bb49e04fbaabc30c9b975e3fbd00c4adfef2559711dbb9ed3e7c1036ed",
+      "fact_digest": "e0be23e4bfc0a97b226fd984a4cdb1bdc59b381002c91315236eaf25c96beff7",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "detail": {
+              "value_bit": 0,
+              "write_mask": 1
+            },
+            "field": "layers",
+            "kind": "binding",
+            "line": 91,
+            "path": "managed/ObjectMv.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "opaque-character-stencil"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 97,
+            "path": "managed/ObjectMv.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "expand-mask-by-output-pixel-offsets"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 26,
+            "path": "managed/DecalMatrices.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "restore-unjittered-camera-after-upscale"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-character-mask",
+        "license": "MIT",
+        "match": {
+          "pass": "character-mask",
+          "pipeline": "Owlcat Render Pipeline"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Upscale.cs",
+          "managed/ObjectMv.cs",
+          "managed/DecalMatrices.cs"
+        ],
+        "reason": "The full-size character stencil guards world-space GUI decals.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/DecalMatrices.cs",
+        "managed/ObjectMv.cs",
+        "managed/Upscale.cs"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-dlss": {
+      "dependency_digest": "9f62b4adae1793dc2d60d9f4e07f50535972fcbe75d04170e8876f1a3076a3fa",
+      "fact_digest": "0a76ceb98a9154b10b549f775d485443fcc613709999411a80e48f36083ddabb",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "field": "sr",
+            "kind": "binding",
+            "line": 249,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "NGX-D3D11-evaluation"
+          },
+          {
+            "detail": {
+              "inverted": true
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 236,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "depth-copy"
+          },
+          {
+            "detail": {
+              "configurable": true,
+              "default_scale": [
+                1.0,
+                1.0
+              ]
+            },
+            "field": "motion",
+            "format": 34,
+            "kind": "binding",
+            "line": 237,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "render-pixel-motion"
+          },
+          {
+            "detail": {
+              "configurable": true,
+              "default_scale": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 308,
+            "path": "managed/Dlss.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "signed-render-pixel-jitter"
+          },
+          {
+            "field": "reset",
+            "kind": "binding",
+            "line": 242,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "per-camera-reset"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-dlss",
+        "license": "MIT",
+        "match": {
+          "pass": "dlss",
+          "pipeline": "Owlcat Render Pipeline",
+          "transport": "Unity plugin event"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Main.cs",
+          "managed/Upscale.cs",
+          "native/WotRUpscaler.cpp",
+          "managed/Dlss.cs"
+        ],
+        "reason": "D3D11 render-thread evaluation uses low-resolution vectors and reverse Z.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Dlss.cs",
+        "managed/Main.cs",
+        "managed/Upscale.cs",
+        "native/WotRUpscaler.cpp"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-grass": {
+      "dependency_digest": "cab00c2085108cc3222daeaee504e5c72fb00bff195a9da9f1b3a7f8f780f7c2",
+      "fact_digest": "52995789c5c81697b07300b2ef80d526cf781ec8382df1ca155b687b6bdc2d59",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "field": "pass",
+            "kind": "binding",
+            "line": 39,
+            "path": "managed/GrassMv.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "GrassMV"
+          },
+          {
+            "detail": {
+              "fallback": "current-position"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 338,
+            "path": "unity/Assets/Shaders/WotRObjectMV.shader",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "visible-instance-to-previous-particle-position"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-grass",
+        "license": "MIT",
+        "match": {
+          "pass": "grass-motion",
+          "pipeline": "Owlcat Render Pipeline",
+          "stage": "ps"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/GrassMv.cs",
+          "unity/Assets/Shaders/WotRObjectMV.shader",
+          "managed/ObjectMv.cs"
+        ],
+        "reason": "Grass instances use particle history outside the preview context.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/GrassMv.cs",
+        "managed/ObjectMv.cs",
+        "unity/Assets/Shaders/WotRObjectMV.shader"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-markers": {
+      "dependency_digest": "afe88c6a844df158e50da2f888dd951839c85923a5ddac4e2582ba87c104668f",
+      "fact_digest": "80ce9b7e57046a7a8acca42b144f270b834a625d6fa219bed0c566e76eb7de9a",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "field": "depth",
+            "kind": "binding",
+            "line": 61,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_CameraDepthTexture"
+          },
+          {
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 130,
+            "path": "unity/Assets/Shaders/WotRDepthUpscale.shader",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "full-size-depth-reconstruction"
+          },
+          {
+            "detail": {
+              "requires": [
+                "motion",
+                "applied-jitter",
+                "no-reset",
+                "previous-frame"
+              ]
+            },
+            "field": "history",
+            "kind": "algorithm",
+            "line": 262,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "guided-contiguous-depth-history"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 268,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "screen-space-decal-regions"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-markers",
+        "license": "MIT",
+        "match": {
+          "pass": "markers",
+          "pipeline": "Owlcat Render Pipeline",
+          "stage": "ps"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Upscale.cs",
+          "unity/Assets/Shaders/WotRDepthUpscale.shader"
+        ],
+        "reason": "After the upscale a separate full-size depth surface serves the world markers.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Upscale.cs",
+        "unity/Assets/Shaders/WotRDepthUpscale.shader"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-object-raster": {
+      "dependency_digest": "cabc1ccffa12b3b79443b17aec3b90d65b00e7e9d968339f8f317db7a3a3373a",
+      "fact_digest": "ee3dda6d2fb469a3e96a7e3fddb35012b84a6c2f32e3d0099bda0dc30bc3bccd",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 21,
+            "path": "managed/ObjectMv.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRJitteredVP"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 21,
+            "path": "managed/ObjectMv.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRNonJitteredVP"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "camera",
+            "kind": "binding",
+            "line": 22,
+            "path": "managed/ObjectMv.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRPreviousVP"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 22,
+            "path": "managed/ObjectMv.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRSize"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 23,
+            "path": "managed/ObjectMv.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRDepth"
+          },
+          {
+            "detail": {
+              "absolute": 1e-06,
+              "relative": 0.002
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 246,
+            "path": "unity/Assets/Shaders/WotRObjectMV.shader",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "relative-or-absolute-depth-test"
+          },
+          {
+            "detail": {
+              "fallback": "current-object-transform"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 230,
+            "path": "unity/Assets/Shaders/WotRObjectMV.shader",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "skinned-or-simulated-previous-position"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-object-raster",
+        "license": "MIT",
+        "match": {
+          "pass": "object-raster",
+          "pipeline": "Owlcat Render Pipeline",
+          "stage": "ps"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "unity/Assets/Shaders/WotRObjectMV.shader",
+          "managed/ObjectMv.cs"
+        ],
+        "reason": "The character pass checks the jittered raster depth before emitting pixel motion.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/ObjectMv.cs",
+        "unity/Assets/Shaders/WotRObjectMV.shader"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-objects": {
+      "dependency_digest": "00b0885a9e9f72d6834679dcd6f6e53e311f4515e943938c5f106d319b5d6427",
+      "fact_digest": "de5931ba7f5c24b5e7bb637d4478737d25f586936d4db105a37e14cd1afe7b81",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "detail": {
+              "bank": "srv"
+            },
+            "field": "motion",
+            "format": 10,
+            "kind": "binding",
+            "line": 368,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "object-motion-and-coverage",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "fallback": "preserve-camera-motion",
+              "max_abs_exclusive": 4096.0,
+              "min_alpha_exclusive": 0.5,
+              "signs": "per-axis-configurable"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 375,
+            "path": "native/WotRUpscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "replace-only-covered-finite-object-vectors"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 250,
+            "path": "unity/Assets/Shaders/WotRObjectMV.shader",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "object-raster-motion-with-coverage"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-objects",
+        "license": "MIT",
+        "match": {
+          "bindings": {
+            "b": {
+              "C": 0
+            },
+            "t": {
+              "objMv": 0
+            },
+            "u": {
+              "mvOut": 0
+            }
+          },
+          "pass": "object-motion",
+          "pipeline": "Owlcat Render Pipeline",
+          "stage": "cs",
+          "workgroup": [
+            8,
+            8,
+            1
+          ]
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Upscale.cs",
+          "managed/Dlss.cs",
+          "managed/ObjectMv.cs",
+          "native/WotRUpscaler.cpp",
+          "unity/Assets/Shaders/WotRObjectMV.shader"
+        ],
+        "reason": "Valid object samples replace the camera vectors in place before SR.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Dlss.cs",
+        "managed/ObjectMv.cs",
+        "managed/Upscale.cs",
+        "native/WotRUpscaler.cpp",
+        "unity/Assets/Shaders/WotRObjectMV.shader"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-outlines": {
+      "dependency_digest": "1998f9f7014e6c428543ced7cde57e629faf90dbaccaef4baf8d6758f250977d",
+      "fact_digest": "c2d57025a55fd74599d51dd538f24862650c71ec39a6453591a836b688e5c64a",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 24,
+            "path": "managed/Highlight.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "m_ColorAttachment"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 95,
+            "path": "managed/Highlight.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "bounded-outline-smoothing"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-outlines",
+        "license": "MIT",
+        "match": {
+          "pass": "outline",
+          "pipeline": "Owlcat Render Pipeline"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Highlight.cs"
+        ],
+        "reason": "The highlight pass temporarily uses output dimensions within a scissor rectangle.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Highlight.cs"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-physics": {
+      "dependency_digest": "82bb50a57dae97ba05e18bf1419c7c497425119b328c73a23a7fed2814835b6b",
+      "fact_digest": "e6f1082227d8a94665eee89270b5b14f70eee3a9a3fa30d500621da3c973d1a5",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "detail": {
+              "frame_gap": 1,
+              "require_same_count": true,
+              "validity": "_WotRPbdPrevValid"
+            },
+            "field": "history",
+            "kind": "binding",
+            "line": 17,
+            "path": "managed/PbdMotion.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRPbdPrevBindposes"
+          },
+          {
+            "detail": {
+              "frame_gap": 1,
+              "require_same_count": true,
+              "validity": "_WotRPbdPrevParticlesValid"
+            },
+            "field": "history",
+            "kind": "binding",
+            "line": 18,
+            "path": "managed/PbdMotion.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRPbdPrevParticles"
+          },
+          {
+            "detail": {
+              "frame_gap": 1,
+              "require_same_count": true,
+              "validity": "_WotRPbdPrevMatricesValid"
+            },
+            "field": "history",
+            "kind": "binding",
+            "line": 19,
+            "path": "managed/PbdMotion.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRPbdPrevBodyMatrices"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-physics",
+        "license": "MIT",
+        "match": {
+          "pass": "physics-motion",
+          "pipeline": "Owlcat Render Pipeline"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/PbdMotion.cs",
+          "managed/Upscale.cs",
+          "unity/Assets/Shaders/WotRObjectMV.shader"
+        ],
+        "reason": "Matching bind pose, particle and body buffers are carried across consecutive frames.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/PbdMotion.cs",
+        "managed/Upscale.cs",
+        "unity/Assets/Shaders/WotRObjectMV.shader"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-pre-post": {
+      "dependency_digest": "6bd32a436ef37c8c7249672d06b3dcf3a461c2b7d954cbaab2fc4445aaf0f959",
+      "fact_digest": "c45bfd8a3aecc66f813a32f3ace11961391afdce0ded46ec8bbf6cd684bddfe4",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 26,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_CameraColorRT"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 27,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_CameraDepthRT"
+          },
+          {
+            "detail": {
+              "scale_range": [
+                0.33,
+                1.0
+              ]
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 79,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "descriptor-to-camera-pixel-size"
+          },
+          {
+            "detail": {
+              "distance_from_native": 0.05
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 21,
+            "path": "managed/PixelSize.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "snap-near-native-size-before-upscale"
+          },
+          {
+            "detail": {
+              "phase_driver": "squared-output-to-render-width-ratio",
+              "phase_factor": 8,
+              "phase_range": [
+                8,
+                96
+              ]
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 46,
+            "path": "managed/Jitter.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "centered-halton-2-3"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 133,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "camera-reset-or-skipped-frame"
+          },
+          {
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 30,
+            "path": "managed/Scaler.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "exclude-ui-and-offscreen-cameras"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-pre-post",
+        "license": "MIT",
+        "match": {
+          "pass": "pre-post",
+          "pipeline": "Owlcat Render Pipeline",
+          "target": "game-camera-screen"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Upscale.cs",
+          "managed/Scaler.cs",
+          "managed/Jitter.cs",
+          "managed/PixelSize.cs"
+        ],
+        "reason": "World camera inputs before post-processing. The UI camera stays unscaled.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Jitter.cs",
+        "managed/PixelSize.cs",
+        "managed/Scaler.cs",
+        "managed/Upscale.cs"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-preview": {
+      "dependency_digest": "4a035ad7d447ef771e4dc188dcce9086004ab781ac6593ad7b738ac98fa7c635",
+      "fact_digest": "cb633b8b42ee742a3fe2ce6e2bc2eb7de10c011bf4189fcffe9bf7de76621228",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "field": "depth",
+            "kind": "binding",
+            "line": 16,
+            "path": "managed/Preview.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_CameraDepthRT"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 142,
+            "path": "managed/Preview.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "preview-camera-motion"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 151,
+            "path": "managed/Preview.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "preview-frame-gap-or-camera-reset"
+          },
+          {
+            "field": "history",
+            "kind": "binding",
+            "line": 153,
+            "path": "managed/Preview.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "preview-context",
+            "words": [
+              1
+            ]
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-preview",
+        "license": "MIT",
+        "match": {
+          "context": 1,
+          "pass": "preview",
+          "pipeline": "Owlcat Render Pipeline"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Taa.cs",
+          "managed/Dlss.cs",
+          "managed/Preview.cs"
+        ],
+        "reason": "Preview rendering keeps its own temporal context separate from the world camera.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Dlss.cs",
+        "managed/Preview.cs",
+        "managed/Taa.cs"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-spatial": {
+      "dependency_digest": "bb6e654b35b3b88fcc8fee1df47bfde1e4036e6b15eb759e8ced545f51ba5dfd",
+      "fact_digest": "2ff62028ac11c17dea43beada18a89b75676519fc7fecac425e3aa93608e5fed",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "field": "color",
+            "kind": "binding",
+            "line": 25,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_AfterPostProcessColorRT"
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 407,
+            "path": "managed/Upscale.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "stretch-or-blit"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-spatial",
+        "license": "MIT",
+        "match": {
+          "pass": "after-post",
+          "pipeline": "Owlcat Render Pipeline",
+          "temporal": false
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Upscale.cs"
+        ],
+        "reason": "Simple scaling and a failed temporal path fall back to spatial resizing.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Upscale.cs"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    },
+    "wotr-taa": {
+      "dependency_digest": "22525787eade9687c698e243ae5d2320805b96cf059cd1b24d9ec15f2dce1da5",
+      "fact_digest": "55323cfba0a2bcc2744251cc35eba538187a8b98ef67e54c42882dfb65a47226",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "engine_version": "2020.3.48f1",
+        "fields": [
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 26,
+            "path": "managed/Taa.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRTaaColor"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 26,
+            "path": "managed/Taa.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRTaaDepth"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 26,
+            "path": "managed/Taa.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRTaaMotion"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "history",
+            "kind": "binding",
+            "line": 27,
+            "path": "managed/Taa.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRTaaHistory"
+          },
+          {
+            "detail": {
+              "binding": "unity-property"
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 28,
+            "path": "managed/Taa.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "_WotRTaaJitter"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 117,
+            "path": "unity/Assets/Shaders/WotRTaa.shader",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "closest-reversed-depth-neighbor"
+          },
+          {
+            "detail": {
+              "feedback": [
+                0.88,
+                0.97
+              ]
+            },
+            "field": "history",
+            "kind": "algorithm",
+            "line": 142,
+            "path": "unity/Assets/Shaders/WotRTaa.shader",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "neighborhood-clipping-before-feedback"
+          },
+          {
+            "field": "reset",
+            "kind": "algorithm",
+            "line": 96,
+            "path": "managed/Taa.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "reject-reset-or-new-history"
+          },
+          {
+            "field": "history",
+            "kind": "algorithm",
+            "line": 95,
+            "path": "managed/Taa.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "two-target-output-sized-ping-pong"
+          }
+        ],
+        "game_id": "pathfinder-wrath-of-the-righteous",
+        "id": "wotr-taa",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "pipeline": "Owlcat Render Pipeline",
+          "stage": "ps"
+        },
+        "name": "Pathfinder: Wrath of the Righteous",
+        "paths": [
+          "managed/Taa.cs",
+          "unity/Assets/Shaders/WotRTaa.shader"
+        ],
+        "reason": "The independent temporal shader uses the same input vectors as DLSS.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-NOTICES.md",
+        "managed/Taa.cs",
+        "unity/Assets/Shaders/WotRTaa.shader"
+      ],
+      "source_commit": "33c0759c707dc7e26f7d59c6658220f08b837f52",
+      "version": 1
+    }
+  },
+  "repository": "Malla-h/WotRUpscaler",
+  "schema_version": 1
+}

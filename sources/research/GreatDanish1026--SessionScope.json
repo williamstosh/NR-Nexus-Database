@@ -1,0 +1,43 @@
+{
+  "commit": "b6d812d85df0fa2010f80476b9fcce3be000608f",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "442def8f76160582d945a2286e8fe577a1957ea052e7b7ab9618aca5d2f264aa",
+    "README.md": "5e7e2a907a554d83db972971e19e485a1751271498683c937ac98adec8ae9ffb",
+    "linux-layer/src/frames.cpp": "6c42e25ebe0f55f951837f6f6d56b36abd4ee19429aaa014a4c3537b83b1c1d4"
+  },
+  "jobs": {
+    "not-applicable": {
+      "dependency_digest": "db434e4d0e2bcf917c77ded3b1dee06e9635f217e73fa59998a9929dc29b4f42",
+      "fact_digest": "079a6c69f79b75a5b95690d55b3967e40fa713092d972a95c5ad608c8f9b160d",
+      "facts": {
+        "api": null,
+        "authors": [
+          "GreatDanish"
+        ],
+        "engine": null,
+        "fields": [],
+        "game_id": null,
+        "id": "not-applicable",
+        "license": "MIT",
+        "match": {},
+        "name": "SessionScope",
+        "paths": [
+          "linux-layer/src/frames.cpp",
+          "README.md"
+        ],
+        "reason": "Frame timing and session telemetry contain no scene images or bound temporal inputs.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "linux-layer/src/frames.cpp"
+      ],
+      "source_commit": "b6d812d85df0fa2010f80476b9fcce3be000608f",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/SessionScope",
+  "schema_version": 1
+}

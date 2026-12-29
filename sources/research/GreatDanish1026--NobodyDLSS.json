@@ -1,0 +1,482 @@
+{
+  "commit": "a65d16077d5df57c36764cee1970f3778a0ac08f",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "f30bb9c0b3ab31403cd98ffb4e17be155d2245daccede5c0ac4aa2101538046a",
+    "README.md": "b7e84f6ce0b33f209197e5b66b0ef225e6509f1cbc7840063bb43b6d646af2d3",
+    "THIRD_PARTY_NOTICES.txt": "5e422d93ab99bfc2f57bc89a43464822b37437e7494516fa6aed74454cbcadb2",
+    "docs/FINDINGS.md": "581fd0aa3b273bde0708de0f53f617fd4647d8a6389ef4f9ce05fd3d88e437e5",
+    "src/common.hpp": "6b91ad462aa13ac36bdb8ad5f9e1768024c7d95d04760b9495392744e8b3ec99",
+    "src/framegen.cpp": "f423fabf84dc5e78ef5764403cf378d1147b2351e834f334032253dd4a6d80f3",
+    "src/main.cpp": "68d09a440b35da9556f6f86fa600577f3a0f7aa69c5313b4367e50cf33da166e",
+    "src/motion.hlsl": "5bbdaf35aeecb14117f31dc84cf27c574450ed8c2598181b9de3db56f46d3878",
+    "src/upscaler.cpp": "9428c4876048cbd01073373056d65a18f2a6a40ec4754a3905dbd555e2893ec1"
+  },
+  "jobs": {
+    "hdr-layers": {
+      "dependency_digest": "cb946e391917c883deecfea528b4001faf6204b2510f2e7d269f2e64301ab1f0",
+      "fact_digest": "5a7b95cb750f7cc4020bda5fe7b698be01fc58c6a25713ee743a0962900f85c5",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.3",
+        "executables": [
+          "detnoir-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "requires": "current-frame copy matching swapchain extent and format"
+            },
+            "field": "hudless",
+            "kind": "algorithm",
+            "line": 1178,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Copy the source of a full-size same-format transfer before the HDR UI composite"
+          },
+          {
+            "detail": {
+              "requires": "usable alpha",
+              "rtv": 0
+            },
+            "field": "ui",
+            "kind": "algorithm",
+            "line": 960,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Last full-size 8-bit RGBA or BGRA target on the same command list"
+          },
+          {
+            "field": "layers",
+            "kind": "algorithm",
+            "line": 377,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Test the candidate alpha row before trusting the UI mask"
+          },
+          {
+            "detail": {
+              "buffer": "View",
+              "offset_bytes": {
+                "RelativeWorldToClip": 64,
+                "TranslatedWorldToClip": 0,
+                "ViewToClip": 448,
+                "ViewToClipNoAA": 512,
+                "ViewToTranslatedWorld": 256
+              }
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1240,
+            "path": "src/framegen.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Check coherent translated-world and projection matrices"
+          }
+        ],
+        "game_id": "nobody-wants-to-die",
+        "id": "hdr-layers",
+        "license": "MIT",
+        "match": {
+          "pass": "hdr-composite",
+          "timing": "before-copy"
+        },
+        "name": "Nobody Wants to Die",
+        "paths": [
+          "src/upscaler.cpp",
+          "README.md",
+          "src/framegen.cpp"
+        ],
+        "reason": "The HDR copy and UI layer are dynamic evidence. An SDR frame can lack the copy.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/framegen.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "a65d16077d5df57c36764cee1970f3778a0ac08f",
+      "version": 1
+    },
+    "tsr-dilate": {
+      "dependency_digest": "a12c240a3943cb52c979c2899b09caf13803e485c2c624d50e5abe70a830f288",
+      "fact_digest": "ddb24b6d9e271143be067df8cc68a0b3831a8680c7b17bc360cb595f234a70b4",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.3",
+        "executables": [
+          "detnoir-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "storage_format": 19
+            },
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 783,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "storage_format": 11,
+              "unwritten": "camera-reprojection"
+            },
+            "field": "motion",
+            "format": 0,
+            "kind": "binding",
+            "line": 784,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "bias": "32767/65535",
+              "channels": "xy",
+              "divisor": 0.2495,
+              "input": "current-minus-previous-ndc",
+              "matrix": "row-vector-clip-to-prev",
+              "output": "previous-minus-current-pixels",
+              "post_decode": "signed-square-half",
+              "scale": [
+                -0.5,
+                0.5
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 46,
+            "path": "src/motion.hlsl",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "UE object velocity with camera reprojection for unwritten pixels"
+          },
+          {
+            "detail": {
+              "offset_bytes": 48,
+              "root_cbv": 2
+            },
+            "field": "dimensions",
+            "kind": "binding",
+            "line": 322,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "float2",
+            "words": [
+              2,
+              48,
+              32
+            ]
+          },
+          {
+            "detail": {
+              "offset_bytes": 256,
+              "root_cbv": 2
+            },
+            "field": "jitter",
+            "kind": "binding",
+            "line": 657,
+            "method": "shader.root-cbv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "pixels++",
+            "words": [
+              2,
+              256
+            ]
+          },
+          {
+            "detail": {
+              "jitter_delta_bytes": 128,
+              "root_cbv": 3
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 545,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Locate clip-to-previous by adjacent jitter rows"
+          }
+        ],
+        "game_id": "nobody-wants-to-die",
+        "id": "tsr-dilate",
+        "license": "MIT",
+        "match": {
+          "pass": "tsr-dilate",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "87b9be71"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 1
+        },
+        "name": "Nobody Wants to Die",
+        "paths": [
+          "src/main.cpp",
+          "src/common.hpp",
+          "README.md",
+          "src/upscaler.cpp",
+          "src/motion.hlsl"
+        ],
+        "reason": "Read raw object velocity and depth before TSR dilation. A clear velocity needs camera motion.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/motion.hlsl",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "a65d16077d5df57c36764cee1970f3778a0ac08f",
+      "version": 1
+    },
+    "tsr-link": {
+      "dependency_digest": "f1ce8e49f39c3c77a47dc832ac660fa094c45d835e3015c9a137412abfc2dff8",
+      "fact_digest": "60837858b73d99010a3d3b4de52cdd60087f23528bdacb16e768ae23d2d8216e",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.3",
+        "executables": [
+          "detnoir-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "input_srv": 0,
+              "next_uav": 2,
+              "producer": {
+                "algorithm": "fnv1a32",
+                "hash": "87b9be71"
+              },
+              "producer_uav": 0,
+              "update_srv": 3
+            },
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 798,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Associate the dilation output by resource identity"
+          }
+        ],
+        "game_id": "nobody-wants-to-die",
+        "id": "tsr-link",
+        "license": "MIT",
+        "match": {
+          "pass": "tsr-decimatehistory",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "090c206f"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 1
+        },
+        "name": "Nobody Wants to Die",
+        "paths": [
+          "src/main.cpp",
+          "src/common.hpp",
+          "README.md",
+          "src/upscaler.cpp"
+        ],
+        "reason": "Follow the same live image across command lists before accepting a TSR chain.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "a65d16077d5df57c36764cee1970f3778a0ac08f",
+      "version": 1
+    },
+    "tsr-update": {
+      "dependency_digest": "f4e68da1ef9ca6280a7c5ea3687cd8c174e581fce9922108c671f8353b6fe6d0",
+      "fact_digest": "fe2b248d46055b478f47bb2f70392a4eab5c744eaf3056beff246fb7371eabf4",
+      "facts": {
+        "api": "dx12",
+        "authors": [
+          "Scott Dinwiddie"
+        ],
+        "engine": "Unreal Engine",
+        "engine_version": "5.3",
+        "executables": [
+          "detnoir-Win64-Shipping.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "layer": "before-translucency"
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 917,
+            "method": "shader.srv",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "scene_srv": 0,
+              "translucency_srv": 1
+            },
+            "field": "color",
+            "kind": "algorithm",
+            "line": 857,
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 86
+            },
+            "value": "Composite separate translucency over scene color"
+          },
+          {
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 37,
+            "method": "shader.srv",
+            "path": "docs/FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              8
+            ]
+          },
+          {
+            "field": "pass",
+            "format": 0,
+            "kind": "binding",
+            "line": 962,
+            "method": "shader.output",
+            "path": "src/upscaler.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "uav",
+            "words": [
+              0
+            ]
+          }
+        ],
+        "game_id": "nobody-wants-to-die",
+        "id": "tsr-update",
+        "license": "MIT",
+        "match": {
+          "link": {
+            "algorithm": "fnv1a32",
+            "hash": "090c206f"
+          },
+          "pass": "tsr-update",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "fa4cc3c5"
+          },
+          "srv_table": 0,
+          "stage": "cs",
+          "uav_table": 1
+        },
+        "name": "Nobody Wants to Die",
+        "paths": [
+          "src/main.cpp",
+          "src/common.hpp",
+          "README.md",
+          "src/upscaler.cpp",
+          "docs/FINDINGS.md"
+        ],
+        "reason": "TSR update color is valid for the matched dilation chain only.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "THIRD_PARTY_NOTICES.txt",
+        "docs/FINDINGS.md",
+        "src/common.hpp",
+        "src/main.cpp",
+        "src/upscaler.cpp"
+      ],
+      "source_commit": "a65d16077d5df57c36764cee1970f3778a0ac08f",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/NobodyDLSS",
+  "schema_version": 1
+}

@@ -1,0 +1,40 @@
+{
+  "commit": "21b7d710f841f3fe716652947c80a157605ed351",
+  "extractor": "community_danish",
+  "files": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "README.md": "67162692efa543d085751189a17ae7b466765ce52b46a4f4a2b23cf268712d8b",
+    "src/shaderdeck/installer.py": "7ffc5acbd750a38acbe3523a516fc60441f74321742bc9ea2e26646cedbfe332"
+  },
+  "jobs": {
+    "not-applicable": {
+      "dependency_digest": "39c8bc828fde4900010e45659a0f9331fb209c31c297f18311d08b171411830c",
+      "fact_digest": "cb1a190b4708d69681d6fd64c65b74959ff7f9e8b3767743cf37a9907113f551",
+      "facts": {
+        "api": null,
+        "engine": null,
+        "fields": [],
+        "game_id": null,
+        "id": "not-applicable",
+        "license": "GPL-3.0-or-later",
+        "match": {},
+        "name": "ShaderDeck",
+        "paths": [
+          "src/shaderdeck/installer.py",
+          "README.md"
+        ],
+        "reason": "The installer deploys shader mods without reading their render passes.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "src/shaderdeck/installer.py"
+      ],
+      "source_commit": "21b7d710f841f3fe716652947c80a157605ed351",
+      "version": 1
+    }
+  },
+  "repository": "GreatDanish1026/ShaderDeck",
+  "schema_version": 1
+}
