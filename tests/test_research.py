@@ -122,6 +122,28 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(self.raw()["commit"], C)
         self.assertEqual(self.raw()["jobs"]["right"]["source_commit"], A)
 
+    def test_adopt_only_selected_sources_and_rollback_evidence_on_lock_conflict(self):
+        pins = self.root / "proposal.json"
+        self.update(A)
+        r.save(pins, {FIRST: A, SECOND: A})
+        self.files["left.cpp"] = "new"
+        self.snapshot(B)
+        r.run(self.root, {FIRST: B, SECOND: C}, [FIRST], self.output, adopt=pins)
+        self.assertEqual(db.read_json(pins), {FIRST: B, SECOND: A})
+        self.assertEqual(self.raw()["commit"], B)
+        self.snapshot(C)
+        write = db.write_atomic
+
+        def conflict(path, contents):
+            if path == self.path:
+                write(pins, r.encode({FIRST: B, SECOND: C}))
+            write(path, contents)
+
+        with patch.object(db, "write_atomic", side_effect=conflict), self.assertRaises(db.Invalid):
+            self.update(C, adopt=pins)
+        self.assertEqual(db.read_json(pins), {FIRST: B, SECOND: C})
+        self.assertEqual(self.raw()["commit"], B)
+
     def test_first_generation_lock_reuses_independent_evidence(self):
         self.update(A)
         old = self.raw()

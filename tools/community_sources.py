@@ -127,6 +127,9 @@ def main():
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
     projects = db.read_json(PROJECTS)
+    if args.out:
+        db.require(args.out.resolve() not in {PROJECTS.resolve(), LOCK.resolve()},
+                   "use a proposed lock, then research.py --adopt-revisions")
     locked = db.read_json(args.revisions) if args.revisions.exists() else {}
     todo = args.project or list(projects)
     def update(name):
@@ -150,10 +153,10 @@ def main():
             except Exception as exc:
                 missing.append(tasks[task])
                 print("ERROR", tasks[task], str(exc), flush=True)
-    if missing:
-        raise SystemExit("Incomplete source set: " + ", ".join(sorted(missing)))
     if args.out:
         db.write_atomic(args.out, (json.dumps(locked, sort_keys=True, indent=2) + "\n").encode())
+    if missing:
+        raise SystemExit("Incomplete source set, review successful changes separately: " + ", ".join(sorted(missing)))
 
 
 if __name__ == "__main__":

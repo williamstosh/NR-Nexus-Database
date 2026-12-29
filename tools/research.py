@@ -320,7 +320,8 @@ def publish(output, pending):
         lock.unlink()
 
 
-def run(cache, commits, projects, output, *, base=None, replay=False, review_licenses=False, report=None):
+def run(cache, commits, projects, output, *, base=None, replay=False, review_licenses=False, report=None,
+        adopt=None):
     summary, changes = Counter(), {}
     pending = []
     projects = sorted(projects)
@@ -328,6 +329,10 @@ def run(cache, commits, projects, output, *, base=None, replay=False, review_lic
     db.require(len(targets) == len(projects), "duplicate or colliding repository names")
     db.require(isinstance(commits, dict) and all(revision(commits.get(p)) for p in projects),
                "missing or invalid pinned revision")
+    if adopt is not None:
+        original = db.read_bytes(adopt)
+        pins = db.parse(original)
+        db.require(isinstance(pins, dict) and adopt != report, "invalid revision lock")
     if report:
         db.require(all(report.resolve().parent != directory.resolve() for directory in (output, base) if directory)
                    or not re.fullmatch(r".+--.+\.json|\.research\.lock", report.name, re.I),
@@ -342,6 +347,9 @@ def run(cache, commits, projects, output, *, base=None, replay=False, review_lic
             old = db.parse(baseline)
             db.require(isinstance(old, dict), f"{project}: invalid prior research")
             check(old, project, old.get("commit"))
+        if adopt is not None:
+            db.require(not old or pins.get(project) == old["commit"], f"{project}: stale baseline revision")
+            pins[project] = commits[project]
         if not replay and old and old["commit"] == commits[project]:
             current = old
         else:
@@ -367,6 +375,10 @@ def run(cache, commits, projects, output, *, base=None, replay=False, review_lic
     result = {"summary": dict(summary), "changes": changes}
     if report and (payload := encode(result)) != previous_report:
         pending.append((report, previous_report, payload))
+    # Change only the reviewed projects. A failed publication must roll back
+    # both the selected evidence files and their pinned source revisions.
+    if adopt is not None and pins != db.parse(original):
+        pending.append((adopt, original, encode(pins)))
     publish(output, pending)
     return result
 
@@ -381,14 +393,21 @@ def main():
     parser.add_argument("--diff", type=Path)
     parser.add_argument("--replay", action="store_true", help="Revisit prior evidence when semantics or coverage change.")
     parser.add_argument("--reviewed-license-changes", action="store_true")
+    parser.add_argument("--adopt-revisions", action="store_true",
+                        help="Update the selected source revisions and their reviewed research together.")
     args = parser.parse_args()
     commits = db.read_json(args.revisions)
     projects = args.project or list(db.read_json(PROJECTS))
+    if args.adopt_revisions:
+        db.require(args.revisions.resolve() != LOCK.resolve() and args.out.resolve() == (db.ROOT / DIRECTORY).resolve()
+                   and not args.base and set(projects) <= db.read_json(PROJECTS).keys(),
+                   "select registered projects and supply a proposed revision file")
     if args.diff:
         db.require(args.diff.resolve() not in (args.revisions.resolve(), PROJECTS.resolve(), LOCK.resolve()),
                    "diff would overwrite source locks")
     result = run(args.cache, commits, projects, args.out, base=args.base, replay=args.replay,
-                 review_licenses=args.reviewed_license_changes, report=args.diff)
+                 review_licenses=args.reviewed_license_changes, report=args.diff,
+                 adopt=LOCK if args.adopt_revisions else None)
     print(json.dumps(result["summary"], sort_keys=True))
 
 
