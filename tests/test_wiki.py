@@ -2,13 +2,16 @@
 
 from copy import deepcopy
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from catalog import ROOT, Invalid, canonical, load_catalog, read_json
+from catalog import ROOT, Invalid, canonical, load_catalog, read_json, write_atomic
 from import_nexus import extract, verify
-from wiki import render
+from wiki import PAGE, render, sync
 
 
 class WikiTest(unittest.TestCase):
@@ -34,6 +37,11 @@ class WikiTest(unittest.TestCase):
         self.assertIn("Preserve this update.", render(self.data, draft))
         with self.assertRaises(Invalid):
             render(self.data, draft.replace("<!-- nexus:zh:end -->", ""))
+        for lang, feedback in (("en", "### Submit your compatibility results"), ("zh", "### 提交兼容性反馈")):
+            end = f"<!-- nexus:{lang}:end -->"
+            misplaced = draft.replace(end, "").replace(feedback, feedback + "\n" + end)
+            with self.assertRaises(Invalid):
+                render(self.data, misplaced)
         with self.assertRaises(Invalid):
             render(self.data, self.base + "\n## English\n")
 
@@ -78,6 +86,111 @@ class WikiTest(unittest.TestCase):
             self.assertEqual(report["settings"]["reading"], field["value"])
             self.assertGreater(report["metrics"]["motion_pairs"], 0)
             self.assertEqual(report["results"]["sr"]["motion"], "discovered")
+
+
+class LocalWikiTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.checkout = self.root / "local wiki"
+        self.checkout.mkdir()
+        self.page = self.checkout / PAGE
+        (self.checkout / "Home.md").write_bytes(b"Keep this page untouched.\n")
+        (self.root / "data").mkdir()
+        (self.root / "data/version.json").write_bytes(canonical({"schema_version": 1, "data_version": 1}))
+        (self.root / "data/revocations.json").write_bytes(canonical([]))
+        self.original = ("\ufeff## English\r\nLocal history\r\n### Submit your compatibility results\r\n"
+                         "Feedback\r\n## 简体中文\r\n中文手写记录\r\n### 提交兼容性反馈\r\n反馈").encode()
+        self.page.write_bytes(self.original)
+
+    def run_cli(self, *options, success=True):
+        run = subprocess.run([sys.executable, "-B", str(ROOT / "tools/wiki.py"), "--root", str(self.root), *options],
+                             capture_output=True)
+        self.assertEqual(run.returncode == 0, success, run.stderr)
+
+    def test_cli_roundtrip_preserves_edits_bom_and_newlines(self):
+        self.run_cli("--sync-wiki", self.checkout, "--check", success=False)
+        self.assertFalse((self.root / "review").exists())
+        self.run_cli("--sync-wiki", self.checkout)
+        updated = self.page.read_bytes()
+        self.assertTrue(updated.startswith(b"\xef\xbb\xbf## English\r\n"))
+        self.assertTrue(updated.endswith("### 提交兼容性反馈\r\n反馈".encode()))
+        self.assertNotIn(b"\n", updated.replace(b"\r\n", b""))
+        self.assertIn(b"Local history\r\n### Submit your compatibility results", updated)
+        stamp = self.page.stat().st_mtime_ns
+        self.run_cli("--sync-wiki", self.checkout, "--check")
+        self.run_cli("--sync-wiki", self.checkout)
+        self.run_cli("--rollback-wiki", self.checkout, "--check")
+        self.assertEqual(self.page.stat().st_mtime_ns, stamp)
+        self.assertEqual(self.page.read_bytes(), updated)
+        self.run_cli("--rollback-wiki", self.checkout)
+        self.assertEqual(self.page.read_bytes(), self.original)
+        self.assertEqual({p.name for p in self.checkout.iterdir()}, {PAGE, "Home.md"})
+        self.assertEqual((self.checkout / "Home.md").read_bytes(), b"Keep this page untouched.\n")
+
+    def test_public_page_copy_and_updated_catalog(self):
+        original = (ROOT / "docs/nexus-history.md").read_bytes()
+        self.page.write_bytes(original)
+        data = load_catalog(ROOT)
+        with patch("wiki.load_catalog", return_value=data):
+            sync(self.root, self.checkout)
+            self.assertEqual(self.page.read_bytes(), render(data, original.decode()).encode())
+            edited = self.page.read_bytes() + b"\nManual feedback below the generated tables.\n"
+            self.page.write_bytes(edited)
+            data["reports"][0]["notes"] = "New observation"
+            sync(self.root, self.checkout)
+            self.assertIn(b"New observation", self.page.read_bytes())
+            self.assertTrue(self.page.read_bytes().endswith(b"Manual feedback below the generated tables.\n"))
+        sync(self.root, self.checkout, rollback=True)
+        self.assertEqual(self.page.read_bytes(), edited)
+
+    def test_concurrent_change_and_stale_rollback(self):
+        edited = self.original + b"\r\nConcurrent change"
+
+        def concurrent_write(path, payload):
+            write_atomic(path, payload)
+            if path.suffix == ".json":
+                self.page.write_bytes(edited)
+
+        with patch("wiki.write_atomic", side_effect=concurrent_write), self.assertRaises(Invalid):
+            sync(self.root, self.checkout)
+        self.assertEqual(self.page.read_bytes(), edited)
+        sync(self.root, self.checkout)
+        self.page.write_bytes(self.page.read_bytes() + b"\r\nLater edit")
+        with self.assertRaises(Invalid):
+            sync(self.root, self.checkout, rollback=True)
+        self.assertTrue(self.page.read_bytes().endswith(b"Later edit"))
+
+    def test_corrupt_backup_never_replaces_the_page(self):
+        sync(self.root, self.checkout)
+        updated = self.page.read_bytes()
+        backup, = (self.root / "review/wiki").glob("*/*.json")
+        record = read_json(backup)
+        record["original"] += "oops"
+        backup.write_bytes(canonical(record))
+        with self.assertRaises(Invalid):
+            sync(self.root, self.checkout, rollback=True)
+        self.assertEqual(updated, self.page.read_bytes())
+
+    def test_busy_writer_leaves_other_recovery_and_page_alone(self):
+        sync(self.root, self.checkout)
+        updated = self.page.read_bytes()
+        recovery, = (self.root / "review/wiki").iterdir()
+        lock = recovery / "writer.lock"
+        lock.write_text("other writer", encoding="utf-8")
+        with self.assertRaises(FileExistsError):
+            sync(self.root, self.checkout, rollback=True)
+        self.assertEqual(lock.read_text("utf-8"), "other writer")
+        self.assertEqual(self.page.read_bytes(), updated)
+
+    def test_ambiguous_targets_and_missing_page(self):
+        self.run_cli("--sync-wiki", self.checkout, "--base", self.page, success=False)
+        self.run_cli("--sync-wiki", self.checkout, "--out", self.page, success=False)
+        self.assertEqual(self.page.read_bytes(), self.original)
+        self.page.unlink()
+        self.run_cli("--sync-wiki", self.checkout, success=False)
+        self.assertFalse(self.page.exists())
 
 
 class ImportTest(unittest.TestCase):

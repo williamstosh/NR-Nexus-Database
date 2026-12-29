@@ -1,4 +1,4 @@
-# Game measurements and Wiki drafts / 游戏实测与 Wiki 草稿
+# Game measurements and local Wiki updates / 游戏实测与 Wiki 本地更新
 
 [English](#english) · [简体中文](#简体中文) · [Game Compatibility](https://github.com/williamstosh/DLSS5-NR-Nexus/wiki/Game-Compatibility)
 
@@ -42,7 +42,25 @@ python -B tools/wiki.py --base Game-Compatibility.md --out review/Game-Compatibi
 python -B -m unittest discover -s tests -p "test_wiki*.py"
 ```
 
-The default [base](nexus-history.md) preserves the published v2.3.0 tables and feedback sections. Before publication, pass the latest reviewed public page as `--base` and compare the resulting draft. Only the two marked blocks under the original language headings are regenerated. Check the English and Chinese anchors, hardware scope, limitations and feedback links. The command makes no network requests and never publishes.
+The default [base](nexus-history.md) preserves the published v2.3.0 tables and feedback sections. For a preview with current manual edits, pass the page from the local Wiki checkout as `--base` and compare the draft.
+
+### Sync an existing local Wiki
+
+Replace `../project.wiki` with the existing Wiki checkout. The tool reads its own `Game-Compatibility.md`, inserts or replaces only the two marked sections under the language headings, and leaves every other page alone. Keep manual text outside the `<!-- nexus:… -->` markers. Review the diff for history, feedback links, scope and limitations in both languages.
+
+```sh
+python -B tools/wiki.py --sync-wiki ../project.wiki
+python -B tools/wiki.py --sync-wiki ../project.wiki --check
+```
+
+An up-to-date page is left untouched. Before replacing the file, the tool saves its original bytes under the database's Git-ignored `review/wiki/` directory and checks the page again. If a concurrent edit is detected, review the changes and retry. To undo a sync, use the same checkout and database. Rollback requires an exact match with the installed page and a valid backup. Both `--check` commands are read-only.
+
+```sh
+python -B tools/wiki.py --rollback-wiki ../project.wiki --check
+python -B tools/wiki.py --rollback-wiki ../project.wiki
+```
+
+All commands work offline. Committing the Wiki change and publishing it to the remote Wiki require separate authorization.
 
 ## 简体中文
 
@@ -71,7 +89,15 @@ The default [base](nexus-history.md) preserves the published v2.3.0 tables and f
 
 ### 生成原 Wiki 页面
 
-默认[底稿](nexus-history.md)保留 v2.3.0 兼容表和原反馈入口。正式更新时用 `--base` 传入最新核准的公开页面，另存草稿并核对差异。仅重新生成两个语言标题下带标记的区块。检查中英文锚点、硬件范围、限制与反馈链接。命令不联网、不发布。
+默认[底稿](nexus-history.md)保留 v2.3.0 兼容表和原反馈入口。预览当前手写内容与新数据合并后的效果时，用 `--base` 传入本地 Wiki 的页面，另存草稿并核对差异。
+
+### 同步已有的本地 Wiki
+
+将上方命令中的 `../project.wiki` 换成已有的 Wiki 检出目录。`--sync-wiki` 直接读取该目录的 `Game-Compatibility.md`，仅在两个语言标题下插入或替换标记区块，其他页面保持不动。手写内容请保留在 `<!-- nexus:… -->` 标记之外。核对两种语言中的历史表格、反馈链接、适用范围和限制。
+
+内容一致时不重写。替换前，工具将原文件逐字节备份至数据仓中 Git 忽略的 `review/wiki/`，并再次核对页面。检测到同期修改时会停止，请先核对差异再重试。使用同一检出目录和数据仓执行 `--rollback-wiki` 可回退，前提是当前页面与同步结果完全一致且备份校验通过。两种命令加 `--check` 均只读。
+
+所有命令均离线执行。提交 Wiki 改动和发布到远程 Wiki 分别需要另行授权。
 
 ## Source / 来源
 

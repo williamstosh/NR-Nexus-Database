@@ -1,12 +1,18 @@
-"""Build a bilingual Game-Compatibility.md draft. No network or publishing actions."""
+"""Build or sync the bilingual Game-Compatibility.md locally. Never publishes."""
 
 import argparse
+import codecs
+import hashlib
 import html
+import os
 import re
+import shutil
+import tempfile
 from pathlib import Path
 
-from catalog import ROOT, Invalid, load_catalog, read_bytes, require, write_atomic
+from catalog import LIMIT, ROOT, Invalid, canonical, load_catalog, read_bytes, read_json, require, write_atomic
 
+PAGE = "Game-Compatibility.md"
 HEADINGS = {"en": "## English", "zh": "## 简体中文"}
 STATUS = {"passed": ("OK", "通过"), "partial": ("Partial", "部分"), "failed": ("Failed", "失败"),
           "unknown": ("—", "—"), "off": ("Off", "关")}
@@ -112,34 +118,102 @@ def section(data, lang):
 
 
 def render(data, base):
-    lines = base.splitlines()
+    original = base.splitlines(keepends=True)
     for lang, heading in HEADINGS.items():
+        lines = [line.rstrip("\r\n") for line in original]
         require(lines.count(heading) == 1, "missing or duplicate language heading")
         start = f"<!-- nexus:{lang}:start -->"
         end = f"<!-- nexus:{lang}:end -->"
         first = lines.index(heading) + 1
+        newline = original[first - 1][len(heading):] or "\n"
         limit = next((j for j in range(first, len(lines)) if lines[j].startswith("## ")), len(lines))
-        block = [start, *section(data, lang).splitlines(), end]
+        block = [s + newline for s in (start, *section(data, lang).splitlines(), end)]
         if start in lines or end in lines:
             require(lines.count(start) == lines.count(end) == 1
                     and first <= lines.index(start) < lines.index(end) < limit,
                     "unpaired or misplaced generated block")
-            lines[lines.index(start):lines.index(end) + 1] = block
+            begin, last = lines.index(start), lines.index(end)
+            require(not any(s in lines[begin:last] for s in
+                            ("### Submit your compatibility results", "### 提交兼容性反馈")),
+                    "generated block crosses a feedback section")
+            block[-1] = original[last]
+            original[begin:last + 1] = block
         else:
-            lines[first:first] = ["", *block]
-    return "\n".join(lines) + "\n"
+            if original[first - 1] == heading:
+                original[first - 1] += newline
+            original[first:first] = [newline, *block]
+    return "".join(original)
+
+
+def sha(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+
+def sync(root, checkout, *, rollback=False, check=False):
+    """Keep recovery data outside the Wiki. Only the exact installed page can be reverted."""
+    page = checkout.resolve(strict=True) / PAGE
+    require(page.is_file() and not page.is_symlink(), "expected a regular Game-Compatibility.md")
+    original = read_bytes(page)
+    location = sha(os.path.normcase(str(page)).encode())
+    recovery = root / "review/wiki" / location
+    if rollback:
+        backup = recovery / (sha(original) + ".json")
+        require(backup.is_file(), "no rollback matches the current Wiki page")
+        record = read_json(backup)
+        require(isinstance(record, dict) and isinstance(record.get("original"), str)
+                and record.get("after") == sha(original), "invalid Wiki rollback record")
+        payload = record["original"].encode()
+        require(sha(payload) == record.get("before"), "damaged Wiki rollback content")
+    else:
+        bom = codecs.BOM_UTF8 if original.startswith(codecs.BOM_UTF8) else b""
+        payload = bom + render(load_catalog(root), original.decode("utf-8-sig")).encode()
+        require(len(payload) <= LIMIT, "Wiki page exceeds size limit")
+        if check:
+            require(original == payload, "local Wiki page is out of date")
+    if check or payload == original:
+        return "checked" if check else "unchanged"
+
+    recovery.mkdir(parents=True, exist_ok=True)
+    lock = recovery / "writer.lock"
+    lock.touch(exist_ok=False)
+    try:
+        # Stage on the destination volume. Editors need not honor the writer lock,
+        # so compare the page again immediately before the atomic replacement.
+        with tempfile.TemporaryDirectory(dir=page.parent, prefix=".nexus-wiki-") as tmp:
+            staged = Path(tmp) / PAGE
+            write_atomic(staged, payload)
+            shutil.copymode(page, staged)
+            if not rollback:
+                backup = recovery / (sha(payload) + ".json")
+                record = canonical({"before": sha(original), "after": sha(payload), "original": original.decode()})
+                require(len(record) <= LIMIT, "Wiki rollback record exceeds size limit")
+                write_atomic(backup, record)
+            require(read_bytes(page) == original, "Wiki page changed during update, review and retry")
+            os.replace(staged, page)
+    finally:
+        lock.unlink()
+    return "restored" if rollback else "updated"
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=ROOT)
     cli.add_argument("--base", type=Path, help="existing Game-Compatibility.md to preserve")
-    cli.add_argument("--out", type=Path, help="default: dist/Game-Compatibility.md")
-    cli.add_argument("--check", action="store_true", help="compare without writing")
+    action = cli.add_mutually_exclusive_group()
+    action.add_argument("--out", type=Path, help="default: dist/Game-Compatibility.md")
+    action.add_argument("--sync-wiki", type=Path, metavar="DIR", help="update the existing local Wiki page")
+    action.add_argument("--rollback-wiki", type=Path, metavar="DIR", help="restore the previous local page")
+    cli.add_argument("--check", action="store_true", help="compare or verify rollback without writing")
     args = cli.parse_args()
     base = args.base or args.root / "docs/nexus-history.md"
-    target = args.out or args.root / "dist/Game-Compatibility.md"
+    target = args.out or args.root / "dist" / PAGE
     try:
+        checkout = args.sync_wiki or args.rollback_wiki
+        if checkout:
+            require(not args.base, "sync and rollback always use the page in the specified Wiki")
+            status = sync(args.root, checkout, rollback=bool(args.rollback_wiki), check=args.check)
+            print(f"{PAGE}: {status} locally")
+            return
         require(base.resolve() != target.resolve(), "keep the source Wiki separate from the draft")
         data = load_catalog(args.root)
         payload = render(data, read_bytes(base).decode("utf-8-sig")).encode()
