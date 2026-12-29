@@ -207,6 +207,43 @@ def implemented_reader(rule, reading):
     if method.startswith("shader."):
         from research_readers import supported
         return supported(rule["api"], rule["match"], reading)
+    if method.startswith("camera."):
+        api = rule["api"]
+        if field != "camera" or fmt != 0 or rule.get("match", {}).get("scope") in ("shader", "motion-family"):
+            return False
+        if method == "camera.unreal":
+            # UE4 b1 uses float4 rows. Two projections and the previous clip
+            # transform precede the jitter row in the 145-row view mirror.
+            return (api == "dx11" and value == method and len(words) == 2
+                    and words[0] + 12 <= words[1] < 145)
+        if method in ("camera.vs", "camera.pass"):
+            if value != method or len(words) != 4:
+                return False
+            slot, offset, form, columns = words
+            if offset % 4 or form > 2 or columns > 1:
+                return False
+            end = offset + (16 if form == 0 else 32)
+            if method == "camera.pass":
+                return api == "dx11" and slot < 2 and end <= (29, 145)[slot] * 4
+            # VS offsets count floats from the binding, including any prefix
+            # before a partial upload. The live reader checks the actual range.
+            return (api in ("dx9", "dx10", "dx11", "opengl") and slot < 14
+                    and end * 4 <= 0xffffffff)
+        if api != "dx12" or value != "matrix":
+            return False
+        if method == "camera.vs.root" and len(words) == 4:
+            ordinal, offset, columns, form = words
+            capacity = 64
+        elif method == "camera.vs.upload" and len(words) == 5:
+            # The descriptor index is relative to a table, not a VS slot.
+            ordinal, descriptor, offset, columns, form = words
+            if descriptor == 0xffffffff:
+                return False
+            capacity = 1024
+        else:
+            return False
+        return (ordinal < 24 and columns <= 1 and form <= 2
+                and offset + (16 if form == 0 else 32) <= capacity)
     if method == "motion.decode":
         return (field == "motion" and fmt > 0 and not words
                 and re.fullmatch(r"(?:(?:plain|half|unreal|unreal5|dunia|respawn)/"
