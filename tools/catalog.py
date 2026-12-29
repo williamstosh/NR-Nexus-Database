@@ -207,9 +207,12 @@ def implemented_reader(rule, reading):
     if method.startswith("shader."):
         from research_readers import supported
         return supported(rule["api"], rule["match"], reading)
+    api, route = rule["api"], rule.get("route")
+    scope = rule.get("match", {}).get("scope")
+    if scope == "shader" or (scope == "motion-family" and method != "motion.decode"):
+        return False
     if method.startswith("camera."):
-        api = rule["api"]
-        if field != "camera" or fmt != 0 or rule.get("match", {}).get("scope") in ("shader", "motion-family"):
+        if field != "camera" or fmt != 0:
             return False
         if method == "camera.unreal":
             # UE4 b1 uses float4 rows. Two projections and the previous clip
@@ -248,8 +251,58 @@ def implemented_reader(rule, reading):
         return (field == "motion" and fmt > 0 and not words
                 and re.fullmatch(r"(?:(?:plain|half|unreal|unreal5|dunia|respawn)/"
                                  r"(?:uv|ndc|pixels|height)|game)/x[+-]/y[+-](?:/flip)?", value))
-    if rule["api"] != "dx11":
+    legacy = route == "bridge" and api in ("dx9", "dx9ex", "dx10", "opengl")
+    if method.startswith("layer."):
+        # The Carrier checks the source's layout under the Bridge key. VS
+        # and layer keys use the device API (both D3D9 variants map to dx9).
+        modern = api in ("dx11", "dx12") and route in ("native", "bridge")
+        if value != method or len(words) != 2 or not fmt or not (modern or (legacy and api != "dx9ex")):
+            return False
+        kind, index = words
+        # scene_layer_rule.hpp: DIRECT, COPY, SAME, REDRAW, APART, PROXY,
+        # SCENE. PROGRAM already identifies its own image and is never learned.
+        if method == "layer.capture":
+            kinds = {"dx11": (1, 2, 4, 5, 6, 7), "dx12": (1, 2, 3, 4, 5)}.get(api, (1, 2, 4))
+            return field == "hudless" and kind in kinds and index == 0
+        # Input ordinals refer to deduplicated images, not SRV registers.
+        # DX11 may also have small images ahead of the two or three panels.
+        if method == "layer.picture":
+            return field == "layers" and kind in (3, 4) and index < 16
+        return (method == "layer.panel" and field == "ui" and modern
+                and kind == 5 and index < (3 if api == "dx12" else 16))
+    if method in ("motion.legacy-attachment", "depth.legacy-attachment"):
+        # The displayed surface and the attachment carry separate ReShade
+        # formats, including legacy FourCCs. The live writer owns the signature.
+        return (legacy and field == method.split(".", 1)[0] and value == "attachment" and len(words) == 4)
+    if method == "depth.attachment":
+        return (api == "dx12" and route == "native" and field == "depth" and not fmt
+                and value == "dsv" and len(words) == 1 and words[0] < 96)
+    if method == "sr.fsr2.constants":
+        # The Bridge enumerates root arguments and table CBVs together.
+        return (api == "dx12" and route in ("native", "bridge") and field == "sr" and not fmt
+                and value == "cbv" and len(words) in (1, 3) and words[0] < (4 if route == "native" else 0xffffffff)
+                and (len(words) == 1 or words[1] + 2 <= words[2] <= 124))
+    if method in ("jitter.temporal", "dimensions.temporal"):
+        if not (legacy or (api == "dx12" and route == "native")) or not words or words[0] >= 4:
+            return False
+        # The four 1024-float blocks use float4 rows for UE data and
+        # individual floats for the periodic jitter pair.
+        if method == "dimensions.temporal":
+            return field == "dimensions" and value == "unreal.rect" and len(words) == 2 and words[1] + 3 <= 256
+        return field == "jitter" and (
+            (value == "unreal" and len(words) == 2 and words[1] + 8 <= 256)
+            or (value in ("pixels", "clip", "uv") and len(words) == 3
+                and words[1] + 2 <= 1024 and 4 <= words[2] <= 80))
+    if api != "dx11":
         return False
+    if method == "jitter.unreal":
+        return field == "jitter" and not fmt and value == method and len(words) == 1 and words[0] + 8 <= 145
+    if method == "jitter.pass":
+        if field != "jitter" or fmt or value != method or len(words) != 6:
+            return False
+        slot, offset, period, unit, invert_x, invert_y = words
+        return (slot < 2 and offset % 4 != 3 and offset + 2 <= (29, 145)[slot] * 4
+                and 4 <= period <= 80 and unit <= 2 and invert_x <= 1 and invert_y <= 1)
     picture = fmt in {1, 2, 5, 6, 9, 10, 11, 13, 23, 24, 26, 27, 28, 29, 31,
                       67, 87, 88, 90, 91, 92, 93}
     velocity = fmt in {11, 13, 16, 34, 35, 37, 49, 51}
