@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NR Nexus Scene Feed catalog v1",
+  "$ref": "#/$defs/catalog",
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$", "maxLength": 160},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "text": {"type": "string", "minLength": 1, "maxLength": 2048},
+    "short": {"type": "string", "minLength": 1, "maxLength": 160},
+    "optional": {"type": ["string", "null"], "minLength": 1, "maxLength": 160},
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "uint": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "version": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+    "api": {"enum": ["dx9", "dx9ex", "dx10", "dx11", "dx12", "vulkan", "opengl"]},
+    "route": {"enum": ["native", "bridge", "carrier"]},
+    "field": {"enum": ["motion", "depth", "camera", "jitter", "reset", "history", "hudless", "ui", "layers", "dimensions", "pass", "sr"]},
+    "layout": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+    "translation": {
+      "type": "object", "additionalProperties": false, "required": ["en", "zh"],
+      "properties": {"en": {"$ref": "#/$defs/text"}, "zh": {"$ref": "#/$defs/text"}}
+    },
+    "setting": {
+      "type": "object", "additionalProperties": false, "required": ["id", "fields", "en", "zh", "evidence_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "fields": {"type": "array", "items": {"$ref": "#/$defs/field"}, "uniqueItems": true},
+        "en": {"$ref": "#/$defs/text"}, "zh": {"$ref": "#/$defs/text"}, "evidence_ids": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "game": {
+      "type": "object", "additionalProperties": false,
+      "required": ["game_id", "name", "app_id", "platforms", "executables", "engine", "engine_version", "apis", "routes", "settings", "rule_ids"],
+      "properties": {
+        "game_id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/translation"},
+        "app_id": {"type": ["string", "null"], "pattern": "^[0-9]{1,20}$"},
+        "platforms": {"$ref": "#/$defs/ids"},
+        "executables": {"type": "array", "items": {"type": "string", "pattern": "^[^/\\\\:*?\"<>|]+\\.[Ee][Xx][Ee]$", "maxLength": 255}, "uniqueItems": true},
+        "engine": {"$ref": "#/$defs/optional"}, "engine_version": {"$ref": "#/$defs/optional"},
+        "apis": {"type": "array", "items": {"$ref": "#/$defs/api"}, "uniqueItems": true},
+        "routes": {"type": "array", "items": {"$ref": "#/$defs/route"}, "uniqueItems": true},
+        "settings": {"type": "array", "items": {"$ref": "#/$defs/setting"}}, "rule_ids": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "dimensions": {"type": ["array", "null"], "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/version"}},
+    "result": {
+      "type": "object", "additionalProperties": false, "required": ["status", "motion", "depth"],
+      "properties": {
+        "status": {"enum": ["passed", "failed", "unknown", "off", "partial"]},
+        "motion": {"$ref": "#/$defs/optional"}, "depth": {"$ref": "#/$defs/optional"},
+        "algorithm": {"$ref": "#/$defs/optional"}, "path": {"$ref": "#/$defs/optional"}
+      }
+    },
+    "report": {
+      "type": "object", "additionalProperties": false,
+      "required": ["report_id", "game_id", "date", "game_build", "nexus_build", "hardware", "api", "route", "settings", "resolution", "hdr", "results", "metrics", "evidence_ids", "source"],
+      "properties": {
+        "report_id": {"$ref": "#/$defs/id"}, "game_id": {"$ref": "#/$defs/id"}, "date": {"$ref": "#/$defs/date"},
+        "game_build": {"$ref": "#/$defs/optional"}, "nexus_build": {"$ref": "#/$defs/optional"},
+        "hardware": {
+          "type": "object", "additionalProperties": false, "required": ["gpu", "driver"],
+          "properties": {"gpu": {"$ref": "#/$defs/optional"}, "driver": {"$ref": "#/$defs/optional"}}
+        },
+        "api": {"anyOf": [{"$ref": "#/$defs/api"}, {"type": "null"}]},
+        "route": {"anyOf": [{"$ref": "#/$defs/route"}, {"type": "null"}]},
+        "settings": {"type": "object", "additionalProperties": {"type": ["string", "number", "boolean", "null"], "maxLength": 256}},
+        "resolution": {
+          "type": "object", "additionalProperties": false, "required": ["render", "output"],
+          "properties": {"render": {"$ref": "#/$defs/dimensions"}, "output": {"$ref": "#/$defs/dimensions"}}
+        },
+        "hdr": {"$ref": "#/$defs/optional"},
+        "results": {
+          "type": "object", "additionalProperties": false, "required": ["nr", "sr", "fg"],
+          "properties": {"nr": {"$ref": "#/$defs/result"}, "sr": {"$ref": "#/$defs/result"}, "fg": {"$ref": "#/$defs/result"}}
+        },
+        "metrics": {"type": "object", "additionalProperties": {"type": ["number", "null"], "minimum": 0}},
+        "evidence_ids": {"$ref": "#/$defs/ids"},
+        "source": {"enum": ["nexus", "community", "upstream"]},
+        "notes": {"anyOf": [{"$ref": "#/$defs/translation"}, {"$ref": "#/$defs/text"}, {"type": "null"}]}
+      }
+    },
+    "confidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["score", "state", "source", "evidence_ids", "verified_sessions", "layout", "last_verified_at", "contradictions"],
+      "properties": {
+        "score": {"type": "integer", "minimum": 0, "maximum": 100}, "state": {"enum": ["learning", "confirmed"]},
+        "source": {"enum": ["nexus", "mod", "upstream", "engine", "hint", "local", "community"]},
+        "evidence_ids": {"$ref": "#/$defs/ids"}, "verified_sessions": {"$ref": "#/$defs/uint"},
+        "layout": {"$ref": "#/$defs/layout"},
+        "last_verified_at": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]},
+        "contradictions": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "reading": {
+      "type": "object", "additionalProperties": false, "required": ["field", "method", "format", "value", "words", "confidence"],
+      "properties": {
+        "field": {"$ref": "#/$defs/field"}, "method": {"type": "string", "pattern": "^[a-z0-9._-]{1,47}$"},
+        "format": {"$ref": "#/$defs/uint"}, "value": {"type": "string", "pattern": "^[ -~]{0,159}$"},
+        "words": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/uint"}},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["project", "commit", "path", "license", "extractor", "version"],
+      "properties": {
+        "project": {"$ref": "#/$defs/short"}, "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "path": {"$ref": "#/$defs/text"}, "license": {"$ref": "#/$defs/short"},
+        "extractor": {"$ref": "#/$defs/short"}, "version": {"$ref": "#/$defs/version"}
+      }
+    },
+    "change": {
+      "type": "object", "additionalProperties": false, "required": ["revision", "reason"],
+      "properties": {
+        "revision": {"$ref": "#/$defs/version"}, "reason": {"$ref": "#/$defs/text"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rule_id", "revision", "game_id", "engine", "game_build", "api", "route", "layout", "match", "fields", "settings", "sources", "history"],
+      "properties": {
+        "rule_id": {"$ref": "#/$defs/id"}, "revision": {"$ref": "#/$defs/version"},
+        "game_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}, "engine": {"$ref": "#/$defs/short"},
+        "game_build": {"$ref": "#/$defs/optional"}, "api": {"$ref": "#/$defs/api"}, "route": {"$ref": "#/$defs/route"},
+        "layout": {"$ref": "#/$defs/layout"}, "match": {"type": "object"},
+        "fields": {"type": "array", "items": {"$ref": "#/$defs/reading"}, "minItems": 1, "maxItems": 12},
+        "settings": {"$ref": "#/$defs/ids"}, "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+        "history": {"type": "array", "items": {"$ref": "#/$defs/change"}}
+      }
+    },
+    "revocation": {
+      "type": "object", "additionalProperties": false, "required": ["rule_id", "revision", "reason"],
+      "properties": {"rule_id": {"$ref": "#/$defs/id"}, "revision": {"$ref": "#/$defs/version"}, "reason": {"$ref": "#/$defs/text"}}
+    },
+    "notice": {"type": "string", "minLength": 1, "maxLength": 262144},
+    "notices": {
+      "type": "object", "additionalProperties": false,
+      "required": ["LICENSE", "THIRD_PARTY_NOTICES.md", "sources/luma-license.md"],
+      "properties": {
+        "LICENSE": {"$ref": "#/$defs/notice"},
+        "THIRD_PARTY_NOTICES.md": {"$ref": "#/$defs/notice"},
+        "sources/luma-license.md": {"$ref": "#/$defs/notice"}
+      }
+    },
+    "catalog": {
+      "type": "object", "additionalProperties": false, "required": ["schema_version", "data_version", "games", "rules", "reports", "revocations"],
+      "properties": {
+        "schema_version": {"const": 1}, "data_version": {"$ref": "#/$defs/version"},
+        "notices": {"$ref": "#/$defs/notices"},
+        "games": {"type": "array", "items": {"$ref": "#/$defs/game"}},
+        "reports": {"type": "array", "items": {"$ref": "#/$defs/report"}},
+        "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+        "revocations": {"type": "array", "items": {"$ref": "#/$defs/revocation"}}
+      }
+    },
+    "proposal": {
+      "type": "object", "additionalProperties": false, "required": ["schema_version", "report", "rules"],
+      "properties": {
+        "schema_version": {"const": 1}, "report": {"$ref": "#/$defs/report"},
+        "rules": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/rule"}}
+      }
+    }
+  }
+}

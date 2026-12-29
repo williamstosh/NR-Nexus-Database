@@ -1,0 +1,59 @@
+name: Validate and build the catalog
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  proposed:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: proposed
+          persist-credentials: false
+      # Use the base branch's tools. The proposed merge supplies data only.
+      - name: Compare the merged catalog with the latest reviewed snapshot
+        run: |
+          python3 -B tools/build.py --root proposed --previous dist/scene-feed.json --check
+          python3 -B tools/upstream.py verify --root proposed
+          python3 -B tools/wiki.py --root proposed --out "$RUNNER_TEMP/Game-Compatibility.md"
+
+  reviewed:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check source history and reproduce reviewed data
+        env:
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          python3 -B -m unittest discover -s tests
+          python3 -B tools/upstream.py verify
+          args=()
+          if [[ "$PREVIOUS" != 0000000000000000000000000000000000000000 ]]; then
+            git show "$PREVIOUS:dist/scene-feed.json" > "$RUNNER_TEMP/previous.json"
+            args=(--previous "$RUNNER_TEMP/previous.json")
+          fi
+          python3 -B tools/build.py --check "${args[@]}"
+          python3 -B tools/build.py --out artifacts/scene-feed.json --with-notices
+          python3 -B tools/wiki.py --out artifacts/Game-Compatibility.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scene-feed-and-wiki
+          path: artifacts/
+          if-no-files-found: error

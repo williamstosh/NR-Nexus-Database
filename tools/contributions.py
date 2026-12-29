@@ -1,0 +1,294 @@
+"""Inspect inert Issue JSON and replay reviewed contributions onto the latest data."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from contextlib import contextmanager
+from copy import deepcopy
+from pathlib import Path
+
+import catalog as db
+
+SCOPE = ("game_id", "engine", "game_build", "api", "route", "layout")
+READING = ("field", "method", "format", "value", "words")
+
+
+def normalize(raw):
+    """A reporter can propose observations, never a score, revision or provenance."""
+    db.check(raw, "proposal")
+    proposal = deepcopy(raw)
+    report = proposal["report"]
+    db.safe_id(report["report_id"])
+    db.safe_id(report["game_id"])
+    report.update(source="community", evidence_ids=[])
+    db.index(proposal["rules"], "rule_id")
+    for rule in proposal["rules"]:
+        db.safe_id(rule["rule_id"])
+        for key in ("game_id", "game_build", "api", "route"):
+            db.require(rule[key] == report[key], "proposed rule outside reported context")
+        rule.update(revision=1, history=[], sources=[])
+        for field in rule["fields"]:
+            field["confidence"] = dict(score=0, state="learning", source="community",
+                                       evidence_ids=[report["report_id"]], verified_sessions=0,
+                                       layout=rule["layout"], last_verified_at=None,
+                                       contradictions=0)
+        db.check_rule(rule, {report["report_id"]: report})
+    return proposal
+
+
+def read_proposal(path, event=False):
+    if event:
+        obj = db.read_json(path)
+        db.require(isinstance(obj, dict) and isinstance(obj.get("issue"), dict), "missing issue")
+        body = obj["issue"].get("body")
+        db.require(isinstance(body, str), "missing Issue body")
+    else:
+        try:
+            body = db.read_bytes(path, 256 * 1024).decode("utf-8")
+        except UnicodeError as exc:
+            raise db.Invalid("invalid UTF-8") from exc
+    body = body.strip().removeprefix("### Report JSON").strip()
+    fence = re.fullmatch(r"\x60{3}json\s*\n(.*?)\n\x60{3}", body, re.DOTALL)
+    if fence:
+        body = fence[1]
+    db.require(len(body) <= 256 * 1024, "proposal too large")
+    try:
+        return normalize(db.parse(body.encode()))
+    except UnicodeError as exc:
+        raise db.Invalid("invalid UTF-8") from exc
+
+
+def compare(rules, rule, field):
+    """Keep comparisons local to the same build/layout. Never rank by vote count."""
+    for candidate in rules:
+        if any(candidate[key] != rule[key] for key in SCOPE):
+            continue
+        for value in candidate["fields"]:
+            if value["field"] != field["field"]:
+                continue
+            # Descriptive prose and settings advice do not authorize reads.
+            # Runtime constraints belong in the layout and reading parameters.
+            identical = all(value[key] == field[key] for key in READING)
+            yield candidate, value, identical
+
+
+def withdrawn_ids(data):
+    # A reviewed successor above the cutoff may collect fresh observations.
+    return ({row["rule_id"] for row in data["revocations"]}
+            - {row["rule_id"] for row in data["rules"]})
+
+
+def classify(data, proposal):
+    report = proposal["report"]
+    rid = report["report_id"]
+    known = db.index(data["reports"], "report_id").get(rid)
+    if known:
+        action = "already-recorded" if db.canonical(report) == db.canonical(known) else "id-conflict"
+    elif report["game_id"] not in db.index(data["games"], "game_id"):
+        action = "needs-game"
+    else:
+        action = "report"
+    comparison = []
+    withdrawn = withdrawn_ids(data)
+    for rule in proposal["rules"]:
+        for field in rule["fields"]:
+            matches = []
+            for other, prior, same in compare(data["rules"], rule, field):
+                c = prior["confidence"]
+                matches.append(dict(rule_id=other["rule_id"], same=same, state=c["state"],
+                                    reading={k: prior[k] for k in READING},
+                                    source=c["source"], score=c["score"],
+                                    verified_sessions=c["verified_sessions"],
+                                    contradictions=c["contradictions"],
+                                    last_verified_at=c["last_verified_at"],
+                                    evidence_ids=c["evidence_ids"]))
+            state = ("withdrawn" if rule["rule_id"] in withdrawn else
+                     "conflict" if any(not m["same"] for m in matches) else
+                     "evidence" if matches else "new")
+            comparison.append(dict(rule_id=rule["rule_id"], field=field["field"],
+                                   reading={k: field[k] for k in READING},
+                                   action=state, candidates=matches))
+    return dict(data_version=data["data_version"], sha256=db.digest(proposal),
+                game_id=report["game_id"], report_id=rid, action=action, fields=comparison)
+
+
+def revise(rule, old, reason):
+    rule["revision"] = old["revision"] + 1
+    rule["history"] = old["history"] + [dict(revision=old["revision"], reason=reason,
+                                               digest=db.digest(old))]
+
+
+def merge(data, proposal):
+    """Apply a normalized report once, merging only identical per-field readings."""
+    report = proposal["report"]
+    report_id = report["report_id"]
+    old = db.index(data["reports"], "report_id").get(report_id)
+    if old is not None:
+        db.require(db.canonical(old) == db.canonical(report), "report ID collision")
+        return False
+    game = db.index(data["games"], "game_id").get(report["game_id"])
+    db.require(game, "curate an unknown game before applying this report")
+    data["reports"].append(report)
+    withdrawn = withdrawn_ids(data)
+    rules = db.index(data["rules"], "rule_id")
+    before = {}
+    for rule in proposal["rules"]:
+        db.require(rule["rule_id"] not in withdrawn, "withdrawn ID requires maintainer review")
+        fresh = []
+        for field in rule["fields"]:
+            same = [(other, prior) for other, prior, equal in compare(rules.values(), rule, field)
+                    if equal]
+            if not same:
+                fresh.append(field)
+                continue
+            for other, prior in same:
+                ids = prior["confidence"]["evidence_ids"]
+                if report_id not in ids:
+                    before.setdefault(other["rule_id"], deepcopy(other))
+                    ids.append(report_id)
+        if fresh:
+            candidate = {**rule, "fields": fresh}
+            rid = candidate["rule_id"]
+            if rid in rules:
+                # The sender cannot overwrite an existing ID or mix a new field
+                # into a trusted rule. Keep an independent learning candidate.
+                rid = "community-" + db.digest(candidate)[:32]
+                db.require(rid not in rules and rid not in withdrawn, "candidate ID collision")
+                candidate["rule_id"] = rid
+            rules[rid] = candidate
+            data["rules"].append(candidate)
+            game["rule_ids"].append(rid)
+    for rid, prior in before.items():
+        revise(rules[rid], prior, "Additional community evidence " + report_id)
+    return True
+
+
+def revoke(data, rid, revision, reason):
+    rule = db.index(data["rules"], "rule_id").get(rid)
+    db.require(rule and rule["revision"] == revision, "stale revocation target")
+    data["rules"].remove(rule)
+    for game in data["games"]:
+        if rid in game["rule_ids"]:
+            game["rule_ids"].remove(rid)
+    data["revocations"].append(dict(rule_id=rid, revision=revision, reason=reason))
+
+
+def files(data):
+    yield Path("version.json"), {key: data[key] for key in ("schema_version", "data_version")}
+    yield Path("revocations.json"), data["revocations"]
+    for group, key in db.KINDS.items():
+        for row in data[group]:
+            yield Path(group, row[key] + ".json"), row
+
+
+def pretty(value):
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
+
+
+@contextmanager
+def edit(root):
+    # Read after acquiring the writer lock. Never replace other maintainers'
+    # files from an older generated snapshot.
+    lock = root / ".catalog.lock"
+    lock.touch(exist_ok=False)
+    try:
+        old = db.load_catalog(root)
+        updated = deepcopy(old)
+        yield updated
+        if db.canonical(old) == db.canonical(updated):
+            return
+        updated["data_version"] += 1
+        for group, key in db.KINDS.items():
+            updated[group].sort(key=lambda row: row[key])
+        db.validate_catalog(updated)
+        db.verify_transition(old, updated)
+        published = root / "dist/scene-feed.json"
+        if published.exists():
+            db.verify_transition(db.read_json(published), updated)
+        prior, next_rows = dict(files(old)), dict(files(updated))
+        changed = [path for path in prior.keys() | next_rows.keys()
+                   if db.canonical(prior.get(path)) != db.canonical(next_rows.get(path))]
+        changed.sort(key=lambda path: (path.name == "version.json", path))
+        backup = {}
+        for rel in changed:
+            dst = root / "data" / rel
+            backup[dst] = db.read_bytes(dst) if rel in prior else None
+            db.require((not dst.exists() and not dst.is_symlink()) if rel not in prior else
+                       db.canonical(db.parse(backup[dst])) == db.canonical(prior[rel]),
+                       "concurrent edit; retry against current data")
+        done = []
+        try:
+            for rel in changed:
+                dst = root / "data" / rel
+                if rel in next_rows:
+                    db.write_atomic(dst, pretty(next_rows[rel]))
+                else:
+                    dst.unlink()
+                done.append(dst)
+        except BaseException:
+            for dst in reversed(done):
+                if backup[dst] is None:
+                    dst.unlink(missing_ok=True)
+                else:
+                    db.write_atomic(dst, backup[dst])
+            raise
+    finally:
+        lock.unlink()
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path, default=db.ROOT)
+    commands = cli.add_subparsers(dest="command", required=True)
+    inspect = commands.add_parser("inspect", help="classify, normalize and fingerprint an Issue")
+    inspect.add_argument("file", type=Path)
+    inspect.add_argument("--event", action="store_true", help="read issue.body from a GitHub event")
+    inspect.add_argument("--output", type=Path, help="write the normalized proposal for review")
+    inspect.add_argument("--summary", type=Path, help="write a per-field comparison")
+    apply = commands.add_parser("apply", help="replay an explicitly reviewed normalized proposal")
+    apply.add_argument("file", type=Path)
+    apply.add_argument("--reviewed", required=True, help="SHA-256 printed by inspect")
+    for name in ("revoke", "revise"):
+        command = commands.add_parser(name)
+        command.add_argument("rule_id")
+        command.add_argument("--revision", required=True, type=int, help="expected current revision")
+        command.add_argument("--reason", required=True)
+        if name == "revise":
+            command.add_argument("--replacement", required=True, type=Path, help="reviewed rule file")
+    args = cli.parse_args()
+    try:
+        if args.command == "inspect":
+            proposal = read_proposal(args.file, args.event)
+            summary = classify(db.load_catalog(args.root), proposal)
+            if args.output:
+                db.write_atomic(args.output, db.canonical(proposal))
+            if args.summary:
+                db.write_atomic(args.summary, pretty(summary))
+            print("Review:", summary["action"], [field["action"] for field in summary["fields"]])
+            print("Normalized proposal sha256", summary["sha256"])
+            return
+        with edit(args.root) as data:
+            if args.command == "apply":
+                proposal = read_proposal(args.file)
+                db.require(db.digest(proposal) == args.reviewed, "review digest mismatch")
+                merge(data, proposal)
+            elif args.command == "revoke":
+                revoke(data, args.rule_id, args.revision, args.reason)
+            else:
+                rule = db.index(data["rules"], "rule_id").get(args.rule_id)
+                db.require(rule and rule["revision"] == args.revision, "stale revision target")
+                replacement = db.read_json(args.replacement)
+                db.check(replacement, "rule")
+                db.require(replacement["rule_id"] == args.rule_id
+                           and replacement["game_id"] == rule["game_id"], "rule identity change")
+                revise(replacement, rule, args.reason)
+                data["rules"][data["rules"].index(rule)] = replacement
+        print("Data version", data["data_version"])
+    except (OSError, db.Invalid) as exc:
+        cli.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

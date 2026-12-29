@@ -1,0 +1,17 @@
+name: Game compatibility report / 游戏兼容性报告
+description: Submit one reviewed, public NR Nexus JSON report / 提交一份已检查、可公开的 JSON 报告
+title: "[Game report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This Issue is public. Review your export first. Remove personal details, paths, tokens and device IDs. Do not attach diagnostic archives, logs or screenshots. Paste only one exported JSON object.
+
+        此 Issue 公开可见。请先检查导出内容，移除个人信息、路径、令牌和设备标识。不要附加诊断包、日志或截图。下方只粘贴一份导出的 JSON 对象。
+  - type: textarea
+    id: report
+    attributes:
+      label: Report JSON
+      render: json
+    validations:
+      required: true

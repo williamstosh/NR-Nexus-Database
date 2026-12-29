@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NR Nexus community proposal v1",
+  "$ref": "catalog.schema.json#/$defs/proposal"
+}
