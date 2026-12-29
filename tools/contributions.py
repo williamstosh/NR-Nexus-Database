@@ -16,9 +16,18 @@ from calibration import READING
 SCOPE = ("game_id", "engine", "game_build", "api", "route", "layout")
 
 
-def normalize(raw):
+def normalize(raw, *, private=False):
     """A reporter can propose observations, never a score, revision or provenance."""
-    db.check(raw, "proposal")
+    if private:
+        # Private intake reassembles a logical object, not a legacy exchange file.
+        db.require(isinstance(raw, dict) and set(raw) == {"schema_version", "report", "rules"}
+                   and raw["schema_version"] == 1 and isinstance(raw["rules"], list),
+                   "invalid logical proposal")
+        db.check(raw["report"], "report")
+        for rule in raw["rules"]:
+            db.check(rule, "rule")
+    else:
+        db.check(raw, "proposal")
     proposal = deepcopy(raw)
     report = proposal["report"]
     db.safe_id(report["report_id"])
@@ -165,19 +174,22 @@ def revise(rule, old, reason, *, reviewed=True):
             rule["match"]["reviewed_fields"] = decisions
 
 
-def merge(data, proposal):
+def merge(data, proposal, *, continue_report=False):
     """Apply a normalized report once, merging only identical per-field readings."""
     report = proposal["report"]
     report_id = report["report_id"]
     old = db.index(data["reports"], "report_id").get(report_id)
     if old is not None:
         db.require(db.canonical(old) == db.canonical(report), "report ID collision")
-        return False
+        if not continue_report:
+            return False
     game = db.index(data["games"], "game_id").get(report["game_id"])
     db.require(game, "curate an unknown game before applying this report")
-    data["reports"].append(report)
+    if old is None:
+        data["reports"].append(report)
     withdrawn = withdrawn_ids(data)
     rules = db.index(data["rules"], "rule_id")
+    initial_rule_count = len(rules)
     before = {}
     for rule in proposal["rules"]:
         fresh = []
@@ -216,7 +228,7 @@ def merge(data, proposal):
             game["rule_ids"].append(rid)
     for rid, prior in before.items():
         revise(rules[rid], prior, "Additional community evidence " + report_id, reviewed=False)
-    return True
+    return old is None or bool(before) or len(rules) != initial_rule_count
 
 
 def review_calibrations(root, data, proposal, requested, generated):
