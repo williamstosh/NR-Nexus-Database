@@ -475,11 +475,28 @@ def stage_tour(r):
 def digimon(r):
     key = r.key('kTaaPs', HOST)
     color = r.find(HOST, r'colorRes = ViewResource\(ps.psSrv\[(\d+)\]\)')
+    depth = r.find(FINDINGS, r't(\d+) \*\*linear depth\*\* \(r32f\)')
+    r.find(HOST, rf'srvs\[2\] = \{{[^\n]*ps\.psSrv\[{depth[1]}\]\.handle')
+    r.find(MOTION, r'float depth = LinearDepth\[id.xy\]')
+    r.find(MOTION, r'wCameraPosition\.xyz \+ ray \* depth')
+    r.find(MOTION, r'dot\(world, PrevColumn\(3\)\)')
+    # Reflection names both temporal matrices. The producing shader uses
+    # the same row-vector convention for this frame and the following one.
+    slot = r.find(FINDINGS, r'cbuffer \$Params \(b(\d+), (\d+) bytes')
+    previous = r.find(FINDINGS, r'TemporalAAPrevViewProj\x60 (\d+)')
+    current = r.find(FINDINGS, r"TemporalAADepthViewProj\x60 (\d+) \(= this frame's view-proj; becomes next frame's Prev\)")
+    r.find(MOTION, rf'cbuffer Params : register\(b{slot[1]}\)')
+    r.find(MOTION, rf'float4 PrevViewProj\[4\];\s*// {previous[1]}:')
+    r.find(HOST, rf'ps\.psCb{slot[1]}\.offset / 16')
+    offsets = [int(current[1]), int(previous[1])]
+    if any(offset % 16 or offset + 64 > int(slot[2]) for offset in offsets) or abs(offsets[0] - offsets[1]) < 64:
+        raise ValueError(f'{r.src.project}: inconsistent temporal VP layout')
     fields = [r.slot('color', HOST, color, color[1], storage_format=26),
-              r.slot('depth', FINDINGS, r't1 \*\*linear depth\*\*', 1, 41, encoding='linear'),
+              r.slot('depth', FINDINGS, depth, depth[1], 41, value='srv.x.linear',
+                     encoding='linear', units='view-space', projection='current-vp'),
               r.slot('history', FINDINGS, r't2 history rgba16f', 2, storage_format=9),
               r.slot('pass', HOST, r'targetRes = ViewResource\(ps.rtv0\)', 0, kind='rtv'),
-              r.cb('camera', MOTION, r'float4 PrevViewProj\[4\]', 'vp-prev', [0, 240], vectors='row',
+              r.cb('camera', FINDINGS, current, 'vp-prev', [int(slot[1]), *offsets], vectors='row',
                    position_bytes=16, right_bytes=32, up_bytes=48, front_bytes=64, source='bound-ring-range'),
               r.field('motion', MOTION, r'MotionOut\[id.xy\]', 'Reproject linear-depth camera rays through previous VP, without object velocity',
                       detail={'output': 'previous-minus-current-pixels', 'reject': 'nonpositive-w', 'y': 'down'}),

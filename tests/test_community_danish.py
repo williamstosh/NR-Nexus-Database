@@ -18,6 +18,41 @@ class Source:
 
 
 class DanishTests(unittest.TestCase):
+    def test_linear_depth_uses_the_current_temporal_projection(self):
+        # Exercise non-default offsets and a different texture slot.
+        files = {
+            danish.FINDINGS: '\n'.join([
+                'cbuffer $Params (b0, 512 bytes)',
+                '\x60TemporalAAPrevViewProj\x60 224',
+                "\x60TemporalAADepthViewProj\x60 320 (= this frame's view-proj; becomes next frame's Prev)",
+                't5 **linear depth** (r32f), t2 history rgba16f',
+            ]),
+            danish.HOST: '\n'.join([
+                'constexpr uint32_t kTaaPs = 0x11223344;',
+                'colorRes = ViewResource(ps.psSrv[0]); targetRes = ViewResource(ps.rtv0);',
+                'srvs[2] = { ps.psSrv[5].handle, flags }; int first = ps.psCb0.offset / 16;',
+                'SampleOffset(index, &sx, &sy);',
+            ]),
+            danish.MOTION: '\n'.join([
+                'cbuffer Params : register(b0) { float4 PrevViewProj[4]; // 224: projection',
+                'float depth = LinearDepth[id.xy];',
+                'float3 position = wCameraPosition.xyz + ray * depth;',
+                'MotionOut[id.xy] = dot(world, PrevColumn(3));',
+            ]),
+            danish.MAIN: '',
+        }
+
+        def extract():
+            return next(danish.digimon(danish.Reader(Source('DigimonDLSS', files))))
+
+        fields = {field['field']: field for field in extract()['fields']}
+        self.assertEqual(fields['camera']['words'], [0, 320, 224])
+        self.assertEqual(fields['depth']['words'], [5])
+        self.assertEqual(fields['depth']['value'], 'srv.x.linear')
+        files[danish.FINDINGS] = files[danish.FINDINGS].replace('320', '224')
+        with self.assertRaisesRegex(ValueError, 'VP layout'):
+            extract()
+
     def test_two_signatures_one_live_input(self):
         # The identifiers and registers are deliberately different from the games.
         source = Source('FallenOrderTweaks', {
