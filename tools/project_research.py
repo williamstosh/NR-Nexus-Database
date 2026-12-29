@@ -1,0 +1,397 @@
+"""Compile the offline scene rules from retained research. No source checkout or network."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from copy import deepcopy
+from datetime import date
+import json
+from pathlib import Path
+import catalog as db
+from contributions import READING, edit, revise, withdrawn_ids
+from research import sources, save
+from research_algorithms import equivalent
+from research_engines import motion_rules
+from research_opportunities import render as opportunities
+import research_profiles
+from research_profiles import normalized_game, profiles
+from research_readers import signature_valid, supported, motion_recipe
+
+VERSION = 1
+PREFIX = "program-"
+ROUTES = {"dx9": ["bridge"], "dx9ex": ["bridge"], "dx10": ["bridge"], "opengl": ["bridge"],
+          "dx11": ["native", "bridge"], "dx12": ["native", "bridge"]}
+# These descriptions refer to the offline projection only, not successful runtime use.
+REASONS = {
+    "source": "Equivalent source binding and reader",
+    "partial": "Source binding can guide discovery but still needs live disambiguation",
+    "unsupported": "No equivalent reader for these units, role or acquisition stage",
+    "algorithm": "Dynamic computation or pass association",
+    "unknown": "No executable binding specified",
+    "native": "SDK parameter or tag, handled independently of shader lookup",
+    "linear": "Linear depth requires its channel and scale before device-Z conversion",
+    "unlocated": "No equivalent source-program identity",
+    "profile": "Engine or source API not established for this operation",
+    "hint": "Identification clue or upstream compatibility note",
+    "blocked": "Source explicitly identifies an unresolved dependency",
+    "disputed": "Independent readings disagree on the same field",
+    "withdrawn": "Withdrawn reading retained for research",
+    "decode": "Encoding recipe joined to the source view",
+    "layout": "A current shader hash is needed to locate the pass",
+    "abi": "Unsupported API or program type",
+}
+
+
+def programs(row, item):
+    match = dict(row.get("match", {}))
+    detail = item.get("detail", {})
+    if isinstance(detail, dict):
+        if detail.get("stage"):
+            match["stage"] = detail["stage"]
+        if detail.get("shader") or detail.get("shaders"):
+            for key in ("shader", "shaders", "shader_markers"):
+                match.pop(key, None)
+                if key in detail:
+                    match[key] = detail[key]
+    stage, code = match.get("stage"), match.get("shader")
+    signatures = match.get("shaders", [code] if code else [])
+    api = row.get("api")
+    apis = [api] if api in ROUTES else []
+    # Shader Model 5 bytecode and the CRC of its original container are
+    # directly comparable on both APIs. This does not infer the game's API.
+    if api is None and str(match.get("shader_model", "")) in {"4.0", "4.1", "5.0"}:
+        apis = ["dx11", "dx12"]
+    if not apis:
+        return
+    common = {"stage": stage, "scope": "shader", "apis": apis, "routes": ROUTES[apis[0]]}
+    if stage == "vs" and match.get("ctab"):
+        yield common | {"ctab": match["ctab"]}
+    elif match.get("shader_markers"):
+        yield common | {"shader_markers": sorted(set(match["shader_markers"]))}
+    else:
+        for signature in signatures:
+            if isinstance(signature, dict):
+                yield common | {"shader": {"algorithm": signature.get("algorithm"), "hash": signature.get("hash")}}
+
+
+def origin(source, job, item):
+    facts = job["facts"]
+    return {"project": source["repository"], "path": item["path"], "commit": job["source_commit"],
+            "license": item.get("license") or facts.get("licenses", {}).get(item["path"], facts["license"]),
+            "extractor": f"research/{source['extractor']}/{job['version']}", "version": VERSION}
+
+
+def evidence_id(project, row, item):
+    # Appending a new field does not change the identity of existing evidence.
+    fact = {k: v for k, v in item.items() if k != "research_confidence"}
+    return "raw-" + db.digest([project, row["id"], fact])[:24]
+
+
+def fallback(item, row):
+    if item["kind"] in {"blocked", "hint", "algorithm"}:
+        return item["kind"], item["kind"]
+    detail = item.get("detail", {})
+    if (row["match"].get("protocol") in {"ngx", "ffx", "streamline"} and item["kind"] == "binding"
+            or "parameters" in detail and "NGX" in item["value"] or item["value"].startswith("NVSDK_NGX_")):
+        return "native", "native"
+    return "unmapped", "unknown"
+
+
+def binding(item, row):
+    method = item.get("method")
+    if item["kind"] != "binding" or not method:
+        return None, None
+    reading = {"method": method, "value": item["value"], "words": item.get("words", []),
+               "field": item["field"], "format": item.get("format", 0)}
+    recipe = None
+    if item["field"] == "motion" and method == "shader.srv":
+        reading["value"], recipe = motion_recipe(row["fields"], item["value"])
+    return reading, recipe
+
+
+def grade(row, item, match, reading):
+    """Rate a *particular* implemented equivalence, independently from the research grade."""
+    score = item["research_confidence"]["score"]
+    if row["match"].get("previous_shader") or item["kind"] != "binding":
+        return 84
+    if score < 95:
+        return min(int(score), 90)
+    # For exact, resolved locations only. A known tN says nothing about
+    # unwritten pixels, object coverage or the need for a later reconstruction.
+    if match.get("shader_markers"):
+        return 95
+    if reading["method"] in {"shader.constants", "shader.ctab", "shader.sampler"}:
+        return 95
+    if reading["field"] == "motion" and reading["value"] == "srv":
+        return 95
+    return 96
+
+
+def choose_pass(names):
+    # Pass names describe context. Only an actual temporal role should reach
+    # the temporal consumers. Different naming conventions share one identity.
+    for name in ("fsr2", "taau", "taa", "tsr"):
+        if name in names:
+            return name
+    return min(names) if names else "scene"
+
+
+def reading_choices(candidates):
+    """Equal reads share evidence. Conflicting alternatives stay accessible."""
+    variants = defaultdict(list)
+    for reading, grade_value, links in candidates:
+        variants[db.canonical(reading)].append((reading, grade_value, links))
+    # A wildcard and an observed format describing the same exact slot are
+    # compatible. Do not silently broaden two incompatible typed views.
+    for key in list(variants):
+        if key not in variants:
+            continue
+        first = variants[key][0][0]
+        wildcard = db.canonical(first | {"format": 0})
+        if first["format"] and wildcard in variants:
+            variants[wildcard].extend(variants.pop(key))
+    ordered = []
+    for key, group in variants.items():
+        grade_value = max(x[1] for x in group)
+        links = [link for _, _, batch in group for link in batch]
+        ordered.append((grade_value, key, json.loads(key), links))
+    ordered.sort(key=lambda choice: (-choice[0], choice[1]))
+    for score, _, reading, links in ordered:
+        disputed = len(ordered) > 1 and ordered[0][0] == ordered[1][0] and score == ordered[0][0]
+        if disputed:
+            score = min(90, score)
+        yield reading, score, links, disputed
+
+
+def compile_rules(raw, games, withdrawn, reviewed_at):
+    groups, rules, items = {}, {}, []
+    for source in raw:
+        project = source["repository"]
+        for job_id, job in sorted(source["jobs"].items()):
+            row = job["facts"]
+            gid = normalized_game(project, row)
+            links = []
+            for field in row["fields"]:
+                state, reason = fallback(field, row)
+                status = {"id": evidence_id(project, row, field), "state": state, "reason": REASONS[reason],
+                          "commit": job["source_commit"], "rules": [], "job": job_id}
+                items.append((project, row, field, status))
+                links.append((origin(source, job, field), status))
+            rules.update(motion_rules(project, row, links, withdrawn, PREFIX))
+            for i, field in enumerate(row["fields"]):
+                reader, decode = binding(field, row)
+                if not reader:
+                    continue
+                outcome = links[i][1]
+                outcome["state"] = "unmapped"
+                outcome["reason"] = REASONS["unlocated"]
+                if reader["field"] == "depth" and reader["value"] in {"srv", "srv.x", "srv.linear", "rtv.linear"}:
+                    encoding = str(field.get("detail", {}).get("encoding", "")).lower()
+                    if "linear" in encoding or reader["value"].endswith(".linear"):
+                        outcome["reason"] = REASONS["linear"]
+                        continue
+                evidence = [links[i]] + ([] if decode is None else [links[decode]])
+                for match in programs(row, field):
+                    if not signature_valid(match):
+                        continue
+                    match["apis"] = [api for api in match["apis"] if supported(api, match, reader)]
+                    if not match["apis"]:
+                        outcome["reason"] = REASONS["unsupported"]
+                        continue
+                    score = grade(row, field, match, reader)
+                    identity = db.digest(match)[:16]
+                    group = groups.setdefault(identity, {"match": match, "games": set(), "names": set(),
+                        "engines": set(), "readings": defaultdict(list)})
+                    db.require(group["match"] == match, "two incompatible layouts share a fingerprint")
+                    if gid in games:
+                        group["games"].add(gid)
+                    if row.get("engine"):
+                        group["engines"].add(row["engine"])
+                    name = row["match"].get("pass", "scene")
+                    if name == "fsr2" and row["match"].get("phase"):
+                        name += "-" + row["match"]["phase"]
+                    group["names"].add(name)
+                    output = reader["method"] in {"shader.rtv", "shader.uav"} and reader["value"] in {"rtv", "uav"}
+                    group["readings"][(reader["field"], output)].append((reader, score, evidence))
+    for layout, group in sorted(groups.items()):
+        match = group["match"] | {"pass": choose_pass(group["names"])}
+        api = match["apis"][0]
+        route = match["routes"][0]
+        stem = f"{PREFIX}{api}-{match['stage']}-{layout}"
+        variants = defaultdict(list)
+        for (_, output), candidates in sorted(group["readings"].items()):
+            for n, choice in enumerate(reading_choices(candidates)):
+                rid = stem + ("-write" if output else "")
+                if n:
+                    rid += "-alt-" + db.digest(choice[0])[:12]
+                variants[rid].append(choice)
+        for rid, choices in variants.items():
+            if rid in withdrawn:
+                for _, _, links, _ in choices:
+                    for _, status in links:
+                        if not status["rules"]:
+                            status.update(state="blocked", reason=REASONS["withdrawn"])
+                continue
+            origins, fields = {}, []
+            for reading, score, links, conflict in choices:
+                direct = score >= 95
+                evidence = set()
+                for site, status in links:
+                    evidence.add(status["id"])
+                    origins[db.canonical(site)] = site
+                    if rid not in status["rules"]:
+                        status["rules"].append(rid)
+                    if status["state"] == "algorithm":
+                        status.update(state="existing", reason=REASONS["decode"])
+                    elif status["state"] not in {"existing", "direct"}:
+                        status.update(state="direct" if direct else "learning",
+                                      reason=REASONS["disputed" if conflict else ("source" if direct else "partial")])
+                fields.append(reading | {"confidence": {"score": score, "state": "confirmed" if direct else "learning",
+                    "source": "mod", "layout": layout, "evidence_ids": sorted(evidence), "verified_sessions": 0,
+                    "last_verified_at": reviewed_at if direct else None, "contradictions": 0}})
+            engines = group["engines"]
+            rule = {"rule_id": rid, "revision": 1, "game_id": None, "game_build": None, "api": api, "route": route,
+                    "engine": next(iter(engines)) if len(engines) == 1 else "Shader layout",
+                    "match": match, "layout": layout, "fields": fields, "history": [], "settings": [],
+                    "sources": [origins[k] for k in sorted(origins)]}
+            db.check_rule(rule, {})
+            rules[rid] = rule
+            for gid in group["games"]:
+                ids = games[gid]["rule_ids"]
+                if rid not in ids:
+                    ids.append(rid)
+    for project, row, field, status in items:
+        if status["rules"] or status["state"] in {"blocked", "native"}:
+            continue
+        if reader := equivalent(project, row, field):
+            status.update(state="existing", reason=reader)
+    return rules, items
+
+
+def reconcile(rules, prior, reviewed_at):
+    """Preserve reviewed dates and revisions of unchanged reads across incremental projections."""
+    for rid, rule in rules.items():
+        if rid not in prior:
+            continue
+        old = prior[rid]
+        rule["revision"], rule["history"] = old["revision"], deepcopy(old["history"])
+        rule["settings"] = deepcopy(old["settings"])
+        old_fields = {f["field"]: f for f in old["fields"]}
+        for reading in rule["fields"]:
+            previous = old_fields.get(reading["field"])
+            if not previous or not all(reading[key] == previous[key] for key in READING):
+                continue
+            # Independent reports survive a source refresh, but are attached
+            # only to an unchanged recipe. Never turn a submission count into
+            # a higher score or erase a recorded contradiction on recompilation.
+            before, current = previous["confidence"], reading["confidence"]
+            prior_facts = {k for k in before["evidence_ids"] if k.startswith("raw-")}
+            facts = current["evidence_ids"]
+            if prior_facts == set(facts):
+                current["evidence_ids"] = list(before["evidence_ids"])
+                if current["state"] == before["state"]:
+                    current["last_verified_at"] = before["last_verified_at"]
+            else:
+                facts.extend(k for k in before["evidence_ids"] if k not in prior_facts)
+            if before["verified_sessions"] or before["contradictions"]:
+                reading["confidence"] = deepcopy(before) | {"evidence_ids": current["evidence_ids"]}
+        if rule != old:
+            revise(rule, old, "Rendering evidence or its Nexus reader changed on " + reviewed_at + ".")
+
+
+def project(data, raw, reviewed_at=None):
+    reviewed_at = reviewed_at or date.today().isoformat()
+    date.fromisoformat(reviewed_at)
+    games = profiles([(s["repository"], j["facts"]) for s in raw for j in s["jobs"].values()],
+                     db.index(data["games"], "game_id"))
+    old = {r["rule_id"]: r for r in data["rules"] if r["rule_id"].startswith(PREFIX)
+           and any(s["extractor"].startswith("research/") for s in r["sources"])}
+    withdrawn = withdrawn_ids(data)
+    for game in games.values():
+        game["rule_ids"] = [rid for rid in game["rule_ids"] if rid not in old]
+    rules, items = compile_rules(raw, games, withdrawn, reviewed_at)
+    reconcile(rules, old, reviewed_at)
+    for _, _, _, status in items:
+        if status["state"] not in {"direct", "learning"}:
+            continue
+        confirmed = any(f["confidence"]["state"] == "confirmed" and status["id"] in f["confidence"]["evidence_ids"]
+                        for rid in status["rules"] for f in rules[rid]["fields"])
+        if confirmed and status["state"] != "direct":
+            status.update(state="direct", reason="Confirmed by independent field evidence")
+        elif not confirmed and status["state"] == "direct":
+            status.update(state="learning", reason="Existing field evidence requires a new reading")
+    prior = [r for r in data["rules"] if r["rule_id"] not in old]
+    db.require(not set(rules).intersection(r["rule_id"] for r in prior), "authored rule ID collision")
+    result = data | {"games": [games[k] for k in sorted(games)],
+                     "rules": sorted(prior + list(rules.values()), key=lambda r: r["rule_id"])}
+    removed = sorted(old.keys() - rules.keys())
+    if removed:
+        result["revocations"] = data["revocations"] + [
+            {"rule_id": key, "revision": old[key]["revision"], "reason": "Source layout or reader no longer applies."}
+            for key in removed]
+    return result, items, removed
+
+
+def research_outputs(raw, items, result):
+    """Reverse links and technical reports stay in the research tree only."""
+    from research_coverage import render as coverage
+    links = defaultdict(dict)
+    for source in raw:
+        for key, job in source["jobs"].items():
+            links[source["repository"]][key] = {
+                "fact_digest": job["fact_digest"], "fields": []}
+    for project_id, row, _, status in items:
+        links[project_id][row["id"]]["fields"].append({
+            k: status[k] for k in ("id", "state", "reason", "rules")})
+    mapping = dict(schema_version=1, projection_version=VERSION, sources=links)
+    yield "sources/research-index.json", (json.dumps(mapping, ensure_ascii=False, sort_keys=True,
+                                                      indent=2, allow_nan=False) + "\n").encode()
+    yield "docs/Research-Opportunities.md", (opportunities(items).rstrip() + "\n").encode()
+    yield "docs/Research-Coverage.md", (coverage(raw, items, result).rstrip() + "\n").encode()
+
+
+def emit(root, outputs, check):
+    for rel, payload in outputs:
+        path = root / rel
+        if path.is_file() and db.read_bytes(path).replace(b"\r\n", b"\n") == payload:
+            continue
+        db.require(not check, f"stale research output {rel}")
+        db.write_atomic(path, payload)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=db.ROOT)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--reviewed-at", default=date.today().isoformat())
+    args = parser.parse_args()
+    db.require(not args.apply or args.root == db.ROOT and not args.check, "apply requires the local catalog")
+    research_profiles.load_names(args.root)
+    raw = list(sources(args.root))
+    if args.apply:
+        with edit(args.root) as data:
+            result, items, removed = project(data, raw, args.reviewed_at)
+            data.update(result)
+            outputs = list(research_outputs(raw, items, result))
+        result = data
+        emit(args.root, outputs, False)
+    else:
+        data = db.load_catalog(args.root)
+        result, items, removed = project(data, raw, args.reviewed_at)
+        if result != data:
+            result["data_version"] += 1
+        db.validate_catalog(result)
+        if args.check:
+            db.require(result == data, "stale rendering projection")
+            emit(args.root, research_outputs(raw, items, result), True)
+    if args.out:
+        save(args.out / "projected.json", result)
+        save(args.out / "projection.json", [s for *_, s in items])
+    print(json.dumps({"version": result["data_version"], "profiles": len(result["games"]), "rules": len(result["rules"]),
+                      "fields": dict(Counter(s["state"] for *_, s in items)), "retired": removed}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
