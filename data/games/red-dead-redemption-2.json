@@ -11,7 +11,7 @@
   "executables": [
     "RDR2.exe"
   ],
-  "engine": null,
+  "engine": "RAGE",
   "engine_version": null,
   "apis": [
     "vulkan"
@@ -20,5 +20,7 @@
     "native"
   ],
   "settings": [],
-  "rule_ids": []
+  "rule_ids": [
+    "program-dx12-ps-c59cd83acba179a6"
+  ]
 }

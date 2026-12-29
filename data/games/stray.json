@@ -37,6 +37,10 @@
     "upstream-stray-dx11-taa",
     "upstream-stray-dx11-taau",
     "upstream-stray-dx11-taa-crc32",
-    "upstream-stray-dx11-taau-crc32"
+    "upstream-stray-dx11-taau-crc32",
+    "program-dx11-cs-16f3a47861b8970f",
+    "program-dx11-cs-4034e0db1816e244",
+    "program-dx12-cs-57616960bfa6b56f",
+    "program-dx12-cs-a98144abf8168d16"
   ]
 }

@@ -1,0 +1,90 @@
+{
+  "rule_id": "program-dx12-cs-b605929c43626a2a",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "d14da7eb"
+    },
+    "pass": "tsr-resolve"
+  },
+  "layout": "b605929c43626a2a",
+  "fields": [
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "b605929c43626a2a",
+        "evidence_ids": [
+          "raw-3fbafbd187745dcbafb8296b"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "uav",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "b605929c43626a2a",
+        "evidence_ids": [
+          "raw-246665e7403fdd62a75ce06f"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/DoubleExposureDLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/DoubleExposureDLSS",
+      "path": "src/upscaler.cpp",
+      "commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

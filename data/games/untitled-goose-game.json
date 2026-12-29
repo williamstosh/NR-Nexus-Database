@@ -1,0 +1,22 @@
+{
+  "game_id": "untitled-goose-game",
+  "name": {
+    "en": "Untitled Goose Game",
+    "zh": "捣蛋鹅"
+  },
+  "app_id": "837470",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

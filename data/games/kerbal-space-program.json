@@ -1,0 +1,22 @@
+{
+  "game_id": "kerbal-space-program",
+  "name": {
+    "en": "Kerbal Space Program",
+    "zh": "坎巴拉太空计划"
+  },
+  "app_id": "220200",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2019.4",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

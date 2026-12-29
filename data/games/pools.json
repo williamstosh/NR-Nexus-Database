@@ -1,0 +1,22 @@
+{
+  "game_id": "pools",
+  "name": {
+    "en": "Pools",
+    "zh": "泳池"
+  },
+  "app_id": "2663530",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.0",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

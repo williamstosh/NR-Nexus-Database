@@ -1,0 +1,24 @@
+{
+  "game_id": "life-is-strange-2",
+  "name": {
+    "en": "Life is Strange 2",
+    "zh": "奇异人生 2"
+  },
+  "app_id": "532210",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "LIS2-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.16",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

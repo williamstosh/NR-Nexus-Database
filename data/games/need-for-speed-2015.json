@@ -1,0 +1,33 @@
+{
+  "game_id": "need-for-speed-2015",
+  "name": {
+    "en": "Need for Speed (2015)",
+    "zh": "极品飞车（2015）"
+  },
+  "app_id": "1262540",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "NFS16.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-cs-1d8ebfda037a770b",
+    "program-dx11-cs-1d8ebfda037a770b-write",
+    "program-dx11-cs-20f9317912512c16",
+    "program-dx11-cs-6cb88b25631e62fc",
+    "program-dx11-ps-7199886cff86e13f",
+    "program-dx11-cs-b745fea93e9d0920",
+    "program-dx11-cs-b745fea93e9d0920-write",
+    "program-dx11-ps-e50bbb3e969c44b4"
+  ]
+}

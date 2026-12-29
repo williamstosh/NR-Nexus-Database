@@ -1,0 +1,22 @@
+{
+  "game_id": "iron-harvest",
+  "name": {
+    "en": "Iron Harvest",
+    "zh": "钢铁收割"
+  },
+  "app_id": "826630",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

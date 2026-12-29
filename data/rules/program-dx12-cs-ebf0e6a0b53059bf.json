@@ -1,0 +1,128 @@
+{
+  "rule_id": "program-dx12-cs-ebf0e6a0b53059bf",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "RE Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "ff5416f8"
+    },
+    "pass": "scene"
+  },
+  "layout": "ebf0e6a0b53059bf",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "vp-prev",
+      "words": [
+        0,
+        0,
+        288
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "ebf0e6a0b53059bf",
+        "evidence_ids": [
+          "raw-3e0763b4c5484b49d6673f7e"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "ebf0e6a0b53059bf",
+        "evidence_ids": [
+          "raw-60656a0b8784165739001960"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        0,
+        368
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "ebf0e6a0b53059bf",
+        "evidence_ids": [
+          "raw-6946d37dd8ddf549d03ceaf0"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "ndc-+",
+      "words": [
+        0,
+        168
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "ebf0e6a0b53059bf",
+        "evidence_ids": [
+          "raw-909d7401239ed872d01e7a25"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/RE2DLSS",
+      "path": "docs/shaders/mv/RE2DLSS-csff5416f8.txt",
+      "commit": "873e471d18ff6237563d1fd8f0ab3e4d39c73993",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    }
+  ]
+}

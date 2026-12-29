@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx12-ps-5d1ebc35b99321fc",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "bbe131be"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "5d1ebc35b99321fc",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "5d1ebc35b99321fc",
+        "evidence_ids": [
+          "raw-169efaf7e0898f5eec194c75"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/re7-2r-3r-village/materials/fire_expl_main_0xBBE131BE.ps_6_5.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

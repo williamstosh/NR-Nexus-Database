@@ -1,0 +1,27 @@
+{
+  "game_id": "call-of-duty-advanced-warfare",
+  "name": {
+    "en": "Call of Duty Advanced Warfare",
+    "zh": "使命召唤：高级战争"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "s1_mp64_ship.exe",
+    "s1_sp64_ship.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-19687d8108e5e2af",
+    "program-dx11-ps-28b9b15349bd798d",
+    "program-dx11-ps-620e36fc22c7b0a0-write"
+  ]
+}

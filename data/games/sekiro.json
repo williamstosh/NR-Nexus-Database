@@ -1,0 +1,25 @@
+{
+  "game_id": "sekiro",
+  "name": {
+    "en": "Sekiro",
+    "zh": "只狼：影逝二度"
+  },
+  "app_id": "814380",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0d4b6aeba4e5c689",
+    "program-dx11-ps-db68a46256a8f4bc"
+  ]
+}

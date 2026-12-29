@@ -1,0 +1,62 @@
+{
+  "rule_id": "program-dx11-ps-649ac37a3e3abedc",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11",
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "9a761b73"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "649ac37a3e3abedc",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 88,
+        "state": "learning",
+        "source": "mod",
+        "layout": "649ac37a3e3abedc",
+        "evidence_ids": [
+          "raw-84837357a2e87832ceb6a4a6"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/maxpayne3/tonemap/0x9A761B73.ps_5_0.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

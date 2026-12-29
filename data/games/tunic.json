@@ -1,0 +1,22 @@
+{
+  "game_id": "tunic",
+  "name": {
+    "en": "TUNIC",
+    "zh": "TUNIC"
+  },
+  "app_id": "553420",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

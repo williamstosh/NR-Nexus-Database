@@ -11,7 +11,7 @@
   "executables": [
     "Luto-Win64-Shipping.exe"
   ],
-  "engine": null,
+  "engine": "Unreal Engine",
   "engine_version": null,
   "apis": [
     "dx12"

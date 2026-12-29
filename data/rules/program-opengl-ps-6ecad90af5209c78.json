@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-opengl-ps-6ecad90af5209c78",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "opengl",
+  "route": "bridge",
+  "engine": "id Tech 5",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "opengl"
+    ],
+    "routes": [
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "c038e9ce"
+    },
+    "pass": "ssr"
+  },
+  "layout": "6ecad90af5209c78",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.constants",
+      "value": "vp",
+      "words": [
+        4,
+        128
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "6ecad90af5209c78",
+        "evidence_ids": [
+          "raw-5aadbb2a25d54e74a79ae9ff"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "wolfneworder/src/core.cpp",
+      "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    }
+  ]
+}

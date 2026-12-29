@@ -1,0 +1,31 @@
+{
+  "game_id": "resident-evil-6",
+  "name": {
+    "en": "Resident Evil 6",
+    "zh": "生化危机 6"
+  },
+  "app_id": "221040",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "BH6.exe"
+  ],
+  "engine": "MT Framework",
+  "engine_version": null,
+  "apis": [
+    "dx9",
+    "dx9ex"
+  ],
+  "routes": [
+    "bridge",
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx9ex-ps-2d098b83bc2e0636",
+    "program-dx9-vs-3b0c735561b1c593",
+    "program-dx9-ps-cdf635aeceeec080",
+    "program-dx9ex-vs-d11615449ba03215"
+  ]
+}

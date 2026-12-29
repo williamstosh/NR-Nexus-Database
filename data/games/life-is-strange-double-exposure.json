@@ -1,0 +1,29 @@
+{
+  "game_id": "life-is-strange-double-exposure",
+  "name": {
+    "en": "Life is Strange: Double Exposure",
+    "zh": "奇异人生：双重曝光"
+  },
+  "app_id": "1874000",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Chronos-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "5.2.1",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-6617be57d177ac4a",
+    "program-dx12-cs-6bdb646e3f7ce164",
+    "program-dx12-cs-6bdb646e3f7ce164-write",
+    "program-dx12-cs-b605929c43626a2a"
+  ]
+}

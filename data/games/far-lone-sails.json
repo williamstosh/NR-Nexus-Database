@@ -1,0 +1,22 @@
+{
+  "game_id": "far-lone-sails",
+  "name": {
+    "en": "FAR: Lone Sails",
+    "zh": "远方：孤帆"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "FarLoneSails.exe"
+  ],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

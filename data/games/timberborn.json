@@ -1,0 +1,22 @@
+{
+  "game_id": "timberborn",
+  "name": {
+    "en": "Timberborn",
+    "zh": "海狸浮生记"
+  },
+  "app_id": "1062090",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.5",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

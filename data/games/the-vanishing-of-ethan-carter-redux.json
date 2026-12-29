@@ -1,0 +1,22 @@
+{
+  "game_id": "the-vanishing-of-ethan-carter-redux",
+  "name": {
+    "en": "The Vanishing of Ethan Carter Redux",
+    "zh": "伊森卡特的消失 重制版"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "EthanCarter-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

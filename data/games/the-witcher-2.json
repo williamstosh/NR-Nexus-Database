@@ -1,0 +1,21 @@
+{
+  "game_id": "the-witcher-2",
+  "name": {
+    "en": "The Witcher 2",
+    "zh": "巫师 2"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-2c94f7040add1b95",
+    "program-dx11-ps-5946cc19236daab9",
+    "program-dx11-ps-958fb6af6f4a6157",
+    "program-dx11-ps-99d9d4d241c9330b"
+  ]
+}

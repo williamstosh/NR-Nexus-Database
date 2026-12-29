@@ -1,0 +1,24 @@
+{
+  "game_id": "life-is-strange-before-the-storm-remastered",
+  "name": {
+    "en": "Life is Strange: Before the Storm Remastered",
+    "zh": "奇异人生：暴风前夕 重制版"
+  },
+  "app_id": "1265930",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Life is Strange - Before the Storm.exe"
+  ],
+  "engine": "Unity",
+  "engine_version": "2019.4.36f1",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

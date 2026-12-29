@@ -9,7 +9,8 @@
     "steam"
   ],
   "executables": [
-    "bg3.exe"
+    "bg3.exe",
+    "bg3_dx11.exe"
   ],
   "engine": null,
   "engine_version": null,

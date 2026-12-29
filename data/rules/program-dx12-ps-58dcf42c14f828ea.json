@@ -1,0 +1,81 @@
+{
+  "rule_id": "program-dx12-ps-58dcf42c14f828ea",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "FromSoftware",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader_markers": [
+      "PostProcess/SharpenFilter"
+    ],
+    "pass": "sharpen"
+  },
+  "layout": "58dcf42c14f828ea",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "58dcf42c14f828ea",
+        "evidence_ids": [
+          "raw-89c5550b6ebdbf9c90c238fa"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "58dcf42c14f828ea",
+        "evidence_ids": [
+          "raw-a33781a3f01bd972a05b66fe"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "masonpetrosky/EldenRingDLSS",
+      "path": "src/addon.cpp",
+      "commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx12-cs-6bdb646e3f7ce164-write",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "23742aef"
+    },
+    "pass": "tsr-update"
+  },
+  "layout": "6bdb646e3f7ce164",
+  "fields": [
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.uav",
+      "value": "uav",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "6bdb646e3f7ce164",
+        "evidence_ids": [
+          "raw-a4e0a4c75fe2a0b715108d80"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/DoubleExposureDLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "c763ee7d4133e4da2b86b20ef6adb4341d43ed44",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

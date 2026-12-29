@@ -1,0 +1,25 @@
+{
+  "game_id": "thehunter-call-of-the-wild",
+  "name": {
+    "en": "theHunter: Call of the Wild",
+    "zh": "猎人：荒野的召唤"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "theHunterCotW_F.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-57b127f7850761f4",
+    "program-dx11-ps-82be4f1648142e8e"
+  ]
+}

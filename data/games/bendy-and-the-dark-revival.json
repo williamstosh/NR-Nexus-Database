@@ -1,0 +1,22 @@
+{
+  "game_id": "bendy-and-the-dark-revival",
+  "name": {
+    "en": "Bendy and the Dark Revival",
+    "zh": "班迪与黑暗复苏"
+  },
+  "app_id": "1063660",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

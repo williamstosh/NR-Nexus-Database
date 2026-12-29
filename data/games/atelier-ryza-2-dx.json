@@ -1,0 +1,18 @@
+{
+  "game_id": "atelier-ryza-2-dx",
+  "name": {
+    "en": "Atelier Ryza 2 DX",
+    "zh": "莱莎的炼金工房 2 DX"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-536595551a42eba0"
+  ]
+}

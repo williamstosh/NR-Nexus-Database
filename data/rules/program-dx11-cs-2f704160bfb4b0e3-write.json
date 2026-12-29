@@ -1,0 +1,62 @@
+{
+  "rule_id": "program-dx11-cs-2f704160bfb4b0e3-write",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "27bd5265"
+    },
+    "pass": "downsampledepth"
+  },
+  "layout": "2f704160bfb4b0e3",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.uav",
+      "value": "uav",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 85,
+        "state": "learning",
+        "source": "mod",
+        "layout": "2f704160bfb4b0e3",
+        "evidence_ids": [
+          "raw-1ed9fd29f58f98d7cee36e32",
+          "raw-b74a37ab4fd086bdcae5f923"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/Dishonored 2/main.cpp",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

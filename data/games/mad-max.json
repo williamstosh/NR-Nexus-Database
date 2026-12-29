@@ -1,0 +1,32 @@
+{
+  "game_id": "mad-max",
+  "name": {
+    "en": "Mad Max",
+    "zh": "疯狂的麦克斯"
+  },
+  "app_id": "234140",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0e827edf5bf2e248",
+    "program-dx11-ps-82f95463ce3320ae",
+    "program-dx11-ps-89bac8d6d0cd3754",
+    "program-dx11-ps-8e705d248a8ca9b0",
+    "program-dx11-ps-92f0d3dea672a7e1",
+    "program-dx11-ps-9b2e674e92fe770e",
+    "program-dx11-ps-b3fb12dd5c8c9bd5",
+    "program-dx11-ps-b6f0673ce7222a74",
+    "program-dx11-ps-b77c4aa94d4bd9a4",
+    "program-dx11-ps-c98572ea6d7eb359",
+    "program-dx11-ps-d5311fb1a6a72a2d",
+    "program-dx11-ps-e49eebf2b8031cd7",
+    "program-dx11-ps-fad85dbf3c2c4b95"
+  ]
+}

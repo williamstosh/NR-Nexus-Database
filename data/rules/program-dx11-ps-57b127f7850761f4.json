@@ -1,0 +1,219 @@
+{
+  "rule_id": "program-dx11-ps-57b127f7850761f4",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "04bebc56"
+    },
+    "pass": "taa"
+  },
+  "layout": "57b127f7850761f4",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "57b127f7850761f4",
+        "evidence_ids": [
+          "raw-da2b120974cbd89ca5fc636a"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "57b127f7850761f4",
+        "evidence_ids": [
+          "raw-2b1ead93df179683fdf68b74"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        1,
+        20
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "57b127f7850761f4",
+        "evidence_ids": [
+          "raw-a003a8ac3e2ddf5ac277daaa"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "57b127f7850761f4",
+        "evidence_ids": [
+          "raw-5c829f99aeb2a71b1b36f698"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "half-pixels+-",
+      "words": [
+        1,
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "57b127f7850761f4",
+        "evidence_ids": [
+          "raw-a1fa7b87c35e7234c93045b4"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv.xy.uv--",
+      "words": [
+        2
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "57b127f7850761f4",
+        "evidence_ids": [
+          "raw-5adb67d3ede63b6e85a37daa"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "57b127f7850761f4",
+        "evidence_ids": [
+          "raw-46999e7f141ff6cfa5ea71aa"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "reset",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "flag",
+      "words": [
+        1,
+        16
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "57b127f7850761f4",
+        "evidence_ids": [
+          "raw-7e5c12433e0c312a4af76d79"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "docs/thehunter.md",
+      "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    },
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "thehunter/src/core.cpp",
+      "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    }
+  ]
+}

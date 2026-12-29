@@ -1,0 +1,81 @@
+{
+  "rule_id": "program-dx12-ps-e7549a3e430f21b7",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "FromSoftware",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader_markers": [
+      "GXSimple_BlendUI"
+    ],
+    "pass": "ui-composite"
+  },
+  "layout": "e7549a3e430f21b7",
+  "fields": [
+    {
+      "field": "hudless",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e7549a3e430f21b7",
+        "evidence_ids": [
+          "raw-710898cfd3a03bf73ca32b94"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "ui",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv.transmittance",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e7549a3e430f21b7",
+        "evidence_ids": [
+          "raw-1ef02d4fa9b6edd9d9ce0d5f"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "masonpetrosky/EldenRingDLSS",
+      "path": "src/addon.cpp",
+      "commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    }
+  ]
+}

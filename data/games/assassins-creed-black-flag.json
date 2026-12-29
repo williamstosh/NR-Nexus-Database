@@ -1,0 +1,41 @@
+{
+  "game_id": "assassins-creed-black-flag",
+  "name": {
+    "en": "Assassin's Creed Black Flag",
+    "zh": "刺客信条 4：黑旗"
+  },
+  "app_id": "242050",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-08af7acc90acc78a",
+    "program-dx11-ps-0e04ee8e195e1bcb",
+    "program-dx11-ps-1ccae301f13a360e",
+    "program-dx11-ps-2a4eb2c0d3637151",
+    "program-dx11-ps-2b802f4696bf13ab",
+    "program-dx11-ps-2e9752616a48a365",
+    "program-dx11-ps-3140c2a58f3b875e",
+    "program-dx11-ps-5da4a85bc539806b",
+    "program-dx11-ps-6b70c790fce70ff4",
+    "program-dx11-ps-75789bbdd0b76723",
+    "program-dx11-ps-88899d5d56f530ef",
+    "program-dx11-ps-8d265a6b83a3c62e",
+    "program-dx11-ps-906c027e2e4cbb41",
+    "program-dx11-ps-9c2ad648713dfe12",
+    "program-dx11-ps-afd1692b89199968",
+    "program-dx11-ps-bf6c3cac5be5f94e",
+    "program-dx11-ps-c2392122d123c18d",
+    "program-dx11-ps-db2e209f248f5dbb"
+  ]
+}

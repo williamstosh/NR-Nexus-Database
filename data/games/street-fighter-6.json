@@ -1,0 +1,25 @@
+{
+  "game_id": "street-fighter-6",
+  "name": {
+    "en": "Street Fighter 6",
+    "zh": "街头霸王 6"
+  },
+  "app_id": "1364780",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-03005cf746a8307f",
+    "program-dx12-ps-1bab48e8a6c58fda"
+  ]
+}

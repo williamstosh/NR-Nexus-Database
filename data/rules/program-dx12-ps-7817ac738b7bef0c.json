@@ -1,0 +1,82 @@
+{
+  "rule_id": "program-dx12-ps-7817ac738b7bef0c",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "FromSoftware",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader_markers": [
+      "ScreenSpaceAO2_BilateralUpScale"
+    ],
+    "pass": "ao-upscale"
+  },
+  "layout": "7817ac738b7bef0c",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "7817ac738b7bef0c",
+        "evidence_ids": [
+          "raw-1b263e2556eeb7c0d299e5a8"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        2,
+        64
+      ],
+      "confidence": {
+        "score": 89,
+        "state": "learning",
+        "source": "mod",
+        "layout": "7817ac738b7bef0c",
+        "evidence_ids": [
+          "raw-795250cd2738b6ca60a377ce"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "masonpetrosky/EldenRingDLSS",
+      "path": "src/addon.cpp",
+      "commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    }
+  ]
+}

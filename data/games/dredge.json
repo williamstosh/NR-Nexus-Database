@@ -1,0 +1,18 @@
+{
+  "game_id": "dredge",
+  "name": {
+    "en": "DREDGE",
+    "zh": "渔帆暗涌"
+  },
+  "app_id": "1562430",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

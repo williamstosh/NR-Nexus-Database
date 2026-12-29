@@ -1,0 +1,24 @@
+{
+  "game_id": "valheim",
+  "name": {
+    "en": "Valheim",
+    "zh": "英灵神殿"
+  },
+  "app_id": "892970",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.0",
+  "apis": [
+    "dx11",
+    "dx12",
+    "vulkan"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,33 @@
+{
+  "game_id": "need-for-speed-the-run",
+  "name": {
+    "en": "Need for Speed: The Run",
+    "zh": "极品飞车：亡命狂飙"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-038ecdb9f42279f9",
+    "program-dx11-ps-06475cc5756fa7e0",
+    "program-dx11-ps-14de32b7b3160128",
+    "program-dx11-ps-2d959c8b8536a14c",
+    "program-dx11-ps-3cd8bc241b1ea8c8",
+    "program-dx11-ps-4062b220b707b729",
+    "program-dx11-ps-449aafc814c5abc4",
+    "program-dx11-ps-503509926d6664fe",
+    "program-dx11-ps-519bf8cf7275c3fd",
+    "program-dx11-ps-7d60b2dbc6ded1fb",
+    "program-dx11-ps-81e0ee6d8f140bb6",
+    "program-dx11-ps-89f3229de044b66b",
+    "program-dx11-ps-a1f320d2de00bc95",
+    "program-dx11-ps-b3f784adb336f639",
+    "program-dx11-ps-e2bb08d87198c13c",
+    "program-dx11-ps-e677c1de5509918a"
+  ]
+}

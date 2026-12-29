@@ -1,0 +1,20 @@
+{
+  "game_id": "the-surge",
+  "name": {
+    "en": "The Surge",
+    "zh": "迸发"
+  },
+  "app_id": "378540",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-4f4824cecc75aadc"
+  ]
+}

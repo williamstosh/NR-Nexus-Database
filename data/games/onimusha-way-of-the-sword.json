@@ -1,0 +1,40 @@
+{
+  "game_id": "onimusha-way-of-the-sword",
+  "name": {
+    "en": "Onimusha: Way of the Sword",
+    "zh": "鬼武者 Way of the Sword"
+  },
+  "app_id": "2638890",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "OnimushaWotS.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-046054cb0aef0de2",
+    "program-dx12-ps-130a08b55fc4cbb6",
+    "program-dx12-cs-133050802dab0ffb",
+    "program-dx12-cs-18c54508ce04b353",
+    "program-dx12-cs-353f6186665e0bda",
+    "program-dx12-ps-372796455a363374",
+    "program-dx12-ps-4e62752b872d5303",
+    "program-dx12-cs-57f453b918323cb2",
+    "program-dx12-ps-842137e771aaafc7",
+    "program-dx12-cs-8da355ad4889e449",
+    "program-dx12-ps-99343cb13038ee28",
+    "program-dx12-ps-a0692eb57678b7dc",
+    "program-dx12-cs-d3fb56373049a311",
+    "program-dx12-ps-e7aa097ccb309bc9",
+    "program-dx12-ps-fb7f2fe95654997e"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "rule_id": "program-dx12-cs-8dc83916c6473dc9",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "RE Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "4c66de88"
+    },
+    "pass": "rt-upscale"
+  },
+  "layout": "8dc83916c6473dc9",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "vp-prev",
+      "words": [
+        0,
+        0,
+        288
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "8dc83916c6473dc9",
+        "evidence_ids": [
+          "raw-e74d8e381a1a9eff5a83690b"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "8dc83916c6473dc9",
+        "evidence_ids": [
+          "raw-44bd862c56be22733602fa19"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        0,
+        368
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "8dc83916c6473dc9",
+        "evidence_ids": [
+          "raw-c85063076c1012bb9d103358"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "ndc-+",
+      "words": [
+        0,
+        168
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "8dc83916c6473dc9",
+        "evidence_ids": [
+          "raw-89cdbcfe7fd999006db3c4ac"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/RE4DLSS",
+      "path": "docs/shaders/rt/cs4c66de88.txt",
+      "commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "rule_id": "program-dx11-ps-8d7ce3e692a7ef22",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "AnvilNext 2",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "06a98a66"
+    },
+    "pass": "hud"
+  },
+  "layout": "8d7ce3e692a7ef22",
+  "fields": [
+    {
+      "field": "hudless",
+      "format": 0,
+      "method": "shader.rtv",
+      "value": "rtv-before",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "8d7ce3e692a7ef22",
+        "evidence_ids": [
+          "raw-555c45590563c8e38a4c0584"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "ui",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "8d7ce3e692a7ef22",
+        "evidence_ids": [
+          "raw-a09dce15763440285adceadb"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "acsyndicate/src/core.cpp",
+      "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    }
+  ]
+}

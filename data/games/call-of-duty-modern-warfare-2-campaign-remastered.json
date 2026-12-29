@@ -1,0 +1,32 @@
+{
+  "game_id": "call-of-duty-modern-warfare-2-campaign-remastered",
+  "name": {
+    "en": "Call of Duty Modern Warfare 2 Campaign Remastered",
+    "zh": "使命召唤：现代战争 2 战役重制版"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "h2_sp64_bnet_profile.exe",
+    "h2_sp64_bnet_ship.exe",
+    "h2_sp64_bnet_ship_unprotect.exe",
+    "h2_sp64_profile.exe",
+    "h2_sp64_ship.exe",
+    "h2_sp64_ship_unprotected.exe",
+    "mw2cr.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-620e36fc22c7b0a0-write",
+    "program-dx11-ps-94e4766a154c6a59",
+    "program-dx11-ps-ef4fda387ba173f0"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "game_id": "devil-may-cry-5",
+  "name": {
+    "en": "Devil May Cry 5",
+    "zh": "鬼泣 5"
+  },
+  "app_id": "601150",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "DevilMayCry5.exe"
+  ],
+  "engine": "RE Engine",
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-7f46a9bdf0fbec78",
+    "program-dx12-cs-9dfbfec9b1498ffe",
+    "program-dx12-cs-c2b2984aaa05fd58",
+    "program-dx12-ps-d74013b70cf0e030",
+    "program-dx12-ps-f6bb6fb1c4cd72b5"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-cs-71fa2eddc40cfa86",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "e8337d48"
+    },
+    "pass": "history-reprojection-pass"
+  },
+  "layout": "71fa2eddc40cfa86",
+  "fields": [
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "71fa2eddc40cfa86",
+        "evidence_ids": [
+          "raw-8bf9eb7cfecc0f07987a9678"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/Quantum Break/Upscaling.cpp",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

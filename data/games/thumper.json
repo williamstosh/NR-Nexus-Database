@@ -1,0 +1,22 @@
+{
+  "game_id": "thumper",
+  "name": {
+    "en": "Thumper",
+    "zh": "暴走甲虫"
+  },
+  "app_id": "356400",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,22 @@
+{
+  "game_id": "death-must-die",
+  "name": {
+    "en": "Death Must Die",
+    "zh": "死亡必须死"
+  },
+  "app_id": "2334730",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-cs-9ff7838aa035b71b",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "81cde53d"
+    },
+    "pass": "fxaa"
+  },
+  "layout": "9ff7838aa035b71b",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 85,
+        "state": "learning",
+        "source": "mod",
+        "layout": "9ff7838aa035b71b",
+        "evidence_ids": [
+          "raw-f5fb10c0cdded7685cc4fee1"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/Borderlands GOTY Enhanced/main.cpp",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

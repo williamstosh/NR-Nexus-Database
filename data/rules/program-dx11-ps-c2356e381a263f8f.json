@@ -1,0 +1,104 @@
+{
+  "rule_id": "program-dx11-ps-c2356e381a263f8f",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11",
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "75bfafbc"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "c2356e381a263f8f",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c2356e381a263f8f",
+        "evidence_ids": [
+          "raw-1218a143563654019fac5681"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c2356e381a263f8f",
+        "evidence_ids": [
+          "raw-df194e866711970db237295d"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        7
+      ],
+      "confidence": {
+        "score": 88,
+        "state": "learning",
+        "source": "mod",
+        "layout": "c2356e381a263f8f",
+        "evidence_ids": [
+          "raw-7a619fd38d59fe745df58489"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/masseffectle/tonemap_me2_blur_filmic_grain_lut_0x75BFAFBC.ps_5_0.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

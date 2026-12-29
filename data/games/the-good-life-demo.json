@@ -1,0 +1,16 @@
+{
+  "game_id": "the-good-life-demo",
+  "name": {
+    "en": "The Good Life (demo)",
+    "zh": "The Good Life (demo)"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2020.1",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

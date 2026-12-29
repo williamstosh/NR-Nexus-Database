@@ -1,0 +1,22 @@
+{
+  "game_id": "state-of-decay-2",
+  "name": {
+    "en": "State of Decay 2",
+    "zh": "腐烂国度 2"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "StateOfDecay2-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

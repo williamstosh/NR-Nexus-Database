@@ -1,0 +1,109 @@
+{
+  "rule_id": "program-dx12-vs-c7a256576bc69b06",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "FromSoftware",
+  "match": {
+    "stage": "vs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader_markers": [
+      "_Velo"
+    ],
+    "pass": "scene"
+  },
+  "layout": "c7a256576bc69b06",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "vp-prev",
+      "words": [
+        8,
+        384,
+        464,
+        48,
+        448
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c7a256576bc69b06",
+        "evidence_ids": [
+          "raw-77c590a0ad97942b8f38d712"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "render-fraction",
+      "words": [
+        8,
+        1376
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c7a256576bc69b06",
+        "evidence_ids": [
+          "raw-16572e16b3146cd178a4cc14"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "ndc+-",
+      "words": [
+        8,
+        264,
+        280
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c7a256576bc69b06",
+        "evidence_ids": [
+          "raw-b8bedd5ee21be40af1ab7d4f"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "masonpetrosky/EldenRingDLSS",
+      "path": "src/addon.cpp",
+      "commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "game_id": "between-horizons-demo",
+  "name": {
+    "en": "Between Horizons (demo)",
+    "zh": "Between Horizons (demo)"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

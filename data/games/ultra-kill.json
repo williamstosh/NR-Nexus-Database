@@ -1,0 +1,22 @@
+{
+  "game_id": "ultra-kill",
+  "name": {
+    "en": "ULTRAKILL",
+    "zh": "ULTRAKILL"
+  },
+  "app_id": "1229490",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

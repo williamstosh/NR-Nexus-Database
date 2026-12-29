@@ -1,0 +1,25 @@
+{
+  "game_id": "clair-obscur-expedition-33",
+  "name": {
+    "en": "Clair Obscur: Expedition 33",
+    "zh": "光与影：33 号远征队"
+  },
+  "app_id": "1903340",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-8f40f4d60f450dad",
+    "program-dx12-ps-e290fba456afc661"
+  ]
+}

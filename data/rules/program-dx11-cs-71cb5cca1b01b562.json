@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-cs-71cb5cca1b01b562",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "497830d8"
+    },
+    "pass": "aodeinterleavehash"
+  },
+  "layout": "71cb5cca1b01b562",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 85,
+        "state": "learning",
+        "source": "mod",
+        "layout": "71cb5cca1b01b562",
+        "evidence_ids": [
+          "raw-1f3f83024f55aeca39ae62f3"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/Mass Effect Legendary Edition/main.cpp",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

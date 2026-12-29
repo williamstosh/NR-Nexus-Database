@@ -1,0 +1,205 @@
+{
+  "rule_id": "program-dx11-ps-90519ef68a0f028d",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a64-short",
+      "hash": "741f2eb17664c147"
+    },
+    "pass": "taa"
+  },
+  "layout": "90519ef68a0f028d",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "clip-world-prev",
+      "words": [
+        1,
+        512,
+        1232,
+        1584,
+        896
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "90519ef68a0f028d",
+        "evidence_ids": [
+          "raw-3c7628a4e3460a0387f8cc19"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "90519ef68a0f028d",
+        "evidence_ids": [
+          "raw-a626ed13469da4208f5c2f21"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "90519ef68a0f028d",
+        "evidence_ids": [
+          "raw-7e85625b255e435516d93cee"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        1,
+        1840
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "90519ef68a0f028d",
+        "evidence_ids": [
+          "raw-c3c010740c9e74d44c44f958"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "ndc+-",
+      "words": [
+        1,
+        416,
+        420,
+        944,
+        948
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "90519ef68a0f028d",
+        "evidence_ids": [
+          "raw-1ddbb46f38436bd11c8fb9f2"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv.xy.ue4",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "90519ef68a0f028d",
+        "evidence_ids": [
+          "raw-114ced3c6756dada44260963",
+          "raw-4a4f72f10e332df004703300"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "90519ef68a0f028d",
+        "evidence_ids": [
+          "raw-91eab2ed4f6bac40b3a154a8"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "MasterBerkay/styx2-upscaler",
+      "path": "src/addon.cpp",
+      "commit": "1b712d6300a958e7263c2240c7f57e51cecbcf73",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    },
+    {
+      "project": "MasterBerkay/styx2-upscaler",
+      "path": "src/shaders/motion.hlsl",
+      "commit": "1b712d6300a958e7263c2240c7f57e51cecbcf73",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    }
+  ]
+}

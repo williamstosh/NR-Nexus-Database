@@ -1,0 +1,27 @@
+{
+  "game_id": "dishonored-2",
+  "name": {
+    "en": "Dishonored 2",
+    "zh": "羞辱 2"
+  },
+  "app_id": "403640",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-cs-2f704160bfb4b0e3",
+    "program-dx11-cs-2f704160bfb4b0e3-write",
+    "program-dx11-cs-6d0d60b870927357",
+    "program-dx11-cs-d67c223cb12cdce0"
+  ]
+}

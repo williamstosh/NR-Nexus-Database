@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-ps-7199886cff86e13f",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "dac5d6ef"
+    },
+    "pass": "upscale"
+  },
+  "layout": "7199886cff86e13f",
+  "fields": [
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "7199886cff86e13f",
+        "evidence_ids": [
+          "raw-3760e1d405e72a029870d11d"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "nfs2015/src/dlss.cpp",
+      "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    }
+  ]
+}

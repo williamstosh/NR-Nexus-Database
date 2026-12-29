@@ -1,0 +1,220 @@
+{
+  "rule_id": "program-dx12-ps-09f5121f30a301b9",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "RE Engine",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "cf113c28"
+    },
+    "pass": "taa"
+  },
+  "layout": "09f5121f30a301b9",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "vp-prev",
+      "words": [
+        0,
+        0,
+        288
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "09f5121f30a301b9",
+        "evidence_ids": [
+          "raw-7ef24f29c862cfb518e5392a"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "09f5121f30a301b9",
+        "evidence_ids": [
+          "raw-1b375fe54116999040b7b709"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "09f5121f30a301b9",
+        "evidence_ids": [
+          "raw-c7c52cd3d63f4f9944cd09de"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        0,
+        368
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "09f5121f30a301b9",
+        "evidence_ids": [
+          "raw-eb091b1559c5d1671bd195c3"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        2
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "09f5121f30a301b9",
+        "evidence_ids": [
+          "raw-cc418377d7bd27530f95f2ea"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "ndc-+",
+      "words": [
+        0,
+        168
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "09f5121f30a301b9",
+        "evidence_ids": [
+          "raw-770e740bf5e09e51775cd11d"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 13,
+      "method": "shader.srv",
+      "value": "srv.xy.ndc+-.current",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "09f5121f30a301b9",
+        "evidence_ids": [
+          "raw-0bfe8d568ddec7d366750efa"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "09f5121f30a301b9",
+        "evidence_ids": [
+          "raw-45770a58860b8d939ba0575d"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/VillageDLSS",
+      "path": "docs/shaders/VillageDLSS-pscf113c28.txt",
+      "commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/VillageDLSS",
+      "path": "src/upscaler.cpp",
+      "commit": "9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    }
+  ]
+}

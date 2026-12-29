@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx12-cs-b878847cc18d5c27-write",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "RE Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "5469503e"
+    },
+    "pass": "fsr2-motion"
+  },
+  "layout": "b878847cc18d5c27",
+  "fields": [
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.uav",
+      "value": "uav",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "b878847cc18d5c27",
+        "evidence_ids": [
+          "raw-7e2ce45bb616e5d05c30c133"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/RE4DLSS",
+      "path": "src/upscaler.cpp",
+      "commit": "26cb0247dad6fb8f5676af10ef936802f16ac6ed",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    }
+  ]
+}

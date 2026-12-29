@@ -1,0 +1,22 @@
+{
+  "game_id": "dinkum",
+  "name": {
+    "en": "Dinkum",
+    "zh": "金垦小镇"
+  },
+  "app_id": "1062520",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.0",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

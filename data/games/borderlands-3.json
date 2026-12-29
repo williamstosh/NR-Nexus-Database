@@ -1,0 +1,22 @@
+{
+  "game_id": "borderlands-3",
+  "name": {
+    "en": "Borderlands 3",
+    "zh": "无主之地 3"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "Borderlands3.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

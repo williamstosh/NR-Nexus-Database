@@ -1,0 +1,19 @@
+{
+  "game_id": "mass-effect",
+  "name": {
+    "en": "Mass Effect",
+    "zh": "质量效应"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-8b22666fbab45de3",
+    "program-dx11-ps-c29e58c6f8cebac1"
+  ]
+}

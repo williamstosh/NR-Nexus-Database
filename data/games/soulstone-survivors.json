@@ -1,0 +1,22 @@
+{
+  "game_id": "soulstone-survivors",
+  "name": {
+    "en": "Soulstone Survivors",
+    "zh": "灵魂石幸存者"
+  },
+  "app_id": "2066020",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

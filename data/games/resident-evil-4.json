@@ -11,7 +11,7 @@
   "executables": [
     "re4.exe"
   ],
-  "engine": null,
+  "engine": "RE Engine",
   "engine_version": null,
   "apis": [
     "dx12"
@@ -34,5 +34,22 @@
       ]
     }
   ],
-  "rule_ids": []
+  "rule_ids": [
+    "program-dx12-cs-2dedc805cd128590",
+    "program-dx12-ps-3509aca77e4a3390",
+    "program-dx12-cs-581ab3898994877f",
+    "program-dx12-cs-728dbfc05dff6337",
+    "program-dx12-cs-7c7d6f3f19a3e070",
+    "program-dx12-cs-8698e15389476aff",
+    "program-dx12-cs-8dc83916c6473dc9",
+    "program-dx12-ps-a73ff57417105e6f",
+    "program-dx12-cs-a85fb56232bf552a",
+    "program-dx12-cs-b878847cc18d5c27",
+    "program-dx12-cs-b878847cc18d5c27-write",
+    "program-dx12-ps-bc598b4057be63b0",
+    "program-dx12-cs-bea0846912cb9edc",
+    "program-dx12-cs-dd958f724ffe9de0-write",
+    "program-dx12-cs-dd958f724ffe9de0",
+    "program-dx12-ps-e2bdd55ccd91acdc"
+  ]
 }

@@ -1,0 +1,28 @@
+{
+  "game_id": "monster-hunter-world",
+  "name": {
+    "en": "Monster Hunter: World",
+    "zh": "怪物猎人：世界"
+  },
+  "app_id": "582010",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "MonsterHunterWorld.exe"
+  ],
+  "engine": "MT Framework",
+  "engine_version": null,
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-7132027211ed3aed",
+    "program-dx11-cs-7344fd0cfd7e2d50"
+  ]
+}

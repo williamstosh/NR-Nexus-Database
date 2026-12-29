@@ -1,0 +1,82 @@
+{
+  "rule_id": "program-dx11-cs-7344fd0cfd7e2d50",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "d84c4af0"
+    },
+    "pass": "taa"
+  },
+  "layout": "7344fd0cfd7e2d50",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "7344fd0cfd7e2d50",
+        "evidence_ids": [
+          "raw-bec4f8454bf5fa8943209d9b"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "uav",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "7344fd0cfd7e2d50",
+        "evidence_ids": [
+          "raw-d93e2c0a8b06f3c719936613"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/Monster Hunter World/main.cpp",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "game_id": "black-desert-online",
+  "name": {
+    "en": "Black Desert Online",
+    "zh": "黑色沙漠"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-58f1d3b98fb032f4",
+    "program-dx11-ps-6e5f8d807f4d928d",
+    "program-dx11-ps-8b15caf19337995a",
+    "program-dx11-ps-a42e218033a3e7d6",
+    "program-dx11-ps-a694be5fc785c1f7",
+    "program-dx11-ps-b71bdfee58743560",
+    "program-dx11-ps-c2e0377f10806a90",
+    "program-dx11-ps-fe3451154fc9e99c"
+  ]
+}

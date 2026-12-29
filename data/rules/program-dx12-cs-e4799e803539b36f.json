@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx12-cs-e4799e803539b36f",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "07e74148"
+    },
+    "pass": "fsr2-luminance"
+  },
+  "layout": "e4799e803539b36f",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e4799e803539b36f",
+        "evidence_ids": [
+          "raw-70fca1c2c3a47d2ec1d1489a"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/DeadIsland2DLSS",
+      "path": "src/fsr2dlss.cpp",
+      "commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

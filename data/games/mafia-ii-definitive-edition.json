@@ -1,0 +1,22 @@
+{
+  "game_id": "mafia-ii-definitive-edition",
+  "name": {
+    "en": "Mafia II Definitive Edition",
+    "zh": "四海兄弟 2：最终版"
+  },
+  "app_id": "1030830",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

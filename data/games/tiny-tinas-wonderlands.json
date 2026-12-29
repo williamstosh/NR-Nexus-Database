@@ -1,0 +1,22 @@
+{
+  "game_id": "tiny-tinas-wonderlands",
+  "name": {
+    "en": "Tiny Tina's Wonderlands",
+    "zh": "小缇娜的奇幻之地"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "Wonderlands.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

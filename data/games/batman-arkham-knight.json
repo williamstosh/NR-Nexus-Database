@@ -1,0 +1,26 @@
+{
+  "game_id": "batman-arkham-knight",
+  "name": {
+    "en": "Batman Arkham Knight",
+    "zh": "蝙蝠侠：阿卡姆骑士"
+  },
+  "app_id": "208650",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-060c7b3e1c545c9d",
+    "program-dx11-cs-1387864291030d1c",
+    "program-dx11-cs-acfa333f931318b2-write"
+  ]
+}

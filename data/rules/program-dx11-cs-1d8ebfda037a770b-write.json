@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-cs-1d8ebfda037a770b-write",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "1abe3340"
+    },
+    "pass": "taa-dof"
+  },
+  "layout": "1d8ebfda037a770b",
+  "fields": [
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.uav",
+      "value": "uav",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "1d8ebfda037a770b",
+        "evidence_ids": [
+          "raw-40cbe09799be37120af40aeb"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/Need for Speed 2016/taa_resolve.h",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

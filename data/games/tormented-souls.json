@@ -1,0 +1,22 @@
+{
+  "game_id": "tormented-souls",
+  "name": {
+    "en": "Tormented Souls",
+    "zh": "受折磨的灵魂"
+  },
+  "app_id": "1367590",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2020.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

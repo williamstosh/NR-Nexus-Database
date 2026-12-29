@@ -1,0 +1,27 @@
+{
+  "game_id": "metro-exodus-enhanced-edition",
+  "name": {
+    "en": "Metro Exodus Enhanced Edition",
+    "zh": "地铁：离去 增强版"
+  },
+  "app_id": null,
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "4A Engine",
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-0057c4275ab60ebd",
+    "program-dx12-cs-12c149ffa47f9b85",
+    "program-dx12-cs-3a4f3b173a780e30",
+    "program-dx12-cs-cd1f692e9460e61f"
+  ]
+}

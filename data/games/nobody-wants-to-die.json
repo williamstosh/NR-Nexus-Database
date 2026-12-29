@@ -1,0 +1,27 @@
+{
+  "game_id": "nobody-wants-to-die",
+  "name": {
+    "en": "Nobody Wants to Die",
+    "zh": "无人愿死"
+  },
+  "app_id": "1939970",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "detnoir-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "5.3",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-9e04eba90d5eacb2",
+    "program-dx12-cs-d6ce47c5156d01a0"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "game_id": "lego-builders-journey",
+  "name": {
+    "en": "LEGO Builder's Journey",
+    "zh": "乐高：建造者之旅"
+  },
+  "app_id": "1544360",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.2",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,22 @@
+{
+  "game_id": "darkest-dungeon-ii",
+  "name": {
+    "en": "Darkest Dungeon II",
+    "zh": "暗黑地牢 2"
+  },
+  "app_id": "1940340",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

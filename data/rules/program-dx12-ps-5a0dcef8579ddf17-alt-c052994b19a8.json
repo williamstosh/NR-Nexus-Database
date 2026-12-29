@@ -1,0 +1,60 @@
+{
+  "rule_id": "program-dx12-ps-5a0dcef8579ddf17-alt-c052994b19a8",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "FromSoftware",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader_markers": [
+      "PostProcess/StencilAndMotionVectorPreprocess"
+    ],
+    "pass": "motion-preprocess"
+  },
+  "layout": "5a0dcef8579ddf17",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        2
+      ],
+      "confidence": {
+        "score": 90,
+        "state": "learning",
+        "source": "mod",
+        "layout": "5a0dcef8579ddf17",
+        "evidence_ids": [
+          "raw-a8456d127008cb5d94c5b8cc"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "masonpetrosky/EldenRingDLSS",
+      "path": "src/addon.cpp",
+      "commit": "20df7b14ba175d2cae97c71efc53a588fd848adc",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    }
+  ]
+}

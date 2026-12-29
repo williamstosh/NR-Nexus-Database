@@ -1,0 +1,26 @@
+{
+  "game_id": "bioshock-remastered",
+  "name": {
+    "en": "BioShock Remastered",
+    "zh": "生化奇兵 重制版"
+  },
+  "app_id": "409710",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "BioshockHD.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-565c6f2beae281d8"
+  ]
+}

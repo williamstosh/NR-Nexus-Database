@@ -11,7 +11,7 @@
   "executables": [
     "portal2.exe"
   ],
-  "engine": null,
+  "engine": "Source",
   "engine_version": null,
   "apis": [
     "dx9ex",

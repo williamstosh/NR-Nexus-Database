@@ -1,0 +1,36 @@
+{
+  "game_id": "elden-ring",
+  "name": {
+    "en": "Elden Ring",
+    "zh": "艾尔登法环"
+  },
+  "app_id": "1245620",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "eldenring.exe"
+  ],
+  "engine": "FromSoftware",
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-30ef1f6722e9567b",
+    "program-dx12-ps-433f32b94d0dd006",
+    "program-dx12-ps-58dcf42c14f828ea",
+    "program-dx12-ps-5a0dcef8579ddf17",
+    "program-dx12-ps-5a0dcef8579ddf17-alt-c052994b19a8",
+    "program-dx12-ps-730492bf2ed25778",
+    "program-dx12-ps-7817ac738b7bef0c",
+    "program-dx12-ps-b857068b7b1a6c9b",
+    "program-dx12-vs-c7a256576bc69b06",
+    "program-dx12-vs-c7a256576bc69b06-alt-9d2919f16128",
+    "program-dx12-ps-e7549a3e430f21b7"
+  ]
+}

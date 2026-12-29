@@ -1,0 +1,29 @@
+{
+  "game_id": "dying-light",
+  "name": {
+    "en": "Dying Light",
+    "zh": "消逝的光芒"
+  },
+  "app_id": "239140",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "DyingLightGame.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-21b2bc6c953ed373",
+    "program-dx11-ps-6b38a2269555efb0",
+    "program-dx11-ps-96e5d5248d44d14e",
+    "program-dx11-ps-e4fe4339b59532a1"
+  ]
+}

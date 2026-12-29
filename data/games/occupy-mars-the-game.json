@@ -1,0 +1,22 @@
+{
+  "game_id": "occupy-mars-the-game",
+  "name": {
+    "en": "Occupy Mars: The Game",
+    "zh": "占领火星"
+  },
+  "app_id": "758690",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

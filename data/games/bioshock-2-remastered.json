@@ -1,0 +1,22 @@
+{
+  "game_id": "bioshock-2-remastered",
+  "name": {
+    "en": "BioShock 2 Remastered",
+    "zh": "生化奇兵 2 重制版"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "Bioshock2HD.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

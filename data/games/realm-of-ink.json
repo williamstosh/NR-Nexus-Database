@@ -1,0 +1,22 @@
+{
+  "game_id": "realm-of-ink",
+  "name": {
+    "en": "Realm of Ink",
+    "zh": "墨境"
+  },
+  "app_id": "2597080",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

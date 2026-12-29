@@ -1,0 +1,18 @@
+{
+  "game_id": "cities-skylines",
+  "name": {
+    "en": "Cities Skylines",
+    "zh": "都市：天际线"
+  },
+  "app_id": "255710",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "5.6",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

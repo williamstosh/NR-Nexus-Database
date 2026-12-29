@@ -9,7 +9,7 @@
   "executables": [
     "UnrealTournament.exe"
   ],
-  "engine": null,
+  "engine": "Unreal Engine",
   "engine_version": null,
   "apis": [],
   "routes": [

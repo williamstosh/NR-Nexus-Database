@@ -12,7 +12,7 @@
     "Crysis.exe",
     "Crysis64.exe"
   ],
-  "engine": null,
+  "engine": "CryEngine",
   "engine_version": null,
   "apis": [
     "dx9",

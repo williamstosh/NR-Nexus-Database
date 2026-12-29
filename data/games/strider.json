@@ -1,0 +1,22 @@
+{
+  "game_id": "strider",
+  "name": {
+    "en": "Strider",
+    "zh": "出击飞龙"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "StriderX64_r.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

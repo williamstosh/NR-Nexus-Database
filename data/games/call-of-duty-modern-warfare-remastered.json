@@ -1,0 +1,27 @@
+{
+  "game_id": "call-of-duty-modern-warfare-remastered",
+  "name": {
+    "en": "Call of Duty Modern Warfare Remastered",
+    "zh": "使命召唤：现代战争 重制版"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "h1_mp64_ship.exe",
+    "h1_sp64_ship.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-4e6241c931084225",
+    "program-dx11-ps-620e36fc22c7b0a0-write",
+    "program-dx11-ps-ef4fda387ba173f0"
+  ]
+}

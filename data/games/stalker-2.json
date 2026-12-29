@@ -1,0 +1,25 @@
+{
+  "game_id": "stalker-2",
+  "name": {
+    "en": "Stalker 2",
+    "zh": "潜行者 2"
+  },
+  "app_id": "1643320",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-1717b4220d5d302f",
+    "program-dx12-ps-abb110b4d11367ba"
+  ]
+}

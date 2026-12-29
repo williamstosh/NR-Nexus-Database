@@ -1,0 +1,24 @@
+{
+  "game_id": "peak",
+  "name": {
+    "en": "PEAK",
+    "zh": "PEAK"
+  },
+  "app_id": "3527290",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.3",
+  "apis": [
+    "dx11",
+    "dx12",
+    "vulkan"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

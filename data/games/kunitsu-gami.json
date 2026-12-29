@@ -1,0 +1,25 @@
+{
+  "game_id": "kunitsu-gami",
+  "name": {
+    "en": "Kunitsu-Gami",
+    "zh": "祇：女神之道"
+  },
+  "app_id": "2510710",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-34920555d91a312c",
+    "program-dx12-ps-b3315266b1ea4b6f"
+  ]
+}

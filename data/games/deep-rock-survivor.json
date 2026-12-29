@@ -1,0 +1,20 @@
+{
+  "game_id": "deep-rock-survivor",
+  "name": {
+    "en": "Deep Rock Survivor",
+    "zh": "深岩银河：幸存者"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.4",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

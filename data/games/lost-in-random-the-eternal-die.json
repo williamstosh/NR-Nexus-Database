@@ -1,0 +1,18 @@
+{
+  "game_id": "lost-in-random-the-eternal-die",
+  "name": {
+    "en": "Lost in Random: The Eternal Die",
+    "zh": "迷失混沌王国：永恒之骰"
+  },
+  "app_id": "2564520",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

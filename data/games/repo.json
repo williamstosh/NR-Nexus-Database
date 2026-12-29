@@ -1,0 +1,23 @@
+{
+  "game_id": "repo",
+  "name": {
+    "en": "R.E.P.O.",
+    "zh": "R.E.P.O."
+  },
+  "app_id": "3241660",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.3",
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

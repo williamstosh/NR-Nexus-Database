@@ -1,0 +1,22 @@
+{
+  "game_id": "windblown",
+  "name": {
+    "en": "Windblown",
+    "zh": "风中行者"
+  },
+  "app_id": "1911610",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

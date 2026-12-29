@@ -1,0 +1,28 @@
+{
+  "game_id": "the-evil-within",
+  "name": {
+    "en": "The Evil Within (2014)",
+    "zh": "恶灵附身"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "EvilWithin.exe"
+  ],
+  "engine": "id Tech 5",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-83dcf22907ebdb54",
+    "program-dx11-ps-8d200cb6f2c98aae",
+    "program-dx11-ps-c5b1d625b61b72d8",
+    "program-dx11-ps-d0ab2eddd9023162",
+    "program-dx11-ps-de152247f979a473"
+  ]
+}

@@ -5,7 +5,9 @@
     "zh": "如龙 8"
   },
   "app_id": null,
-  "platforms": [],
+  "platforms": [
+    "xbox-pc"
+  ],
   "executables": [
     "LikeADragon8.exe"
   ],

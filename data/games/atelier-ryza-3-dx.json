@@ -1,0 +1,18 @@
+{
+  "game_id": "atelier-ryza-3-dx",
+  "name": {
+    "en": "Atelier Ryza 3 DX",
+    "zh": "莱莎的炼金工房 3 DX"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-4ce79ee4c48a1dc4"
+  ]
+}

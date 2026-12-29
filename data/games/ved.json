@@ -1,0 +1,22 @@
+{
+  "game_id": "ved",
+  "name": {
+    "en": "VED",
+    "zh": "VED"
+  },
+  "app_id": "1182420",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

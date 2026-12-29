@@ -1,0 +1,23 @@
+{
+  "game_id": "bioshock-infinite",
+  "name": {
+    "en": "BioShock Infinite",
+    "zh": "生化奇兵：无限"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "BioShockInfinite.exe",
+    "ShippingPC-XGame.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

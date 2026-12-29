@@ -1,0 +1,20 @@
+{
+  "game_id": "call-of-juarez",
+  "name": {
+    "en": "Call of Juarez",
+    "zh": "狂野西部"
+  },
+  "app_id": "3020",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-dca43dc90944cff6"
+  ]
+}

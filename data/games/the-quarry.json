@@ -1,0 +1,27 @@
+{
+  "game_id": "the-quarry",
+  "name": {
+    "en": "The Quarry",
+    "zh": "采石场惊魂"
+  },
+  "app_id": null,
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "TheQuarry-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.26.2",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-c6245b10abad0a13",
+    "program-dx12-cs-ed2c23826a4d492b"
+  ]
+}

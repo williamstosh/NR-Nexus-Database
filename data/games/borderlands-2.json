@@ -1,0 +1,21 @@
+{
+  "game_id": "borderlands-2",
+  "name": {
+    "en": "Borderlands 2",
+    "zh": "无主之地 2"
+  },
+  "app_id": "49520",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-79bbd990f01f4285",
+    "program-dx11-ps-ad872b913989bf6e"
+  ]
+}

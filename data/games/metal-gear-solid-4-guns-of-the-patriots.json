@@ -1,0 +1,20 @@
+{
+  "game_id": "metal-gear-solid-4-guns-of-the-patriots",
+  "name": {
+    "en": "Metal Gear Solid 4 Guns of the Patriots",
+    "zh": "合金装备 4：爱国者之枪"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

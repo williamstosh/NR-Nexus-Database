@@ -1,0 +1,25 @@
+{
+  "game_id": "robocop-rogue-city",
+  "name": {
+    "en": "RoboCop: Rogue City",
+    "zh": "机械战警：暴戾都市"
+  },
+  "app_id": "1681430",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-0c1dbb2edd43e5b7",
+    "program-dx12-ps-66bffc86d8499416"
+  ]
+}

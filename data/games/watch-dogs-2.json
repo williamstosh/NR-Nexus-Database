@@ -1,0 +1,25 @@
+{
+  "game_id": "watch-dogs-2",
+  "name": {
+    "en": "Watch Dogs 2",
+    "zh": "看门狗 2"
+  },
+  "app_id": "447040",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0ec2a600d65fc69e",
+    "program-dx11-ps-1995da431da45c79"
+  ]
+}

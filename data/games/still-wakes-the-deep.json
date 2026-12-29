@@ -1,0 +1,24 @@
+{
+  "game_id": "still-wakes-the-deep",
+  "name": {
+    "en": "Still Wakes the Deep",
+    "zh": "深渊惊魂"
+  },
+  "app_id": "1622910",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "StillWakesTheDeep.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-ps-d8ab8dc3cf4d672e",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "20e947ac"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "d8ab8dc3cf4d672e",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 88,
+        "state": "learning",
+        "source": "mod",
+        "layout": "d8ab8dc3cf4d672e",
+        "evidence_ids": [
+          "raw-622091f1ced7ed6c1f1a0a72"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/trackmania/grading_0x20E947AC.ps_5_0.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "game_id": "beyond-two-souls",
+  "name": {
+    "en": "Beyond Two Souls",
+    "zh": "超凡双生"
+  },
+  "app_id": "960990",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

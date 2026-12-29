@@ -22,6 +22,8 @@
   "settings": [],
   "rule_ids": [
     "upstream-visage-dx11-taa",
-    "upstream-visage-dx11-taau"
+    "upstream-visage-dx11-taau",
+    "program-dx11-cs-9a355f76d6702239",
+    "program-dx11-cs-d52400794c5d1eee"
   ]
 }

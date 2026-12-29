@@ -1,0 +1,99 @@
+{
+  "rule_id": "program-dx12-cs-51ff221a2b0437a5",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "1f086929"
+    },
+    "pass": "velocity-dilation"
+  },
+  "layout": "51ff221a2b0437a5",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "51ff221a2b0437a5",
+        "evidence_ids": [
+          "raw-26a2e402b00987dfd59d700e"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv.xy.ue4",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "51ff221a2b0437a5",
+        "evidence_ids": [
+          "raw-535e9e6f1189541cf15697e0",
+          "raw-e747482ea02873a4d28e8834"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/CallistoDLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "6a253b2096d055a6901d6c68cabddf88a7ea9102",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/CallistoDLSS",
+      "path": "src/motion.hlsl",
+      "commit": "6a253b2096d055a6901d6c68cabddf88a7ea9102",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/CallistoDLSS",
+      "path": "src/upscaler.cpp",
+      "commit": "6a253b2096d055a6901d6c68cabddf88a7ea9102",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

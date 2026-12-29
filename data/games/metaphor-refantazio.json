@@ -1,0 +1,26 @@
+{
+  "game_id": "metaphor-refantazio",
+  "name": {
+    "en": "Metaphor: ReFantazio",
+    "zh": "暗喻幻想：ReFantazio"
+  },
+  "app_id": "2679460",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-16143ab3877f39c3",
+    "program-dx11-ps-2e15409730603ded",
+    "program-dx11-ps-3daaa10f4954eee1"
+  ]
+}

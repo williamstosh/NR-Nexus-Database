@@ -1,0 +1,24 @@
+{
+  "game_id": "saints-row-the-third-remastered",
+  "name": {
+    "en": "Saints Row The Third Remastered",
+    "zh": "黑道圣徒 3 重制版"
+  },
+  "app_id": "978300",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "SRTTR.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

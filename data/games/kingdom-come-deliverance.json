@@ -1,0 +1,25 @@
+{
+  "game_id": "kingdom-come-deliverance",
+  "name": {
+    "en": "Kingdom Come: Deliverance",
+    "zh": "天国：拯救"
+  },
+  "app_id": "379430",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "CryEngine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-74f544d8efe4378c",
+    "program-dx11-ps-92e3ca0938264e21"
+  ]
+}

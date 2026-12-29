@@ -1,0 +1,32 @@
+{
+  "game_id": "resident-evil-3",
+  "name": {
+    "en": "Resident Evil 3",
+    "zh": "生化危机 3 重制版"
+  },
+  "app_id": "952060",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "re3.exe"
+  ],
+  "engine": "RE Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0262bd8998918937",
+    "program-dx12-ps-1e09666d932d3fde",
+    "program-dx11-ps-4c58c996e1636e15",
+    "program-dx12-ps-84d84e4107580161",
+    "program-dx12-cs-8d6ab5414d262bbd",
+    "program-dx11-ps-b2e829084036fa73"
+  ]
+}

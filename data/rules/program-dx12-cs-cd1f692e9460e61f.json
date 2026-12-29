@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx12-cs-cd1f692e9460e61f",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "4A Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "56190203"
+    },
+    "pass": "rt-composite"
+  },
+  "layout": "cd1f692e9460e61f",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        8
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "cd1f692e9460e61f",
+        "evidence_ids": [
+          "raw-22478cee62dafee1f2aaf005"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/MetroExodusRR",
+      "path": "src/rt.cpp",
+      "commit": "b28ff5ea431655f0c7a6927c09d6e132d1d3ece0",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "game_id": "wolfenstein-the-new-order",
+  "name": {
+    "en": "Wolfenstein: The New Order (2014)",
+    "zh": "德军总部：新秩序"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "WolfNewOrder_x64.exe"
+  ],
+  "engine": "id Tech 5",
+  "engine_version": null,
+  "apis": [
+    "opengl"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-opengl-ps-6ecad90af5209c78",
+    "program-opengl-ps-8515a89188961843"
+  ]
+}

@@ -6,9 +6,11 @@
   },
   "app_id": null,
   "platforms": [],
-  "executables": [],
-  "engine": null,
-  "engine_version": null,
+  "executables": [
+    "vkQuake.exe"
+  ],
+  "engine": "vkQuake",
+  "engine_version": "1.38.0",
   "apis": [
     "vulkan"
   ],

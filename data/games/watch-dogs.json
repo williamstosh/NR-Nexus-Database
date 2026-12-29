@@ -1,0 +1,29 @@
+{
+  "game_id": "watch-dogs",
+  "name": {
+    "en": "Watch Dogs (2014)",
+    "zh": "看门狗"
+  },
+  "app_id": "243470",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Watch_Dogs.exe"
+  ],
+  "engine": "Disrupt",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-18e282763135678b",
+    "program-dx11-ps-69ae962e9c303b6b",
+    "program-dx11-ps-a36fe03804489d80",
+    "program-dx11-ps-a567422b99412547"
+  ]
+}

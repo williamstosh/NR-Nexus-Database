@@ -1,0 +1,24 @@
+{
+  "game_id": "alone-in-the-dark-2024",
+  "name": {
+    "en": "Alone in the Dark (2024)",
+    "zh": "鬼屋魔影（2024）"
+  },
+  "app_id": "1310410",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "AloneInTheDark-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.27",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

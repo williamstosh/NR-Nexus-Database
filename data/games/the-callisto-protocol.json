@@ -1,0 +1,26 @@
+{
+  "game_id": "the-callisto-protocol",
+  "name": {
+    "en": "The Callisto Protocol",
+    "zh": "木卫四协议"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "TheCallistoProtocol-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.27.2",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-1e6ec290a6d78049",
+    "program-dx12-cs-1e6ec290a6d78049-write",
+    "program-dx12-cs-51ff221a2b0437a5"
+  ]
+}

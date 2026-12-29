@@ -1,0 +1,22 @@
+{
+  "game_id": "outer-wilds",
+  "name": {
+    "en": "Outer Wilds",
+    "zh": "星际拓荒"
+  },
+  "app_id": "753640",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2019.4",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

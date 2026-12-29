@@ -1,0 +1,34 @@
+{
+  "game_id": "monster-hunter-wilds",
+  "name": {
+    "en": "Monster Hunter Wilds",
+    "zh": "怪物猎人：荒野"
+  },
+  "app_id": "2246340",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-2484bf951a1b89a5",
+    "program-dx12-ps-337e8acb5740f0f1",
+    "program-dx12-ps-4c4177cbc17b1f12",
+    "program-dx12-ps-5310f83d504787df",
+    "program-dx12-ps-5e14fdd731672126",
+    "program-dx12-ps-618d219b64868ccb",
+    "program-dx12-ps-6c687a130102237f",
+    "program-dx12-cs-72e7a13ce83afddf",
+    "program-dx12-ps-89eb44c021b1eb26",
+    "program-dx12-ps-b6cb6a33fe37d39b",
+    "program-dx12-ps-dfe696296f8a4be2"
+  ]
+}

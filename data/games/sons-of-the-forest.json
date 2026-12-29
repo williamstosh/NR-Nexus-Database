@@ -1,0 +1,22 @@
+{
+  "game_id": "sons-of-the-forest",
+  "name": {
+    "en": "Sons of the Forest",
+    "zh": "森林之子"
+  },
+  "app_id": "1326470",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.2",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

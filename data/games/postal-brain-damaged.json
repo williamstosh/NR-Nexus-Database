@@ -1,0 +1,22 @@
+{
+  "game_id": "postal-brain-damaged",
+  "name": {
+    "en": "POSTAL: Brain Damaged",
+    "zh": "POSTAL: Brain Damaged"
+  },
+  "app_id": "1359980",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

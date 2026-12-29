@@ -1,0 +1,22 @@
+{
+  "game_id": "house-flipper-2",
+  "name": {
+    "en": "House Flipper 2",
+    "zh": "房产达人 2"
+  },
+  "app_id": "1190970",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

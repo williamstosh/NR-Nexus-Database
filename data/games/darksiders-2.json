@@ -1,0 +1,22 @@
+{
+  "game_id": "darksiders-2",
+  "name": {
+    "en": "Darksiders 2",
+    "zh": "暗黑血统 2"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-dd85007079d72269"
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "rule_id": "program-dx11-ps-0262bd8998918937",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "RE Engine",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "aff99b25"
+    },
+    "pass": "scene"
+  },
+  "layout": "0262bd8998918937",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "vp-prev",
+      "words": [
+        0,
+        0,
+        288
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0262bd8998918937",
+        "evidence_ids": [
+          "raw-9b5bdbb2e0d623ad7f2f0a25"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0262bd8998918937",
+        "evidence_ids": [
+          "raw-b01cb96664b11a93aa9a71d7",
+          "raw-ce0069e88c21c47e565c1f08"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0262bd8998918937",
+        "evidence_ids": [
+          "raw-6f491abb9851036f5bfe015e",
+          "raw-f7c63fdd974f10be647e2dce"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        0,
+        368
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0262bd8998918937",
+        "evidence_ids": [
+          "raw-c451d3eef1cb02b1b2661d0f"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "ndc-+",
+      "words": [
+        0,
+        168
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0262bd8998918937",
+        "evidence_ids": [
+          "raw-7c71a1855abd8ef739ac9194"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0262bd8998918937",
+        "evidence_ids": [
+          "raw-2646bdf3a08c0e5b35ef1d0d",
+          "raw-fb5451b8d117d14495924a7c"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/RE2DLSS-DX11",
+      "path": "docs/shaders/RE2DLSS-DX11-psaff99b25.txt",
+      "commit": "672538482fd617d5c6e9cf634ddfd0e65d0b8892",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    },
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "re2/src/core.cpp",
+      "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    },
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "re3/src/core.cpp",
+      "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    },
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "re3/src/dlss.h",
+      "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    }
+  ]
+}

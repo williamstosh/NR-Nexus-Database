@@ -1,0 +1,25 @@
+{
+  "game_id": "the-devil-in-me",
+  "name": {
+    "en": "The Devil in Me",
+    "zh": "黑相集：心中魔"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "TheDevilInMe-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.26",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-c6245b10abad0a13",
+    "program-dx12-cs-ed2c23826a4d492b"
+  ]
+}

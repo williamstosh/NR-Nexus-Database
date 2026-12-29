@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-ps-e4fe4339b59532a1",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "dfdd12d2"
+    },
+    "pass": "compose"
+  },
+  "layout": "e4fe4339b59532a1",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e4fe4339b59532a1",
+        "evidence_ids": [
+          "raw-f00ab12b2351a6c94bd9bba0"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/DyingLightDLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "2e7faa676d7a0a0d4f97030f8025d5f008823410",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "game_id": "pathfinder-wrath-of-the-righteous",
+  "name": {
+    "en": "Pathfinder: Wrath of the Righteous",
+    "zh": "开拓者：正义之怒"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2020.3.48f1",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

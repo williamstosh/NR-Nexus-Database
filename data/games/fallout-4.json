@@ -1,0 +1,24 @@
+{
+  "game_id": "fallout-4",
+  "name": {
+    "en": "Fallout 4",
+    "zh": "辐射 4"
+  },
+  "app_id": "377160",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-e2d1cd916308ea56"
+  ]
+}

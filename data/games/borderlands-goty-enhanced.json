@@ -1,0 +1,31 @@
+{
+  "game_id": "borderlands-goty-enhanced",
+  "name": {
+    "en": "Borderlands GOTY Enhanced",
+    "zh": "无主之地 年度版增强版"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "BorderlandsGOTY.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0f0e6181b1e54a94",
+    "program-dx11-ps-37aee0bec226d673",
+    "program-dx11-ps-460e114fa654c24d",
+    "program-dx11-ps-54071e0eff11e9a3",
+    "program-dx11-ps-5b25ff96a39a0a0e",
+    "program-dx11-cs-96c8bbceb38b556d",
+    "program-dx11-cs-9ff7838aa035b71b",
+    "program-dx11-ps-f6b3695a7cedaf77"
+  ]
+}

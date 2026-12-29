@@ -1,0 +1,18 @@
+{
+  "game_id": "lost-in-random-2021",
+  "name": {
+    "en": "Lost in Random (2021)",
+    "zh": "迷失随机（2021）"
+  },
+  "app_id": "1462570",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2020.3",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

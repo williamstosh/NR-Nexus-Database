@@ -1,0 +1,91 @@
+{
+  "rule_id": "program-dx11-ps-22aad248cb57fd9f",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "c33a92a2"
+    },
+    "pass": "camera-motion"
+  },
+  "layout": "22aad248cb57fd9f",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "inverse-vp",
+      "words": [
+        2,
+        192
+      ],
+      "confidence": {
+        "score": 90,
+        "state": "learning",
+        "source": "mod",
+        "layout": "22aad248cb57fd9f",
+        "evidence_ids": [
+          "raw-5f3fb7a9a9c1ca5dfb80f0f0"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        8
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "22aad248cb57fd9f",
+        "evidence_ids": [
+          "raw-cbb0a766cc5d4f4bbdbe375d"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/alienisolation/aliasisolation/runtime/jitter.hpp",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/alienisolation/aliasisolation/runtime/taa.hpp",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

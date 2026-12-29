@@ -1,0 +1,22 @@
+{
+  "game_id": "neptunia-riders-vs-dogoos",
+  "name": {
+    "en": "Neptunia Riders VS Dogoos",
+    "zh": "Neptunia Riders VS Dogoos"
+  },
+  "app_id": "3273290",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

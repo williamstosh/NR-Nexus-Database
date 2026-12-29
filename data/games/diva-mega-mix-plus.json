@@ -1,0 +1,29 @@
+{
+  "game_id": "diva-mega-mix-plus",
+  "name": {
+    "en": "Hatsune Miku: Project DIVA Mega Mix+",
+    "zh": "初音未来 Project DIVA MEGA39's＋"
+  },
+  "app_id": "1761390",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "DivaMegaMix.exe"
+  ],
+  "engine": "in-house (SEGA, Project DIVA Arcade engine)",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-57862dcbfc02f62c",
+    "program-dx11-ps-6bda9d67d3f18578",
+    "program-dx11-ps-ceda88139ffc596e",
+    "program-dx11-ps-ef1143f245e55524"
+  ]
+}

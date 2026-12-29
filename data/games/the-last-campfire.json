@@ -1,0 +1,22 @@
+{
+  "game_id": "the-last-campfire",
+  "name": {
+    "en": "The Last Campfire",
+    "zh": "最后的篝火"
+  },
+  "app_id": "990630",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2018.4",
+  "apis": [
+    "opengl"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

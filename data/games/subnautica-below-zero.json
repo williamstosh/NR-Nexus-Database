@@ -1,0 +1,22 @@
+{
+  "game_id": "subnautica-below-zero",
+  "name": {
+    "en": "Subnautica: Below Zero",
+    "zh": "深海迷航：冰点之下"
+  },
+  "app_id": "848450",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

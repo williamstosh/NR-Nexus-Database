@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-ps-5946cc19236daab9",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "00e31bf9"
+    },
+    "pass": "tonemap"
+  },
+  "layout": "5946cc19236daab9",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 41,
+      "method": "shader.srv",
+      "value": "srv.x.linear",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "5946cc19236daab9",
+        "evidence_ids": [
+          "raw-e1b322a4847e7fbff552b745"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/The Witcher 2/main.cpp",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

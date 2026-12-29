@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx12-ps-b1c126c9cc91ad2b",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "16906eb5"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "b1c126c9cc91ad2b",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "b1c126c9cc91ad2b",
+        "evidence_ids": [
+          "raw-7d16b01fcd73827578f2cdbc"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/re7-2r-3r-village/tonemap/PostProcess_WithTonemap/REVillage_NoVignette_LDRPostProcess_WithTonemap_0x16906EB5.ps_6_5.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "game_id": "resident-evil-requiem",
+  "name": {
+    "en": "Resident Evil Requiem",
+    "zh": "生化危机：安魂曲"
+  },
+  "app_id": "3764200",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-04bdaa8b626d7315",
+    "program-dx12-ps-51892a7b6637307a",
+    "program-dx12-ps-c0c1721f7af2e5c8",
+    "program-dx12-ps-d10063b32643bc52",
+    "program-dx12-ps-de4bab250feda2ba"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "game_id": "trine-5",
+  "name": {
+    "en": "Trine 5",
+    "zh": "三位一体 5"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-88021d9494b73226",
+    "program-dx11-ps-cc7964c4ddd90ad2",
+    "program-dx11-ps-d4036e5169c871d0"
+  ]
+}

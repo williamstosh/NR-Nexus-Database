@@ -1,0 +1,22 @@
+{
+  "game_id": "alan-wake-remastered",
+  "name": {
+    "en": "Alan Wake Remastered",
+    "zh": "心灵杀手 重制版"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "Game_f_x64_EOS.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

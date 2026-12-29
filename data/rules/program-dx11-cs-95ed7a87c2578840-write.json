@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-cs-95ed7a87c2578840-write",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "df0033ab"
+    },
+    "pass": "taa-resolve-dof"
+  },
+  "layout": "95ed7a87c2578840",
+  "fields": [
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.uav",
+      "value": "uav",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 85,
+        "state": "learning",
+        "source": "mod",
+        "layout": "95ed7a87c2578840",
+        "evidence_ids": [
+          "raw-7ece73007439fe2bd4f359ab"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/Mass Effect Andromeda/main.cpp",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

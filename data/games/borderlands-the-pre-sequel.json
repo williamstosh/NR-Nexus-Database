@@ -1,0 +1,21 @@
+{
+  "game_id": "borderlands-the-pre-sequel",
+  "name": {
+    "en": "Borderlands The Pre-Sequel",
+    "zh": "无主之地：前传"
+  },
+  "app_id": "261640",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-049da56fcd601303",
+    "program-dx11-ps-1233c117b637fb0d"
+  ]
+}

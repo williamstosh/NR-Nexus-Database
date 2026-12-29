@@ -1,0 +1,27 @@
+{
+  "game_id": "digimon-story-time-stranger",
+  "name": {
+    "en": "Digimon Story: Time Stranger",
+    "zh": "数码宝贝物语 时空异客"
+  },
+  "app_id": "1984270",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Digimon Story Time Stranger.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-7340fc04c21f5d7b",
+    "program-dx11-ps-e3fee5bc6e58087b"
+  ]
+}

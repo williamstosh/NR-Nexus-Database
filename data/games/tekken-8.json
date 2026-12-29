@@ -1,0 +1,24 @@
+{
+  "game_id": "tekken-8",
+  "name": {
+    "en": "Tekken 8",
+    "zh": "铁拳 8"
+  },
+  "app_id": "1778820",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-3dc25d475645e001"
+  ]
+}

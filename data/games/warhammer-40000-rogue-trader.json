@@ -1,0 +1,22 @@
+{
+  "game_id": "warhammer-40000-rogue-trader",
+  "name": {
+    "en": "Warhammer 40,000: Rogue Trader",
+    "zh": "战锤 40,000：行商浪人"
+  },
+  "app_id": "2186680",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.0",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

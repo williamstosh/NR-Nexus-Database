@@ -1,0 +1,24 @@
+{
+  "game_id": "quantum-break",
+  "name": {
+    "en": "Quantum Break",
+    "zh": "量子破碎"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-139e481deae8a102",
+    "program-dx11-cs-71fa2eddc40cfa86",
+    "program-dx11-ps-aa2540865bcb1413"
+  ]
+}

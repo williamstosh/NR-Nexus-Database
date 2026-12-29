@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-ps-2e9752616a48a365",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "2af4cc5d"
+    },
+    "pass": "scene-read"
+  },
+  "layout": "2e9752616a48a365",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        2
+      ],
+      "confidence": {
+        "score": 88,
+        "state": "learning",
+        "source": "mod",
+        "layout": "2e9752616a48a365",
+        "evidence_ids": [
+          "raw-8e7f82490f0659534fa76f60"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/asscreedblackflag/unknown1_alphaclamp_0x2AF4CC5D.ps_4_0.hlsl",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

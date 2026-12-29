@@ -1,0 +1,23 @@
+{
+  "game_id": "medal-of-honor-airborne",
+  "name": {
+    "en": "Medal of Honor Airborne",
+    "zh": "荣誉勋章：空降神兵"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "MOHA.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-778ba95e84622b68",
+    "program-dx11-ps-bc04e258e195577c",
+    "program-dx11-ps-d508bb80f6836f3a",
+    "program-dx11-ps-e1454eddddfec849"
+  ]
+}

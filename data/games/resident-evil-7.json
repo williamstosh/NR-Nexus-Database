@@ -1,0 +1,30 @@
+{
+  "game_id": "resident-evil-7",
+  "name": {
+    "en": "Resident Evil 7",
+    "zh": "生化危机 7"
+  },
+  "app_id": "418370",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "re7.exe"
+  ],
+  "engine": "RE Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-45a11f087d33c519",
+    "program-dx12-cs-4bc010eab18953d6",
+    "program-dx11-ps-5e715250f6f31276",
+    "program-dx12-ps-9874d30a40d9b601"
+  ]
+}

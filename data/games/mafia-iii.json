@@ -1,0 +1,26 @@
+{
+  "game_id": "mafia-iii",
+  "name": {
+    "en": "Mafia III",
+    "zh": "四海兄弟 3"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-53492a84658192db",
+    "program-dx11-ps-961a5feb277d8f96",
+    "program-dx11-ps-96b8ec863725c8a0",
+    "program-dx11-ps-dcf0b560d3678a96",
+    "program-dx11-ps-fefc5c92be036b82"
+  ]
+}

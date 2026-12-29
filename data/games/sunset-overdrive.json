@@ -1,0 +1,24 @@
+{
+  "game_id": "sunset-overdrive",
+  "name": {
+    "en": "Sunset Overdrive",
+    "zh": "日落过载"
+  },
+  "app_id": "847370",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Sunset.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

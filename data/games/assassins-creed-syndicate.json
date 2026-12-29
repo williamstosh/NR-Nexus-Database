@@ -1,0 +1,31 @@
+{
+  "game_id": "assassins-creed-syndicate",
+  "name": {
+    "en": "Assassin's Creed Syndicate (2015)",
+    "zh": "刺客信条：枭雄"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "ACS.exe"
+  ],
+  "engine": "AnvilNext 2",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0873d8293e6c3b9b",
+    "program-dx11-ps-3689341cbc373207",
+    "program-dx11-ps-8d7ce3e692a7ef22",
+    "program-dx11-ps-9c30eded3c769656",
+    "program-dx11-ps-9ec5938cb11d5c5d",
+    "program-dx11-ps-b5ad705e9b94a454",
+    "program-dx11-ps-bb6505805a21a309",
+    "program-dx11-ps-e541b6b4bac32f79"
+  ]
+}

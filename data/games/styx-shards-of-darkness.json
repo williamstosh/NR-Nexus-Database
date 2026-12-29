@@ -1,0 +1,27 @@
+{
+  "game_id": "styx-shards-of-darkness",
+  "name": {
+    "en": "Styx: Shards of Darkness",
+    "zh": "冥河：暗影碎片"
+  },
+  "app_id": "355790",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Styx2-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.13",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-3467917a44c021ce",
+    "program-dx11-ps-90519ef68a0f028d"
+  ]
+}

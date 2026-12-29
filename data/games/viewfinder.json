@@ -1,0 +1,18 @@
+{
+  "game_id": "viewfinder",
+  "name": {
+    "en": "Viewfinder",
+    "zh": "取景器"
+  },
+  "app_id": "1382070",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.3",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

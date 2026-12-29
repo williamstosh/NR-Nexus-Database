@@ -1,0 +1,223 @@
+{
+  "rule_id": "program-dx11-ps-e0be24ae8857f6dc",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "AnvilNext",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader_markers": [
+      "cb_g_TemporalAA_Constants",
+      "t_TemporalAA_ColorAccumulation"
+    ],
+    "pass": "taa"
+  },
+  "layout": "e0be24ae8857f6dc",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "vp-prev-column-jittered",
+      "words": [
+        2,
+        704,
+        512,
+        640,
+        352
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e0be24ae8857f6dc",
+        "evidence_ids": [
+          "raw-268c1cb440875c705d5446e8"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        13
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e0be24ae8857f6dc",
+        "evidence_ids": [
+          "raw-c15a15483bcd318ae1d55899"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        15
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e0be24ae8857f6dc",
+        "evidence_ids": [
+          "raw-0577e475e0f2a626ed47fdb8"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        5,
+        96
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e0be24ae8857f6dc",
+        "evidence_ids": [
+          "raw-dd45cd16a464c0e897ff0414"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "pixels--",
+      "words": [
+        5,
+        112
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e0be24ae8857f6dc",
+        "evidence_ids": [
+          "raw-694c623d01d0fe8b79c666ee"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        14
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e0be24ae8857f6dc",
+        "evidence_ids": [
+          "raw-237880f936c813c80c5b2546"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e0be24ae8857f6dc",
+        "evidence_ids": [
+          "raw-651c14cdbeaafacb6f99a920"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "reset",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "zero-flag",
+      "words": [
+        5,
+        64
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "e0be24ae8857f6dc",
+        "evidence_ids": [
+          "raw-bbabe317548eb96c627ba2f2"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "umairBinMohammad/grb-dlss",
+      "path": "src/mod.cpp",
+      "commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    },
+    {
+      "project": "umairBinMohammad/grb-dlss",
+      "path": "src/slcam.cpp",
+      "commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    }
+  ]
+}

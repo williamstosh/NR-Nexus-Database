@@ -1,0 +1,39 @@
+{
+  "game_id": "resident-evil-2",
+  "name": {
+    "en": "Resident Evil 2",
+    "zh": "生化危机 2 重制版"
+  },
+  "app_id": "883710",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "re2.exe"
+  ],
+  "engine": "RE Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0262bd8998918937",
+    "program-dx12-ps-1be85e884e507dda",
+    "program-dx12-ps-1e09666d932d3fde",
+    "program-dx12-ps-2ceea53592a1aacc",
+    "program-dx11-ps-4c58c996e1636e15",
+    "program-dx12-ps-67724033fc4da66f",
+    "program-dx11-ps-763e2b8243e4bbc8",
+    "program-dx12-ps-af77756fc59fb5c5",
+    "program-dx12-cs-b23b941cc176ccde",
+    "program-dx12-cs-b52e1f8e7c0126db",
+    "program-dx12-ps-eb7d19514c7e9452",
+    "program-dx12-cs-ebf0e6a0b53059bf",
+    "program-dx12-cs-f713788af768e1c2"
+  ]
+}

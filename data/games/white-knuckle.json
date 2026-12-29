@@ -1,0 +1,22 @@
+{
+  "game_id": "white-knuckle",
+  "name": {
+    "en": "White Knuckle",
+    "zh": "White Knuckle"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "White Knuckle.exe"
+  ],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

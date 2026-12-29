@@ -1,0 +1,27 @@
+{
+  "game_id": "burnout-paradise-remastered",
+  "name": {
+    "en": "Burnout Paradise Remastered",
+    "zh": "火爆狂飙：天堂 重制版"
+  },
+  "app_id": "1238080",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-60c3f274db79d71a",
+    "program-dx11-ps-8295872fda717bf5",
+    "program-dx11-ps-e898d73f38552feb",
+    "program-dx11-ps-fb34aef0bc83718a"
+  ]
+}

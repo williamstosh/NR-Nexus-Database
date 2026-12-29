@@ -1,0 +1,60 @@
+{
+  "rule_id": "program-dx9-ps-cdf635aeceeec080",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx9",
+  "route": "bridge",
+  "engine": "MT Framework",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx9"
+    ],
+    "routes": [
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "1009a8dd"
+    },
+    "pass": "tonemap"
+  },
+  "layout": "cdf635aeceeec080",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "cdf635aeceeec080",
+        "evidence_ids": [
+          "raw-63ef8c458bd8785bc5d4e70f"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/RE6DLSS",
+      "path": "src/objects.inl",
+      "commit": "82d2d81e00ef07ebd0a7633506a326361b3237bd",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    }
+  ]
+}

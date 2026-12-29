@@ -1,0 +1,16 @@
+{
+  "game_id": "atelier-resleriana-rw",
+  "name": {
+    "en": "Atelier Resleriana RW",
+    "zh": "蕾斯莱莉娅娜的炼金工房 RW"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

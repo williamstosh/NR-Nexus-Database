@@ -1,0 +1,22 @@
+{
+  "game_id": "halo-the-master-chief-collection",
+  "name": {
+    "en": "Halo The Master Chief Collection",
+    "zh": "光环：士官长合集"
+  },
+  "app_id": "976730",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

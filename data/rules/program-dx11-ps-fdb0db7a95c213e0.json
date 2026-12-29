@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-ps-fdb0db7a95c213e0",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "dxbc-digest64-le",
+      "hash": "7568d8b70d3f93e0"
+    },
+    "pass": "shadow"
+  },
+  "layout": "fdb0db7a95c213e0",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "fdb0db7a95c213e0",
+        "evidence_ids": [
+          "raw-e1000f1d0b7368918cf44c8b"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/FallenOrderTweaks",
+      "path": "src/shaders/shadow.hlsl",
+      "commit": "53a6fd0ddea22627ebaa25bb537de34f51d51428",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

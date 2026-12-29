@@ -1,0 +1,22 @@
+{
+  "game_id": "risk-of-rain-2",
+  "name": {
+    "en": "Risk of Rain 2",
+    "zh": "雨中冒险 2"
+  },
+  "app_id": "632360",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

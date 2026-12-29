@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-ps-74f544d8efe4378c",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "CryEngine",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader_markers": [
+      "PostAA_DepthTex",
+      "mReprojection"
+    ],
+    "pass": "taa"
+  },
+  "layout": "74f544d8efe4378c",
+  "fields": [
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "74f544d8efe4378c",
+        "evidence_ids": [
+          "raw-991a5312776cd9de9ce21d7a"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "eonflux7/kcd1-clarity",
+      "path": "src/renderer/taa_dlss.cpp",
+      "commit": "3f5546ff920580eb372ae99aef040b1c86cf9e3e",
+      "license": "MIT",
+      "extractor": "research/community_engines/1",
+      "version": 1
+    }
+  ]
+}

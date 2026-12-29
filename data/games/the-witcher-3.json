@@ -11,8 +11,8 @@
   "executables": [
     "witcher3.exe"
   ],
-  "engine": null,
-  "engine_version": null,
+  "engine": "REDengine",
+  "engine_version": "3",
   "apis": [
     "dx12"
   ],

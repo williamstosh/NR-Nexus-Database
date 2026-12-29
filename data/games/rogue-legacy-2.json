@@ -1,0 +1,22 @@
+{
+  "game_id": "rogue-legacy-2",
+  "name": {
+    "en": "Rogue Legacy 2",
+    "zh": "盗贼遗产 2"
+  },
+  "app_id": "1253920",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

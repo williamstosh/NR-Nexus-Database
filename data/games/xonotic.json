@@ -7,9 +7,12 @@
   "app_id": null,
   "platforms": [],
   "executables": [
-    "xonotic-x86-wgl.exe"
+    "xonotic-x86-wgl.exe",
+    "xonotic-wgl.exe",
+    "xonotic-x86.exe",
+    "xonotic.exe"
   ],
-  "engine": null,
+  "engine": "DarkPlaces",
   "engine_version": null,
   "apis": [
     "opengl"

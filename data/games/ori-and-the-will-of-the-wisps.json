@@ -1,0 +1,18 @@
+{
+  "game_id": "ori-and-the-will-of-the-wisps",
+  "name": {
+    "en": "Ori and the Will of the Wisps",
+    "zh": "精灵与萤火意志"
+  },
+  "app_id": "1057090",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2018.4",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

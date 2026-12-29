@@ -1,0 +1,42 @@
+{
+  "game_id": "mass-effect-legendary-edition",
+  "name": {
+    "en": "Mass Effect Legendary Edition",
+    "zh": "质量效应 传奇版"
+  },
+  "app_id": "1328670",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0393d83aa007ceab",
+    "program-dx11-ps-10629d0e2f472acc",
+    "program-dx11-ps-1161a4debdd6beb1",
+    "program-dx11-ps-16019639da7818c6",
+    "program-dx11-ps-1e3ed68b4a57302c",
+    "program-dx11-cs-71cb5cca1b01b562",
+    "program-dx11-ps-71dcd98298b602e5",
+    "program-dx11-ps-75f5e36b54e1d92f",
+    "program-dx11-ps-7bee684726b2016f",
+    "program-dx11-ps-7fc61cb367ac35ae",
+    "program-dx11-ps-825f572d0e19239a",
+    "program-dx11-ps-92d5cb4d2b2a77ca",
+    "program-dx11-ps-a936c6b6e280acd0",
+    "program-dx11-ps-c2356e381a263f8f",
+    "program-dx11-ps-c6e0f445285e6551",
+    "program-dx11-ps-edd539284d33d58b",
+    "program-dx11-ps-faaad26010ad547f",
+    "program-dx11-ps-fc96120333768bb0",
+    "program-dx11-ps-ff401b2db0d9b173"
+  ]
+}

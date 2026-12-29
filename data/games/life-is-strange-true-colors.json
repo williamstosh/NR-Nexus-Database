@@ -1,0 +1,27 @@
+{
+  "game_id": "life-is-strange-true-colors",
+  "name": {
+    "en": "Life is Strange: True Colors",
+    "zh": "奇异人生：本色"
+  },
+  "app_id": "936790",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Siren-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.25Plus",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-2b4ef686ab037a9a",
+    "program-dx12-cs-3fd3bfcd5591f926"
+  ]
+}

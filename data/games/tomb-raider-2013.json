@@ -21,5 +21,8 @@
     "carrier"
   ],
   "settings": [],
-  "rule_ids": []
+  "rule_ids": [
+    "program-dx11-ps-2138fe334821aa75",
+    "program-dx11-ps-c117be621723351f"
+  ]
 }

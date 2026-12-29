@@ -1,0 +1,32 @@
+{
+  "game_id": "dead-island-2",
+  "name": {
+    "en": "Dead Island 2",
+    "zh": "死亡岛 2"
+  },
+  "app_id": "934700",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "DeadIsland-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-0e11d236d22e09d7",
+    "program-dx12-cs-9e0433b24af83d90",
+    "program-dx12-cs-9e0433b24af83d90-write",
+    "program-dx12-cs-b6902954d7cac0cf",
+    "program-dx12-cs-b76ba2ee9a552c47",
+    "program-dx12-cs-e20761f2d6df8b3e",
+    "program-dx12-cs-e4799e803539b36f"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "rule_id": "program-dx11-ps-620e36fc22c7b0a0-write",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "21d41b88"
+    },
+    "pass": "depth-copy"
+  },
+  "layout": "620e36fc22c7b0a0",
+  "fields": [
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.rtv",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 90,
+        "state": "learning",
+        "source": "mod",
+        "layout": "620e36fc22c7b0a0",
+        "evidence_ids": [
+          "raw-2be01f6f39d4ebd53f74ac8e",
+          "raw-312b04cd23a33f15d8b3194b",
+          "raw-cd464c03b4d1bf529fb64748"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Filoppi/Luma-Framework",
+      "path": "Source/Games/Call of Duty DX11/main.cpp",
+      "commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+      "license": "LicenseRef-Luma-NonCommercial",
+      "extractor": "research/community_luma/2",
+      "version": 1
+    }
+  ]
+}

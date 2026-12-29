@@ -1,0 +1,33 @@
+{
+  "game_id": "star-wars-jedi-fallen-order",
+  "name": {
+    "en": "Star Wars Jedi: Fallen Order",
+    "zh": "星球大战绝地：陨落的武士团"
+  },
+  "app_id": "1172380",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "starwarsjedifallenorder.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.21.2",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0f5bc005b0461cab",
+    "program-dx11-ps-284b30dbfa4360d3",
+    "program-dx11-ps-31c6d08957ae188c",
+    "program-dx11-ps-46cd195240345b58",
+    "program-dx11-ps-4914fb4ee7697193",
+    "program-dx11-ps-af590551812c8c01",
+    "program-dx11-ps-f6920c37b413a749",
+    "program-dx11-ps-fdb0db7a95c213e0"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "game_id": "motorsport-manager",
+  "name": {
+    "en": "Motorsport Manager",
+    "zh": "赛车经理"
+  },
+  "app_id": "415200",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "5.3",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

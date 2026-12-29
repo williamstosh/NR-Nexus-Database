@@ -1,0 +1,23 @@
+{
+  "game_id": "castlevania-belmonts-curse",
+  "name": {
+    "en": "Castlevania: Belmont's Curse",
+    "zh": "Castlevania: Belmont's Curse"
+  },
+  "app_id": "4231820",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.3",
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

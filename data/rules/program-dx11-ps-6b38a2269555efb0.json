@@ -1,0 +1,85 @@
+{
+  "rule_id": "program-dx11-ps-6b38a2269555efb0",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "cc65fd3f"
+    },
+    "pass": "weights"
+  },
+  "layout": "6b38a2269555efb0",
+  "fields": [
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        2,
+        232
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "6b38a2269555efb0",
+        "evidence_ids": [
+          "raw-8b144f6c76002985098dc728"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "ndc-+",
+      "words": [
+        2,
+        488,
+        504
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "6b38a2269555efb0",
+        "evidence_ids": [
+          "raw-dffa99eb67b43f5d8c579b5e"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/DyingLightDLSS",
+      "path": "src/upscaler.cpp",
+      "commit": "2e7faa676d7a0a0d4f97030f8025d5f008823410",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "game_id": "into-the-dead-our-darkest-days",
+  "name": {
+    "en": "Into the Dead: Our Darkest Days",
+    "zh": "勇闯死人谷：暗黑之日"
+  },
+  "app_id": "2239710",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.5",
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

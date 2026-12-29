@@ -1,0 +1,30 @@
+{
+  "game_id": "far-cry-5",
+  "name": {
+    "en": "Far Cry 5",
+    "zh": "孤岛惊魂 5"
+  },
+  "app_id": "552520",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-08cf0c533fbd1a20",
+    "program-dx11-ps-37ed3d4db621d627",
+    "program-dx11-ps-84e425b6d34859ed",
+    "program-dx11-cs-bbdaa07c7d24476b",
+    "program-dx11-cs-bbdaa07c7d24476b-write",
+    "program-dx11-ps-dd724bca87c9543c",
+    "program-dx11-ps-ff308d94086a8347"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "game_id": "solo-leveling-arise-overdrive",
+  "name": {
+    "en": "Solo Leveling: ARISE OVERDRIVE",
+    "zh": "我独自升级：起立·觉醒"
+  },
+  "app_id": "2373990",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

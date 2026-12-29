@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx12-ps-c59cd83acba179a6",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "RAGE",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "1af8e6ca"
+    },
+    "pass": "hud-copy"
+  },
+  "layout": "c59cd83acba179a6",
+  "fields": [
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c59cd83acba179a6",
+        "evidence_ids": [
+          "raw-28a7b7d718377dba56fcc493"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/RDR2FG",
+      "path": "src/framegen.cpp",
+      "commit": "9ff251c266d2a037492aef004b602bd1972ceccb",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    }
+  ]
+}

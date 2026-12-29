@@ -1,0 +1,26 @@
+{
+  "game_id": "just-cause-3",
+  "name": {
+    "en": "Just Cause 3",
+    "zh": "正当防卫 3"
+  },
+  "app_id": "225540",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-87c6ef4414bb80aa",
+    "program-dx11-ps-a61ba099abdccdb5",
+    "program-dx11-ps-efc78cc472cb3939"
+  ]
+}

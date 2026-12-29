@@ -1,0 +1,16 @@
+{
+  "game_id": "vanquish",
+  "name": {
+    "en": "Vanquish",
+    "zh": "绝对征服"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

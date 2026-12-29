@@ -1,0 +1,26 @@
+{
+  "game_id": "dishonored-death-of-the-outsider",
+  "name": {
+    "en": "Dishonored Death of the Outsider",
+    "zh": "Dishonored Death of the Outsider"
+  },
+  "app_id": "614570",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-cs-2f704160bfb4b0e3",
+    "program-dx11-cs-2f704160bfb4b0e3-write",
+    "program-dx11-cs-60a3d6eb18596de1"
+  ]
+}

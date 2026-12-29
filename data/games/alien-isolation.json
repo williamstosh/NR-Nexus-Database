@@ -1,0 +1,27 @@
+{
+  "game_id": "alien-isolation",
+  "name": {
+    "en": "Alien: Isolation",
+    "zh": "异形：隔离"
+  },
+  "app_id": "214490",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-22aad248cb57fd9f",
+    "program-dx11-ps-22aad248cb57fd9f-write",
+    "program-dx11-ps-6f8bee6df2f54f7d",
+    "program-dx11-ps-acaf759614ba3f0c"
+  ]
+}

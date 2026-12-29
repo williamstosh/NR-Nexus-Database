@@ -1,0 +1,28 @@
+{
+  "game_id": "bulletstorm-full-clip-edition",
+  "name": {
+    "en": "Bulletstorm: Full Clip Edition",
+    "zh": "子弹风暴：完全版"
+  },
+  "app_id": "501590",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "StormGame-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-7142462954374b9b",
+    "program-dx11-ps-a8415f5bae956dbc",
+    "program-dx11-ps-d56099034b21b334"
+  ]
+}

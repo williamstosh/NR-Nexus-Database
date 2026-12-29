@@ -1,0 +1,24 @@
+{
+  "game_id": "deus-ex-mankind-divided",
+  "name": {
+    "en": "Deus Ex Mankind Divided",
+    "zh": "杀出重围：人类分裂"
+  },
+  "app_id": "337000",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-cs-1ce5da34f54e30f8"
+  ]
+}

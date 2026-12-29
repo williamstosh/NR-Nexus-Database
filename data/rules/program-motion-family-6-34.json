@@ -1,0 +1,62 @@
+{
+  "rule_id": "program-motion-family-6-34",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "frostbite",
+  "layout": "004d464753454506",
+  "match": {
+    "scope": "motion-family",
+    "family": 6,
+    "apis": [
+      "dx11",
+      "dx12",
+      "vulkan",
+      "dx9",
+      "dx10",
+      "opengl"
+    ],
+    "routes": [
+      "native",
+      "bridge",
+      "carrier"
+    ],
+    "coordinates": "presented-image",
+    "timing": "learning-without-prior-hint"
+  },
+  "fields": [
+    {
+      "field": "motion",
+      "method": "motion.decode",
+      "format": 34,
+      "words": [],
+      "value": "plain/ndc/x-/y+",
+      "confidence": {
+        "score": 72,
+        "state": "learning",
+        "source": "hint",
+        "layout": "004d464753454506",
+        "evidence_ids": [
+          "raw-3692d09b9c1708e29e6942cd"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "dashdogy/MFG-Unlocker",
+      "path": "source/native/scene_feed/engine_motion.h",
+      "commit": "e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1",
+      "license": "MIT",
+      "extractor": "research/community_mfg/1",
+      "version": 1
+    }
+  ]
+}

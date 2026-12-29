@@ -1,0 +1,22 @@
+{
+  "game_id": "neon-white",
+  "name": {
+    "en": "Neon White",
+    "zh": "霓虹白客"
+  },
+  "app_id": "1533420",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2020.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

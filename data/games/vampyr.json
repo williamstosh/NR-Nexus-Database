@@ -1,0 +1,19 @@
+{
+  "game_id": "vampyr",
+  "name": {
+    "en": "Vampyr",
+    "zh": "吸血鬼"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "Vampyr-Win64-Shipping.exe",
+    "Vampyr.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

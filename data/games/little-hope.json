@@ -1,0 +1,27 @@
+{
+  "game_id": "little-hope",
+  "name": {
+    "en": "Little Hope",
+    "zh": "黑相集：稀望镇"
+  },
+  "app_id": "1194630",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "LittleHope-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.26",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-c6245b10abad0a13",
+    "program-dx12-cs-ed2c23826a4d492b"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "game_id": "need-for-speed-rivals",
+  "name": {
+    "en": "Need For Speed Rivals",
+    "zh": "极品飞车：宿敌"
+  },
+  "app_id": "1262600",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,24 @@
+{
+  "game_id": "life-is-strange-remastered",
+  "name": {
+    "en": "Life is Strange Remastered",
+    "zh": "奇异人生 重制版"
+  },
+  "app_id": "1265920",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "LiS-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.23",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

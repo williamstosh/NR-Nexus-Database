@@ -1,0 +1,22 @@
+{
+  "game_id": "far-changing-tides",
+  "name": {
+    "en": "FAR: Changing Tides",
+    "zh": "远方：涌变暗潮"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "FarChangingTides.exe"
+  ],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

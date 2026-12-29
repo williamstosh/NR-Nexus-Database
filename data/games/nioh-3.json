@@ -1,0 +1,24 @@
+{
+  "game_id": "nioh-3",
+  "name": {
+    "en": "Nioh 3",
+    "zh": "仁王 3"
+  },
+  "app_id": "3681010",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-422a0502e85c43f8"
+  ]
+}

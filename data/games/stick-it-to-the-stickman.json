@@ -1,0 +1,22 @@
+{
+  "game_id": "stick-it-to-the-stickman",
+  "name": {
+    "en": "Stick it to the Stickman",
+    "zh": "打工火柴人"
+  },
+  "app_id": "2085540",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

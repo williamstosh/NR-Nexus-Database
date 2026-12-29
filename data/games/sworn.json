@@ -1,0 +1,22 @@
+{
+  "game_id": "sworn",
+  "name": {
+    "en": "SWORN",
+    "zh": "圣杯誓约"
+  },
+  "app_id": "1763250",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

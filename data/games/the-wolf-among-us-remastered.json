@@ -1,0 +1,25 @@
+{
+  "game_id": "the-wolf-among-us-remastered",
+  "name": {
+    "en": "The Wolf Among Us Remastered",
+    "zh": "与狼同行 重制版"
+  },
+  "app_id": "3884860",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-2b881b299cef95ff",
+    "program-dx11-ps-cd465ed01742f933"
+  ]
+}

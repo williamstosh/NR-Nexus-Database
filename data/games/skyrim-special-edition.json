@@ -1,0 +1,24 @@
+{
+  "game_id": "skyrim-special-edition",
+  "name": {
+    "en": "The Elder Scrolls V: Skyrim Special Edition",
+    "zh": "上古卷轴 5：天际 特别版"
+  },
+  "app_id": "489830",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Creation Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11",
+    "dx12"
+  ],
+  "routes": [
+    "carrier",
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

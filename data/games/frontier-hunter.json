@@ -1,0 +1,20 @@
+{
+  "game_id": "frontier-hunter",
+  "name": {
+    "en": "Frontier Hunter",
+    "zh": "边境猎人"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

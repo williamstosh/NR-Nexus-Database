@@ -1,0 +1,314 @@
+{
+  "rule_id": "program-dx12-cs-c6245b10abad0a13",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "dxbc-digest64-le",
+      "hash": "6435b4eb8190e22b"
+    },
+    "pass": "taau"
+  },
+  "layout": "c6245b10abad0a13",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "clip-to-prev",
+      "words": [
+        1,
+        1952
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-1c69884ea85adfda137c26ea",
+          "raw-3b0123044194aecc8dedfa0c",
+          "raw-6ea9d3014bbb198c27cc30c7",
+          "raw-b1471b435b62e8d9b92912fc",
+          "raw-f650d7ec4b38fee49bc112e1"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-099eb2634d8830496b514bd0",
+          "raw-7070a21227b42044ff89525d",
+          "raw-964bf73ea279c2847714622e",
+          "raw-a47be6f93680fd2e45239f76",
+          "raw-f3a42fb8993dc893d7cfd133"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        2
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-0158aeef7a30b8b4e228f505",
+          "raw-3d5c84e88291fb6a29dc4c17",
+          "raw-a34a5e76264edcb1cc91e93e",
+          "raw-e32516f27fefe4964a663a3f",
+          "raw-ffb32d0cd7c98b57ddd60368"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "float2",
+      "words": [
+        0,
+        432
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-03b2333cfa795cf3c9b042c0",
+          "raw-3666eb072d6f77dda60036ea",
+          "raw-3c926cda4b0b7b51da49f401",
+          "raw-3db89d88258fa460ad371f58",
+          "raw-beb34f655ac1becdad0c6322"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        5
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-00ea7cdbc4041c1f28a5e817",
+          "raw-045919168f732fe74c26e796",
+          "raw-0684261062ecbce1f1f375e9",
+          "raw-947fc64fabb4afec99f4d45b",
+          "raw-aa8acefd05eca6c1afd87d3a"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "pixels++",
+      "words": [
+        0,
+        448
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-0a37117047f678661e3129e4",
+          "raw-2e15ce2175b17e9b6bbf1339",
+          "raw-305b5b566e1bdafe0f4aef27",
+          "raw-33caf41057f14662e6a2f984",
+          "raw-ec7b95319bd8a560f98368ef"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv.xy.ue4",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-07aff82efebd6dc6460bb102",
+          "raw-2dea9f9e73a3895d42753d70",
+          "raw-43bda9d5d687e7105b1e082b",
+          "raw-49d862c5e183f89197d2ad40",
+          "raw-4a41a9727bb6b5c2003b9bac",
+          "raw-7ccfc17ef4339b8e030d8373",
+          "raw-94364c6b884f794671104cee",
+          "raw-d0d63509c5bfc0639435195e",
+          "raw-e823ee828867770c4f05fdcf",
+          "raw-fe88b1f79257310a4ce904e0"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "uav",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-1bbf6f05b81a6534727e100c",
+          "raw-673c91fbb4224c3c16ff0095",
+          "raw-a780e53ce04db574fc97c227",
+          "raw-cd246134bed69dfa6e34767f",
+          "raw-d045edbecc190ee83398dfec"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "reset",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "flag",
+      "words": [
+        0,
+        8
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "c6245b10abad0a13",
+        "evidence_ids": [
+          "raw-09eec6f1f20ff366857d5d00",
+          "raw-17dae7562a5b374ff2d9bb57",
+          "raw-ac3dc0ba250d957f47ed2259",
+          "raw-bcba0984ecd27bcf423719b9",
+          "raw-ce2c641f87245ab27237d2b6"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/DarkPicturesDLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "bf3e81a0b40934aea8ff46c4e7223e0fbef30e41",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/DarkPicturesDLSS",
+      "path": "src/probe.cpp",
+      "commit": "bf3e81a0b40934aea8ff46c4e7223e0fbef30e41",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/DarkPicturesDLSS",
+      "path": "src/shaders/dlss_prepare.hlsl",
+      "commit": "bf3e81a0b40934aea8ff46c4e7223e0fbef30e41",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/The-Quarry---DLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "c1b240586242b7f2f758f04041e670ace106eaea",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/The-Quarry---DLSS",
+      "path": "src/probe.cpp",
+      "commit": "c1b240586242b7f2f758f04041e670ace106eaea",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/The-Quarry---DLSS",
+      "path": "src/shaders/dlss_prepare.hlsl",
+      "commit": "c1b240586242b7f2f758f04041e670ace106eaea",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

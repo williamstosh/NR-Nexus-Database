@@ -1,0 +1,22 @@
+{
+  "game_id": "shapez-2",
+  "name": {
+    "en": "shapez 2",
+    "zh": "异形工厂 2"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.3",
+  "apis": [
+    "dx11",
+    "dx12",
+    "vulkan"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

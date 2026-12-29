@@ -1,0 +1,18 @@
+{
+  "game_id": "gunfire-reborn",
+  "name": {
+    "en": "Gunfire Reborn",
+    "zh": "枪火重生"
+  },
+  "app_id": "1217060",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2018.4",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

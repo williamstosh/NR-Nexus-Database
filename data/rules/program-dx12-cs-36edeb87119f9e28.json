@@ -1,0 +1,90 @@
+{
+  "rule_id": "program-dx12-cs-36edeb87119f9e28",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "60acc0c7"
+    },
+    "pass": "tsr-resolve"
+  },
+  "layout": "36edeb87119f9e28",
+  "fields": [
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "36edeb87119f9e28",
+        "evidence_ids": [
+          "raw-83923d6d3dc21b80bffa35ea"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "uav",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "36edeb87119f9e28",
+        "evidence_ids": [
+          "raw-baa569909c76dce6374f3d55"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/ReunionDLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "06debfbe9b3f3982ba24b79c9a91cecd213cdfd8",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/ReunionDLSS",
+      "path": "src/upscaler.cpp",
+      "commit": "06debfbe9b3f3982ba24b79c9a91cecd213cdfd8",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "rule_id": "program-dx12-cs-0e11d236d22e09d7",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "fbd2dd5b"
+    },
+    "pass": "fsr2-accumulate"
+  },
+  "layout": "0e11d236d22e09d7",
+  "fields": [
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.root-cbv",
+      "value": "uint2",
+      "words": [
+        2,
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0e11d236d22e09d7",
+        "evidence_ids": [
+          "raw-fe34722d85279add356e2a04"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0e11d236d22e09d7",
+        "evidence_ids": [
+          "raw-394904523317d14736d541fb"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.root-cbv",
+      "value": "pixels++",
+      "words": [
+        2,
+        40
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0e11d236d22e09d7",
+        "evidence_ids": [
+          "raw-db64fc65684cf62f98b3442e"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "uav",
+      "words": [
+        2
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0e11d236d22e09d7",
+        "evidence_ids": [
+          "raw-d22c9889cca95d60bd4e17f8"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "reset",
+      "format": 0,
+      "method": "shader.root-cbv",
+      "value": "counter",
+      "words": [
+        2,
+        28
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0e11d236d22e09d7",
+        "evidence_ids": [
+          "raw-7880dbd963e149bcebdb28bd"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "sr",
+      "format": 0,
+      "method": "shader.root-cbv",
+      "value": "fsr2",
+      "words": [
+        2,
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "0e11d236d22e09d7",
+        "evidence_ids": [
+          "raw-e4e770df28b76c870f6217ee"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/DeadIsland2DLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/DeadIsland2DLSS",
+      "path": "src/fsr2dlss.cpp",
+      "commit": "e6091bae8860f2fb66b5a9bd543b9e514149cb5b",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

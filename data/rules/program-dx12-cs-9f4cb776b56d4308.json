@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx12-cs-9f4cb776b56d4308",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "d235f807"
+    },
+    "pass": "tsr-update"
+  },
+  "layout": "9f4cb776b56d4308",
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "9f4cb776b56d4308",
+        "evidence_ids": [
+          "raw-bf2294055f5e277538ce2f5d"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/ReunionDLSS",
+      "path": "src/upscaler.cpp",
+      "commit": "06debfbe9b3f3982ba24b79c9a91cecd213cdfd8",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

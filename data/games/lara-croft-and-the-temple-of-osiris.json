@@ -1,0 +1,22 @@
+{
+  "game_id": "lara-croft-and-the-temple-of-osiris",
+  "name": {
+    "en": "Lara Croft and the Temple of Osiris",
+    "zh": "劳拉和奥西里斯神庙"
+  },
+  "app_id": "289690",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -1,0 +1,22 @@
+{
+  "game_id": "get-even",
+  "name": {
+    "en": "Get Even",
+    "zh": "报复"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "GetEven.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

@@ -11,8 +11,8 @@
   "executables": [
     "BatmanAC.exe"
   ],
-  "engine": null,
-  "engine_version": null,
+  "engine": "Unreal Engine",
+  "engine_version": "3",
   "apis": [
     "dx9",
     "dx11"

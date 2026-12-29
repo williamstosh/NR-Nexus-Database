@@ -1,0 +1,61 @@
+{
+  "rule_id": "program-dx11-ps-22aad248cb57fd9f-write",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Shader layout",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "c33a92a2"
+    },
+    "pass": "camera-motion"
+  },
+  "layout": "22aad248cb57fd9f",
+  "fields": [
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.rtv",
+      "value": "rtv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "22aad248cb57fd9f",
+        "evidence_ids": [
+          "raw-b79acf958827d0e1eebe91a3"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/renodx",
+      "path": "src/games/alienisolation/aliasisolation/aliasisolation.hpp",
+      "commit": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

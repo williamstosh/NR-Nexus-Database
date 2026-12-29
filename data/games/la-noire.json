@@ -1,0 +1,24 @@
+{
+  "game_id": "la-noire",
+  "name": {
+    "en": "L.A. Noire",
+    "zh": "黑色洛城"
+  },
+  "app_id": "110800",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-874628731591b96d"
+  ]
+}

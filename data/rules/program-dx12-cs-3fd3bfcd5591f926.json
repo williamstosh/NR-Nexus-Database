@@ -1,0 +1,229 @@
+{
+  "rule_id": "program-dx12-cs-3fd3bfcd5591f926",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx12",
+  "route": "native",
+  "engine": "Unreal Engine",
+  "match": {
+    "stage": "cs",
+    "scope": "shader",
+    "apis": [
+      "dx12"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "4a48869b"
+    },
+    "pass": "taa"
+  },
+  "layout": "3fd3bfcd5591f926",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.root-cbv",
+      "value": "clip-to-prev",
+      "words": [
+        4,
+        1952
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3fd3bfcd5591f926",
+        "evidence_ids": [
+          "raw-89ba143cd55b085df8dcea89"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        1
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3fd3bfcd5591f926",
+        "evidence_ids": [
+          "raw-76ed6c16bf0ce2ac89826bf5"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        2
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3fd3bfcd5591f926",
+        "evidence_ids": [
+          "raw-6171d1ed9c2e347306a32062"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "dimensions",
+      "format": 0,
+      "method": "shader.root-cbv",
+      "value": "float2",
+      "words": [
+        4,
+        2080,
+        2064
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3fd3bfcd5591f926",
+        "evidence_ids": [
+          "raw-e7a60b7bd01be7d27f649d1b"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "history",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        5
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3fd3bfcd5591f926",
+        "evidence_ids": [
+          "raw-415cd96df2c44d5dea777bf9"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.root-cbv",
+      "value": "ndc+-",
+      "words": [
+        4,
+        2016
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3fd3bfcd5591f926",
+        "evidence_ids": [
+          "raw-2b0551f710e7a4b6140aa967"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 0,
+      "method": "shader.srv",
+      "value": "srv.xy.ue4",
+      "words": [
+        3
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3fd3bfcd5591f926",
+        "evidence_ids": [
+          "raw-2f4ccdce385066b1b138ac4f",
+          "raw-cb9d0d01dbe4a16be95bb146"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "pass",
+      "format": 0,
+      "method": "shader.output",
+      "value": "uav",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3fd3bfcd5591f926",
+        "evidence_ids": [
+          "raw-9c78268e4adea7bc70a61a5f"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/TrueColorsDLSS",
+      "path": "docs/FINDINGS.md",
+      "commit": "e4864e1565cd3671b6513eb65ed21505fecfb9fd",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/TrueColorsDLSS",
+      "path": "src/motion.hlsl",
+      "commit": "e4864e1565cd3671b6513eb65ed21505fecfb9fd",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    },
+    {
+      "project": "GreatDanish1026/TrueColorsDLSS",
+      "path": "src/upscaler.cpp",
+      "commit": "e4864e1565cd3671b6513eb65ed21505fecfb9fd",
+      "license": "MIT",
+      "extractor": "research/community_danish/1",
+      "version": 1
+    }
+  ]
+}

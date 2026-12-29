@@ -1,0 +1,24 @@
+{
+  "game_id": "remnant-2",
+  "name": {
+    "en": "Remnant II",
+    "zh": "遗迹 2"
+  },
+  "app_id": "1282100",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Remnant2-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

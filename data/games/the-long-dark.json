@@ -1,0 +1,22 @@
+{
+  "game_id": "the-long-dark",
+  "name": {
+    "en": "The Long Dark",
+    "zh": "漫漫长夜"
+  },
+  "app_id": "305620",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "6000.0",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

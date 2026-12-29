@@ -1,0 +1,25 @@
+{
+  "game_id": "deus-ex-human-revolution-directors-cut",
+  "name": {
+    "en": "Deus Ex Human Revolution Director's Cut",
+    "zh": "杀出重围：人类革命 导演剪辑版"
+  },
+  "app_id": "238010",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-60e8b313b78e3bb2",
+    "program-dx11-ps-69f437a85785323d"
+  ]
+}

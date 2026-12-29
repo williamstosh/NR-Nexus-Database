@@ -4,10 +4,16 @@
     "en": "Lost Records: Bloom & Rage",
     "zh": "Lost Records: Bloom & Rage"
   },
-  "app_id": null,
-  "platforms": [],
-  "executables": [],
-  "engine": null,
+  "app_id": "1902960",
+  "platforms": [
+    "xbox-pc",
+    "steam"
+  ],
+  "executables": [
+    "UNI-WinGDK-Shipping.exe",
+    "Bloom&Rage.exe"
+  ],
+  "engine": "Unreal Engine",
   "engine_version": null,
   "apis": [
     "dx12"

@@ -20,5 +20,8 @@
     "native"
   ],
   "settings": [],
-  "rule_ids": []
+  "rule_ids": [
+    "program-dx11-ps-0013937e4683daf6",
+    "program-dx11-ps-01ffc50e534a62c3"
+  ]
 }

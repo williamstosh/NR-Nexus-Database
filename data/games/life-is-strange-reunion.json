@@ -1,0 +1,30 @@
+{
+  "game_id": "life-is-strange-reunion",
+  "name": {
+    "en": "Life is Strange: Reunion",
+    "zh": "奇异人生：重聚"
+  },
+  "app_id": "2624870",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Iris-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "5.6",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-cs-36edeb87119f9e28",
+    "program-dx12-cs-6d13b91a6273707e-write",
+    "program-dx12-cs-9f4cb776b56d4308",
+    "program-dx12-cs-9f4cb776b56d4308-write",
+    "program-dx12-cs-f4be211b871867c0"
+  ]
+}

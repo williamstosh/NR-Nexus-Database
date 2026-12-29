@@ -1,0 +1,24 @@
+{
+  "game_id": "until-dawn-2024",
+  "name": {
+    "en": "Until Dawn (2024)",
+    "zh": "直到黎明（2024）"
+  },
+  "app_id": null,
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "Bates-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "5",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

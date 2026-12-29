@@ -1,0 +1,25 @@
+{
+  "game_id": "trackmania",
+  "name": {
+    "en": "Trackmania",
+    "zh": "赛道狂飙"
+  },
+  "app_id": "2225070",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-670e9f7132287245",
+    "program-dx11-ps-d8ab8dc3cf4d672e"
+  ]
+}

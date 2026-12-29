@@ -1,0 +1,22 @@
+{
+  "game_id": "skyrim-vr",
+  "name": {
+    "en": "The Elder Scrolls V: Skyrim VR",
+    "zh": "上古卷轴 5：天际 VR"
+  },
+  "app_id": "611670",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Creation Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

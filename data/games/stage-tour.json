@@ -1,0 +1,22 @@
+{
+  "game_id": "stage-tour",
+  "name": {
+    "en": "Stage Tour",
+    "zh": "Stage Tour"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "StageTour.exe"
+  ],
+  "engine": "Unity",
+  "engine_version": "6000.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

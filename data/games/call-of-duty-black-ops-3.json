@@ -1,0 +1,26 @@
+{
+  "game_id": "call-of-duty-black-ops-3",
+  "name": {
+    "en": "Call of Duty: Black Ops III",
+    "zh": "使命召唤：黑色行动 3"
+  },
+  "app_id": "311210",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "BlackOps3.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-665b638dc8f77c2d"
+  ]
+}

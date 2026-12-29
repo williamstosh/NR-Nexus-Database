@@ -1,0 +1,22 @@
+{
+  "game_id": "shadows-of-doubt",
+  "name": {
+    "en": "Shadows of Doubt",
+    "zh": "Shadows of Doubt"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "Shadows of Doubt.exe"
+  ],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

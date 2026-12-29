@@ -1,0 +1,26 @@
+{
+  "game_id": "ghost-recon-breakpoint",
+  "name": {
+    "en": "Tom Clancy's Ghost Recon Breakpoint",
+    "zh": "幽灵行动：断点"
+  },
+  "app_id": "2231380",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "GRB.exe"
+  ],
+  "engine": "AnvilNext",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-e0be24ae8857f6dc"
+  ]
+}

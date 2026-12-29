@@ -1,0 +1,24 @@
+{
+  "game_id": "grand-theft-auto-the-trilogy-the-definitive-edition",
+  "name": {
+    "en": "Grand Theft Auto: The Trilogy - The Definitive Edition",
+    "zh": "侠盗猎车手：三部曲 最终版"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "LibertyCity.exe",
+    "SanAndreas.exe",
+    "ViceCity.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

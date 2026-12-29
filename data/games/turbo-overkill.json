@@ -1,0 +1,22 @@
+{
+  "game_id": "turbo-overkill",
+  "name": {
+    "en": "Turbo Overkill",
+    "zh": "Turbo Overkill"
+  },
+  "app_id": "1328350",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

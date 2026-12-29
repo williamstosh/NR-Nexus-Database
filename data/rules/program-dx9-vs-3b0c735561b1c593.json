@@ -1,0 +1,55 @@
+{
+  "rule_id": "program-dx9-vs-3b0c735561b1c593",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx9",
+  "route": "bridge",
+  "engine": "MT Framework",
+  "match": {
+    "stage": "vs",
+    "scope": "shader",
+    "apis": [
+      "dx9"
+    ],
+    "routes": [
+      "bridge"
+    ],
+    "ctab": "fViewProj",
+    "pass": "scene"
+  },
+  "layout": "3b0c735561b1c593",
+  "fields": [
+    {
+      "field": "camera",
+      "format": 0,
+      "method": "shader.ctab",
+      "value": "fViewProj",
+      "words": [],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "3b0c735561b1c593",
+        "evidence_ids": [
+          "raw-9c2d9f11f0f89b238c9ea722"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-29",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "GreatDanish1026/RE6DLSS",
+      "path": "src/objects.inl",
+      "commit": "82d2d81e00ef07ebd0a7633506a326361b3237bd",
+      "license": "MIT",
+      "extractor": "research/community_re/2",
+      "version": 1
+    }
+  ]
+}

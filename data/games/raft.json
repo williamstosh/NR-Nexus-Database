@@ -1,0 +1,22 @@
+{
+  "game_id": "raft",
+  "name": {
+    "en": "Raft",
+    "zh": "木筏求生"
+  },
+  "app_id": "648800",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

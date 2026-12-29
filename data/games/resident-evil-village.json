@@ -1,0 +1,33 @@
+{
+  "game_id": "resident-evil-village",
+  "name": {
+    "en": "Resident Evil Village",
+    "zh": "生化危机：村庄"
+  },
+  "app_id": "1196590",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "re8.exe"
+  ],
+  "engine": "RE Engine",
+  "engine_version": null,
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-09f5121f30a301b9",
+    "program-dx12-ps-20b8571e3af1b324",
+    "program-dx12-ps-25164b1d7045b2c6",
+    "program-dx12-cs-3b36a24375cc77aa",
+    "program-dx12-ps-8286a39ca796f3eb",
+    "program-dx12-ps-b1c126c9cc91ad2b",
+    "program-dx12-cs-b1d4641c5484ad33",
+    "program-dx12-ps-e7400bf77093d9fb"
+  ]
+}

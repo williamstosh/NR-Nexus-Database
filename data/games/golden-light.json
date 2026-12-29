@@ -1,0 +1,18 @@
+{
+  "game_id": "golden-light",
+  "name": {
+    "en": "Golden Light",
+    "zh": "金色的光芒"
+  },
+  "app_id": "1245430",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2021.2",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}

@@ -4,10 +4,14 @@
     "en": "Phantom Blade Zero",
     "zh": "影之刃零"
   },
-  "app_id": null,
-  "platforms": [],
-  "executables": [],
-  "engine": null,
+  "app_id": "4115450",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "PBZ.exe"
+  ],
+  "engine": "Unreal Engine",
   "engine_version": null,
   "apis": [
     "dx12"

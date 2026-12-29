@@ -1,0 +1,26 @@
+{
+  "game_id": "the-evil-within-2",
+  "name": {
+    "en": "The Evil Within 2",
+    "zh": "恶灵附身 2"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "TEW2.exe"
+  ],
+  "engine": null,
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-518afed1176c0c91",
+    "program-dx11-ps-de190e0132b71337",
+    "program-dx11-ps-de190e0132b71337-write"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "game_id": "echoes-of-mystralia",
+  "name": {
+    "en": "Echoes of Mystralia",
+    "zh": "秘奥回响"
+  },
+  "app_id": "974480",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.3",
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": []
+}

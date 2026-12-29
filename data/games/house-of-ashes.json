@@ -1,0 +1,26 @@
+{
+  "game_id": "house-of-ashes",
+  "name": {
+    "en": "House of Ashes",
+    "zh": "黑相集：灰冥界"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "HouseOfAshes-Win64-Shipping.exe"
+  ],
+  "engine": "Unreal Engine",
+  "engine_version": "4.26",
+  "apis": [
+    "dx12"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx12-ps-b0183b987894d4dd",
+    "program-dx12-cs-c6245b10abad0a13",
+    "program-dx12-cs-ed2c23826a4d492b"
+  ]
+}

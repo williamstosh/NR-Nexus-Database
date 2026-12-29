@@ -1,0 +1,18 @@
+{
+  "game_id": "tales-of-berseria-remastered",
+  "name": {
+    "en": "Tales of Berseria Remastered",
+    "zh": "绯夜传奇 Remastered"
+  },
+  "app_id": "2331020",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [],
+  "engine": "Unity",
+  "engine_version": "2022.3",
+  "apis": [],
+  "routes": [],
+  "settings": [],
+  "rule_ids": []
+}
