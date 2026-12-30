@@ -35020,6 +35020,60 @@
         ]
       }
     },
+    "praydog/REFramework": {
+      "reframework-reengine-scene-layer": {
+        "fact_digest": "4e24c0ee352097094e318dae8b03e5f0626cccd2f5c369264b446c1f6b2dc1d8",
+        "fields": [
+          {
+            "id": "raw-474576e7a251e17aa3402834",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-f8d7acb61d58bceb3f9a8dd1",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-22e5168e5a1b7e054076d256",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-2642d02cf0fc3c36924e6685",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-64f9fc2be1d39454002640d2",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-da73157613b4ee0afa8edb74",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "reframework-reengine-vr-camera-history": {
+        "fact_digest": "ebff82faa37688276e61cad01c85cc9600a723e56c0a6e23b895d764e14ac6e5",
+        "fields": [
+          {
+            "id": "raw-8f42c013666fdbc662c005c0",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      }
+    },
     "umairBinMohammad/grb-dlss": {
       "grb-frame-camera": {
         "fact_digest": "e7b6049c6eaeba70ea8685b23b02c2a0af0076fbc4596a9e7ff7de4aaf05b266",

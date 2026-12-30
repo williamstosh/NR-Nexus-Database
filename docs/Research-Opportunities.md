@@ -4,18 +4,18 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 
 按 Raw 字段条目计数，包含重复布局和不同 API。状态来自反向映射，研究置信度只说明来源依据。两者均不表示实机成功。
 
-**4467** fields / 字段 · **72** repositories / 仓库
+**4474** fields / 字段 · **73** repositories / 仓库
 
 | Field / 字段 | <code>direct</code> | <code>native</code> | <code>existing</code> | <code>learning</code> | <code>algorithm</code> | <code>unmapped</code> | <code>hint</code> | <code>blocked</code> |
 |---|---|---|---|---|---|---|---|---|
-| <code>camera</code> | 71 | 6 | 8 | 2 | 37 | 77 | 4 | 0 |
+| <code>camera</code> | 71 | 6 | 8 | 2 | 39 | 77 | 5 | 0 |
 | <code>camera_history</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>camera_lens</code> | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | <code>camera_schedule</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>camera_trust</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| <code>color</code> | 232 | 20 | 9 | 9 | 55 | 130 | 62 | 0 |
+| <code>color</code> | 232 | 20 | 9 | 9 | 55 | 130 | 63 | 0 |
 | <code>compute_groups</code> | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| <code>depth</code> | 180 | 25 | 18 | 116 | 136 | 226 | 83 | 0 |
+| <code>depth</code> | 180 | 25 | 18 | 116 | 137 | 226 | 83 | 0 |
 | <code>depth_direction</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>depth_history</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>depth_segments</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -44,7 +44,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 | <code>lut</code> | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
 | <code>managed_layout</code> | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | <code>mip_bias</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| <code>motion</code> | 85 | 30 | 94 | 22 | 200 | 86 | 28 | 4 |
+| <code>motion</code> | 85 | 30 | 94 | 22 | 201 | 86 | 28 | 4 |
 | <code>motion_acceptance</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>motion_cache</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>motion_calibration</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -78,6 +78,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 | <code>sampler_refresh</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | <code>sampler_selection</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>scene_request</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| <code>scene_selection</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | <code>sdk_dimensions</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | <code>shader_identity</code> | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
 | <code>shadows</code> | 0 | 0 | 0 | 0 | 4 | 0 | 14 | 0 |
@@ -156,6 +157,7 @@ One example per remaining open field and state, plus one per other state. A hint
 | [dashdogy/MFG-Unlocker L57](https://github.com/dashdogy/MFG-Unlocker/blob/e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1/source/native/scene_feed/dynamic_size.h#L57)<br><code>Resolution controller and resize feedback</code> · <code>dynamic-resolution</code><br><code>source-artifact</code> 87 · <code>MIT</code> | <code>resize_schedule</code> · <code>algorithm</code> · <code>asymmetric-windows</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
 | [Filoppi/Luma-Framework L534](https://github.com/Filoppi/Luma-Framework/blob/78405c46ec4284362dccd22bf12d4e78287a30c7/Source/Games/Unreal%20Engine/main.cpp#L534)<br><code>What Remains of Edith Finch</code> · <code>dx11</code><br><code>source-artifact</code> 86 · <code>LicenseRef-Luma-NonCommercial</code> | <code>resources</code> · <code>algorithm</code> · <code>retain-reusable-render-targets</code> · <code>{"scope":"Attempt to disable the custom pool's over-budget eviction of reusable targets."}</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
 | [dashdogy/MFG-Unlocker L193](https://github.com/dashdogy/MFG-Unlocker/blob/e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1/source/native/scene_feed/mip_bias_policy.h#L193)<br><code>Upscale-aware texture sampler bias</code> · <code>texture-sampling</code><br><code>source-artifact</code> 84 · <code>MIT</code> | <code>sampler_refresh</code> · <code>algorithm</code> · <code>settle-and-renew</code> · <code>{"rest_frames":300,"retry_frames":60,"tries":5,"wait_frames":30}</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
+| [praydog/REFramework L279](https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/shared/sdk/Renderer.cpp#L279)<br><code>RE Engine native Scene layer and D3D12 resource access</code> · <code>dx12</code><br><code>source-artifact</code> 95 · <code>MIT</code> | <code>scene_selection</code> · <code>algorithm</code> · <code>engine-visible-scene-layer-enumeration</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
 | [dashdogy/MFG-Unlocker L1076](https://github.com/dashdogy/MFG-Unlocker/blob/e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1/source/native/game_inputs/game_inputs.cpp#L1076)<br><code>SDK motion grid and pixel units</code> · <code>upscale</code><br><code>source-artifact</code> 89 · <code>MIT</code> | <code>sdk_dimensions</code> · <code>algorithm</code> · <code>ngx-dimensions-and-fallbacks</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
 | [JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod L48](https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/src/game_taa.h#L48)<br><code>American Truck Simulator</code> · <code>dx11</code> · <code>scene</code><br><code>source-artifact</code> 85 · <code>PolyForm-Noncommercial-1.0.0</code> | <code>shader_identity</code> · <code>algorithm</code> · <code>DXBC checksum first two little-endian dwords</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 2 |
 | [GreatDanish1026/DarkPicturesRayTracing L129](https://github.com/GreatDanish1026/DarkPicturesRayTracing/blob/d9f478868c7848b9cd481881f962a177b0f98bc0/tools/patch_tmax.py#L129)<br><code>House of Ashes</code> · <code>dx12</code><br><code>source-artifact</code> 86 · <code>MIT</code> | <code>shadows</code> · <code>algorithm</code> · <code>optional-light-end-distance-bias</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 4 |
