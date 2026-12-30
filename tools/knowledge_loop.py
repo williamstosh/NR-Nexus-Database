@@ -316,10 +316,10 @@ def track_one(item, root, cache, out, *, resolve=resolve_ref, github=api):
 def discover(lanes, existing, github=api, pages=1):
     """Keywords are leads, never licensing evidence or automatically registered Raw."""
     github=lru_cache(maxsize=None)(github)
-    known={item["project"].casefold() for item in existing}
+    known={lane:{item["project"].casefold() for item in existing if item["lane"]==lane} for lane in LANES}
     candidates={}
     failures=[]
-    known_ids=set()
+    known_ids={lane:set() for lane in LANES}
     def registered_identity(project):
         try:
             return identity(github("repos/"+project))["source_id"]
@@ -327,9 +327,12 @@ def discover(lanes, existing, github=api, pages=1):
             return None
     names=sorted({x["project"] for x in existing if x["track"]["kind"]!="document"})
     with ThreadPoolExecutor(max_workers=4) as pool:
-        known_ids.update(v for v in pool.map(registered_identity,names) if v)
+        identities=dict(zip(names,pool.map(registered_identity,names),strict=True))
+    for item in existing:
+        if identity_value:=identities.get(item["project"]):
+            known_ids[item["lane"]].add(identity_value)
     if names:
-        print(f"Discovery: resolved {len(known_ids)}/{len(names)} registered identities",flush=True)
+        print(f"Discovery: resolved {sum(v is not None for v in identities.values())}/{len(names)} registered identities",flush=True)
     for lane in lanes:
         for query in QUERIES[lane]:
             for page in range(1,pages+1):
@@ -338,7 +341,7 @@ def discover(lanes, existing, github=api, pages=1):
                         "q":query+" is:public","per_page":30,"page":page}))
                     for row in result["items"]:
                         meta=identity(row)
-                        if meta["project"].casefold() in known or meta["source_id"] in known_ids:
+                        if meta["project"].casefold() in known[lane] or meta["source_id"] in known_ids[lane]:
                             continue
                         item=candidates.setdefault((lane,meta["source_id"]),meta | {"lane":lane,"queries":[]})
                         if query not in item["queries"]:
@@ -360,13 +363,13 @@ def discover(lanes, existing, github=api, pages=1):
             refs=sorted(set(re.findall(r"https://github\.com/([\w.-]+/[\w.-]+)",markdown,re.ASCII)))
             for ref in refs:
                 ref=ref.removesuffix(".git")
-                if ref.casefold() in known or not REPO.fullmatch(ref):
+                if ref.casefold() in known[registered["lane"]] or not REPO.fullmatch(ref):
                     continue
                 try:
                     meta=identity(github("repos/"+ref))
                 except (OSError,ValueError,KeyError):
                     continue
-                if meta["source_id"] not in known_ids:
+                if meta["source_id"] not in known_ids[registered["lane"]]:
                     found.append((meta,{"project":registered["project"],"blob":doc.get("sha")}))
         except (OSError,ValueError,KeyError) as exc:
             errors.append({"lane":registered["lane"],"source_id":registered["source_id"],**safe_failure(exc)})

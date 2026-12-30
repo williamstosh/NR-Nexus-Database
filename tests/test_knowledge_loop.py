@@ -216,6 +216,19 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(changed["event"]["state"],"queued")
         self.assertNotIn("payload",changed["event"]["proof_refs"])
 
+    def test_registered_source_dedup_is_lane_specific(self):
+        row={"full_name":"Example/PublicResearch","id":123,"default_branch":"main",
+             "license":{"spdx_id":"MIT"},"private":False}
+        known={"lane":"scene-feed","source_id":"existing","project":row["full_name"],
+               "track":{"kind":"branch","ref":"main"}}
+        def api(path):
+            if path.endswith("/readme"):return {"encoding":"base64","content":""}
+            return {"items":[row]} if path.startswith("search/") else row
+        with patch.object(loop,"resolve_ref",return_value=B):
+            result,errors=loop.discover(loop.LANES,[known],github=api)
+        self.assertFalse(errors)
+        self.assertEqual([(r["lane"],r["source_id"]) for r in result],[("haptics","github:123")])
+
     def test_discovery_deduplicates_repo_identity_across_keywords(self):
         row={"full_name":"Example/PublicResearch","id":123,"default_branch":"main",
              "license":{"spdx_id":"MIT"},"private":False,"fork":True,
