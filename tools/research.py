@@ -20,6 +20,7 @@ DIRECTORY = "sources/research"
 ADAPTERS = {
     "luma": {"Filoppi/Luma-Framework"},
     "prism3d": {"JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod"},
+    "reframework": {"praydog/REFramework"},
     "addons": {"Gabarsolon/dlss-addons"},
     "engines": {"MasterBerkay/styx2-upscaler", "masonpetrosky/EldenRingDLSS", "umairBinMohammad/grb-dlss",
                 "eonflux7/catalyst-clarity", "eonflux7/kcd1-clarity", "PureDark/Skyrim-Upscaler"},
