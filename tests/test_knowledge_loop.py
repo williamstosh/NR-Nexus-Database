@@ -153,6 +153,31 @@ class KnowledgeTests(unittest.TestCase):
         merged=queue.merge(original,db.read_json(self.root/"recovered"/"queue.json"))
         self.assertEqual({r["state"] for r in merged.values()},{"closed"})
 
+    def test_public_document_conditional_probe(self):
+        item={"lane":"haptics","source_id":"doc","project":"Public SDK doc","pinned":"v1",
+              "url":"https://example.org/sdk","track":{"kind":"document"}}
+        class Response:
+            status=200
+            headers={"ETag":'"v1"'}
+            def __enter__(self): return self
+            def __exit__(self,*_): pass
+            def read(self,*_): return b"public document"
+        first=loop.probe_document(item,lambda *_args,**_kwargs:Response())
+        self.assertEqual(first["status"],"observed")
+        self.assertEqual(first["event"]["state"],"closed")
+        item["previous_probe"]=first["event"]["proof_refs"]
+        def conditional(req,**_):
+            self.assertEqual(req.get_header("If-none-match"),'"v1"')
+            raise HTTPError(item["url"],304,"unchanged",{},None)
+        self.assertEqual(loop.probe_document(item,conditional)["status"],"unchanged")
+        class Changed(Response):
+            headers={"ETag":'"v2"'}
+            def read(self,*_): return b"new document"
+        changed=loop.probe_document(item,lambda *_args,**_kwargs:Changed())
+        self.assertEqual(changed["event"]["reason"],"public-document-change")
+        self.assertEqual(changed["event"]["state"],"queued")
+        self.assertNotIn("payload",changed["event"]["proof_refs"])
+
     def test_discovery_deduplicates_repo_identity_across_keywords(self):
         row={"full_name":"Example/PublicResearch","id":123,"default_branch":"main",
              "license":{"spdx_id":"MIT"},"private":False,"fork":True,

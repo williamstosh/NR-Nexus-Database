@@ -6,6 +6,7 @@ import base64
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 import importlib
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -131,13 +132,23 @@ def registered(root, lanes, selected=None):
             row=db.read_json(raw)
             sid=row.get("source_id")
             project=row.get("project")
-            if sid in lock["sources"] or not REPO.fullmatch(project or "") or not research.revision(row.get("revision")):
+            if sid in lock["sources"] or row.get("kind") in ("community","community-preference","measurement"):
                 continue
-            if row.get("url")!=f"https://github.com/{project}" or row.get("kind") in ("community","community-preference"):
+            url=row.get("url")
+            if not isinstance(url,str):
                 continue
-            tracker=settings.get("haptics",{}).get(sid,{"kind":"default"})
-            items.append(dict(lane="haptics",source_id=sid,project=project,pinned=row["revision"],
-                              track=tracker,raw=raw,manual=True))
+            parts=parse.urlsplit(url)
+            if parts.scheme!="https" or not parts.hostname or parts.username or parts.password:
+                continue
+            if REPO.fullmatch(project or "") and research.revision(row.get("revision")) and (url==f"https://github.com/{project}" or url.startswith(f"https://github.com/{project}/blob/")):
+                tracker=settings.get("haptics",{}).get(sid,{"kind":"default"})
+                items.append(dict(lane="haptics",source_id=sid,project=project,pinned=row["revision"],
+                                  track=tracker,raw=raw,manual=True))
+            else:
+                # Already-recorded public specification / reference, not user
+                # contribution or measurement; do not save its page contents.
+                items.append(dict(lane="haptics",source_id=sid,project=project,pinned=row["revision"],
+                                  track={"kind":"document"},raw=raw,url=parts._replace(fragment="").geturl(),manual=True))
     return [item for item in items if not selected or item["source_id"] in selected or item["project"] in selected]
 
 
@@ -174,9 +185,48 @@ def source_event(item, sha, kind, semantic, **fields):
                 pinned=item.get("pinned"), revision=sha, kind=kind, semantic_digest=db.digest(semantic), **fields)
 
 
+def probe_document(item, opener=None):
+    """Conditional public document read, recording content identity only."""
+    previous=item.get("previous_probe") or {}
+    headers={"User-Agent":"NR-Nexus-knowledge-loop"}
+    if previous.get("etag"):
+        headers["If-None-Match"]=previous["etag"]
+    if previous.get("last_modified"):
+        headers["If-Modified-Since"]=previous["last_modified"]
+    if opener is None:
+        class HttpsOnly(request.HTTPRedirectHandler):
+            def redirect_request(self,req,fp,code,msg,hdrs,newurl):
+                if parse.urlsplit(newurl).scheme!="https":
+                    return None
+                return super().redirect_request(req,fp,code,msg,hdrs,newurl)
+        opener=request.build_opener(HttpsOnly()).open
+    try:
+        with opener(request.Request(item["url"],headers=headers),timeout=30) as response:
+            payload=response.read(db.LIMIT+1)
+            db.require(response.status==200 and 0<len(payload)<=db.LIMIT,"invalid public document response")
+            identity=hashlib.sha256(payload).hexdigest()
+            def header(name):
+                value=response.headers.get(name)
+                return value if value and len(value)<=256 and not re.search(r"[\x00-\x1f\x7f]",value) else None
+            proof={"content_sha256":identity,"etag":header("ETag"),"last_modified":header("Last-Modified")}
+    except error.HTTPError as exc:
+        if exc.code==304 and previous:
+            return {"status":"unchanged","revision":previous["content_sha256"]}
+        raise
+    if previous.get("content_sha256")==identity:
+        return {"status":"unchanged","revision":identity}
+    event=source_event(item,identity,"document-probe",[item["url"],identity],
+                       reason="public-document-change" if previous else "public-document-baseline",
+                       state="queued" if previous else "closed",
+                       document_url=item["url"],proof_refs=proof)
+    return {"status":"changed" if previous else "observed","revision":identity,"event":event}
+
+
 def track_one(item, root, cache, out, *, resolve=resolve_ref, github=api):
     project = item["project"]
     track = item["track"]
+    if track["kind"]=="document":
+        return probe_document(item)
     db.require(REPO.fullmatch(project), "invalid source project")
     if track["kind"] == "default":
         meta = identity(github(f"repos/{project}"))
@@ -254,7 +304,7 @@ def discover(lanes, existing, github=api, pages=1):
     candidates={}
     failures=[]
     known_ids=set()
-    for project in sorted({x["project"] for x in existing}):
+    for project in sorted({x["project"] for x in existing if x["track"]["kind"]!="document"}):
         try:
             known_ids.add(identity(github("repos/"+project))["source_id"])
         except (OSError,ValueError,KeyError):
@@ -278,7 +328,7 @@ def discover(lanes, existing, github=api, pages=1):
                     failures.append({"lane":lane,"query":query,"page":page,**safe_failure(exc)})
                     break
     for registered in existing:
-        if registered["lane"] not in lanes:
+        if registered["lane"] not in lanes or registered["track"]["kind"]=="document":
             continue
         try:
             doc=github("repos/"+registered["project"]+"/readme")
@@ -323,6 +373,13 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
     db.require(isinstance(queue,dict) and all(k==v.get("job_key") and v.get("state") in ACTIVE
                for k,v in queue.items()),"invalid queue ledger")
     items=registered(root,lanes,selected)
+    for item in items:
+        if item["track"]["kind"]=="document":
+            prior=sorted((x for x in queue.values() if x.get("kind")=="document-probe"
+                          and x["source_id"]==item["source_id"] and x.get("document_url")==item["url"]),
+                         key=lambda x:x["observed"])
+            if prior:
+                item["previous_probe"]=prior[-1]["proof_refs"]
     results=[]
     new_jobs=0
     out.mkdir(parents=True,exist_ok=True)
@@ -360,7 +417,7 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
                     queue[retry_key]=prior|{"retry_at":event["retry_at"],"observed":now(),"state":"retry"}
                 else:
                     new_jobs+=enqueue(queue,event)
-            elif result["status"] in ("unchanged","changed"):
+            elif result["status"] in ("unchanged","changed","observed"):
                 for retry_key,prior in list(queue.items()):
                     if prior.get("kind")=="source-retry" and prior["lane"]==item["lane"] and prior["source_id"]==item["source_id"] and prior["state"]=="retry":
                         queue[retry_key]=prior|{"state":"closed","observed":now(),"reason":"source probe recovered"}
@@ -386,6 +443,7 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
     report={"observed":now(),"mode":mode,"lanes":list(lanes),"registered":len(items),
             "new_jobs":new_jobs,"unchanged":sum(r["status"]=="unchanged" for r in results),
             "changed":sum(r["status"]=="changed" for r in results),
+            "document_baselines":sum(r["status"]=="observed" for r in results),
             "retry":sum(r["status"]=="retry" for r in results)+len(failures),
             "results":results,"discovery_failures":failures}
     save(out/"summary.json",report)
