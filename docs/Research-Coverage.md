@@ -1,6 +1,6 @@
 # Research coverage / 研究覆盖
 
-**73** projects 项目 · **1** without applicable fields 无适用字段 · **278** research game IDs 研究游戏标识 · **296** catalog profiles 目录档案 · **30** engine and runtime labels 引擎及运行环境原始标签
+**74** projects 项目 · **1** without applicable fields 无适用字段 · **278** research game IDs 研究游戏标识 · **296** catalog profiles 目录档案 · **30** engine and runtime labels 引擎及运行环境原始标签
 
 [Catalog 目录](#runtime-catalog--运行目录) · [Projects 项目](#projects--项目) · [Engines 引擎](#engines--引擎) · [Games 游戏](#games--游戏)
 
@@ -30,14 +30,14 @@ Raw 按来源字段条目计，后两列按目录实际读法计，包含原有�
 
 | Field 字段 | Raw | Confirmed 已确认 | Learning 学习 | Measured 实测 |
 |---|---|---|---|---|
-| camera | 205 | 64 | 1 | 1 |
-| color | 517 | 265 | 15 | 0 |
-| depth | 784 | 227 | 115 | 1 |
+| camera | 208 | 64 | 1 | 1 |
+| color | 518 | 265 | 15 | 0 |
+| depth | 785 | 227 | 115 | 1 |
 | dimensions | 365 | 59 | 3 | 0 |
 | history | 94 | 46 | 32 | 2 |
 | hudless | 52 | 4 | 0 | 1 |
 | jitter | 251 | 62 | 0 | 0 |
-| motion | 549 | 113 | 25 | 3 |
+| motion | 550 | 113 | 25 | 3 |
 | pass | 335 | 123 | 3 | 2 |
 | reset | 174 | 10 | 0 | 0 |
 | sr | 201 | 1 | 0 | 0 |
@@ -57,7 +57,7 @@ Raw names without a separate catalog reading / 尚无同名独立读法的 Raw �
 - **×10** lut
 - **×4** managed_layout, ray-dispatch
 - **×2** camera_lens, compute_groups, depth_selection, display_peak, exposure, frame_generation, motion_fit, resource_state, shader_identity
-- **×1** camera_history, camera_schedule, camera_trust, depth_direction, depth_history, depth_segments, depth_validity, dynamic_resolution, frame_pace, frame_statistics, graphics_api, jitter_ownership, jitter_schedule, jitter_sequence, jitter_validity, mip_bias, motion_acceptance, motion_cache, motion_calibration, motion_encode, motion_extent, motion_flow, motion_grid, motion_hint, motion_history, motion_layers, motion_layout, motion_monitor, motion_refinement, motion_reprojection, motion_sparse, motion_surfaces, motion_tiles, motion_units, motion_validation, resize_schedule, resources, row_order, sampler_refresh, sampler_selection, scene_request, sdk_dimensions, sr_continuity, tag_lifetime, transparent_projection_lifecycle, ui_difference, ui_mask, ui_restore, ui_separation
+- **×1** camera_history, camera_schedule, camera_trust, depth_direction, depth_history, depth_segments, depth_validity, dynamic_resolution, frame_pace, frame_statistics, graphics_api, jitter_ownership, jitter_schedule, jitter_sequence, jitter_validity, mip_bias, motion_acceptance, motion_cache, motion_calibration, motion_encode, motion_extent, motion_flow, motion_grid, motion_hint, motion_history, motion_layers, motion_layout, motion_monitor, motion_refinement, motion_reprojection, motion_sparse, motion_surfaces, motion_tiles, motion_units, motion_validation, resize_schedule, resources, row_order, sampler_refresh, sampler_selection, scene_request, scene_selection, sdk_dimensions, sr_continuity, tag_lifetime, transparent_projection_lifecycle, ui_difference, ui_mask, ui_restore, ui_separation
 
 Game, engine, shared shader and measured rules. Motion entries show family / format. Numbers under measured fields link to reports.
 
@@ -176,6 +176,7 @@ Revision links open the pinned source tree. Rule counts are distinct within each
 | [laurensanp/siris](../sources/research/laurensanp--siris.json) | [8caffabe3d](https://github.com/laurensanp/siris/tree/8caffabe3d7865cd32f02562285001d37222469b) | Pending 待转换 | **SDK** color, depth, dimensions, jitter, motion, reset, sr<br>**Algo** camera, depth, dimensions, history, hudless, jitter, motion, pass, reset, ui<br>**Fabric world or GUI render callback** camera, depth, layers, pass, ui<br>**Siris JNI camera array uses private float indices** camera, depth, jitter, motion, reset<br>**Siris private reprojection attachments and uniform block** camera, depth, motion<br>**Vulkan DLSS-G image inputs require a separate FG observer** depth, hudless, motion, ui | 0 |
 | [masonpetrosky/EldenRingDLSS](../sources/research/masonpetrosky--EldenRingDLSS.json) | [20df7b14ba](https://github.com/masonpetrosky/EldenRingDLSS/tree/20df7b14ba175d2cae97c71efc53a588fd848adc) | Partial 部分 | **Read** camera, color, depth, dimensions, hudless, jitter, motion, pass, ui<br>**Learn** depth, dimensions<br>**Joined** motion<br>**Algo** camera, depth, layers, sr<br>**No reader** camera, dimensions<br>**View 1/Z** depth | 11 |
 | [mavismmg/MFGAdaUnlock-RenoDx](../sources/research/mavismmg--MFGAdaUnlock-RenoDx.json) | [069406c588](https://github.com/mavismmg/MFGAdaUnlock-RenoDx/tree/069406c58848c7e30b2ed96481260f4c5c33ec2c) | Pending 待转换 | **Joined** jitter_schedule, jitter_validity, pass<br>**Algo** depth, pass<br>**Hint** motion<br>**No binding** depth, jitter, motion, reset | 0 |
+| [praydog/REFramework](../sources/research/praydog--REFramework.json) | [f9bd6498fe](https://github.com/praydog/REFramework/tree/f9bd6498fe44658329ed1486b26f7941a872520a) | Algorithm 算法依赖 | **Algo** camera, depth, motion, scene_selection<br>**Hint** camera, color | 0 |
 | [umairBinMohammad/grb-dlss](../sources/research/umairBinMohammad--grb-dlss.json) | [fb542e3900](https://github.com/umairBinMohammad/grb-dlss/tree/fb542e3900e94d55f995bb85e67cd95bbee3a599) | Partial 部分 | **Read** camera, color, depth, dimensions, jitter, motion, pass, reset<br>**Algo** camera, depth, motion, sr<br>**No reader** camera | 1 |
 | [williamstosh/DLSS5-NR-Nexus](../sources/research/williamstosh--DLSS5-NR-Nexus.json) | [24663ad936](https://github.com/williamstosh/DLSS5-NR-Nexus/tree/24663ad936e905474282da7f2c405f027cb01723) | Partial 部分 | **Read** camera, history, hudless, jitter, motion, pass<br>**Joined** depth, motion<br>**Algo** motion<br>**Hint** hudless, motion | 7 |
 | [xPoiler/Reshade-Asynchronous-Reprojection](../sources/research/xPoiler--Reshade-Asynchronous-Reprojection.json) | [15f6e56153](https://github.com/xPoiler/Reshade-Asynchronous-Reprojection/tree/15f6e561535fde8405897c9527fb6047f28db99a) | Algorithm 算法依赖 | **SDK** camera, color, depth, dimensions, hudless, jitter, motion, reset, sr, ui<br>**Algo** camera, depth, dimensions, hudless, motion, ui<br>**Hint** ui<br>**Vulkan candidate search disabled** motion | 0 |
@@ -221,7 +222,7 @@ Generic rows have no single game identity. Source labels are retained. The same 
 | RAGE | 1 games 游戏 | Partial 部分 | **Read** pass<br>**SDK** depth, dimensions, jitter, motion, reset<br>**Algo** camera, hudless<br>**Hint** color, motion |
 | RAGE | Generic 通用 | No field 无适用字段 | Z3 ×1 |
 | RE Engine | 6 games 游戏 | Partial 部分 | **Read** camera, color, depth, dimensions, history, jitter, motion, pass, reset<br>**Algo** camera, color, depth, hudless, layers, reset, sr<br>**Hint** color |
-| RE Engine | Generic 通用 | No field 无适用字段 | Z3 ×1 |
+| RE Engine | Generic 通用 | Algorithm 算法依赖 | **Algo** camera, depth, motion, scene_selection<br>**Hint** camera, color<br>Z3 ×1 |
 | REDengine 3 | 1 games 游戏 | No field 无适用字段 | Z3 ×1 |
 | REDengine 4 | Generic 通用 | No field 无适用字段 | Z3 ×1 |
 | RenderPearl | 1 games 游戏 | Pending 待转换 | **SDK** color, depth, dimensions, jitter, motion, reset, sr<br>**Algo** camera, depth, dimensions, history, hudless, jitter, motion, pass, reset, ui<br>**Fabric world or GUI render callback** camera, depth, layers, pass, ui<br>**Siris JNI camera array uses private float indices** camera, depth, jitter, motion, reset<br>**Siris private reprojection attachments and uniform block** camera, depth, motion<br>**Vulkan DLSS-G image inputs require a separate FG observer** depth, hudless, motion, ui |
