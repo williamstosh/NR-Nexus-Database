@@ -321,7 +321,7 @@ def equivalent(project, row, field):
     key = (field["field"], field["value"])
     if project == DASH:
         return _mfg(row, field)
-    api, match = row["api"], row["match"]
+    api, match = row.get("api"), row["match"]
     if field["kind"] == "binding":
         if api != "dx11" or match.get("stage") != "ps":
             return None

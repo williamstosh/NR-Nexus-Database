@@ -576,14 +576,15 @@
     "job_key": "3929db1cb2a2a5739186e19d0f89ad640f0215ef215695561f2d6e055f3fc66a",
     "kind": "new-source",
     "lane": "scene-feed",
-    "last_transition": "2026-12-30T18:22:27.585455+00:00",
+    "last_transition": "2026-12-30T18:29:26.917253+00:00",
     "observed": "2026-12-30T18:16:33.305006+00:00",
     "pinned": null,
     "project": "praydog/REFramework",
     "queries": [],
     "reason": "discover-source-research",
     "receipt": {
-      "reason": "Research assignment started for the exact public REFramework source revision; prior revision remains queued pending ancestry review.",
+      "candidate_digest": "c645aad30c304ac8fcd4b12d019d379c12a82d7155ddb0582dbdd2d5a7161368",
+      "reason": "Exact public source research completed; seven source-only fields and no runtime bindings are ready for independent review and adoption.",
       "source_revision": "f9bd6498fe44658329ed1486b26f7941a872520a",
       "task_id": "research-3929db1c-20261231-01"
     },
@@ -608,7 +609,7 @@
       "project": "praydog/REFramework",
       "source_id": "github:168555392"
     },
-    "state": "running",
+    "state": "ready-review",
     "task_id": "research-3929db1c-20261231-01"
   },
   "3a8e83e2695257e9954049e0c6354773d7fa3d10aee18f73e0aec4d0679c6a08": {
