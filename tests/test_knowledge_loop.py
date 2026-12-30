@@ -170,6 +170,27 @@ class KnowledgeTests(unittest.TestCase):
         merged=queue.merge(original,db.read_json(self.root/"recovered"/"queue.json"))
         self.assertEqual({r["state"] for r in merged.values()},{"closed"})
 
+    def test_discovered_reference_survives_failed_ref_lookup(self):
+        item={"lane":"scene-feed","source_id":"github:123","project":NEW,
+              "branch":"main","license_hint":"unknown","fork":False,"parent_id":None,
+              "queries":["generic query"]}
+        result=loop.scan(self.root,self.out,self.cache,["scene-feed"],mode="discover",
+                         discovery=lambda *_:([item],[]))
+        self.assertEqual(result["new_jobs"],1)
+        ledger=self.root/"ledger.json"
+        pending=db.read_json(self.out/"queue.json")
+        row=next(iter(pending.values()))
+        self.assertEqual(row["reason"],"discovery-ref-unavailable")
+        row["retry_at"]="2000-01-01T00:00:00+00:00"
+        research.save(ledger,pending)
+        with patch.object(loop,"resolve_ref",return_value=B):
+            result=loop.scan(self.root,self.root/"retry",self.cache,["scene-feed"],mode="discover",
+                             discovery=lambda *_:([],[]),queue_path=ledger)
+        changed=db.read_json(self.root/"retry"/"queue.json")
+        merged=queue.merge(pending,changed)
+        self.assertEqual({r["state"] for r in merged.values()},{"closed","queued"})
+        self.assertEqual([r["revision"] for r in merged.values() if r["kind"]=="new-source"],[B])
+
     def test_public_document_conditional_probe(self):
         item={"lane":"haptics","source_id":"doc","project":"Public SDK doc","pinned":"v1",
               "url":"https://example.org/sdk","track":{"kind":"document"}}
@@ -207,6 +228,18 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(result[0]["source_id"],"github:123")
         self.assertEqual(result[0]["parent_id"],122)
         self.assertGreater(len(result[0]["queries"]),1)
+        source=result[0]
+        event=loop.source_event(source,B,"new-source",[B,"MIT"],queries=["first"],references=[])
+        q={}
+        loop.enqueue(q,event)
+        job=next(iter(q))
+        queue.transition(q,job,"queued","running",{"reason":"actual task","task_id":"opaque-1"})
+        proposal={}
+        loop.enqueue(proposal,event|{"queries":["second"],"references":[{"project":"example/reference","blob":"a"*40}]})
+        merged=queue.merge(q,proposal)
+        self.assertEqual(merged[job]["queries"],["first","second"])
+        self.assertEqual(merged[job]["task_id"],"opaque-1")
+        self.assertEqual(merged[job]["state"],"running")
 
 
 if __name__=="__main__":

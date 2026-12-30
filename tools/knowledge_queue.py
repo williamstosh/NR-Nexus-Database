@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import re
 import catalog as db
-from knowledge_loop import ACTIVE, QUEUE, now, save, key
+from knowledge_loop import ACTIVE, QUEUE, now, save, key, merge_source_links
 
 
 def read(path):
@@ -28,8 +28,10 @@ def merge(current, proposed):
         if prior and prior["kind"]=="source-retry" and row["kind"]=="source-retry" and row["observed"]>prior["observed"] and not prior.get("task_id"):
             # Automated source health is not a research assignment.
             merged[k]=row
+        elif prior:
+            merged[k]=merge_source_links(prior,row)
         else:
-            merged.setdefault(k,row)
+            merged[k]=row
     return merged
 
 

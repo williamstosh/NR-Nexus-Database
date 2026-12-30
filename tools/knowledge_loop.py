@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import argparse
 import base64
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 import importlib
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -60,11 +61,15 @@ def api(path):
                "X-GitHub-Api-Version": "2022-11-28"}
     if token := os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN"):
         headers["Authorization"] = "Bearer " + token
-    # API endpoint is fixed; do not send auth across redirects.
-    class NoRedirect(request.HTTPRedirectHandler):
+    # GitHub can redirect a renamed repository to its canonical identity.
+    # Keep authorization on the API host; never follow an external redirect.
+    class ApiRedirect(request.HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, hdrs, newurl):
-            return None
-    with request.build_opener(NoRedirect).open(request.Request(url, headers=headers), timeout=25) as response:
+            parts=parse.urlsplit(newurl)
+            if parts.scheme!="https" or parts.hostname!="api.github.com":
+                return None
+            return super().redirect_request(req,fp,code,msg,hdrs,newurl)
+    with request.build_opener(ApiRedirect).open(request.Request(url, headers=headers), timeout=25) as response:
         return db.parse(response.read(db.LIMIT + 1))
 
 
@@ -157,10 +162,19 @@ def key(event):
     return db.digest({k:event[k] for k in ("lane", "source_id", "kind", "semantic_digest")})
 
 
+def merge_source_links(prior,event):
+    if prior.get("kind")!="new-source" or event.get("kind")!="new-source":
+        return prior
+    queries=sorted(set(prior.get("queries",[]))|set(event.get("queries",[])))
+    refs={db.digest(ref):ref for ref in prior.get("references",[])+event.get("references",[])}
+    return prior|{"queries":queries,"references":[refs[k] for k in sorted(refs)]}
+
+
 def enqueue(queue, event):
     job_key = key(event)
     if job_key in queue:
         # Never overwrite task ownership or review decisions during scan.
+        queue[job_key]=merge_source_links(queue[job_key],event)
         return False
     queue[job_key] = dict(event, job_key=job_key, state=event.get("state","queued"),
                           observed=now(), task_id=None)
@@ -301,15 +315,21 @@ def track_one(item, root, cache, out, *, resolve=resolve_ref, github=api):
 
 def discover(lanes, existing, github=api, pages=1):
     """Keywords are leads, never licensing evidence or automatically registered Raw."""
+    github=lru_cache(maxsize=None)(github)
     known={item["project"].casefold() for item in existing}
     candidates={}
     failures=[]
     known_ids=set()
-    for project in sorted({x["project"] for x in existing if x["track"]["kind"]!="document"}):
+    def registered_identity(project):
         try:
-            known_ids.add(identity(github("repos/"+project))["source_id"])
+            return identity(github("repos/"+project))["source_id"]
         except (OSError,ValueError,KeyError):
-            continue
+            return None
+    names=sorted({x["project"] for x in existing if x["track"]["kind"]!="document"})
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        known_ids.update(v for v in pool.map(registered_identity,names) if v)
+    if names:
+        print(f"Discovery: resolved {len(known_ids)}/{len(names)} registered identities",flush=True)
     for lane in lanes:
         for query in QUERIES[lane]:
             for page in range(1,pages+1):
@@ -323,18 +343,19 @@ def discover(lanes, existing, github=api, pages=1):
                         item=candidates.setdefault((lane,meta["source_id"]),meta | {"lane":lane,"queries":[]})
                         if query not in item["queries"]:
                             item["queries"].append(query)
+                    print(f"Discovery: {lane} query {query!r}, page {page}: {len(result['items'])} results",flush=True)
                     if len(result["items"])<30:
                         break
                 except (OSError,ValueError,KeyError) as exc:
                     failures.append({"lane":lane,"query":query,"page":page,**safe_failure(exc)})
                     break
-    for registered in existing:
-        if registered["lane"] not in lanes or registered["track"]["kind"]=="document":
-            continue
+    def links_for(registered):
+        found=[]
+        errors=[]
         try:
             doc=github("repos/"+registered["project"]+"/readme")
             if doc.get("encoding")!="base64":
-                continue
+                return found,errors
             markdown=base64.b64decode(doc["content"]).decode("utf-8","replace")
             refs=sorted(set(re.findall(r"https://github\.com/([\w.-]+/[\w.-]+)",markdown,re.ASCII)))
             for ref in refs:
@@ -345,24 +366,40 @@ def discover(lanes, existing, github=api, pages=1):
                     meta=identity(github("repos/"+ref))
                 except (OSError,ValueError,KeyError):
                     continue
-                if meta["source_id"] in known_ids:
-                    continue
-                found=candidates.setdefault((registered["lane"],meta["source_id"]),meta|{"lane":registered["lane"],"queries":[]})
-                found.setdefault("references",[])
-                citation={"project":registered["project"],"blob":doc.get("sha")}
-                if citation not in found["references"]:
-                    found["references"].append(citation)
+                if meta["source_id"] not in known_ids:
+                    found.append((meta,{"project":registered["project"],"blob":doc.get("sha")}))
         except (OSError,ValueError,KeyError) as exc:
-            failures.append({"lane":registered["lane"],"source_id":registered["source_id"],**safe_failure(exc)})
-    for item in candidates.values():
-        # Resolve actual fork identity and immutable branch revision. A fork with
-        # meaningful independent revisions is still a candidate, not blanket excluded.
+            errors.append({"lane":registered["lane"],"source_id":registered["source_id"],**safe_failure(exc)})
+        return found,errors
+    linked=[r for r in existing if r["lane"] in lanes and r["track"]["kind"]!="document"]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for i,(found,errors) in enumerate(pool.map(links_for,linked),1):
+            registered=linked[i-1]
+            failures.extend(errors)
+            for meta,citation in found:
+                item=candidates.setdefault((registered["lane"],meta["source_id"]),meta|{"lane":registered["lane"],"queries":[]})
+                item.setdefault("references",[])
+                if citation not in item["references"]:
+                    item["references"].append(citation)
+            if i==len(linked) or i%10==0:
+                print(f"Discovery: reviewed {i}/{len(linked)} public README references",flush=True)
+    def resolve_candidate(item):
+        # Resolve actual fork identity and immutable branch revision. A useful
+        # changed fork remains a candidate rather than blanket exclusion.
         try:
             meta=identity(github("repos/"+item["project"]))
             item.update(meta)
             item["revision"]=resolve_ref(item["project"],{"kind":"branch","ref":item["branch"]},github)
+            return None
         except (OSError,ValueError,subprocess.SubprocessError,KeyError) as exc:
-            failures.append({"lane":item["lane"],"source_id":item["source_id"],**safe_failure(exc)})
+            return {"lane":item["lane"],"source_id":item["source_id"],**safe_failure(exc)}
+    candidate_rows=list(candidates.values())
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for i,failure in enumerate(pool.map(resolve_candidate,candidate_rows),1):
+            if failure:
+                failures.append(failure)
+            if i==len(candidate_rows) or i%10==0:
+                print(f"Discovery: resolved {i}/{len(candidate_rows)} candidate refs",flush=True)
     return list(candidates.values()), failures
 
 
@@ -397,50 +434,103 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
             failure=safe_failure(exc)
             return {"lane":item["lane"],"source_id":item["source_id"],"project":item["project"],
                     "status":"retry","failure":failure}
+    def checkpoint():
+        changes={}
+        for k,v in queue.items():
+            if v==original_queue.get(k):
+                continue
+            if k in original_queue and v["kind"]=="new-source":
+                # Existing coordinator receipt/owner is private; publish only
+                # public source metadata and newly discovered provenance.
+                v={name:v[name] for name in ("job_key","lane","source_id","project","pinned","revision",
+                   "kind","semantic_digest","reason","source_identity","queries","references","observed") if name in v}
+                v.update(state="queued",task_id=None)
+            changes[k]=v
+        save(out/"queue.json",changes)
+    def process_result(item,result):
+        nonlocal new_jobs
+        if result["status"]=="retry":
+            failure=result["failure"]
+            delay=12*3600
+            header=failure.get("retry_after")
+            if header and header.isdecimal():
+                seconds=int(header)
+                delay=max(0,seconds-int(datetime.now(timezone.utc).timestamp())) if seconds>10**8 else seconds
+            event=source_event(item,item["pinned"],"source-retry",[item["pinned"],failure["type"]],
+                               reason=failure["type"],state="retry")
+            event["retry_at"]=(datetime.now(timezone.utc)+timedelta(seconds=delay)).isoformat(timespec="microseconds")
+            retry_key=key(event)
+            prior=queue.get(retry_key)
+            if prior:
+                queue[retry_key]=prior|{"retry_at":event["retry_at"],"observed":now(),"state":"retry"}
+            else:
+                new_jobs+=enqueue(queue,event)
+        elif result["status"] in ("unchanged","changed","observed"):
+            for retry_key,prior in list(queue.items()):
+                if prior.get("kind")=="source-retry" and prior["lane"]==item["lane"] and prior["source_id"]==item["source_id"] and prior["state"]=="retry":
+                    queue[retry_key]=prior|{"state":"closed","observed":now(),"reason":"source probe recovered"}
+        if result.get("event"):
+            new_jobs+=enqueue(queue,result["event"])
+        checkpoint()
     if mode in ("track","both"):
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            results=list(pool.map(process,items))
-        for result in results:
-            item=next(i for i in items if i["source_id"]==result["source_id"] and i["lane"]==result["lane"])
-            if result["status"]=="retry":
-                failure=result["failure"]
-                delay=12*3600
-                header=failure.get("retry_after")
-                if header and header.isdecimal():
-                    seconds=int(header)
-                    delay=max(0,seconds-int(datetime.now(timezone.utc).timestamp())) if seconds>10**8 else seconds
-                event=source_event(item,item["pinned"],"source-retry",[item["pinned"],failure["type"]],
-                                   reason=failure["type"],state="retry")
-                event["retry_at"]=(datetime.now(timezone.utc)+timedelta(seconds=delay)).isoformat(timespec="microseconds")
-                retry_key=key(event)
-                prior=queue.get(retry_key)
-                if prior:
-                    queue[retry_key]=prior|{"retry_at":event["retry_at"],"observed":now(),"state":"retry"}
-                else:
-                    new_jobs+=enqueue(queue,event)
-            elif result["status"] in ("unchanged","changed","observed"):
-                for retry_key,prior in list(queue.items()):
-                    if prior.get("kind")=="source-retry" and prior["lane"]==item["lane"] and prior["source_id"]==item["source_id"] and prior["state"]=="retry":
-                        queue[retry_key]=prior|{"state":"closed","observed":now(),"reason":"source probe recovered"}
-            if result.get("event"):
-                new_jobs+=enqueue(queue,result["event"])
+            tasks={pool.submit(process,item):item for item in items}
+            for task in as_completed(tasks):
+                result=task.result()
+                results.append(result)
+                process_result(tasks[task],result)
+        order={(i["lane"],i["source_id"]):n for n,i in enumerate(items)}
+        results.sort(key=lambda r:order[(r["lane"],r["source_id"])])
     failures=[]
     if mode in ("discover","both"):
         candidates,failures=discovery(lanes,items)
         for item in candidates:
             if not research.revision(item.get("revision")):
+                # Do not silently discard a discovered source because its ref
+                # was unavailable during this run. The same canonical ID/ref
+                # can be retried even if later keyword search order changes.
+                pending=source_event(item,None,"source-retry",[item["source_id"],item["branch"]],
+                    reason="discovery-ref-unavailable",state="retry",
+                    source_identity={k:item[k] for k in ("source_id","project","branch","license_hint","fork","parent_id")},
+                    queries=item["queries"],references=item.get("references",[]))
+                pending["retry_at"]=(datetime.now(timezone.utc)+timedelta(hours=12)).isoformat(timespec="microseconds")
+                new_jobs+=enqueue(queue,pending)
+                checkpoint()
                 continue
             event=source_event(item,item["revision"],"new-source",
                                [item["revision"],item["license_hint"]],reason="discover-source-research",
                                source_identity={k:item[k] for k in ("source_id","project","branch","license_hint","fork","parent_id")},
                                queries=item["queries"],references=item.get("references",[]))
             new_jobs+=enqueue(queue,event)
+            checkpoint()
+        # Retry unresolved discovery identities no longer returned by search.
+        for k,prior in list(queue.items()):
+            if prior.get("kind")!="source-retry" or prior.get("reason")!="discovery-ref-unavailable" or prior["state"]!="retry" or prior["lane"] not in lanes:
+                continue
+            recovered=next((c for c in candidates if c["source_id"]==prior["source_id"] and c["lane"]==prior["lane"] and research.revision(c.get("revision"))),None)
+            if recovered is None and prior.get("retry_at","")<=now():
+                try:
+                    recovered=prior["source_identity"]|{"lane":prior["lane"],"queries":prior["queries"],
+                        "references":prior.get("references",[])}
+                    recovered["revision"]=resolve_ref(recovered["project"],{"kind":"branch","ref":recovered["branch"]})
+                except (OSError,ValueError,subprocess.SubprocessError) as exc:
+                    failures.append({"lane":prior["lane"],"source_id":prior["source_id"],**safe_failure(exc)})
+                    queue[k]=prior|{"retry_at":(datetime.now(timezone.utc)+timedelta(hours=12)).isoformat(timespec="microseconds"),"observed":now()}
+                    checkpoint()
+                    continue
+            if recovered:
+                event=source_event(recovered,recovered["revision"],"new-source",
+                    [recovered["revision"],recovered["license_hint"]],reason="discover-source-research",
+                    source_identity={name:recovered[name] for name in ("source_id","project","branch","license_hint","fork","parent_id")},
+                    queries=recovered["queries"],references=recovered.get("references",[]))
+                new_jobs+=enqueue(queue,event)
+                queue[k]=prior|{"state":"closed","observed":now(),"reason":"discovery ref recovered"}
+                checkpoint()
     # Durable queue is a proposal, never writes main. The coordinator adopts the
     # semantic delta after checking the exact current ledger/base.
     # Upload only new or updated public source-health proposals. Never echo
     # a coordinator-owned receipt or task identifier into public artifacts.
-    changes={k:v for k,v in queue.items() if v!=original_queue.get(k)}
-    save(out/"queue.json",changes)
+    checkpoint()
     report={"observed":now(),"mode":mode,"lanes":list(lanes),"registered":len(items),
             "new_jobs":new_jobs,"unchanged":sum(r["status"]=="unchanged" for r in results),
             "changed":sum(r["status"]=="changed" for r in results),
