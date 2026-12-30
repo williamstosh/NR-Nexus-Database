@@ -1,4 +1,33 @@
 {
+  "0322c19b0a44cd95180bb58fe7c6a5fd42899f25ea9574f982a1d06dd256feda": {
+    "job_key": "0322c19b0a44cd95180bb58fe7c6a5fd42899f25ea9574f982a1d06dd256feda",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "chasmlol/reflex2-framewarp-reshade",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "d102837cb6f0e0f68f7aacf0ce49b64b58a12385",
+    "semantic_digest": "32a2e6ec4f28d6219ea001dfc75a4885698439c0465869dd42562ee0e80c32b0",
+    "source_id": "github:1492012323",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "chasmlol/reflex2-framewarp-reshade",
+      "source_id": "github:1492012323"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "0cccd5d342f121509d0f477fb41536388890e6a63c2006de92bdf6343d6875cd": {
     "job_key": "0cccd5d342f121509d0f477fb41536388890e6a63c2006de92bdf6343d6875cd",
     "kind": "new-source",
@@ -25,6 +54,64 @@
     "state": "queued",
     "task_id": null
   },
+  "0d13cb422fbf0af48463752c401b0867bdce01c088b853272b84b1f0ad3e0760": {
+    "job_key": "0d13cb422fbf0af48463752c401b0867bdce01c088b853272b84b1f0ad3e0760",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "teemupynnonen/days-gone-dlss",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "4b4ac1deee6c923d75d5f3acda67151d5cf53167",
+        "project": "GreatDanish1026/The-Quarry---DLSS"
+      }
+    ],
+    "revision": "827b966f6f6bb392010b997ed315f2e8be31e477",
+    "semantic_digest": "66bcc7870ba55e05ee3b70cb5e5568b256061a87cac37cf5900e2f98afe010ce",
+    "source_id": "github:1412518808",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "teemupynnonen/days-gone-dlss",
+      "source_id": "github:1412518808"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "0d58b323d261baa95ca86d052900ef619cec4b857560822c52a1b6db5a3af423": {
+    "job_key": "0d58b323d261baa95ca86d052900ef619cec4b857560822c52a1b6db5a3af423",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "garyttierney/me3",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "a5aeacf08e9f2a0c2aa846af6ad097d1eaa94410",
+        "project": "masonpetrosky/EldenRingDLSS"
+      }
+    ],
+    "revision": "df0fb3b7c28bc85b22b5472f23b82138bbdb4445",
+    "semantic_digest": "dbf66fcf1fcd1f0125f45ea6b454268ce2c76c002a86fe9ba8d3a5e47110322f",
+    "source_id": "github:540883721",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "Apache-2.0",
+      "parent_id": null,
+      "project": "garyttierney/me3",
+      "source_id": "github:540883721"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "111eb0c87965885706500a9bdef8836060bd3b7b607e244d711cac97d0dad0a3": {
     "job_key": "111eb0c87965885706500a9bdef8836060bd3b7b607e244d711cac97d0dad0a3",
     "kind": "source-retry",
@@ -38,6 +125,292 @@
     "semantic_digest": "2b8e5a213fd7d329cd6e9ab99815802976b0f54af9003e39f12a76296693d65f",
     "source_id": "mavismmg/mfgadaunlock-renodx",
     "state": "retry",
+    "task_id": null
+  },
+  "138d77ddabae5c91846c0410e50c2c6f4fb3373a8b819560eeec58ed153d9eb8": {
+    "job_key": "138d77ddabae5c91846c0410e50c2c6f4fb3373a8b819560eeec58ed153d9eb8",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "dxrk666/Majestic-Upscaler",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "f38181b70dd7bad9ca78f0e69e0678a76ab17d85",
+    "semantic_digest": "1545b13cccf8dd15c8c86d6b60e6ac1a81ccab14d6cbd86a4b3670e2aa3f67df",
+    "source_id": "github:1475991823",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "dxrk666/Majestic-Upscaler",
+      "source_id": "github:1475991823"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "17a61a619fdef47f10db7b121416ff852d3042a75da204389cf3e0525c626ee4": {
+    "job_key": "17a61a619fdef47f10db7b121416ff852d3042a75da204389cf3e0525c626ee4",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "nlohmann/json",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "e6074a6306c77dae93d00bd6c4ec07d6aae54309",
+    "semantic_digest": "32c34a0e18a6c913875fc907f3e1e8fdc5e32f3f8de519f1e666b32a6648c8cb",
+    "source_id": "github:11171548",
+    "source_identity": {
+      "branch": "develop",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "nlohmann/json",
+      "source_id": "github:11171548"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "196ad3b78deddfc51abad5f93b7040b484e542bfb2360077689886a59f32aa59": {
+    "job_key": "196ad3b78deddfc51abad5f93b7040b484e542bfb2360077689886a59f32aa59",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "odt1/MHW-DLSS4",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "8b475bd0ff4f8e51b4098bec88c57949a73b78fa",
+        "project": "kooten111/MHW-FSR"
+      }
+    ],
+    "revision": "6c54636be40fb6c02c9f27da67a362026227f118",
+    "semantic_digest": "717e23e4b29db02e73cab78500728253960d493345bca5101142d5d3021279cf",
+    "source_id": "github:1411232109",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "BSD-2-Clause",
+      "parent_id": null,
+      "project": "odt1/MHW-DLSS4",
+      "source_id": "github:1411232109"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "1a314f791807937e11c9dc430fc4d0e4c5982e4cf7d90a78d4aec91915ca6f91": {
+    "job_key": "1a314f791807937e11c9dc430fc4d0e4c5982e4cf7d90a78d4aec91915ca6f91",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "yumlevi/renodx-dlss-installer",
+    "queries": [
+      "DLSS ReShade addon"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "fdbb241d81009925fa7f6c72ccfaf1d885781a2a",
+    "semantic_digest": "02db0c50e9089c378c814bbe57e961bae2a419f54e78b86607b3b0ffaf27a536",
+    "source_id": "github:1350072417",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "yumlevi/renodx-dlss-installer",
+      "source_id": "github:1350072417"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "1b53307c834d2aeca24da6b3b2b63a64eeb9928d16443867e675f249cb42af66": {
+    "job_key": "1b53307c834d2aeca24da6b3b2b63a64eeb9928d16443867e675f249cb42af66",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "koammudo43-star/deckmotion",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "9b2279ec69111d85ccb406aa4a304eb474ad2038",
+    "semantic_digest": "42a26c41f03dc2bf475e976ce04bfb6132c4a230284a16936bfe37a82b9bc2ab",
+    "source_id": "github:1508979384",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "koammudo43-star/deckmotion",
+      "source_id": "github:1508979384"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "1dc9a08a0af74302dd96c5b3e02ff2fb738e35a2e8b92407ad5bfa40eda58e5e": {
+    "job_key": "1dc9a08a0af74302dd96c5b3e02ff2fb738e35a2e8b92407ad5bfa40eda58e5e",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "matiasLombo/mfg-unlock",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "d718fe89d1f37a466dfd57225ea2b5d976d5ec29",
+    "semantic_digest": "545e92e56ed7f5907f51a48ab05f1d0f3bf7ce90f5cd4efc04c5df69e611083f",
+    "source_id": "github:1354232931",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "matiasLombo/mfg-unlock",
+      "source_id": "github:1354232931"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "20e4b3e3b3582af296076affd978736332b448d2cccd29008025cb39e97c73f2": {
+    "job_key": "20e4b3e3b3582af296076affd978736332b448d2cccd29008025cb39e97c73f2",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "zmodelerlover/OpenNR-Installer",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "e00799864b0ee671b622392c5da1f4b58b8eb819",
+        "project": "zmodelerlover/OpenNR-ReShade"
+      }
+    ],
+    "revision": "89d7dcb75f878a4eba9c6510323da742530161b4",
+    "semantic_digest": "f82127b83a89f69e2dee0e7a4d9a94667ff6785d9b04ac006f4fc8dba6302c76",
+    "source_id": "github:1372006666",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "zmodelerlover/OpenNR-Installer",
+      "source_id": "github:1372006666"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "2a49f3b2a2ed5812cdf960db443bff21de0a70a52f911f4e3065b3bacca4facf": {
+    "job_key": "2a49f3b2a2ed5812cdf960db443bff21de0a70a52f911f4e3065b3bacca4facf",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "TsudaKageyu/minhook",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
+        "project": "cdozdil/UnityUpscalerBridge"
+      },
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      },
+      {
+        "blob": "c41478dd17dc6a86c81cc55dcbf7e7ba18e96e3f",
+        "project": "GreatDanish1026/SessionScope"
+      }
+    ],
+    "revision": "e1a9a8dc1cb777e789fe310bdf11928f86dbc81a",
+    "semantic_digest": "300755ad4c9b31e635ca6b56dc504c99d40adc19cd7359b254be478fc9efd529",
+    "source_id": "github:9982112",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "TsudaKageyu/minhook",
+      "source_id": "github:9982112"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "2b31515e9faff2da4da8679ff154bfc49e7e2f1a048f02f662915d05aaf76a16": {
+    "job_key": "2b31515e9faff2da4da8679ff154bfc49e7e2f1a048f02f662915d05aaf76a16",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "2529714076/reshade-preui-addon",
+    "queries": [
+      "DLSS ReShade addon"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "34d40890a546308d4502540ab927e8ad4ecf4911",
+    "semantic_digest": "b60d4a693a0f9c67b833159f191152705385269bd9a8f63f5e99eeb758262198",
+    "source_id": "github:1447704308",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "2529714076/reshade-preui-addon",
+      "source_id": "github:1447704308"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "2f48650f485320c5d5355c570fc0d3aff8bb0f1390e48b0d4d66c34fff9a4711": {
+    "job_key": "2f48650f485320c5d5355c570fc0d3aff8bb0f1390e48b0d4d66c34fff9a4711",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "RankFTW/rhi-repo",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "5d74924fed7210f3d426da25df241805563151c8",
+        "project": "GreatDanish1026/ShaderDeck"
+      }
+    ],
+    "revision": "b69f1c29e7e251c5955df8cfb1fcff9c86021c29",
+    "semantic_digest": "278c686c180c780cefcc1b2de3b636c42574afc3c55efc3646cfabec91b6d6e9",
+    "source_id": "github:1172082676",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "RankFTW/rhi-repo",
+      "source_id": "github:1172082676"
+    },
+    "state": "queued",
     "task_id": null
   },
   "33597cc4954cfcc9adfa33e9b40fdb873f00dccc0e162fa45109748ff275e6cf": {
@@ -117,6 +490,90 @@
     "state": "queued",
     "task_id": null
   },
+  "3b26af2f893f10b37182c43a375f529ed361591c00c0d78e5dfebf00bf8ea7ff": {
+    "job_key": "3b26af2f893f10b37182c43a375f529ed361591c00c0d78e5dfebf00bf8ea7ff",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "MasterBerkay/styx-engine-fix",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
+        "project": "MasterBerkay/styx2-upscaler"
+      }
+    ],
+    "revision": "e20eba4548fb0f2129b2560d45974508038c4cf2",
+    "semantic_digest": "44b31610f7890da3986af620b58aa456455e3a4a2fcfbaa6e215655e545ca503",
+    "source_id": "github:1441296604",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "MasterBerkay/styx-engine-fix",
+      "source_id": "github:1441296604"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "3fc127225f1ccb02242f5bd1abc952b69f649c8f0e14a9e65972bc653a95b81e": {
+    "job_key": "3fc127225f1ccb02242f5bd1abc952b69f649c8f0e14a9e65972bc653a95b81e",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "ImDreamt/MFGAdaUnlock-RenoDx",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "a8aa0d9289471facc1e32013d17fd9c1195bc2cd",
+    "semantic_digest": "9365356e05253c058d8c06c068662adcd20cc7eeb10556d5d9227ff805efd47b",
+    "source_id": "github:1355185972",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "ImDreamt/MFGAdaUnlock-RenoDx",
+      "source_id": "github:1355185972"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "42758bd6c7962961f927402eb590e5a43d8deba0d183cb55636f79259737aaba": {
+    "job_key": "42758bd6c7962961f927402eb590e5a43d8deba0d183cb55636f79259737aaba",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "Boundlessuri/wows-native-mv-fsr4",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "54ed8f1bd25917dce9cb82680521ae83c08d09b5",
+    "semantic_digest": "5431176c424c16ed39a4a75233baf5ed50fac248c00c8954ad17240aef53bd55",
+    "source_id": "github:1512934344",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "Boundlessuri/wows-native-mv-fsr4",
+      "source_id": "github:1512934344"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "444286471939ed8b2c38037c289dd211ff09500ae66e9153cefccc7fa5a4bf57": {
     "job_key": "444286471939ed8b2c38037c289dd211ff09500ae66e9153cefccc7fa5a4bf57",
     "kind": "new-source",
@@ -143,6 +600,90 @@
     "state": "queued",
     "task_id": null
   },
+  "447f2f1da9d49219a56380f3ec1a4b466ed72585d62cca65ee536c7a4f82b7b8": {
+    "job_key": "447f2f1da9d49219a56380f3ec1a4b466ed72585d62cca65ee536c7a4f82b7b8",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "An0sTheGreat/DLSS-5-Super-Anus-Manual",
+    "queries": [
+      "DLSS ReShade addon"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "05e885a4a605c25763caa4bb771d32458786d1cc",
+    "semantic_digest": "9cb0eced02f385715c0eb06b7a2c37a1ceff28e77b6ba37ecc23c4432ccc9187",
+    "source_id": "github:1370674916",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "An0sTheGreat/DLSS-5-Super-Anus-Manual",
+      "source_id": "github:1370674916"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "4593d61fd85e796cc3d4f5531fcb4bfead4ba062a6ead73c1cb167c3be9db155": {
+    "job_key": "4593d61fd85e796cc3d4f5531fcb4bfead4ba062a6ead73c1cb167c3be9db155",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "RankFTW/RHI",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "5d74924fed7210f3d426da25df241805563151c8",
+        "project": "GreatDanish1026/ShaderDeck"
+      }
+    ],
+    "revision": "07ade98d1009adca1987053fe7165653354142d9",
+    "semantic_digest": "3394b6c84f478ce6b5d3cccf8924ccaae0eb75109f17dd7ffcebdce689932256",
+    "source_id": "github:1184180055",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "RankFTW/RHI",
+      "source_id": "github:1184180055"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "46aa6345d660db6e23635607e5a50c50c3e9542e4ea061c05013345dfe731568": {
+    "job_key": "46aa6345d660db6e23635607e5a50c50c3e9542e4ea061c05013345dfe731568",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "danielblnc/DLSS-NR-on-AMD",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "e00799864b0ee671b622392c5da1f4b58b8eb819",
+        "project": "zmodelerlover/OpenNR-ReShade"
+      }
+    ],
+    "revision": "8f4a66fb9f42ffec1485c8d46bfab6f9d100f8d5",
+    "semantic_digest": "becc8c4bc5c0fb0ed0955e8d1ff960d30edbd7e24fb7a6b2b90f8c32b923f5e7",
+    "source_id": "github:1355366032",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "danielblnc/DLSS-NR-on-AMD",
+      "source_id": "github:1355366032"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "4896f7dc9b2f891deeaec89ced8952bc1585ff49fa5b88fb520449d6f93ba5ce": {
     "job_key": "4896f7dc9b2f891deeaec89ced8952bc1585ff49fa5b88fb520449d6f93ba5ce",
     "kind": "new-source",
@@ -165,6 +706,35 @@
       "parent_id": null,
       "project": "Insidently/FSR4-AutoInjector",
       "source_id": "github:1158268386"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "4a8baadb40c24408598bfebf005f3e8b465b79b4d9005558dcd6c87c1a13c8b7": {
+    "job_key": "4a8baadb40c24408598bfebf005f3e8b465b79b4d9005558dcd6c87c1a13c8b7",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "bilelmoussaoui/ashpd",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "c41478dd17dc6a86c81cc55dcbf7e7ba18e96e3f",
+        "project": "GreatDanish1026/SessionScope"
+      }
+    ],
+    "revision": "0691f90d75c3718e61e3026e7815074e83508b86",
+    "semantic_digest": "71522b1009ef4fd8263ffc62b5beb49ec68f9d54b424b258b27d2e04d9d4867f",
+    "source_id": "github:289478027",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "bilelmoussaoui/ashpd",
+      "source_id": "github:289478027"
     },
     "state": "queued",
     "task_id": null
@@ -217,6 +787,65 @@
       "parent_id": null,
       "project": "Rayekkk/FSR4Injector",
       "source_id": "github:1432592047"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "5a8717f26ba190de9dea6bf76b475d16cc7acb01442b33f7d5298dc78eadb3e5": {
+    "job_key": "5a8717f26ba190de9dea6bf76b475d16cc7acb01442b33f7d5298dc78eadb3e5",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "praydog/REFramework",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "c4bfd6e416516fae3b9ca82e959d742ee36b7ee7",
+        "project": "xPoiler/Reshade-Asynchronous-Reprojection"
+      },
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "186a3435b7ce4ff4ac270aa9f9605436c7836786",
+    "semantic_digest": "e3e911601e88c8eb554db4f15ffc406635cffe7a444ea7c71daeca511ecaaadf",
+    "source_id": "github:168555392",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "praydog/REFramework",
+      "source_id": "github:168555392"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "5a87e9d98a40181071d4d270885e14863037a23a17bb05a81a033ccbafee248c": {
+    "job_key": "5a87e9d98a40181071d4d270885e14863037a23a17bb05a81a033ccbafee248c",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "willzpop/ams2-dlss-mv",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "c7bb72c36a706746c986790887af6ef5acc8a77b",
+    "semantic_digest": "bd982ff9306adb7d2230bdadce0d06511453a8c1c466d62c0935d3b37683f20e",
+    "source_id": "github:1495168340",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "willzpop/ams2-dlss-mv",
+      "source_id": "github:1495168340"
     },
     "state": "queued",
     "task_id": null
@@ -290,6 +919,101 @@
     "state": "accepted",
     "task_id": null
   },
+  "724af9acb1502c668191d8350659969725dedf7ff8a83c228e04c777508e1ef2": {
+    "job_key": "724af9acb1502c668191d8350659969725dedf7ff8a83c228e04c777508e1ef2",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "crosire/reshade",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
+        "project": "MasterBerkay/styx2-upscaler"
+      },
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "5d48777a8a48c2b331177a3f2578a0b01778bdf5",
+    "semantic_digest": "dffb7867a27a8974dab2acbb620501dcfe30053c273129da6958eb0f384782db",
+    "source_id": "github:61246596",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "BSD-3-Clause",
+      "parent_id": null,
+      "project": "crosire/reshade",
+      "source_id": "github:61246596"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "75ca27088138b961cee5556be55c5e1a99f68eb69be526ab98d593ec3e428031": {
+    "job_key": "75ca27088138b961cee5556be55c5e1a99f68eb69be526ab98d593ec3e428031",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "nefh/MFGAmpereUnlock-RenoDx",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "3c70c8b1eff9fccf43f344986250b3c38b2daa0c",
+    "semantic_digest": "6050ab81f5ff523babaeed3d57a8c36c26cd42e14ef8e3d6c6f0a351e8375a1c",
+    "source_id": "github:1361818748",
+    "source_identity": {
+      "branch": "main",
+      "fork": true,
+      "license_hint": "MIT",
+      "parent_id": 1355512385,
+      "project": "nefh/MFGAmpereUnlock-RenoDx",
+      "source_id": "github:1361818748"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "7644c6e71fd80e0cbacce6ba81808785df846db072b3c61248897a490d358e94": {
+    "job_key": "7644c6e71fd80e0cbacce6ba81808785df846db072b3c61248897a490d358e94",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "intel/xess",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      },
+      {
+        "blob": "8240a448c144848b640e56b42ce12411969c91ed",
+        "project": "BarbatosAWLS/AeonSR"
+      }
+    ],
+    "revision": "de0fb9c1c510661c571164e1418ceca8101dab69",
+    "semantic_digest": "3d83f384307035ba56f9887eafff00ec0192aa9bca146390a7ba4dab8d2a6a75",
+    "source_id": "github:504681766",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "intel/xess",
+      "source_id": "github:504681766"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "779b57526eeea7c6734bf31414dc9be13a16dc31f1eee5874467a69bed88e5e6": {
     "job_key": "779b57526eeea7c6734bf31414dc9be13a16dc31f1eee5874467a69bed88e5e6",
     "kind": "new-source",
@@ -314,6 +1038,47 @@
       "parent_id": null,
       "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod",
       "source_id": "github:1404396498"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "794a215c9120d07b5f2bb1a5a8d95854d177f569a88ba1a20cd23d80970a9b8f": {
+    "job_key": "794a215c9120d07b5f2bb1a5a8d95854d177f569a88ba1a20cd23d80970a9b8f",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
+      },
+      {
+        "blob": "8b475bd0ff4f8e51b4098bec88c57949a73b78fa",
+        "project": "kooten111/MHW-FSR"
+      },
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      },
+      {
+        "blob": "8240a448c144848b640e56b42ce12411969c91ed",
+        "project": "BarbatosAWLS/AeonSR"
+      }
+    ],
+    "revision": "7539ae8b6568ad29ed78a753404351daf3b5cca7",
+    "semantic_digest": "c7d9909b36d1e5db9d3b3e4208a5cebefc2fbfca546aa15ffda4476f96ab7dd4",
+    "source_id": "github:664657488",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+      "source_id": "github:664657488"
     },
     "state": "queued",
     "task_id": null
@@ -344,6 +1109,292 @@
     "state": "queued",
     "task_id": null
   },
+  "7cf4dba9d6bc7e78b6eba367374341ef73be4abde68586197b69f2b35d0b54cc": {
+    "job_key": "7cf4dba9d6bc7e78b6eba367374341ef73be4abde68586197b69f2b35d0b54cc",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "alandtse/CommonLibSSE-NG",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
+      }
+    ],
+    "revision": "10cca701d8f451d2c94b698224467749ede44b9c",
+    "semantic_digest": "5e84d4e3b1cccb526d441a9bb2a687956a616a510c2917add870cd8e2a0b0a66",
+    "source_id": "github:398923224",
+    "source_identity": {
+      "branch": "ng",
+      "fork": true,
+      "license_hint": "GPL-3.0",
+      "parent_id": 252837323,
+      "project": "alandtse/CommonLibSSE-NG",
+      "source_id": "github:398923224"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "8125e5e7015f24bd7c2f0439db63b3530271f8d61c05f318f1e5127442e2ccad": {
+    "job_key": "8125e5e7015f24bd7c2f0439db63b3530271f8d61c05f318f1e5127442e2ccad",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "ExiZz1/RenoDX-MFG-Unlocker",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "23bbd08f8144c0a2a28731fab77da832d7f96990",
+    "semantic_digest": "f2d1c554a3563481bedd6f6f656e29292c62cd3808a7979d9a898fb8608e0b00",
+    "source_id": "github:1434913522",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "ExiZz1/RenoDX-MFG-Unlocker",
+      "source_id": "github:1434913522"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "812d23bee85a4038f0063b9ece921f7e0cd7984b7c6816994a84e2fd9c900629": {
+    "job_key": "812d23bee85a4038f0063b9ece921f7e0cd7984b7c6816994a84e2fd9c900629",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "NapXDD/addon-dlssnr-linux",
+    "queries": [
+      "DLSS ReShade addon"
+    ],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "5d74924fed7210f3d426da25df241805563151c8",
+        "project": "GreatDanish1026/ShaderDeck"
+      }
+    ],
+    "revision": "b699f1fae6caaa7e40059de2d5fa7762dfab91ac",
+    "semantic_digest": "b82026953171c927e459d9fcaad5180119cbfab253d19c4819c776e37409a557",
+    "source_id": "github:1356938946",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "NapXDD/addon-dlssnr-linux",
+      "source_id": "github:1356938946"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "819a80bbe0467e6bece747f5c15ce1362243dacfcc99a2b360be79ba2dd82084": {
+    "job_key": "819a80bbe0467e6bece747f5c15ce1362243dacfcc99a2b360be79ba2dd82084",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "fever308/MW4-RR",
+    "queries": [
+      "DLSS ReShade addon"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "a7cbb28b5973019d225d82ccdfac00819b7f8f30",
+    "semantic_digest": "ec47ff2a491e50672b0754aad11f083823ec24d8dd4a0d037734621659b425f5",
+    "source_id": "github:1432429838",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "fever308/MW4-RR",
+      "source_id": "github:1432429838"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "8624af23ace0f2631dee274adbc247179e3e9152ea06708f0987466aeaa290d4": {
+    "job_key": "8624af23ace0f2631dee274adbc247179e3e9152ea06708f0987466aeaa290d4",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "TonyJoaca/DLSSG-Transfusion",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "93ae5c1603c36935c865c79a7912be31f01ae7f1",
+    "semantic_digest": "602f801ac89b79f42fd92057e1e44c4006ceb8ef5125cb9856f7d6961055241e",
+    "source_id": "github:1370257425",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "TonyJoaca/DLSSG-Transfusion",
+      "source_id": "github:1370257425"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "8b1988117dbaf8f0edfa73e9acea3e0e9c3b796c7151ece253bb85393f6caeb8": {
+    "job_key": "8b1988117dbaf8f0edfa73e9acea3e0e9c3b796c7151ece253bb85393f6caeb8",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "namazso/PawnIO.Modules",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "c41478dd17dc6a86c81cc55dcbf7e7ba18e96e3f",
+        "project": "GreatDanish1026/SessionScope"
+      }
+    ],
+    "revision": "b232c3aa73273dd5c5674a31719f309569a6ff15",
+    "semantic_digest": "1c09470e352da8b8a41bc7542b8d872516510e6ccd07c4f1070eb04f39fd1c93",
+    "source_id": "github:652140811",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "LGPL-2.1",
+      "parent_id": null,
+      "project": "namazso/PawnIO.Modules",
+      "source_id": "github:652140811"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "8b5c445b00214a9d243fd483c6f56fb2b66881f5113f14b215a736f421d752eb": {
+    "job_key": "8b5c445b00214a9d243fd483c6f56fb2b66881f5113f14b215a736f421d752eb",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "microsoft/vcpkg",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "74911c71a3cb3539d70e7591c2ad26b39198d662",
+        "project": "Filoppi/Luma-Framework"
+      }
+    ],
+    "revision": "2286dbe05feeedd2b5b9961eaec3479548343dc2",
+    "semantic_digest": "2778f3848898124677b78bbfd9cf7fbdf1377daf2afd9a79a03bc209cced9d25",
+    "source_id": "github:68312233",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "microsoft/vcpkg",
+      "source_id": "github:68312233"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "8c7bf85218aabbf22e14e4a31d136ccdb16ac8486d0d8dcf577ca12762a66a6f": {
+    "job_key": "8c7bf85218aabbf22e14e4a31d136ccdb16ac8486d0d8dcf577ca12762a66a6f",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "xdzleo/dlss5-launcher",
+    "queries": [
+      "DLSS ReShade addon"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "32aa8432e00f5c384e0fa5d99efd8831b875f1fc",
+    "semantic_digest": "91d3512f1051899063100d626cc5d3f38557f302cadfafc96dd2b07f6800383f",
+    "source_id": "github:1298623430",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "xdzleo/dlss5-launcher",
+      "source_id": "github:1298623430"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "969d04e26e25a795715321864388378e131941223a983ce18208b8c1410d1865": {
+    "job_key": "969d04e26e25a795715321864388378e131941223a983ce18208b8c1410d1865",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "microsoft/DirectXTK",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
+      }
+    ],
+    "revision": "492dd17480acba9e8b3441b2f7073c4422d156bd",
+    "semantic_digest": "996efb8c9f08cbb89ef9aea7da0cc91c3989d302b294a4ecfe99988d844a4de7",
+    "source_id": "github:33688704",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "microsoft/DirectXTK",
+      "source_id": "github:33688704"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "987984221a2078d7ff5ac4e4ec24e22636f3d2460193cdd10dbda76bb196fd0f": {
+    "job_key": "987984221a2078d7ff5ac4e4ec24e22636f3d2460193cdd10dbda76bb196fd0f",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "realdody/dlssg-to-xefg-xmx",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "7d9c0db6476613cfc40b0c96e7a25a708e66fd84",
+    "semantic_digest": "d34744da3265100642b68c571efb7c67428523667f492a28551fdad68b67c47e",
+    "source_id": "github:1440273943",
+    "source_identity": {
+      "branch": "master",
+      "fork": true,
+      "license_hint": "GPL-3.0",
+      "parent_id": 1438879906,
+      "project": "realdody/dlssg-to-xefg-xmx",
+      "source_id": "github:1440273943"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "989a2f4d9385f3979be557af1ea8bc05acb4eb3f3877c52b994ab1f24081180f": {
     "job_key": "989a2f4d9385f3979be557af1ea8bc05acb4eb3f3877c52b994ab1f24081180f",
     "kind": "new-source",
@@ -366,6 +1417,39 @@
       "parent_id": null,
       "project": "postmetal/BattlesectorUpscaler",
       "source_id": "github:1447375145"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "9c53008c34770380ad30a02b1d13c0b1570ae01f59b1d82b4a100471444672e5": {
+    "job_key": "9c53008c34770380ad30a02b1d13c0b1570ae01f59b1d82b4a100471444672e5",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "ThirteenAG/Ultimate-ASI-Loader",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
+        "project": "cdozdil/UnityUpscalerBridge"
+      },
+      {
+        "blob": "bf017b0ace9eaba14fb9e3835e921a8461fa07b5",
+        "project": "GreatDanish1026/ResonanceTweaks"
+      }
+    ],
+    "revision": "9870df878bcacef6042b4bd0823062d3e97fa26c",
+    "semantic_digest": "125dc7bcb569edecb768b5c24fb5b2a53103a9e0fa813792dd64ac3c69e6f486",
+    "source_id": "github:14176293",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "ThirteenAG/Ultimate-ASI-Loader",
+      "source_id": "github:14176293"
     },
     "state": "queued",
     "task_id": null
@@ -396,6 +1480,35 @@
     "state": "queued",
     "task_id": null
   },
+  "9f130a8bdb9804e5b999b32c30d9f4e40339af0fef4c5b2e6bf7c84f511297a3": {
+    "job_key": "9f130a8bdb9804e5b999b32c30d9f4e40339af0fef4c5b2e6bf7c84f511297a3",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "MatheusFerreiraS/OpenNR-OptiScaler",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "e00799864b0ee671b622392c5da1f4b58b8eb819",
+        "project": "zmodelerlover/OpenNR-ReShade"
+      }
+    ],
+    "revision": "4865ca776168f9d9ecab3a7151ba009a911f0a85",
+    "semantic_digest": "0c15c2a8533af57ef907bb77bf9852990ac86f4e4e9c4e0721f011eca7c8dfe4",
+    "source_id": "github:1380816347",
+    "source_identity": {
+      "branch": "dlss-neural-rendering",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "MatheusFerreiraS/OpenNR-OptiScaler",
+      "source_id": "github:1380816347"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "a02f5dd966168d2da194dd9996cb3d5fb0faf6ec8ca5db8510b8eb50c3fcd87b": {
     "job_key": "a02f5dd966168d2da194dd9996cb3d5fb0faf6ec8ca5db8510b8eb50c3fcd87b",
     "kind": "new-source",
@@ -418,6 +1531,90 @@
       "parent_id": null,
       "project": "MosIbOad/perfoverlay",
       "source_id": "github:1462059900"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "a288350cd5f76d75f1dfd5dfebdda402f66d54fac90143e5c2155bb32182768d": {
+    "job_key": "a288350cd5f76d75f1dfd5dfebdda402f66d54fac90143e5c2155bb32182768d",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "Kp344iuyhhy/gpu-frame-bridge",
+    "queries": [
+      "FSR XeSS frame generation mod"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "c04ee0cb6c5158ef337785e842722a17b308c63e",
+    "semantic_digest": "2e38c466f55745665f189fe51616f66a73a4d391a6e0c7a3267ad6b845f9081d",
+    "source_id": "github:1339916466",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "Kp344iuyhhy/gpu-frame-bridge",
+      "source_id": "github:1339916466"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "a6cc6bca4dd80a02a90f0e4fab8ff6f9e386bc50aa9102baadf203b4dd81650c": {
+    "job_key": "a6cc6bca4dd80a02a90f0e4fab8ff6f9e386bc50aa9102baadf203b4dd81650c",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "laurensanp/weiter",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "73051f066ab0e1c38147697b1087ae7b4ff09d90",
+        "project": "laurensanp/siris"
+      }
+    ],
+    "revision": "e7c6fb38f80c3bc66f6428e1159d308f998ebbd4",
+    "semantic_digest": "1db7dbfb00bda57943f73daa93c58a82a5f22b53135a1eb9f948b0b1bb92e400",
+    "source_id": "github:1443189123",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "laurensanp/weiter",
+      "source_id": "github:1443189123"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "a7021a60215505e73bd812ba820013f364b5e6cfe228928f853278bd1913e2e9": {
+    "job_key": "a7021a60215505e73bd812ba820013f364b5e6cfe228928f853278bd1913e2e9",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "doodlum/skyrim-community-shaders",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
+      }
+    ],
+    "revision": "dd2677fc4020db1da91b39cebef3dbfbe8913983",
+    "semantic_digest": "c5166fa2f8957e1f70f7cd3b66bb746da0dd072e075785a89e187a38951e8339",
+    "source_id": "github:1346726236",
+    "source_identity": {
+      "branch": "dev",
+      "fork": true,
+      "license_hint": "GPL-3.0",
+      "parent_id": 606527043,
+      "project": "doodlum/skyrim-community-shaders",
+      "source_id": "github:1346726236"
     },
     "state": "queued",
     "task_id": null
@@ -448,6 +1645,95 @@
     "state": "queued",
     "task_id": null
   },
+  "af8bf395340dff95964c01cade69b5060a4e37231bb8ad857900bd7a321df8ef": {
+    "job_key": "af8bf395340dff95964c01cade69b5060a4e37231bb8ad857900bd7a321df8ef",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "MasterBerkay/styx-upscaler",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
+        "project": "MasterBerkay/styx2-upscaler"
+      }
+    ],
+    "revision": "6ffb96cc00c57429d4e91406aa627ba60a3fe37f",
+    "semantic_digest": "cd1795e38300a3e9a4912c36bd38173715b2b7d74827ff4c99cca62c41f0d435",
+    "source_id": "github:1441296549",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "MasterBerkay/styx-upscaler",
+      "source_id": "github:1441296549"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "b11692dc4f1f44d4e8d87aba16bec886ae9012ec40c4fe5c8ff79312b9066d96": {
+    "job_key": "b11692dc4f1f44d4e8d87aba16bec886ae9012ec40c4fe5c8ff79312b9066d96",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "lmxxf/dlss5-on-amd-9070xt-porting",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "e00799864b0ee671b622392c5da1f4b58b8eb819",
+        "project": "zmodelerlover/OpenNR-ReShade"
+      }
+    ],
+    "revision": "6035309877105209af43a6c4f3003656bbfd45aa",
+    "semantic_digest": "e6af3f4f8e5e30fbec45634570a359c10cc4b91914d6237ff8487b5d60d793c0",
+    "source_id": "github:1355294568",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "lmxxf/dlss5-on-amd-9070xt-porting",
+      "source_id": "github:1355294568"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "b3925adff76ed504416bc50817a44824e4525177d888fcf4773deb9fe7395aa1": {
+    "job_key": "b3925adff76ed504416bc50817a44824e4525177d888fcf4773deb9fe7395aa1",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "avpbynf/vitrail-shaders",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "73051f066ab0e1c38147697b1087ae7b4ff09d90",
+        "project": "laurensanp/siris"
+      }
+    ],
+    "revision": "7a3cdcbe1dfd7e04fb2b3021ee8352d341e7647e",
+    "semantic_digest": "8c7da3d52dc834dc1507dc70124c9543d76e3ce896826e5b03641970f263729e",
+    "source_id": "github:1319313998",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "LGPL-3.0",
+      "parent_id": null,
+      "project": "avpbynf/vitrail-shaders",
+      "source_id": "github:1319313998"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "bb58242aab2cbfde28b9da6368f91af9825d0b1125dcfb875cb8f039a981b38d": {
     "job_key": "bb58242aab2cbfde28b9da6368f91af9825d0b1125dcfb875cb8f039a981b38d",
     "kind": "new-source",
@@ -470,6 +1756,332 @@
       "parent_id": null,
       "project": "Darkatek7/ps5-fsr-framegen",
       "source_id": "github:1478753340"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "bc3577edda2a4d332ca80e0e8e29f1e5ac336bb926485ede9f4501c1c5a199b5": {
+    "job_key": "bc3577edda2a4d332ca80e0e8e29f1e5ac336bb926485ede9f4501c1c5a199b5",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "ocornut/imgui",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
+      },
+      {
+        "blob": "c41478dd17dc6a86c81cc55dcbf7e7ba18e96e3f",
+        "project": "GreatDanish1026/SessionScope"
+      },
+      {
+        "blob": "518fd580dfc34cff696646d9b73d6db81a2cbcea",
+        "project": "GreatDanish1026/DarkPicturesFX"
+      }
+    ],
+    "revision": "34e18a4b854a19f7fe8bb4e1185d3e332ab0950f",
+    "semantic_digest": "4cdd505f94494a0f378af30fbc1a7913a0adc75f31f22af7b21ef64d613075a0",
+    "source_id": "github:22067521",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "ocornut/imgui",
+      "source_id": "github:22067521"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "bf62b1a1e582fe72ebe77f25dc8a67a0f55094c36c51f4b34d7dc0e36e2a45fb": {
+    "job_key": "bf62b1a1e582fe72ebe77f25dc8a67a0f55094c36c51f4b34d7dc0e36e2a45fb",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "optiscaler/OptiScaler",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
+        "project": "cdozdil/UnityUpscalerBridge"
+      },
+      {
+        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
+        "project": "MasterBerkay/styx2-upscaler"
+      },
+      {
+        "blob": "1cdeb70691658a70e9f5019ed40f954a6382629f",
+        "project": "umairBinMohammad/grb-dlss"
+      },
+      {
+        "blob": "b5b37f506c6da773f2626879e200e2bbb98df983",
+        "project": "eonflux7/catalyst-clarity"
+      },
+      {
+        "blob": "43c95e811c82df6054712cec011048e5fd3cbda9",
+        "project": "eonflux7/kcd1-clarity"
+      },
+      {
+        "blob": "27ccd3343fef18935566061506012b9960d0b534",
+        "project": "Malla-h/WotRUpscaler"
+      },
+      {
+        "blob": "b813365ac24b54161e92fe161c1a7d0d4514e11d",
+        "project": "Gargauth/mhworld-dlss"
+      },
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "457779ca386dbe73654698a43cc7c9e065570cd1",
+    "semantic_digest": "a494d192b8dd640c854ab73695ec3c98f977dd991f463f314370209123edec22",
+    "source_id": "github:728625849",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "optiscaler/OptiScaler",
+      "source_id": "github:728625849"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "c0b43966d47017ec3498a11159eadaaf4bf4b5e364731d41eea9725102832f27": {
+    "job_key": "c0b43966d47017ec3498a11159eadaaf4bf4b5e364731d41eea9725102832f27",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "NVIDIA-RTX/Streamline",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "b813365ac24b54161e92fe161c1a7d0d4514e11d",
+        "project": "Gargauth/mhworld-dlss"
+      },
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      },
+      {
+        "blob": "4b4ac1deee6c923d75d5f3acda67151d5cf53167",
+        "project": "GreatDanish1026/The-Quarry---DLSS"
+      },
+      {
+        "blob": "4faec7901801a9c70e15056c41c48b56d9fb599d",
+        "project": "GreatDanish1026/DarkPicturesDLSS"
+      }
+    ],
+    "revision": "625db07d4bca5abc67d781c42af7e7fb0761f1b6",
+    "semantic_digest": "5bd4d16feb47c4311b61b986f297930b7259b6fbd95b48f05b6769219daeb399",
+    "source_id": "github:460619077",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "NVIDIA-RTX/Streamline",
+      "source_id": "github:460619077"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "c0def1a00c1f4a85ece4044c550fe28ffe122a523044b35246b5d219586381f2": {
+    "job_key": "c0def1a00c1f4a85ece4044c550fe28ffe122a523044b35246b5d219586381f2",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "gabime/spdlog",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
+      }
+    ],
+    "revision": "c8143c8df9ba3c3034be0e8f7b0a48409d1914d1",
+    "semantic_digest": "9089b07c11066e36bf99d065753a227fbba5a2f8f600886bce3ce6a44c4c026a",
+    "source_id": "github:26038648",
+    "source_identity": {
+      "branch": "v1.x",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "gabime/spdlog",
+      "source_id": "github:26038648"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "c188e339f04957d95d9950ecde4efec7428bb43035f5388570dd2b7e489ec4be": {
+    "job_key": "c188e339f04957d95d9950ecde4efec7428bb43035f5388570dd2b7e489ec4be",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "microsoft/Detours",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
+      }
+    ],
+    "revision": "8ec477064c39a260fb6d9916c3e602168e63c0a4",
+    "semantic_digest": "b5b9beba1781e1a2230150d84bb37beddd5f8358291a34a7ae48c2e46d3e1336",
+    "source_id": "github:71402842",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "microsoft/Detours",
+      "source_id": "github:71402842"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "c2185729e3581634e4a44b1eecb581607a4e47867341cceff72e0a4537a9d204": {
+    "job_key": "c2185729e3581634e4a44b1eecb581607a4e47867341cceff72e0a4537a9d204",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "clshortfuse/renodx",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "74911c71a3cb3539d70e7591c2ad26b39198d662",
+        "project": "Filoppi/Luma-Framework"
+      },
+      {
+        "blob": "b813365ac24b54161e92fe161c1a7d0d4514e11d",
+        "project": "Gargauth/mhworld-dlss"
+      },
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      },
+      {
+        "blob": "5d74924fed7210f3d426da25df241805563151c8",
+        "project": "GreatDanish1026/ShaderDeck"
+      },
+      {
+        "blob": "f347880c47cfb8d44d120beef7e4f1bab27f1e79",
+        "project": "GreatDanish1026/AITDTweaks"
+      },
+      {
+        "blob": "f39e856f82d587de1f27998a895da60889376335",
+        "project": "GreatDanish1026/renodx"
+      }
+    ],
+    "revision": "b3ed369424f77005afe8e43825506f4f8ace7cf9",
+    "semantic_digest": "462e3b9f0c4e7cf878b34e31db696c14b2c57c1607a1b0e8674b3ca75f65d6a1",
+    "source_id": "github:753163587",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "clshortfuse/renodx",
+      "source_id": "github:753163587"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "c5ab4f57a55aeb7280e36067a30a57f7c412d75e475fce8deb87af518bff4a7d": {
+    "job_key": "c5ab4f57a55aeb7280e36067a30a57f7c412d75e475fce8deb87af518bff4a7d",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "sdli1995/dlssg_for_sm86",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "cb1d61005d26d69d525da5f8d639ec9157a28d5c",
+    "semantic_digest": "e18bef7a639d89ca1629e784ad32014fd50e6ac687c75de005651ead319965d0",
+    "source_id": "github:1360432710",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "sdli1995/dlssg_for_sm86",
+      "source_id": "github:1360432710"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "c9328d1664955e8952cacb1dd5cf3ed61c1420a1ab81bc4c12e463ea5b78c774": {
+    "job_key": "c9328d1664955e8952cacb1dd5cf3ed61c1420a1ab81bc4c12e463ea5b78c774",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "playdeadgames/temporal",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "27ccd3343fef18935566061506012b9960d0b534",
+        "project": "Malla-h/WotRUpscaler"
+      }
+    ],
+    "revision": "4795aa0007d464371abe60b7b28a1cf893a4e349",
+    "semantic_digest": "51e04000c38ddba72b7c31f46688636623c11620298f92c4f441f36f06766c3a",
+    "source_id": "github:53408768",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "playdeadgames/temporal",
+      "source_id": "github:53408768"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "ce5ca0c023fd2ccd7d8c7363334598ab97a45f30e3b0b79daae06726db58f326": {
+    "job_key": "ce5ca0c023fd2ccd7d8c7363334598ab97a45f30e3b0b79daae06726db58f326",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "dreyvinixz/FrameBridge",
+    "queries": [
+      "FSR XeSS frame generation mod"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "29a2464220453f42ed511fe1cd4700ce151e1a91",
+    "semantic_digest": "b18fb5176357155423030fd03d0b7bfff64c8b9d91e4c4956893b14045f79834",
+    "source_id": "github:1301554643",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "dreyvinixz/FrameBridge",
+      "source_id": "github:1301554643"
     },
     "state": "queued",
     "task_id": null
@@ -525,6 +2137,168 @@
     "state": "queued",
     "task_id": null
   },
+  "d22279b14e793ffe389788d0722be675660f52a517a5b18cab9054065ee634fa": {
+    "job_key": "d22279b14e793ffe389788d0722be675660f52a517a5b18cab9054065ee634fa",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "masonpetrosky/FF7RebirthNpcMotion",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "05d36652671dd24cfb8faec38ca1f36c47a6c447",
+    "semantic_digest": "9da7b9fbe68b7cdc109d739c484ea45175a47a4266e6a28990fd50c35b16a49e",
+    "source_id": "github:1416342074",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "masonpetrosky/FF7RebirthNpcMotion",
+      "source_id": "github:1416342074"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "d3154bb519ca56505254e5e89ab9d81541dde7400441bb314ef7fe884bbd608f": {
+    "job_key": "d3154bb519ca56505254e5e89ab9d81541dde7400441bb314ef7fe884bbd608f",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "raharu-dev/BigScale",
+    "queries": [
+      "FSR XeSS frame generation mod"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "7342f4aa5dfe3fd0f3764095af36200616a3ba14",
+    "semantic_digest": "e94489ef387a6a9a7e2b3ab9634d7f4847508078626353ee87aca8768cbd5ebb",
+    "source_id": "github:1467681192",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "Apache-2.0",
+      "parent_id": null,
+      "project": "raharu-dev/BigScale",
+      "source_id": "github:1467681192"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "d716efb19e234b651fa976a306b8e15b9199647853d4fb21667703744386eb5d": {
+    "job_key": "d716efb19e234b651fa976a306b8e15b9199647853d4fb21667703744386eb5d",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "FakeMichau/dlssg-to-xefg",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "5ce02161d077cecb043b6e3ad1a4838216dab55f",
+    "semantic_digest": "c3a7cc7b5543e3cf6e83e297c2fb0c67ea675a4fc901b04bcffbbd91163f1da3",
+    "source_id": "github:1438879906",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "FakeMichau/dlssg-to-xefg",
+      "source_id": "github:1438879906"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "d71f2c5252843cb748663f31ed579ee2534872c2b8c06c82866ff6ba366e91e3": {
+    "job_key": "d71f2c5252843cb748663f31ed579ee2534872c2b8c06c82866ff6ba366e91e3",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "Pseudogiant-xr/Big-Beautiful-Walk",
+    "queries": [
+      "FSR XeSS frame generation mod"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "65ebb0f39f9eb9d0ea8aa5524a67f0791574c6e8",
+    "semantic_digest": "d14728973431be5a76da8dbf236be86aa7593464dffb7dcd5b4d83b5aea9559f",
+    "source_id": "github:1421047398",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "Apache-2.0",
+      "parent_id": null,
+      "project": "Pseudogiant-xr/Big-Beautiful-Walk",
+      "source_id": "github:1421047398"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "d77522f598a319005d49a896ee9b4993db18657e00c87b95a3190b018f42fb9b": {
+    "job_key": "d77522f598a319005d49a896ee9b4993db18657e00c87b95a3190b018f42fb9b",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "pardeike/Harmony",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "27ccd3343fef18935566061506012b9960d0b534",
+        "project": "Malla-h/WotRUpscaler"
+      }
+    ],
+    "revision": "77d29f71fcc6196027879702b83e9449224ffc1a",
+    "semantic_digest": "2da7660fafa4032fe80d057051ba7e87fa9db8d9a3fea6170611fdd1a6bd168a",
+    "source_id": "github:78002587",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "pardeike/Harmony",
+      "source_id": "github:78002587"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "dc50c78dd54a75bac87819b744faf6135e151bd32d3e4f48a6b0aa8f40c2c9ba": {
+    "job_key": "dc50c78dd54a75bac87819b744faf6135e151bd32d3e4f48a6b0aa8f40c2c9ba",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "SirenBrink/FFXIVRender",
+    "queries": [
+      "DLSS ReShade addon"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "eddd9ecf887b4793df765145804cd631b37deeb8",
+    "semantic_digest": "7cdc4049150aef90d308a0d38578e6cd6dae72bf1a05bd374e2c0e3d3206bb8e",
+    "source_id": "github:1438020218",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "SirenBrink/FFXIVRender",
+      "source_id": "github:1438020218"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "ddec3e7129a78c17fddc194c91112bb9c1c5ddbab6030dce222b9df5d0c3a06a": {
     "job_key": "ddec3e7129a78c17fddc194c91112bb9c1c5ddbab6030dce222b9df5d0c3a06a",
     "kind": "new-source",
@@ -546,6 +2320,179 @@
       "parent_id": null,
       "project": "axellageraldinc/dawnwalker-dualsense-linux",
       "source_id": "github:1517887409"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "debf6fc998b4e0635fa30907a55577116ba28047ca8eeefa629ce2744b3b0b17": {
+    "job_key": "debf6fc998b4e0635fa30907a55577116ba28047ca8eeefa629ce2744b3b0b17",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "wowo-dot/AsteraLoader",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "8b475bd0ff4f8e51b4098bec88c57949a73b78fa",
+        "project": "kooten111/MHW-FSR"
+      }
+    ],
+    "revision": "e33d0436581851d74443994fe6cecf9550f8f690",
+    "semantic_digest": "92710684caf4e87fa52e4151bf5a5da64bffb7856e89454d1f0b2a1127b115cc",
+    "source_id": "github:1413728543",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "wowo-dot/AsteraLoader",
+      "source_id": "github:1413728543"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "deecef33352290cc78d32234e5311bf071f120534753895273218edfae5d5dcb": {
+    "job_key": "deecef33352290cc78d32234e5311bf071f120534753895273218edfae5d5dcb",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.434478+00:00",
+    "pinned": null,
+    "project": "GameTechDev/PresentMon",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "c41478dd17dc6a86c81cc55dcbf7e7ba18e96e3f",
+        "project": "GreatDanish1026/SessionScope"
+      }
+    ],
+    "revision": "02aa0982242107ff8241bf05e814ffea397663be",
+    "semantic_digest": "fb5b46739f0e275cde399ab098586cda12eec502d6af1a0c494660657512b0cb",
+    "source_id": "github:53522468",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "GameTechDev/PresentMon",
+      "source_id": "github:53522468"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "e27e573d9917a695e5e192f587b53163e6f390248037e5ac7b7e178669fac5bb": {
+    "job_key": "e27e573d9917a695e5e192f587b53163e6f390248037e5ac7b7e178669fac5bb",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "NVIDIA/DLSS",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "802ffe0117fb0f4d78a084375709848db739e5d2",
+        "project": "Gabarsolon/dlss-addons"
+      },
+      {
+        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
+        "project": "cdozdil/UnityUpscalerBridge"
+      },
+      {
+        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
+        "project": "MasterBerkay/styx2-upscaler"
+      },
+      {
+        "blob": "a5aeacf08e9f2a0c2aa846af6ad097d1eaa94410",
+        "project": "masonpetrosky/EldenRingDLSS"
+      },
+      {
+        "blob": "1cdeb70691658a70e9f5019ed40f954a6382629f",
+        "project": "umairBinMohammad/grb-dlss"
+      },
+      {
+        "blob": "27ccd3343fef18935566061506012b9960d0b534",
+        "project": "Malla-h/WotRUpscaler"
+      },
+      {
+        "blob": "c4bfd6e416516fae3b9ca82e959d742ee36b7ee7",
+        "project": "xPoiler/Reshade-Asynchronous-Reprojection"
+      },
+      {
+        "blob": "8240a448c144848b640e56b42ce12411969c91ed",
+        "project": "BarbatosAWLS/AeonSR"
+      }
+    ],
+    "revision": "9981c6350dc58c0ce21f024fd65e31e851c31689",
+    "semantic_digest": "f08a33ac20eb10809f225aa903becafd3817167a90c4ed64ef01c05e83890371",
+    "source_id": "github:390024694",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "NVIDIA/DLSS",
+      "source_id": "github:390024694"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "e8aa03bcda2c63a424126bf357ebdc2b038588b1a8948c33d749a5ed6c83f21c": {
+    "job_key": "e8aa03bcda2c63a424126bf357ebdc2b038588b1a8948c33d749a5ed6c83f21c",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "onehoon/REFramework",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      }
+    ],
+    "revision": "8aec3692e32d4705a0a6226a814862e67b0e7666",
+    "semantic_digest": "5a6c23caa2878025e733807581a783ddb90f16eda1f4ba2195c842cfb7a5d856",
+    "source_id": "github:1357986254",
+    "source_identity": {
+      "branch": "master",
+      "fork": true,
+      "license_hint": "MIT",
+      "parent_id": 168555392,
+      "project": "onehoon/REFramework",
+      "source_id": "github:1357986254"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "e9813215a58c26fe7fd2e239261acf60f3a184ecc26935e9dcf262a38ad5d034": {
+    "job_key": "e9813215a58c26fe7fd2e239261acf60f3a184ecc26935e9dcf262a38ad5d034",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "Unity-Technologies/Graphics",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "11c773785ca0c7ff0c9ab0cbcd1e36d1b47f9387",
+        "project": "Unity-Technologies/PostProcessing"
+      }
+    ],
+    "revision": "09e812d2cbd497aa507fe67c07319cd9e384388c",
+    "semantic_digest": "7de80a64a812cd0435cb68e5199d77c497e9f4ed09ce9d408cd1897e647568d6",
+    "source_id": "github:252826419",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "Unity-Technologies/Graphics",
+      "source_id": "github:252826419"
     },
     "state": "queued",
     "task_id": null
@@ -598,6 +2545,32 @@
     "state": "ready-review",
     "task_id": null
   },
+  "f2598389a8f541437a83240212b3c569a38e400af2c94003937403e0890aa505": {
+    "job_key": "f2598389a8f541437a83240212b3c569a38e400af2c94003937403e0890aa505",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "jlrouzies-fr/DLSS5-Feeder",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "52d41bc8730e7882f0f25cd4deea97f29869c68d",
+    "semantic_digest": "a4d1df882b762284a995d05fa5f97d73b70dc8cbefb8392e9ad19a2a01cfb409",
+    "source_id": "github:1350871465",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "jlrouzies-fr/DLSS5-Feeder",
+      "source_id": "github:1350871465"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "fb3b7debaba5686448d4194dfaba06430f931139ad343c14b4c73175e2a482b2": {
     "job_key": "fb3b7debaba5686448d4194dfaba06430f931139ad343c14b4c73175e2a482b2",
     "kind": "new-source",
@@ -622,6 +2595,32 @@
       "parent_id": null,
       "project": "pepitopere666/ETS2-ATS-DLAA-DLSS-Injection-Mod",
       "source_id": "github:1153154338"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "ff90585979f5294ac12e8cfdc603a35438fa22bf3f4916b74abf11050f505b14": {
+    "job_key": "ff90585979f5294ac12e8cfdc603a35438fa22bf3f4916b74abf11050f505b14",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:31:58.433978+00:00",
+    "pinned": null,
+    "project": "Ghady983/RenoDX-DLSS-5-Artifact-Fix",
+    "queries": [
+      "DLSS ReShade addon"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "95a4de7c32def68a6919da570291a60184a9a20c",
+    "semantic_digest": "1f80c2ffc0052dc1fda95d9b80ea3c7f7a3b74ab3c6519594f59f202b98ddecc",
+    "source_id": "github:1353427128",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "Ghady983/RenoDX-DLSS-5-Artifact-Fix",
+      "source_id": "github:1353427128"
     },
     "state": "queued",
     "task_id": null
