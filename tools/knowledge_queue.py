@@ -31,7 +31,7 @@ def merge(current, proposed):
         elif prior:
             merged[k]=merge_source_links(prior,row)
         else:
-            merged[k]=row
+            merged[k]=merge_source_links(row,row)
     return merged
 
 
