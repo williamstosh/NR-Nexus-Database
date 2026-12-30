@@ -48,7 +48,15 @@ accepted work, use an independent reviewer and exact candidate/source digests,
 actual validation outputs, and the published baseline. Unknown or conflicting
 facts remain research candidates; old verified scope is not invalidated
 without corresponding evidence. Use existing private intake tools for
-private submissions; never copy those originals to public artifacts.
+private submissions; never copy those originals to public artifacts. The
+authorized private coordinator's daily cadence uses the existing
+`intake_review.py pull/inspect/apply` (Scene Feed) and
+`haptics_intake.py pull/inspect/apply` (Haptics) with the maintainer's
+private read/access credentials and durable private ledger. See
+[private intake review](intake-review.md). Only independently verified
+accepted public projections can join the public catalog. Do not put private
+credentials, raw bundles, review ledgers or player details into this public
+workflow or its artifacts.
 
 ## Projection and data release
 
@@ -69,7 +77,23 @@ python -B tools/knowledge_publish.py --lane scene-feed --out <receipt-dir> verif
 
 Haptics continues its real source-specific refresh, reviewed Raw adoption,
 profile review/revoke and independent `haptics.py` validation, not a Scene
-Feed proxy. Source observation, replay, game events, physical device reports
+Feed proxy. The existing reader stages the real source/pin/profile impact;
+the coordinator independently reviews the exact prospective catalog and
+adopts the verified Raw, pin, authoring profile, index and runtime snapshot
+as one recoverable transaction:
+
+```sh
+python -B tools/knowledge_haptics_adopt.py --stage <reader-staging> --profiles <reviewed-proposals.json> --previous <last-published-haptics.json>
+python -B tools/knowledge_haptics_adopt.py --stage <reader-staging> --profiles <reviewed-proposals.json> --previous <last-published-haptics.json> --review <independent-receipt.json> --journal <private-journal.json>
+# Research-only new source without executable reader:
+python -B tools/knowledge_haptics_adopt.py --research-source <validated-public-raw.json>
+# Recovery uses the original journal; it does not require the source artifact:
+python -B tools/knowledge_haptics_adopt.py --recover-only --journal <private-journal.json>
+```
+
+The independent receipt must bind the exact preview's input and output
+digests. These Haptics commands become available with the actual Haptics
+production catalog tools. Source observation, replay, game events, physical device reports
 and player feedback keep their existing distinct meanings. New executable
 readers or runtime adapters are source-code tasks, not JSON scripts.
 

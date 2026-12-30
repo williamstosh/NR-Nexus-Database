@@ -9,9 +9,6 @@ from urllib import request
 
 import catalog as db
 import research
-import build
-import upstream
-import wiki
 
 
 def run_tool(root, script, args):
@@ -40,9 +37,15 @@ def verify(root, lane, previous, output):
         run_tool(root,"haptics.py",args)
     payload=db.read_bytes(path)
     snapshot=db.parse(payload)
+    # A git archive under the repository's tmp directory is not that
+    # repository's current checkout; don't mislabel its results with parent HEAD.
+    top=subprocess.run(["git","-C",str(root),"rev-parse","--show-toplevel"],capture_output=True,text=True)
+    source_head=None
+    if top.returncode==0 and Path(top.stdout.strip()).resolve()==root.resolve():
+        source_head=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
     return {"lane":lane,"data_version":snapshot["data_version"],"sha256":hashlib.sha256(payload).hexdigest(),
             "bytes":len(payload),"changed":previous is None or payload!=db.read_bytes(previous),
-            "source_head":subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()}
+            "source_head":source_head,"source_kind":"checkout" if source_head else "isolated-snapshot"}
 
 
 def readback(repo,ref,lane,receipt):
