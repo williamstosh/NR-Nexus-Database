@@ -8,6 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 import catalog as db
 import research
 import community_reframework as reader
+from research_algorithms import equivalent
 
 
 class Source:
@@ -51,6 +52,10 @@ class ReframeworkTests(unittest.TestCase):
         self.assertEqual(jobs["reframework-reengine-scene-layer"]["facts"]["api"],"dx12")
         self.assertEqual(jobs["reframework-reengine-vr-camera-history"]["facts"]["match"]["source_context"],"VR temporal fix")
         self.assertEqual(research.scan(Source(),reader,result),result)
+        # API-agnostic history facts are valid Raw, not runtime equivalents.
+        vr=jobs["reframework-reengine-vr-camera-history"]["facts"]
+        self.assertNotIn("api",vr)
+        self.assertIsNone(equivalent(source.project,vr,vr["fields"][0]))
 
     def test_changed_resource_contract_requires_review(self):
         source=Source(); source.texts["shared/sdk/Renderer.hpp"]=source.texts["shared/sdk/Renderer.hpp"].replace('"VelocityTarget"','"NewTarget"')
