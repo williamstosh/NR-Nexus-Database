@@ -12,10 +12,11 @@ The [dataset extension contract](docs/datasets.md#english) explains how to reuse
 
 ### Send a report
 
-1. Review the JSON export locally. Remove account names, local paths, hardware IDs and tokens. Never attach logs or diagnostic archives.
-2. Keep it offline or submit one JSON object through the [public report form](../../issues/new?template=report.yml). An Issue becomes public when you submit it.
-3. If you include learned rules, the export may contain a random ID and a digest for each calibration. Keep them intact when resubmitting the same result. They identify the observation, without identifying a player or computer.
-4. Reports describe compatibility. Independently verified calibrations from players and maintainers carry equal weight. Separate runs can contribute new findings, even from one player. A repeated export, an inherited cache or a successful SDK call alone adds no weight.
+1. In NR Nexus v3.0.0 or later, open **Overview → You can make Nexus smarter, too!**, or **Diagnostics**. In NR Nexus Manager (NNM), open **Compatibility**. Select **Contribute my game results** to explicitly submit the saved, redacted results as one anonymous batch. No GitHub account or form is needed; submission is optional.
+2. The client sends only the supported report and rule evidence to a private review inbox. Raw logs, screenshots, textures, account data and local paths are not part of the one-click submission. Receiving a batch does not publish it or establish confidence; only independently reviewed data enters the public catalog. See the [intake overview](intake/README.md) and [review procedure](docs/intake-review.md).
+3. Alternatively, keep the JSON export offline. To report publicly, review the export locally, remove account names, local paths, hardware IDs and tokens, and submit one JSON object through the [public report form](../../issues/new?template=report.yml). An Issue is public when submitted; never attach logs or diagnostic archives.
+4. If you include learned rules, the export may contain a random ID and digest for each calibration. Keep them intact when resubmitting the same result. They identify the observation, without identifying a player or computer.
+5. Reports describe compatibility. Independently verified calibrations from players and maintainers carry equal weight. Separate runs can contribute new findings, even from one player. A repeated export, an inherited cache or a successful SDK call alone adds no weight.
 
 ### Review and publish data
 
@@ -58,10 +59,11 @@ NR Nexus 和管理器共用一份离线 Scene Feed 数据库，记录游戏、�
 
 ### 提交报告
 
-1. 先在本地检查导出的 JSON，移除账号、私人路径、硬件标识和令牌。请勿附加日志或诊断包。
-2. 可以只保存在本地，也可以在[公开报告表单](../../issues/new?template=report.yml)粘贴一个 JSON 对象。手动提交后，Issue 内容会公开。
-3. 选择附带学习规则时，导出文件可能包含每次校准的随机编号和摘要。再次提交同一次结果时请保留原值。编号只关联这项观测，不标识玩家或电脑。
-4. 兼容性报告记录实际体验。玩家和维护者提供的独立校准经核实后权重相同。同一玩家的多次独立校准也能积累证据。重复导出、继承缓存或只有 SDK 调用成功都不会加分。
+1. 在 NR Nexus v3.0.0 或更新版本的**概览 → 你也能让 Nexus 更聪明！**或**诊断**中，或在 NR Nexus Manager（NNM）的**兼容性**中，选择**贡献我的游戏成果**，明确同意将已保存、脱敏的结果一次性匿名提交。无需 GitHub 账号或填写表单；贡献完全自愿。
+2. 客户端只将支持的报告和规则证据发送到私有审核收件箱。一键贡献不包含原始日志、截图、纹理、账号数据或本地路径。收到提交不等于公开或确认置信度；仅独立审核通过的数据会进入公开目录。参阅[接收机制说明](intake/README.md)和[审核流程](docs/intake-review.md)。
+3. 也可以只在本地保留 JSON 导出文件。若希望公开报告，先检查并移除账号、私人路径、硬件标识和令牌，再通过[公开报告表单](../../issues/new?template=report.yml)提交单个 JSON 对象。Issue 在提交时即公开，请勿附加日志或诊断包。
+4. 选择附带学习规则时，导出文件可能包含每次校准的随机编号和摘要。再次提交同一次结果时请保留原值。编号只关联这项观测，不标识玩家或电脑。
+5. 兼容性报告记录实际体验。玩家和维护者提供的独立校准经核实后权重相同。同一玩家的多次独立校准也能积累证据。重复导出、继承缓存或只有 SDK 调用成功都不会加分。
 
 ### 审核和发布数据
 
