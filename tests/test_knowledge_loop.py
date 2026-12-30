@@ -96,6 +96,15 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(queue.merge(merged,proposed)[job]["state"],"running")
         with self.assertRaises(db.Invalid):
             queue.transition(merged,job,"queued","running",{"reason":"duplicate","task_id":"other"})
+        # A subsequent scan must preserve task ownership and emit no private
+        # coordinator receipt or task ID in public artifacts.
+        ledger=self.root/"ledger.json"
+        research.save(ledger,merged)
+        result=loop.scan(self.root,self.root/"second-run",self.cache,["scene-feed"],
+                         tracker=track,queue_path=ledger)
+        self.assertEqual(result["new_jobs"],0)
+        self.assertEqual(db.read_json(self.root/"second-run"/"queue.json"),{})
+        self.assertEqual(db.read_json(ledger)[job]["task_id"],"fixture-task")
 
     def test_unknown_field_and_new_source_transaction(self):
         self.snapshot(NEW,B)

@@ -311,7 +311,8 @@ def discover(lanes, existing, github=api, pages=1):
 def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None,
          tracker=track_one, discovery=discover, selected=None):
     queue_path=queue_path or root/QUEUE
-    queue=load(queue_path,{}).copy()
+    original_queue=load(queue_path,{})
+    queue=original_queue.copy()
     db.require(isinstance(queue,dict) and all(k==v.get("job_key") and v.get("state") in ACTIVE
                for k,v in queue.items()),"invalid queue ledger")
     items=registered(root,lanes,selected)
@@ -371,7 +372,10 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
             new_jobs+=enqueue(queue,event)
     # Durable queue is a proposal, never writes main. The coordinator adopts the
     # semantic delta after checking the exact current ledger/base.
-    save(out/"queue.json",queue)
+    # Upload only new or updated public source-health proposals. Never echo
+    # a coordinator-owned receipt or task identifier into public artifacts.
+    changes={k:v for k,v in queue.items() if v!=original_queue.get(k)}
+    save(out/"queue.json",changes)
     report={"observed":now(),"mode":mode,"lanes":list(lanes),"registered":len(items),
             "new_jobs":new_jobs,"unchanged":sum(r["status"]=="unchanged" for r in results),
             "changed":sum(r["status"]=="changed" for r in results),

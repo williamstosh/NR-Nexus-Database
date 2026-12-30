@@ -27,7 +27,7 @@ source identity, revision, source evidence and task state. An existing
 research/implementation owner must be checked against the actual task and
 turn before resuming; never dispatch a duplicate because a wake occurred.
 A source-failure row records the real error and retry time; independent
-successful sources continue. No-change scans do not update the ledger.
+successful sources continue. No-change scans do not update the ledger. Only semantic deltas are emitted in public artifacts; coordinator-owned receipts and task identifiers are not echoed. Use an opaque public task reference in a public ledger, with private actual task/turn mapping in the authorized coordinator state.
 If an artifact has expired, reproduce its proposal from the pinned public
 revision; keep private evidence in the authorized private intake instead.
 
