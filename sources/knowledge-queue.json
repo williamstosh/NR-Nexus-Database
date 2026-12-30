@@ -1,4 +1,30 @@
 {
+  "0cccd5d342f121509d0f477fb41536388890e6a63c2006de92bdf6343d6875cd": {
+    "job_key": "0cccd5d342f121509d0f477fb41536388890e6a63c2006de92bdf6343d6875cd",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "astroval0/DLSSforASE",
+    "queries": [
+      "DLAA injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "1119cd32812ca06c85de09e7acdc3b82f6f387f6",
+    "semantic_digest": "b75e963d70b70b816e2c9964765dea6ded15e7814849e4a509e86789b399aceb",
+    "source_id": "github:1455438112",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "Apache-2.0",
+      "parent_id": null,
+      "project": "astroval0/DLSSforASE",
+      "source_id": "github:1455438112"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "111eb0c87965885706500a9bdef8836060bd3b7b607e244d711cac97d0dad0a3": {
     "job_key": "111eb0c87965885706500a9bdef8836060bd3b7b607e244d711cac97d0dad0a3",
     "kind": "source-retry",
@@ -12,6 +38,58 @@
     "semantic_digest": "2b8e5a213fd7d329cd6e9ab99815802976b0f54af9003e39f12a76296693d65f",
     "source_id": "mavismmg/mfgadaunlock-renodx",
     "state": "retry",
+    "task_id": null
+  },
+  "33597cc4954cfcc9adfa33e9b40fdb873f00dccc0e162fa45109748ff275e6cf": {
+    "job_key": "33597cc4954cfcc9adfa33e9b40fdb873f00dccc0e162fa45109748ff275e6cf",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "Husnainali66/dlss-5-injector-tool",
+    "queries": [
+      "DLAA injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "2ff40817c64636b845a24f67e23bf68d708b28b0",
+    "semantic_digest": "caf751e8b39d49f16758d0471a01513a5ca3954ea9b3c005ae4a569e38a0ad97",
+    "source_id": "github:1479147068",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "Husnainali66/dlss-5-injector-tool",
+      "source_id": "github:1479147068"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "35036a994bc1d23e00245154ea8bb3fb65133614bc07315ce6282318b1cbe01d": {
+    "job_key": "35036a994bc1d23e00245154ea8bb3fb65133614bc07315ce6282318b1cbe01d",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "pXius/fsr4_proton_util",
+    "queries": [
+      "FSR injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "37ac9fd45ff7ed0e299035406bf25ea9cf05cf50",
+    "semantic_digest": "2f3f9af3b9fa6e5f39acb8232f7b07a9d77d061d3a4c501dd79a182322621a65",
+    "source_id": "github:1141145637",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "pXius/fsr4_proton_util",
+      "source_id": "github:1141145637"
+    },
+    "state": "queued",
     "task_id": null
   },
   "3a8e83e2695257e9954049e0c6354773d7fa3d10aee18f73e0aec4d0679c6a08": {
@@ -35,6 +113,137 @@
       "parent_id": null,
       "project": "pavelcanton/DS5SenseLink",
       "source_id": "github:1474075841"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "444286471939ed8b2c38037c289dd211ff09500ae66e9153cefccc7fa5a4bf57": {
+    "job_key": "444286471939ed8b2c38037c289dd211ff09500ae66e9153cefccc7fa5a4bf57",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "Santhoshnadella/omniforge-0.1",
+    "queries": [
+      "FSR injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "24ceb90a6c70aae025564ae4b043bacd90e30314",
+    "semantic_digest": "def27de803fd8106dcf85679aa692c2319a8c7e5c040562c34ff4165e81f7c17",
+    "source_id": "github:1103008255",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "Santhoshnadella/omniforge-0.1",
+      "source_id": "github:1103008255"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "4896f7dc9b2f891deeaec89ced8952bc1585ff49fa5b88fb520449d6f93ba5ce": {
+    "job_key": "4896f7dc9b2f891deeaec89ced8952bc1585ff49fa5b88fb520449d6f93ba5ce",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "Insidently/FSR4-AutoInjector",
+    "queries": [
+      "FSR injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "efb3ffae433cd6ec0d3975a68597e9ceef874af3",
+    "semantic_digest": "19cca130a74451f2971b1b584909763f0b2a5e1ceba1d3002b8231dc45312fe6",
+    "source_id": "github:1158268386",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "Insidently/FSR4-AutoInjector",
+      "source_id": "github:1158268386"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "4c9f4d22e1b9813d48ee535b345ef954b10fdd1f2cbb6c788b939c51a74e40ef": {
+    "job_key": "4c9f4d22e1b9813d48ee535b345ef954b10fdd1f2cbb6c788b939c51a74e40ef",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "pepitopere666/pepitopere666.github.io",
+    "queries": [
+      "DLAA injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "644049ee23c9ea629ac2835e36f153a83c470622",
+    "semantic_digest": "c2d2c12919150410ead2870bc2fe0521e2a1470c0176479ab706004d5a7b11cb",
+    "source_id": "github:1153155227",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "pepitopere666/pepitopere666.github.io",
+      "source_id": "github:1153155227"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "4e7c9d109a6bb26ce4e738021ab69cf5d7f6f005842451b4a1719f7a7aa55d7c": {
+    "job_key": "4e7c9d109a6bb26ce4e738021ab69cf5d7f6f005842451b4a1719f7a7aa55d7c",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "Rayekkk/FSR4Injector",
+    "queries": [
+      "FSR injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "a8cd0269263865dc289a5a25ed9bf74569e49115",
+    "semantic_digest": "0bce4a1b86d960a50216ca45429fbf477f8e29fffc785a56f5b4d30f776bb502",
+    "source_id": "github:1432592047",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "Rayekkk/FSR4Injector",
+      "source_id": "github:1432592047"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "638aece6f5795516d7e2ba293790795c841deac3097b472a2fc9c843abc08d0c": {
+    "job_key": "638aece6f5795516d7e2ba293790795c841deac3097b472a2fc9c843abc08d0c",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "reiluisii/1-Click-DLSS5",
+    "queries": [
+      "DLSS DLAA injection",
+      "DLAA injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "c9ca8f4b797d028f967fc4819895bcac24d9f204",
+    "semantic_digest": "e5f23d8c35c35a94906333c35ac48028995888588d94c806529654a469f34ce9",
+    "source_id": "github:1350220289",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "reiluisii/1-Click-DLSS5",
+      "source_id": "github:1350220289"
     },
     "state": "queued",
     "task_id": null
@@ -81,6 +290,190 @@
     "state": "accepted",
     "task_id": null
   },
+  "779b57526eeea7c6734bf31414dc9be13a16dc31f1eee5874467a69bed88e5e6": {
+    "job_key": "779b57526eeea7c6734bf31414dc9be13a16dc31f1eee5874467a69bed88e5e6",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod",
+    "queries": [
+      "DLSS injection mod",
+      "DLSS DLAA injection",
+      "DLAA injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
+    "semantic_digest": "604b7b6ccca049c7ddad73aa03f3d27566d3015ab97da5e27534f28021ea9556",
+    "source_id": "github:1404396498",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod",
+      "source_id": "github:1404396498"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "7a92931f8eb75d32c38fb238b7a25724eae25dc6c1a7aa712170be1cb139704b": {
+    "job_key": "7a92931f8eb75d32c38fb238b7a25724eae25dc6c1a7aa712170be1cb139704b",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "itsmepixel-rgb/DLSS5-AutoBuilder",
+    "queries": [
+      "DLSS injection mod"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "a4a73db08fb561ddd422604cf8d50f81ef7e155d",
+    "semantic_digest": "ad27c3895724f8a764aeea242d2d4d53da88b3a45b6e653c3617e1710719a8d0",
+    "source_id": "github:1356402183",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "itsmepixel-rgb/DLSS5-AutoBuilder",
+      "source_id": "github:1356402183"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "989a2f4d9385f3979be557af1ea8bc05acb4eb3f3877c52b994ab1f24081180f": {
+    "job_key": "989a2f4d9385f3979be557af1ea8bc05acb4eb3f3877c52b994ab1f24081180f",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "postmetal/BattlesectorUpscaler",
+    "queries": [
+      "DLAA injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "6734eb41a3a3a8fd13436de56c935adaf481bdb6",
+    "semantic_digest": "0df78fb993ab21f358720cfb36e484476eff4775e4fa340081f28ac19b1f3b9c",
+    "source_id": "github:1447375145",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "postmetal/BattlesectorUpscaler",
+      "source_id": "github:1447375145"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "9c6ac709db5314a6c13ff1fc324d84ff3c1ec5e2c8c52c157aaaeef3c745248c": {
+    "job_key": "9c6ac709db5314a6c13ff1fc324d84ff3c1ec5e2c8c52c157aaaeef3c745248c",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "gustartzofficial-dev/fsr-injector-frontiers",
+    "queries": [
+      "FSR injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "a1aca4d20a4481edc3cbee13728de88e68f97652",
+    "semantic_digest": "29266746cc95256ba860a46c76bce2fdd9882d36c45d11cbaec70c30868cf545",
+    "source_id": "github:1278628003",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "gustartzofficial-dev/fsr-injector-frontiers",
+      "source_id": "github:1278628003"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "a02f5dd966168d2da194dd9996cb3d5fb0faf6ec8ca5db8510b8eb50c3fcd87b": {
+    "job_key": "a02f5dd966168d2da194dd9996cb3d5fb0faf6ec8ca5db8510b8eb50c3fcd87b",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "MosIbOad/perfoverlay",
+    "queries": [
+      "XeSS injection"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "158c4fa34cd51b176f9e8ab9a41bd540dba7029a",
+    "semantic_digest": "4c8d6ca970a3bde5426048f96e26978b9a16f2d05341cfa6a3f239e718c72f4d",
+    "source_id": "github:1462059900",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "MosIbOad/perfoverlay",
+      "source_id": "github:1462059900"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "ab48db7e0286813cdb67a9fd10057637462bdc870f7693f389f94d1f1f89fd11": {
+    "job_key": "ab48db7e0286813cdb67a9fd10057637462bdc870f7693f389f94d1f1f89fd11",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "gustartzofficial-dev/fsr-injector",
+    "queries": [
+      "FSR injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "a6bef9dcc1446591faa1c0dfe2b2015c8cbf54b4",
+    "semantic_digest": "279c648f61dfe3e1fb1649873dd1b83676c9b6a378e0a66bf00616e6211c09ae",
+    "source_id": "github:1273503679",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "gustartzofficial-dev/fsr-injector",
+      "source_id": "github:1273503679"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "bb58242aab2cbfde28b9da6368f91af9825d0b1125dcfb875cb8f039a981b38d": {
+    "job_key": "bb58242aab2cbfde28b9da6368f91af9825d0b1125dcfb875cb8f039a981b38d",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "Darkatek7/ps5-fsr-framegen",
+    "queries": [
+      "FSR injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "a82576b3632d2269cfc4de98281243e21b7440e5",
+    "semantic_digest": "b8f4a104f0098c2f0f2ecf5918b174ba6bb0876796ca0c99cf43a56652ccb4e2",
+    "source_id": "github:1478753340",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "Darkatek7/ps5-fsr-framegen",
+      "source_id": "github:1478753340"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "cf667fa00601b8d82c903df4d2c9bf8f69b0dfa538ea8ca70e203ad31297a766": {
     "job_key": "cf667fa00601b8d82c903df4d2c9bf8f69b0dfa538ea8ca70e203ad31297a766",
     "kind": "new-source",
@@ -102,6 +495,32 @@
       "parent_id": null,
       "project": "denton21/totk-dualsense",
       "source_id": "github:1446103743"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "d1bdf6b4ef78689ae7d5aff87e4ca9c136ac475acecfe5a17ced81f07fe65ef2": {
+    "job_key": "d1bdf6b4ef78689ae7d5aff87e4ca9c136ac475acecfe5a17ced81f07fe65ef2",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "DSeaStar/acs-shadows-dlss5",
+    "queries": [
+      "DLSS injection mod"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "6a8383086b80520a6573447c693c1730d023b074",
+    "semantic_digest": "7c5343aa945d62ce0b469c4f46c924663c6ac8ef1981cf4c8008b278662b8305",
+    "source_id": "github:1373415535",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "DSeaStar/acs-shadows-dlss5",
+      "source_id": "github:1373415535"
     },
     "state": "queued",
     "task_id": null
@@ -152,6 +571,34 @@
       "parent_id": null,
       "project": "Adudumax/DualSense-Gamepad-Assist",
       "source_id": "github:1257082170"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "fb3b7debaba5686448d4194dfaba06430f931139ad343c14b4c73175e2a482b2": {
+    "job_key": "fb3b7debaba5686448d4194dfaba06430f931139ad343c14b4c73175e2a482b2",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:28:21.592437+00:00",
+    "pinned": null,
+    "project": "pepitopere666/ETS2-ATS-DLAA-DLSS-Injection-Mod",
+    "queries": [
+      "DLSS injection mod",
+      "DLSS DLAA injection",
+      "DLAA injector"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "7e1395fc59448301b7a8b239f2507b7ce45e256a",
+    "semantic_digest": "42813ce7f3260b050735929689db344efcffe6498df5f4d1d600cf2438614333",
+    "source_id": "github:1153154338",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "pepitopere666/ETS2-ATS-DLAA-DLSS-Injection-Mod",
+      "source_id": "github:1153154338"
     },
     "state": "queued",
     "task_id": null
