@@ -46,6 +46,8 @@ are GPL sources of technical observations. No GPL source code is imported by the
 adapters. [MHW-FSR](https://github.com/kooten111/MHW-FSR) is a BSD-2-Clause
 reference by odt1. Records with no identifiable license provide context only.
 
+[JRDevo's ETS2 / ATS DLAA & DLSS Injection Mod](https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/tree/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b) is a technical reference under the [PolyForm Noncommercial License 1.0.0](https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/LICENSE.md). The independent `community_prism3d.py` reader records factual shader identities, resource locations, depth partitioning and reconstruction observations. It does not import or distribute upstream source code, shaders, binary files or game captures. The observations remain research or learning candidates until Nexus verifies actual consumption.
+
 ### Components described by the upstream projects
 
 The research records describe rendering behavior. They do not distribute
@@ -73,6 +75,9 @@ Clarity contributors, Skyrim Upscaler (PureDark and Tim), WotR Upscaler
 AeonSR (Barbatos AWLS) and OpenNR (cLohan). Individual headers and secondary
 components remain subject to their respective terms.
 
+- [Unity Post-processing Stack 1.0.4](https://github.com/Unity-Technologies/PostProcessing/tree/f27e035990bdcc612289e30aba4e24dedc98e273/PostProcessing).
+  The offline extractor records the jitter convention in `TaaComponent.cs` and `TAA.cginc`.
+  Shader fingerprints and buffer locations come from independent Nexus captures.
 - [MFG Unlocker](https://github.com/dashdogy/MFG-Unlocker/tree/e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1/source/native/scene_feed)
   and [RenoDX MFG Unlock](https://github.com/mavismmg/MFGAdaUnlock-RenoDx/tree/069406c58848c7e30b2ed96481260f4c5c33ec2c/src/addons/mfgunlock/scene_feed).
   The latter incorporates MFG Unlocker at [18bd782](https://github.com/dashdogy/MFG-Unlocker/tree/18bd782e0155c2b9382e2cd41a5799ed718916d2).
@@ -90,6 +95,8 @@ components remain subject to their respective terms.
   `tools/wiki.py` adds measured results to the Wiki draft.
 
 MIT License
+
+Copyright (c) 2014-2017, Unity Technologies
 
 Copyright (c) 2026 Michael Robles
 

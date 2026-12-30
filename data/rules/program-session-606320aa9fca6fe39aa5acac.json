@@ -1,0 +1,51 @@
+{
+  "game_id": "mafia-definitive-edition",
+  "api": "dx11",
+  "route": "native",
+  "engine": "Unknown",
+  "game_build": "1.0.0.1",
+  "layout": "1416c5a5099d402a",
+  "match": {},
+  "fields": [
+    {
+      "field": "hudless",
+      "format": 28,
+      "method": "layer.capture",
+      "value": "layer.capture",
+      "words": [
+        1,
+        0
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "nexus",
+        "evidence_ids": [
+          "mafia-de-20261230-hud-learning",
+          "mafia-de-20261230-hud-restart",
+          "raw-3604cd7cfbcc5e2d803b315d",
+          "verified-calibration-4e4ba889de4759a3d5d2fc77e90a43901857b462e2928f053ec457abecdb7f10",
+          "verified-calibration-cec712d53ecc260027fc33b5a5f68ece8b2a0af521769fe2658001da3368d66e"
+        ],
+        "verified_sessions": 2,
+        "layout": "1416c5a5099d402a",
+        "last_verified_at": "2026-12-30",
+        "contradictions": 0
+      }
+    }
+  ],
+  "revision": 1,
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_layer_rule.hpp",
+      "commit": "06f87e158766ab2e54e2ed291bae28d7720bead4",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    }
+  ],
+  "rule_id": "program-session-606320aa9fca6fe39aa5acac"
+}

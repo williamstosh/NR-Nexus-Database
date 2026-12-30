@@ -5665,7 +5665,7 @@
         ]
       },
       "mafia-definitive-edition-ps-taa-37b05605": {
-        "fact_digest": "c1325dc7b414b3dd2c2228dd796d51ee9f49e50ce0e19880d4a5aae54073ef83",
+        "fact_digest": "fde3ec5a789d64dbd40a3f6678e3c020924fb044e185c02d2d2af3cb614910b2",
         "fields": [
           {
             "id": "raw-2413db2f8ce64c9cc9863fc9",
@@ -5686,7 +5686,25 @@
             "state": "direct"
           },
           {
-            "id": "raw-d33dbfb93b810451755a3fb0",
+            "id": "raw-e8d7ed6afa3b014baef799db",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-dx11-ps-0013937e4683daf6",
+              "program-dx11-ps-01ffc50e534a62c3"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-12bd1d768a64e11579c36616",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-dx11-ps-0013937e4683daf6",
+              "program-dx11-ps-01ffc50e534a62c3"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-a8b30b201a87329c54edb6f3",
             "reason": "Equivalent source binding and reader",
             "rules": [
               "program-dx11-ps-0013937e4683daf6",
@@ -25144,6 +25162,111 @@
         ]
       }
     },
+    "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod": {
+      "ats-pre-taa-color": {
+        "fact_digest": "50cb6a8b8d6bf391616877462ad7fcc305cc07fa75d33290cfdecbc696b5b30f",
+        "fields": [
+          {
+            "id": "raw-f8e848729eb276ee10634fb4",
+            "reason": "Source binding can guide discovery but still needs live disambiguation",
+            "rules": [
+              "program-dx11-ps-dabe338ab7cd002b"
+            ],
+            "state": "learning"
+          },
+          {
+            "id": "raw-0450e42dddae2620dbd670fb",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "ats-taa-resolve": {
+        "fact_digest": "eaaa706fa5804e4bbaaa0a0c134cd36cb55c25ce27f9b79f331d50f0b2ccea10",
+        "fields": [
+          {
+            "id": "raw-b80d16cd48a765fbbbdf22c3",
+            "reason": "Source binding can guide discovery but still needs live disambiguation",
+            "rules": [
+              "program-dx11-ps-0cb91343b7b0a06d"
+            ],
+            "state": "learning"
+          },
+          {
+            "id": "raw-b5bcc89a3b530a90e48389e3",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-fed7c1d03dbde0003499c78c",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-6bfc7d1881d62a71db3dce19",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "ets2-flat-scene-guides": {
+        "fact_digest": "5ef1985ee9fc3fe6a3fdf00068247f1704bd03b4bc70e397da686dddd46e9561",
+        "fields": [
+          {
+            "id": "raw-26930688ebc2bc2644f88b78",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-82b8c19f6833959f7553dfa2",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-9bb7bd897baf65ba98a53e95",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-d56997bc6c591c8d42791eaa",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-6c1c47f0ef88a708ee426114",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-56e0647cf130fc2aa72ff5bc",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-e9c1648d71880549f9b78439",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-c466f2992691c6cd78cda9bf",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      }
+    },
     "Malla-h/WotRUpscaler": {
       "wotr-after-post": {
         "fact_digest": "4878cd6fd8a7cb91dbfafaf7da499d3c0967a1f005e09f60eb956617b4304a0c",
@@ -25809,6 +25932,32 @@
           },
           {
             "id": "raw-d89b662ac5267bd52a91438d",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      }
+    },
+    "Unity-Technologies/PostProcessing": {
+      "pps-v1-taa": {
+        "fact_digest": "48edc57e83496dea670887c759b0a849bd5ef857a404f816727fa380072c8268",
+        "fields": [
+          {
+            "id": "raw-4d5d7788334d5069638de08b",
+            "reason": "Encoding recipe joined to the source view",
+            "rules": [
+              "program-dx11-ps-556a238a38d74d98"
+            ],
+            "state": "existing"
+          }
+        ]
+      },
+      "pps-v1-taa-transparent-projection-lifecycle": {
+        "fact_digest": "8281eaffd4a279dff449c36503d2906a90d57f6d8a07bf538d313e33ebcc3a78",
+        "fields": [
+          {
+            "id": "raw-41d456a1c1ba0c11ac027802",
             "reason": "Dynamic computation or pass association",
             "rules": [],
             "state": "algorithm"
@@ -35420,6 +35569,68 @@
           }
         ]
       },
+      "session-341a7bb15226839c918c9944": {
+        "fact_digest": "39a2fa9247ed912c326a81ec29c45631b8413cc26140126899a1c33e528cf04d",
+        "fields": [
+          {
+            "consumptions": [
+              {
+                "binding": "motion",
+                "catalog_version": 9,
+                "consumers": [
+                  "sr"
+                ],
+                "direct": true,
+                "field": "motion",
+                "format": 10,
+                "measurement": "nexus-scene-feed-cost-003823a9bc9cb0736a2926b7",
+                "method": "shader.srv",
+                "reading_digest": "41c8bfc5b0b9cfd17f918395420aa3d26c16ef8821281abc88aeedd76a23c1b9",
+                "report": "mafia-de-20261230-hud-learning",
+                "revision": 2,
+                "rule_id": "program-dx11-ps-0013937e4683daf6",
+                "source": "shared"
+              },
+              {
+                "binding": "motion",
+                "catalog_version": 9,
+                "consumers": [
+                  "sr"
+                ],
+                "direct": true,
+                "field": "motion",
+                "format": 10,
+                "measurement": "nexus-scene-feed-cost-31c5c4efebb5bee6a62af529",
+                "method": "shader.srv",
+                "reading_digest": "41c8bfc5b0b9cfd17f918395420aa3d26c16ef8821281abc88aeedd76a23c1b9",
+                "report": "mafia-de-20261230-hud-restart",
+                "revision": 2,
+                "rule_id": "program-dx11-ps-0013937e4683daf6",
+                "source": "shared"
+              }
+            ],
+            "id": "raw-aadce714d110791ce0e82a6c",
+            "reason": "Shared reading observed at the consumer",
+            "rules": [
+              "program-dx11-ps-0013937e4683daf6"
+            ],
+            "state": "existing"
+          }
+        ]
+      },
+      "session-606320aa9fca6fe39aa5acac": {
+        "fact_digest": "85d42f726028b0c3f566afe7daa1d26f862700d573db60965e09e19d0cf09a11",
+        "fields": [
+          {
+            "id": "raw-3604cd7cfbcc5e2d803b315d",
+            "reason": "Observed producer binding",
+            "rules": [
+              "program-session-606320aa9fca6fe39aa5acac"
+            ],
+            "state": "direct"
+          }
+        ]
+      },
       "session-63d8d3959ac238edb9ef4cbc": {
         "fact_digest": "9139a95317919bddb361dcfb6412447c3a507a5ba3632f691f88cb9bd6f91555",
         "fields": [
@@ -35444,6 +35655,19 @@
             "reason": "Observed producer binding",
             "rules": [
               "program-session-63d8d3959ac238edb9ef4cbc"
+            ],
+            "state": "direct"
+          }
+        ]
+      },
+      "session-63d8d3959ac238edb9ef4cbc-24663ad936e905474282da7f2c405f027cb01723": {
+        "fact_digest": "829ac002b9952f2c9b20662d67f99c4b5491abbc62c870543a43f16615b71180",
+        "fields": [
+          {
+            "id": "raw-899b4538d463b5767998648b",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-dx11-ps-556a238a38d74d98"
             ],
             "state": "direct"
           }

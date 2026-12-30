@@ -21964,8 +21964,8 @@
       "version": 2
     },
     "mafia-definitive-edition-ps-taa-37b05605": {
-      "dependency_digest": "aebc54d03f01d1f59cc63e1b07b52be436305d5a7acdc71e0a862cfe73e3e70b",
-      "fact_digest": "c1325dc7b414b3dd2c2228dd796d51ee9f49e50ce0e19880d4a5aae54073ef83",
+      "dependency_digest": "669b5a16a6ae1211e383d91102b8d548f58a6b740fa66ce293055f5fa115d291",
+      "fact_digest": "fde3ec5a789d64dbd40a3f6678e3c020924fb044e185c02d2d2af3cb614910b2",
       "facts": {
         "api": "dx11",
         "authors": [
@@ -22015,10 +22015,27 @@
           },
           {
             "detail": {
-              "scope": "Automatic variant. Preserve manual slot overrides and validate dimensions."
+              "channels": "xy",
+              "check_view": "Source/Games/Mafia Definitive Edition/taa_inputs.h",
+              "convention": "current-to-previous",
+              "coverage_line": 45,
+              "default_line": 125,
+              "equation_line": 574,
+              "format_line": 28,
+              "mvs_jittered": false,
+              "scope": "Automatic variant. Preserve manual slot overrides and validate dimensions.",
+              "settings": "Source/Core/includes/super_resolution.h",
+              "static_line": 38,
+              "submit_line": 2152,
+              "unit_lines": [
+                2116,
+                2117
+              ],
+              "units": "uv",
+              "zero_is_stationary": true
             },
             "field": "motion",
-            "format": 0,
+            "format": 10,
             "kind": "binding",
             "line": 2050,
             "method": "shader.srv",
@@ -22027,9 +22044,48 @@
               "basis": "source-artifact",
               "score": 96
             },
-            "value": "srv",
+            "value": "srv.xy.uv++.dense.unjittered",
             "words": [
               2
+            ]
+          },
+          {
+            "detail": {
+              "layout_line": 14
+            },
+            "field": "history",
+            "format": 0,
+            "kind": "binding",
+            "line": 2039,
+            "method": "shader.srv",
+            "path": "Source/Games/Mafia Definitive Edition/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "srv",
+            "words": [
+              1
+            ]
+          },
+          {
+            "detail": {
+              "slot_line": 2169
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 2196,
+            "method": "shader.cbv",
+            "path": "Source/Games/Mafia Definitive Edition/main.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "pixels++",
+            "words": [
+              0,
+              128
             ]
           }
         ],
@@ -22055,7 +22111,9 @@
         "paths": [
           "Source/Core/core.hpp",
           "Source/Core/includes/shaders.h",
-          "Source/Games/Mafia Definitive Edition/main.cpp"
+          "Source/Core/includes/super_resolution.h",
+          "Source/Games/Mafia Definitive Edition/main.cpp",
+          "Source/Games/Mafia Definitive Edition/taa_inputs.h"
         ],
         "reason": "Original game shader branch and view access. Resource roles do not imply a decoded or valid frame.",
         "route": "native"
@@ -22064,7 +22122,9 @@
         "LICENSE.md",
         "Source/Core/core.hpp",
         "Source/Core/includes/shaders.h",
-        "Source/Games/Mafia Definitive Edition/main.cpp"
+        "Source/Core/includes/super_resolution.h",
+        "Source/Games/Mafia Definitive Edition/main.cpp",
+        "Source/Games/Mafia Definitive Edition/taa_inputs.h"
       ],
       "source_commit": "78405c46ec4284362dccd22bf12d4e78287a30c7",
       "version": 2

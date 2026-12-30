@@ -1,0 +1,110 @@
+{
+  "commit": "933df236f509ed64ae5763ed57af33f2342cd1c2",
+  "extractor": "community_unity",
+  "files": {
+    "LICENSE": "855825c368e58714d1b66ca4735525e58249e154c8178818be211463721bb855",
+    "PostProcessing/Resources/Shaders/TAA.cginc": "5e5bb8256035c77850b10488ca3b087c5d44a6609035837bed55bbf1fef28800",
+    "PostProcessing/Runtime/Components/TaaComponent.cs": "dc91fb9e983a4d851f9dc74e8ef5f6a39678d325ac8854b5444624951dce4c0a"
+  },
+  "jobs": {
+    "pps-v1-taa": {
+      "dependency_digest": "ea4958f08646cab85df31b903cba2c70e4790912bd5b62e073acfd94cbfa9f1e",
+      "fact_digest": "48edc57e83496dea670887c759b0a849bd5ef857a404f816727fa380072c8268",
+      "facts": {
+        "api": null,
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "bases": [
+                2,
+                3
+              ],
+              "flip_y": "top-origin-negative-texel-height",
+              "period": 8,
+              "units": "uv"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 133,
+            "path": "PostProcessing/Resources/Shaders/TAA.cginc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "current-uv-minus-jitter"
+          }
+        ],
+        "game_id": null,
+        "id": "pps-v1-taa",
+        "license": "MIT",
+        "match": {
+          "pass_kind": "taa",
+          "stage": "ps"
+        },
+        "name": "Post-processing Stack v1",
+        "paths": [
+          "PostProcessing/Runtime/Components/TaaComponent.cs",
+          "PostProcessing/Resources/Shaders/TAA.cginc"
+        ],
+        "reason": "The main texture sample subtracts the normalized projection offset. A top-origin texture with negative texel height reverses the Y correction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "PostProcessing/Resources/Shaders/TAA.cginc",
+        "PostProcessing/Runtime/Components/TaaComponent.cs"
+      ],
+      "source_commit": "f27e035990bdcc612289e30aba4e24dedc98e273",
+      "version": 1
+    },
+    "pps-v1-taa-transparent-projection-lifecycle": {
+      "dependency_digest": "c6d266c7ef007c7cc99e4ee5dc8873557d865a54ff31af656d0f879b98c755fe",
+      "fact_digest": "8281eaffd4a279dff449c36503d2906a90d57f6d8a07bf538d313e33ebcc3a78",
+      "facts": {
+        "api": null,
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "during_projection": false,
+              "on_disable": true,
+              "source_only": true,
+              "unity_define": "UNITY_5_5_OR_NEWER"
+            },
+            "field": "transparent_projection_lifecycle",
+            "kind": "algorithm",
+            "line": 206,
+            "path": "PostProcessing/Runtime/Components/TaaComponent.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "restore-transparent-jittered-projection-on-disable"
+          }
+        ],
+        "game_id": null,
+        "id": "pps-v1-taa-transparent-projection-lifecycle",
+        "license": "MIT",
+        "match": {
+          "pass_kind": "taa",
+          "stage": "ps"
+        },
+        "name": "Post-processing Stack v1",
+        "paths": [
+          "PostProcessing/Runtime/Components/TaaComponent.cs"
+        ],
+        "reason": "The source disables jittered projection for transparency while setting TAA projection and restores it on disable.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "PostProcessing/Runtime/Components/TaaComponent.cs"
+      ],
+      "source_commit": "933df236f509ed64ae5763ed57af33f2342cd1c2",
+      "version": 1
+    }
+  },
+  "repository": "Unity-Technologies/PostProcessing",
+  "schema_version": 1
+}

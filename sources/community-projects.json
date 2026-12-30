@@ -2,6 +2,7 @@
   "Filoppi/Luma-Framework": "main",
   "Gabarsolon/dlss-addons": "main",
   "cdozdil/UnityUpscalerBridge": "master",
+  "Unity-Technologies/PostProcessing": "v1",
   "MasterBerkay/styx2-upscaler": "master",
   "masonpetrosky/EldenRingDLSS": "main",
   "umairBinMohammad/grb-dlss": "main",
@@ -68,5 +69,6 @@
   "GreatDanish1026/VisageDLSS": "main",
   "GreatDanish1026/RE4DLSS": "main",
   "BarbatosAWLS/AeonSR": "main",
-  "zmodelerlover/OpenNR-ReShade": "master"
+  "zmodelerlover/OpenNR-ReShade": "master",
+  "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod": "main"
 }

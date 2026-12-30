@@ -1,0 +1,71 @@
+{
+  "rule_id": "program-dx11-ps-556a238a38d74d98",
+  "revision": 1,
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Unity",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "crc32",
+      "hash": "df04e04d"
+    },
+    "pass": "taa"
+  },
+  "layout": "556a238a38d74d98",
+  "fields": [
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "uv--",
+      "words": [
+        0,
+        96
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "556a238a38d74d98",
+        "evidence_ids": [
+          "raw-4d5d7788334d5069638de08b",
+          "raw-899b4538d463b5767998648b"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-30",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "williamstosh/DLSS5-NR-Nexus",
+      "path": "temporal/scene_capture_dx11.hpp",
+      "commit": "24663ad936e905474282da7f2c405f027cb01723",
+      "license": "MIT",
+      "extractor": "research/research_sessions/1",
+      "version": 1
+    },
+    {
+      "project": "Unity-Technologies/PostProcessing",
+      "path": "PostProcessing/Resources/Shaders/TAA.cginc",
+      "commit": "f27e035990bdcc612289e30aba4e24dedc98e273",
+      "license": "MIT",
+      "extractor": "research/community_unity/1",
+      "version": 1
+    }
+  ]
+}

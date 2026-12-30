@@ -1,0 +1,27 @@
+{
+  "game_id": "american-truck-simulator",
+  "name": {
+    "en": "American Truck Simulator",
+    "zh": "American Truck Simulator"
+  },
+  "app_id": "270880",
+  "platforms": [
+    "steam"
+  ],
+  "executables": [
+    "amtrucks.exe"
+  ],
+  "engine": "Prism3D",
+  "engine_version": null,
+  "apis": [
+    "dx11"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-dx11-ps-0cb91343b7b0a06d",
+    "program-dx11-ps-dabe338ab7cd002b"
+  ]
+}

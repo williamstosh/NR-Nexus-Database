@@ -77,6 +77,15 @@ reconstruction, history continuity and the decision to replace a pass remain wit
 CRC32 and FNV-1a over the full DXBC use separate keys. A shader length recorded in `match`
 describes the observation. The structural key excludes pool dimensions and addresses.
 
+For the two Mafia: Definitive Edition TAA pixel shaders, [37b05605](../data/rules/program-dx11-ps-01ffc50e534a62c3.json)
+and [7b9b914f](../data/rules/program-dx11-ps-0013937e4683daf6.json), revision 2 reads current color at
+`t0`, history at `t1` and RGBA16F motion at `t2`. The reading `srv.xy.uv++.dense.unjittered`
+means that adding XY to the current UV gives the previous UV. A zero vector means stationary.
+The vectors exclude jitter. The current pixel jitter is in PS `b0` at byte offset 128, with
+both signs preserved. Plain `srv.xy.uv++` makes no claim about coverage or jitter.
+These bindings come from [Luma's source](../sources/research/Filoppi--Luma-Framework.json) and
+add no measured Nexus sessions.
+
 ### One shader rule in two games
 
 In catalog v8, only Stray's profile lists the [UE4 compute shader rule](../data/rules/program-dx11-cs-16f3a47861b8970f.json)
@@ -119,6 +128,29 @@ complete motion field. Keep an ambiguous receipt as an observation. A report alo
 `--report`. Repeat this option for additional reports. Review the sanitized candidate and preview.
 Rerun the last command with `--apply` to adopt them together. Recompile existing observations without the
 original recordings when readers change. The runtime snapshot contains only the resulting catalog.
+
+The [Mafia: Definitive Edition pre-overlay reading](../data/rules/program-session-606320aa9fca6fe39aa5acac.json)
+matches EXE `1.0.0.1`, native DX11 and layout `1416c5a5099d402a`. The reports keep Steam build
+`16502642` in `settings.steam_build_id`. The local score rose from
+[88 on the first launch](../data/reports/mafia-de-20261230-hud-learning.json) to
+[96 on restart](../data/reports/mafia-de-20261230-hud-restart.json). Both Raw samples use the final
+cache score. Each launch contributed one distinct `layer.capture` calibration. The separate SR
+receipts identify the shared motion binding.
+
+For a captured shader location, use the same selection manifest with `bindings` under the
+reviewed layout. Each entry contains a typed reading, an anonymous `detail.measurement` summary with a frame count (`frames`)
+and the `detail.semantic_evidence` ID of the matching upstream algorithm. Record the shader
+signature in `match` and cite the capture code under `sources`. Leave `sessions` empty if the
+capture has no calibration or consumer receipt. Recheck the binding if the underlying algorithm changes.
+
+For example, [Unity Post-processing Stack 1.0.4](../sources/research/Unity-Technologies--PostProcessing.json)
+normalizes the projection offset by the render extent. In The Forest, DX11 pixel shader CRC32
+`df04e04d` carried the uncentered offset in `b0` at byte 96 for two eight-frame cycles.
+Both image axes moved opposite to the stored offset. The `uv--` reading negates both axes
+and scales by render width and height. The observed texture had positive texel height.
+A separate run with the [v11 shader rule](../data/rules/program-dx11-ps-556a238a38d74d98.json)
+matched the eight-phase sequence on all 10,647 jitter pairs forwarded to DLSS, including
+1,331 valid zero pairs. This transfer check adds no calibration to the rule.
 
 ### Field evidence
 
@@ -235,6 +267,8 @@ python -B -m unittest discover -s tests -p "test_upstream*.py"
 
 DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。相机重建、历史连续性、是否替换 Pass 仍由运行时负责。CRC32 和 FNV-1a 对完整 DXBC 分别计算，使用不同键。`match` 中的着色器长度描述样本，结构键排除资源池尺寸与地址。
 
+《四海兄弟：最终版》两条 TAA 像素着色器规则 [37b05605](../data/rules/program-dx11-ps-01ffc50e534a62c3.json) 和 [7b9b914f](../data/rules/program-dx11-ps-0013937e4683daf6.json) 的第 2 版从 `t0` 读取当前颜色、`t1` 读取历史、`t2` 读取 RGBA16F 运动。`srv.xy.uv++.dense.unjittered` 表示当前 UV 加上 XY 得到前帧 UV，零向量表示静止，向量不含抖动。当前帧抖动从 PS `b0` 的字节偏移 128 处读取，单位为像素，两轴保留原符号。普通 `srv.xy.uv++` 不指定覆盖率或抖动语义。以上绑定来自 [Luma 源码](../sources/research/Filoppi--Luma-Framework.json)，不增加 Nexus 实测会话数。
+
 ### 两款游戏共用一条着色器规则
 
 在 v8 中，只有《迷失》的档案列出 [FNV-1a 为 `37876d91` 的 UE4 计算着色器规则](../data/rules/program-dx11-cs-16f3a47861b8970f.json)。这条规则的第 1 版按着色器匹配，《女鬼桥》命中相同 TAAU Pass 时也复用了该读法。两款游戏均走原生 DX11。下表按基础帧去重，仅统计 NR、SR、FG 在同一输出的同一帧都有 `t2` 深度直取回执的交集。
@@ -253,6 +287,12 @@ DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。
 按上方英文示例先用 `import_nexus.py` 核对时段和报告，再用 `research_sessions.py` 生成脱敏候选。工具按对应提交核对引用文件，投影时与当前研究档案合并，按启动归集独立证据。需要单独生成合并候选时可用 `--base`。继承的证明和实际消费回执均不增加校准次数。反向索引仅在历史读法唯一匹配时关联到具体规则修订，有歧义的回执保留为观测。例如 `object_input` 表示参与重建的物体运动，不能据此判定整幅运动场的来源。
 
 单独收录报告只需传入 `--report`，多份报告可重复指定。核实候选和预览后给最后一条命令加上 `--apply` 一并收录。后续读取器变化可直接重新转换已有事实，运行快照只包含生成的目录数据。
+
+[《四海兄弟：最终版》界面叠加前的画面读法](../data/rules/program-session-606320aa9fca6fe39aa5acac.json)匹配 EXE 版本 `1.0.0.1`、原生 DX11 和布局 `1416c5a5099d402a`。报告在 `settings.steam_build_id` 保留 Steam 构建号 `16502642`。本地分数从[首次启动的 88 分](../data/reports/mafia-de-20261230-hud-learning.json)升至[再次启动的 96 分](../data/reports/mafia-de-20261230-hud-restart.json)。两个 Raw 样本都读取最终缓存分数，每次启动各贡献一次独立的 `layer.capture` 校准。另行记录的 SR 回执对应共享运动绑定。
+
+实测着色器位置沿用同一选择清单，在核实的布局下填写 `bindings`。每项包含字段读法、带帧数 `frames` 的匿名实测摘要 `detail.measurement` 和对应上游算法的 `detail.semantic_evidence` 编号。在 `match` 填写着色器签名，在 `sources` 标注采集代码。没有校准或消费者回执的采集将 `sessions` 留为空数组。上游算法变化后重新核对对应绑定。
+
+以 [Unity Post-processing Stack 1.0.4](../sources/research/Unity-Technologies--PostProcessing.json) 为例，投影偏移按渲染宽高归一化。《森林》的 DX11 像素着色器 CRC32 为 `df04e04d`。连续两个八帧周期中，未经居中处理的偏移位于 `b0` 的字节偏移 96 处。实测纹素高度为正，画面在两轴上的位移均与常量方向相反，因此 `uv--` 按渲染宽高还原像素量并对两轴取反。另一次实机运行使用 [v11 着色器规则](../data/rules/program-dx11-ps-556a238a38d74d98.json)，传给 DLSS 的 10,647 组抖动值均符合该八相序列，其中 1,331 组为有效零值。此次传递验证不增加规则校准次数。
 
 ### 字段证据
 
