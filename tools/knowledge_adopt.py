@@ -102,13 +102,19 @@ def adopt(root, journal, candidate, review, branch=None):
                and isinstance(review.get("reviewer"),str) and bool(review["reviewer"].strip())
                and isinstance(review.get("proof_refs"),list) and bool(review["proof_refs"]),
                "stale or incomplete source-review receipt")
-    if project not in projects:
+    new_project=project not in projects
+    old_pin=pins.get(project)
+    if new_project:
         db.require(isinstance(branch,str) and branch.strip(),"new source needs its exact tracking branch")
         projects[project]=branch
     pins[project]=sha
     changes=[]
-    for path,payload in ((raw_path,research.encode(candidate)),(projects_path,research.encode(projects)),
-                         (pins_path,research.encode(pins))):
+    targets=[(raw_path,research.encode(candidate))]
+    if new_project:
+        targets.append((projects_path,research.encode(projects)))
+    if old_pin!=sha:
+        targets.append((pins_path,research.encode(pins)))
+    for path,payload in targets:
         before=data(path)
         if before!=payload:
             changes.append((path,before,payload))
