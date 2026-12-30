@@ -28,6 +28,61 @@
     "state": "queued",
     "task_id": null
   },
+  "0a871dde9c92ce8f6e6b864d90d7cd24484bf2b8b33caf64b46e0ff677b12341": {
+    "job_key": "0a871dde9c92ce8f6e6b864d90d7cd24484bf2b8b33caf64b46e0ff677b12341",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.256300+00:00",
+    "pinned": null,
+    "project": "niczapol/dmc5-dualsense-mod",
+    "queries": [
+      "REFramework DualSense"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "7a3dd8acbda482296d0db340e2d14502f92a687a",
+    "semantic_digest": "6964873f6f0d86870d92966efec437f629ee5708fdffb3692bae7145a3a1eb47",
+    "source_id": "github:1345305092",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "niczapol/dmc5-dualsense-mod",
+      "source_id": "github:1345305092"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "0ba22dfa7a4d9fd6721b3c9bdde038c7e6f0226d869dbf1456135f73a759ee4a": {
+    "job_key": "0ba22dfa7a4d9fd6721b3c9bdde038c7e6f0226d869dbf1456135f73a759ee4a",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T18:16:33.322539+00:00",
+    "pinned": null,
+    "project": "djules75/OFXR-Bridge",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "7d04add7fde5cdf63f947623732bc031cde6bf07",
+        "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod"
+      }
+    ],
+    "revision": "d5bfb39727eff7856d54c2a123bdc8061c1774c4",
+    "semantic_digest": "acb3df7b25480b24c493db3ee574404fe691429dc02a7ddbef5453cdc3e716c6",
+    "source_id": "github:1358317548",
+    "source_identity": {
+      "branch": "main",
+      "fork": true,
+      "license_hint": "GPL-3.0",
+      "parent_id": 1357676444,
+      "project": "djules75/OFXR-Bridge",
+      "source_id": "github:1358317548"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "0cccd5d342f121509d0f477fb41536388890e6a63c2006de92bdf6343d6875cd": {
     "job_key": "0cccd5d342f121509d0f477fb41536388890e6a63c2006de92bdf6343d6875cd",
     "kind": "new-source",
@@ -321,6 +376,32 @@
     "state": "queued",
     "task_id": null
   },
+  "2467599bfa7c5e4690ee11bc93df65d2312a4dfc8f9d3b081e6528d61fa85528": {
+    "job_key": "2467599bfa7c5e4690ee11bc93df65d2312a4dfc8f9d3b081e6528d61fa85528",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.262930+00:00",
+    "pinned": null,
+    "project": "ds4windows-pc/ds4windows-ps4",
+    "queries": [
+      "DualShock XInput controller mapping"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "3479c8f2b623808a7322c479395bb15df9466d24",
+    "semantic_digest": "20166be8b1691f8a16344f14f49d8fe007cc263c8fba80b9a16b173c76e00ddc",
+    "source_id": "github:1433290421",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "ds4windows-pc/ds4windows-ps4",
+      "source_id": "github:1433290421"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "2a49f3b2a2ed5812cdf960db443bff21de0a70a52f911f4e3065b3bacca4facf": {
     "job_key": "2a49f3b2a2ed5812cdf960db443bff21de0a70a52f911f4e3065b3bacca4facf",
     "kind": "new-source",
@@ -332,16 +413,16 @@
     "reason": "discover-source-research",
     "references": [
       {
-        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
-        "project": "cdozdil/UnityUpscalerBridge"
+        "blob": "c41478dd17dc6a86c81cc55dcbf7e7ba18e96e3f",
+        "project": "GreatDanish1026/SessionScope"
       },
       {
         "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
         "project": "mavismmg/MFGAdaUnlock-RenoDx"
       },
       {
-        "blob": "c41478dd17dc6a86c81cc55dcbf7e7ba18e96e3f",
-        "project": "GreatDanish1026/SessionScope"
+        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
+        "project": "cdozdil/UnityUpscalerBridge"
       }
     ],
     "revision": "e1a9a8dc1cb777e789fe310bdf11928f86dbc81a",
@@ -354,6 +435,32 @@
       "parent_id": null,
       "project": "TsudaKageyu/minhook",
       "source_id": "github:9982112"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "2af1666daa02bfa5f5488ce1d6930f4e77431c7414a918e1e925115fa55c5b4c": {
+    "job_key": "2af1666daa02bfa5f5488ce1d6930f4e77431c7414a918e1e925115fa55c5b4c",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.255623+00:00",
+    "pinned": null,
+    "project": "BrianGilbert/ogs-ts-bridge",
+    "queries": [
+      "game telemetry haptics UDP"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "47d717e346d967260c010bd668808e4459267f38",
+    "semantic_digest": "f55c1f12b74f35bb2a1c2245ca26c1a6967f662f72aad91ccb6840e3cdba30a7",
+    "source_id": "github:1430689261",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "BrianGilbert/ogs-ts-bridge",
+      "source_id": "github:1430689261"
     },
     "state": "queued",
     "task_id": null
@@ -465,6 +572,39 @@
     "state": "queued",
     "task_id": null
   },
+  "3929db1cb2a2a5739186e19d0f89ad640f0215ef215695561f2d6e055f3fc66a": {
+    "job_key": "3929db1cb2a2a5739186e19d0f89ad640f0215ef215695561f2d6e055f3fc66a",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T18:16:33.305006+00:00",
+    "pinned": null,
+    "project": "praydog/REFramework",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      },
+      {
+        "blob": "c4bfd6e416516fae3b9ca82e959d742ee36b7ee7",
+        "project": "xPoiler/Reshade-Asynchronous-Reprojection"
+      }
+    ],
+    "revision": "f9bd6498fe44658329ed1486b26f7941a872520a",
+    "semantic_digest": "039f66d4a0261150c53bedfa2f60bb7e009211913677e7c568def8268c4eb6b2",
+    "source_id": "github:168555392",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "praydog/REFramework",
+      "source_id": "github:168555392"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "3a8e83e2695257e9954049e0c6354773d7fa3d10aee18f73e0aec4d0679c6a08": {
     "job_key": "3a8e83e2695257e9954049e0c6354773d7fa3d10aee18f73e0aec4d0679c6a08",
     "kind": "new-source",
@@ -476,6 +616,7 @@
       "DualSense adaptive triggers game mod"
     ],
     "reason": "discover-source-research",
+    "references": [],
     "revision": "734e72a269dbbda01ea6c5be4123615d61c8eb61",
     "semantic_digest": "ebd1cd677751c663d9f18abe45a5cfc7963209488fb629bbb91433ea03a10353",
     "source_id": "github:1474075841",
@@ -791,6 +932,58 @@
     "state": "queued",
     "task_id": null
   },
+  "52894fc194b34fd07e2d1effef93f84a39aaefe882d0a2a4558cbefd762ea059": {
+    "job_key": "52894fc194b34fd07e2d1effef93f84a39aaefe882d0a2a4558cbefd762ea059",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.253442+00:00",
+    "pinned": null,
+    "project": "ihasTaco/RosettaPad",
+    "queries": [
+      "DualSense Bluetooth HID rumble"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "fbb56758995161f4c357db37498be1779aa6a0ec",
+    "semantic_digest": "2c1767d411e5aed4bf245e42be386d79e07d474f88216ec1767bd7f13b342dd8",
+    "source_id": "github:1113350802",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "ihasTaco/RosettaPad",
+      "source_id": "github:1113350802"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "52f3d1f325504b280ae91f53e13f7b4f8aec22426b1de329ebd84673b9ca2b19": {
+    "job_key": "52f3d1f325504b280ae91f53e13f7b4f8aec22426b1de329ebd84673b9ca2b19",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.254053+00:00",
+    "pinned": null,
+    "project": "Mrs-Brittney/dualsense-bridge-jaxe",
+    "queries": [
+      "DualSense Bluetooth HID rumble"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "4af0355d24e2ca858254a1d7956fa05571b59a1a",
+    "semantic_digest": "236a2ee35dd98792ad17b089bb5573d9d73565a84718a992869759b0fc09428e",
+    "source_id": "github:1490302236",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "Mrs-Brittney/dualsense-bridge-jaxe",
+      "source_id": "github:1490302236"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "5a8717f26ba190de9dea6bf76b475d16cc7acb01442b33f7d5298dc78eadb3e5": {
     "job_key": "5a8717f26ba190de9dea6bf76b475d16cc7acb01442b33f7d5298dc78eadb3e5",
     "kind": "new-source",
@@ -850,6 +1043,35 @@
     "state": "queued",
     "task_id": null
   },
+  "5ba276a8f81d54502a75b4a687e2d48dabc73798100ae5069fe0f9936378e654": {
+    "job_key": "5ba276a8f81d54502a75b4a687e2d48dabc73798100ae5069fe0f9936378e654",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T18:16:33.291205+00:00",
+    "pinned": null,
+    "project": "NIGos/dlss5-bridge",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
+      }
+    ],
+    "revision": "d1cc508a7097534c5c0e01a868ebe3b6657b932b",
+    "semantic_digest": "15880d0ebf752d05e9dde76596a637ec5e89091d737722c94e142f5263c2ca35",
+    "source_id": "github:1350113091",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "NIGos/dlss5-bridge",
+      "source_id": "github:1350113091"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "638aece6f5795516d7e2ba293790795c841deac3097b472a2fc9c843abc08d0c": {
     "job_key": "638aece6f5795516d7e2ba293790795c841deac3097b472a2fc9c843abc08d0c",
     "kind": "new-source",
@@ -858,8 +1080,8 @@
     "pinned": null,
     "project": "reiluisii/1-Click-DLSS5",
     "queries": [
-      "DLSS DLAA injection",
-      "DLAA injector"
+      "DLAA injector",
+      "DLSS DLAA injection"
     ],
     "reason": "discover-source-research",
     "references": [],
@@ -873,6 +1095,58 @@
       "parent_id": null,
       "project": "reiluisii/1-Click-DLSS5",
       "source_id": "github:1350220289"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "683172ef50cc2298ab997cac11a1ac0dea7542fce2f215ffab98ed1b94366d18": {
+    "job_key": "683172ef50cc2298ab997cac11a1ac0dea7542fce2f215ffab98ed1b94366d18",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.258345+00:00",
+    "pinned": null,
+    "project": "yusuff76/Street-Fighter-6-Dualsense-Vibration-Mod",
+    "queries": [
+      "REFramework DualSense"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "b6b3ef62af0af2e41ae2bc19f1c8f61e53ba4bbd",
+    "semantic_digest": "93d934a4620220543ed9db5e3fe7335ad03aab44a326dafe7eeac4032d9b4e85",
+    "source_id": "github:1419804523",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "yusuff76/Street-Fighter-6-Dualsense-Vibration-Mod",
+      "source_id": "github:1419804523"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "6a00a67f8775c57b62ad65b733001a7957d49f9f0b87dad79e151971a8f67a76": {
+    "job_key": "6a00a67f8775c57b62ad65b733001a7957d49f9f0b87dad79e151971a8f67a76",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.256971+00:00",
+    "pinned": null,
+    "project": "Fz3568/RiseHapticPack",
+    "queries": [
+      "REFramework DualSense"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "87732d002611a0e0511e63806e1f28622a47719c",
+    "semantic_digest": "42bd4b204bbbb25445968d0ac0794897868835db3dbe98d286b65e6b9353262c",
+    "source_id": "github:1463626280",
+    "source_identity": {
+      "branch": "release",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "Fz3568/RiseHapticPack",
+      "source_id": "github:1463626280"
     },
     "state": "queued",
     "task_id": null
@@ -930,12 +1204,12 @@
     "reason": "discover-source-research",
     "references": [
       {
-        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
-        "project": "MasterBerkay/styx2-upscaler"
-      },
-      {
         "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
         "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      },
+      {
+        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
+        "project": "MasterBerkay/styx2-upscaler"
       }
     ],
     "revision": "5d48777a8a48c2b331177a3f2578a0b01778bdf5",
@@ -992,12 +1266,12 @@
     "reason": "discover-source-research",
     "references": [
       {
-        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
-        "project": "mavismmg/MFGAdaUnlock-RenoDx"
-      },
-      {
         "blob": "8240a448c144848b640e56b42ce12411969c91ed",
         "project": "BarbatosAWLS/AeonSR"
+      },
+      {
+        "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
+        "project": "mavismmg/MFGAdaUnlock-RenoDx"
       }
     ],
     "revision": "de0fb9c1c510661c571164e1418ceca8101dab69",
@@ -1071,8 +1345,8 @@
     "reason": "discover-source-research",
     "references": [
       {
-        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
-        "project": "jatelop8/DynamicShaderFrameGen"
+        "blob": "8240a448c144848b640e56b42ce12411969c91ed",
+        "project": "BarbatosAWLS/AeonSR"
       },
       {
         "blob": "8b475bd0ff4f8e51b4098bec88c57949a73b78fa",
@@ -1083,8 +1357,8 @@
         "project": "mavismmg/MFGAdaUnlock-RenoDx"
       },
       {
-        "blob": "8240a448c144848b640e56b42ce12411969c91ed",
-        "project": "BarbatosAWLS/AeonSR"
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
       }
     ],
     "revision": "7539ae8b6568ad29ed78a753404351daf3b5cca7",
@@ -1242,6 +1516,35 @@
     "state": "queued",
     "task_id": null
   },
+  "847315698f71e7d8f710262c25fc0fd5e4049f5b749f765de8da33ce42f83674": {
+    "job_key": "847315698f71e7d8f710262c25fc0fd5e4049f5b749f765de8da33ce42f83674",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T18:16:33.320240+00:00",
+    "pinned": null,
+    "project": "DienerTech/vectorxr",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "7d04add7fde5cdf63f947623732bc031cde6bf07",
+        "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod"
+      }
+    ],
+    "revision": "e7e60aa479003d733a4f9f6495fc987e2f882724",
+    "semantic_digest": "95c120580394cbc45ef4bc0d79e75ec6bd7cbb8481fc029dd7783560947060bb",
+    "source_id": "github:1203368700",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "DienerTech/vectorxr",
+      "source_id": "github:1203368700"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "8624af23ace0f2631dee274adbc247179e3e9152ea06708f0987466aeaa290d4": {
     "job_key": "8624af23ace0f2631dee274adbc247179e3e9152ea06708f0987466aeaa290d4",
     "kind": "new-source",
@@ -1267,6 +1570,32 @@
       "parent_id": null,
       "project": "TonyJoaca/DLSSG-Transfusion",
       "source_id": "github:1370257425"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "86c893240dd492e87fdde1d7e409f9b4ba4074585ef70f00b98a78a8b483224d": {
+    "job_key": "86c893240dd492e87fdde1d7e409f9b4ba4074585ef70f00b98a78a8b483224d",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T18:16:33.235738+00:00",
+    "pinned": null,
+    "project": "BeliyG3/optimizer-fps-dlss5",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "fe67a80cf462bad1409968bda2eb6fd4ea265342",
+    "semantic_digest": "16c418bab5a83d02e6a750c0a5e728f0ce259633d8d97104ccbf61a22f6e8f83",
+    "source_id": "github:1364544455",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "BeliyG3/optimizer-fps-dlss5",
+      "source_id": "github:1364544455"
     },
     "state": "queued",
     "task_id": null
@@ -1439,6 +1768,32 @@
     "state": "queued",
     "task_id": null
   },
+  "9b1d6e95281496235b5253a8767c740f7e08f12714c95c6296989b30982a8bc0": {
+    "job_key": "9b1d6e95281496235b5253a8767c740f7e08f12714c95c6296989b30982a8bc0",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.261316+00:00",
+    "pinned": null,
+    "project": "Ivan-Ayub97/LazyDS4",
+    "queries": [
+      "DualShock XInput controller mapping"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "7446220403a9ec63b9e2f797b005c2ba168d6b93",
+    "semantic_digest": "48a58f8ee531c6ad268b62210fd396190255124c1f466d8ac998ad911ce28204",
+    "source_id": "github:1029329557",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "Ivan-Ayub97/LazyDS4",
+      "source_id": "github:1029329557"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "9c53008c34770380ad30a02b1d13c0b1570ae01f59b1d82b4a100471444672e5": {
     "job_key": "9c53008c34770380ad30a02b1d13c0b1570ae01f59b1d82b4a100471444672e5",
     "kind": "new-source",
@@ -1450,12 +1805,12 @@
     "reason": "discover-source-research",
     "references": [
       {
-        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
-        "project": "cdozdil/UnityUpscalerBridge"
-      },
-      {
         "blob": "bf017b0ace9eaba14fb9e3835e921a8461fa07b5",
         "project": "GreatDanish1026/ResonanceTweaks"
+      },
+      {
+        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
+        "project": "cdozdil/UnityUpscalerBridge"
       }
     ],
     "revision": "9870df878bcacef6042b4bd0823062d3e97fa26c",
@@ -1494,6 +1849,32 @@
       "parent_id": null,
       "project": "gustartzofficial-dev/fsr-injector-frontiers",
       "source_id": "github:1278628003"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "9d631c0c2bf28c6444048ad80cb6ca6ea73ebdb1826c931e08efd792fcb7410c": {
+    "job_key": "9d631c0c2bf28c6444048ad80cb6ca6ea73ebdb1826c931e08efd792fcb7410c",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.257637+00:00",
+    "pinned": null,
+    "project": "ZAOchka/RE2DualSense-AdaptiveTriggers",
+    "queries": [
+      "REFramework DualSense"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "2b5ee0f234029b9461cb8d4629234a0bcc6fe839",
+    "semantic_digest": "06e90b70200f2e085018ee0a072512d2a02dbbb95752203c265d10889103e971",
+    "source_id": "github:1507629738",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "ZAOchka/RE2DualSense-AdaptiveTriggers",
+      "source_id": "github:1507629738"
     },
     "state": "queued",
     "task_id": null
@@ -1579,6 +1960,32 @@
     "state": "queued",
     "task_id": null
   },
+  "a28845a303ecae34cc787d2bbbbead6a73bae5ba86d68e37256a7c2a3fc5f3fa": {
+    "job_key": "a28845a303ecae34cc787d2bbbbead6a73bae5ba86d68e37256a7c2a3fc5f3fa",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.262096+00:00",
+    "pinned": null,
+    "project": "AmanWebHub/DualLink",
+    "queries": [
+      "DualShock XInput controller mapping"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "f8fc3b46b9fdf81fcea95ccd36953134959fb4cd",
+    "semantic_digest": "f9864eaafbde7f3c31f4493bb4db54ad7f8983f0e3d6482ed691a5fb13191db5",
+    "source_id": "github:1466898002",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "AmanWebHub/DualLink",
+      "source_id": "github:1466898002"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "a6cc6bca4dd80a02a90f0e4fab8ff6f9e386bc50aa9102baadf203b4dd81650c": {
     "job_key": "a6cc6bca4dd80a02a90f0e4fab8ff6f9e386bc50aa9102baadf203b4dd81650c",
     "kind": "new-source",
@@ -1637,6 +2044,32 @@
     "state": "queued",
     "task_id": null
   },
+  "a7b02762c8fc22470eaec04b491cffe304cbda0e6554056690539d3614b3379e": {
+    "job_key": "a7b02762c8fc22470eaec04b491cffe304cbda0e6554056690539d3614b3379e",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.259787+00:00",
+    "pinned": null,
+    "project": "bwRavencl/ControllerBuddy",
+    "queries": [
+      "DualShock XInput controller mapping"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "14d5ce73097a28d4d1b2c8eb97e56008c867db1a",
+    "semantic_digest": "6cb276ce36dd16ebe1f3eea6f1759e7ff4163d48e33d0f047eeb61d461805e8f",
+    "source_id": "github:24519074",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "GPL-3.0",
+      "parent_id": null,
+      "project": "bwRavencl/ControllerBuddy",
+      "source_id": "github:24519074"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "ab48db7e0286813cdb67a9fd10057637462bdc870f7693f389f94d1f1f89fd11": {
     "job_key": "ab48db7e0286813cdb67a9fd10057637462bdc870f7693f389f94d1f1f89fd11",
     "kind": "new-source",
@@ -1659,6 +2092,32 @@
       "parent_id": null,
       "project": "gustartzofficial-dev/fsr-injector",
       "source_id": "github:1273503679"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "abe73bd72e741246fdb3d2906a6261e1de9cf4fc30ea01a21afb2137e459013e": {
+    "job_key": "abe73bd72e741246fdb3d2906a6261e1de9cf4fc30ea01a21afb2137e459013e",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.260547+00:00",
+    "pinned": null,
+    "project": "dumbie/DirectXInput",
+    "queries": [
+      "DualShock XInput controller mapping"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "6f40da8c9b32b67256574d9d7f9e575f7799c860",
+    "semantic_digest": "cc9cae55b437e9baaded743906db2bd215a1a77be6743aff377c2df09d159574",
+    "source_id": "github:999152431",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "dumbie/DirectXInput",
+      "source_id": "github:999152431"
     },
     "state": "queued",
     "task_id": null
@@ -1789,12 +2248,12 @@
     "reason": "discover-source-research",
     "references": [
       {
-        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
-        "project": "jatelop8/DynamicShaderFrameGen"
-      },
-      {
         "blob": "c41478dd17dc6a86c81cc55dcbf7e7ba18e96e3f",
         "project": "GreatDanish1026/SessionScope"
+      },
+      {
+        "blob": "6a9d78c54c7d771178e3f476eeb9f080840225c7",
+        "project": "jatelop8/DynamicShaderFrameGen"
       },
       {
         "blob": "518fd580dfc34cff696646d9b73d6db81a2cbcea",
@@ -1815,6 +2274,32 @@
     "state": "queued",
     "task_id": null
   },
+  "bda4bfaec06930c6aafbe878384a61727a9c2f4d2d8d1a75f7a23ed5ac072f17": {
+    "job_key": "bda4bfaec06930c6aafbe878384a61727a9c2f4d2d8d1a75f7a23ed5ac072f17",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.259061+00:00",
+    "pinned": null,
+    "project": "penicius-code/onimusha-way-of-the-sword-mods",
+    "queries": [
+      "REFramework DualSense"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "fa19de713ca03a1644ea198e3cee6c85ec15a211",
+    "semantic_digest": "721c4edf895174a35da55a446ed8f1039f464bcf4d9a726bad559881b3a6465e",
+    "source_id": "github:1470238926",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "penicius-code/onimusha-way-of-the-sword-mods",
+      "source_id": "github:1470238926"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "bf62b1a1e582fe72ebe77f25dc8a67a0f55094c36c51f4b34d7dc0e36e2a45fb": {
     "job_key": "bf62b1a1e582fe72ebe77f25dc8a67a0f55094c36c51f4b34d7dc0e36e2a45fb",
     "kind": "new-source",
@@ -1826,26 +2311,6 @@
     "reason": "discover-source-research",
     "references": [
       {
-        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
-        "project": "cdozdil/UnityUpscalerBridge"
-      },
-      {
-        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
-        "project": "MasterBerkay/styx2-upscaler"
-      },
-      {
-        "blob": "1cdeb70691658a70e9f5019ed40f954a6382629f",
-        "project": "umairBinMohammad/grb-dlss"
-      },
-      {
-        "blob": "b5b37f506c6da773f2626879e200e2bbb98df983",
-        "project": "eonflux7/catalyst-clarity"
-      },
-      {
-        "blob": "43c95e811c82df6054712cec011048e5fd3cbda9",
-        "project": "eonflux7/kcd1-clarity"
-      },
-      {
         "blob": "27ccd3343fef18935566061506012b9960d0b534",
         "project": "Malla-h/WotRUpscaler"
       },
@@ -1854,8 +2319,32 @@
         "project": "Gargauth/mhworld-dlss"
       },
       {
+        "blob": "b5b37f506c6da773f2626879e200e2bbb98df983",
+        "project": "eonflux7/catalyst-clarity"
+      },
+      {
         "blob": "14f30b3491861c02484fb49583fca2f5b7f0a7ce",
         "project": "mavismmg/MFGAdaUnlock-RenoDx"
+      },
+      {
+        "blob": "7d04add7fde5cdf63f947623732bc031cde6bf07",
+        "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod"
+      },
+      {
+        "blob": "1cdeb70691658a70e9f5019ed40f954a6382629f",
+        "project": "umairBinMohammad/grb-dlss"
+      },
+      {
+        "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
+        "project": "cdozdil/UnityUpscalerBridge"
+      },
+      {
+        "blob": "114612f03829ea93f7e37fe794e477c1db28bc49",
+        "project": "MasterBerkay/styx2-upscaler"
+      },
+      {
+        "blob": "43c95e811c82df6054712cec011048e5fd3cbda9",
+        "project": "eonflux7/kcd1-clarity"
       }
     ],
     "revision": "457779ca386dbe73654698a43cc7c9e065570cd1",
@@ -1982,10 +2471,6 @@
     "reason": "discover-source-research",
     "references": [
       {
-        "blob": "74911c71a3cb3539d70e7591c2ad26b39198d662",
-        "project": "Filoppi/Luma-Framework"
-      },
-      {
         "blob": "b813365ac24b54161e92fe161c1a7d0d4514e11d",
         "project": "Gargauth/mhworld-dlss"
       },
@@ -1998,12 +2483,16 @@
         "project": "GreatDanish1026/ShaderDeck"
       },
       {
-        "blob": "f347880c47cfb8d44d120beef7e4f1bab27f1e79",
-        "project": "GreatDanish1026/AITDTweaks"
-      },
-      {
         "blob": "f39e856f82d587de1f27998a895da60889376335",
         "project": "GreatDanish1026/renodx"
+      },
+      {
+        "blob": "74911c71a3cb3539d70e7591c2ad26b39198d662",
+        "project": "Filoppi/Luma-Framework"
+      },
+      {
+        "blob": "f347880c47cfb8d44d120beef7e4f1bab27f1e79",
+        "project": "GreatDanish1026/AITDTweaks"
       }
     ],
     "revision": "b3ed369424f77005afe8e43825506f4f8ace7cf9",
@@ -2078,6 +2567,35 @@
     "state": "queued",
     "task_id": null
   },
+  "cc50353c439e79072186e89aa7f9eddac172146d283499425df1c1e0a8cb1066": {
+    "job_key": "cc50353c439e79072186e89aa7f9eddac172146d283499425df1c1e0a8cb1066",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T18:16:33.321412+00:00",
+    "pinned": null,
+    "project": "NVIDIA/nvapi",
+    "queries": [],
+    "reason": "discover-source-research",
+    "references": [
+      {
+        "blob": "7d04add7fde5cdf63f947623732bc031cde6bf07",
+        "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod"
+      }
+    ],
+    "revision": "51e5aae4bc40c3ccd3fb7d4dfd94256e7bfc496e",
+    "semantic_digest": "dd6e2b2ffdcc26f684b1209d48348a83daf920220241f12ce3bc423c312b6d00",
+    "source_id": "github:681243813",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "NVIDIA/nvapi",
+      "source_id": "github:681243813"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "ce5ca0c023fd2ccd7d8c7363334598ab97a45f30e3b0b79daae06726db58f326": {
     "job_key": "ce5ca0c023fd2ccd7d8c7363334598ab97a45f30e3b0b79daae06726db58f326",
     "kind": "new-source",
@@ -2115,6 +2633,7 @@
       "DualSense adaptive triggers game mod"
     ],
     "reason": "discover-source-research",
+    "references": [],
     "revision": "044094f4916c32bf2f62828821608a5321b51478",
     "semantic_digest": "5eaa23a2d98b0eb3d408cb0495e037a94fd6b760c2d63bd4c83e3310cfb8dcbc",
     "source_id": "github:1446103743",
@@ -2203,6 +2722,32 @@
       "parent_id": null,
       "project": "raharu-dev/BigScale",
       "source_id": "github:1467681192"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "d65a8d67989d73ba2caa59ba57b3c7a8ae7a8cae9d8c06639d22259e0a1d1f1a": {
+    "job_key": "d65a8d67989d73ba2caa59ba57b3c7a8ae7a8cae9d8c06639d22259e0a1d1f1a",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T18:16:33.254666+00:00",
+    "pinned": null,
+    "project": "hifihedgehog/HIDMaestro",
+    "queries": [
+      "GameInput controller force feedback"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "3b014f641f72a298c2631e4bbdda5bdf6fcb2a8f",
+    "semantic_digest": "2e692a4e2244e323a77ff6d40b38184169c3cfd6c7e75d9a82d00546eb352f03",
+    "source_id": "github:1207117653",
+    "source_identity": {
+      "branch": "master",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "hifihedgehog/HIDMaestro",
+      "source_id": "github:1207117653"
     },
     "state": "queued",
     "task_id": null
@@ -2328,6 +2873,7 @@
       "DualSense adaptive triggers game mod"
     ],
     "reason": "discover-source-research",
+    "references": [],
     "revision": "64311a5f4053511f1f6002e7ebe47e164473206f",
     "semantic_digest": "5c69bd3f8195b7f42ce8e381e8c8721196e7f533caa5af585cfc580696f7ee59",
     "source_id": "github:1517887409",
@@ -2400,6 +2946,32 @@
     "state": "queued",
     "task_id": null
   },
+  "e0c895c7b82a3fbf980e0227a6a7c77c7da762918066c249380d6989d5924cca": {
+    "job_key": "e0c895c7b82a3fbf980e0227a6a7c77c7da762918066c249380d6989d5924cca",
+    "kind": "new-source",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T18:16:33.237031+00:00",
+    "pinned": null,
+    "project": "Ishanoshada/DLSS5-VLC-UpScaler",
+    "queries": [
+      "\"motion vectors\" ReShade"
+    ],
+    "reason": "discover-source-research",
+    "references": [],
+    "revision": "ccaa2af2e0720d1383eebbc95c2d44ab4ce0c5b3",
+    "semantic_digest": "4cb882c0ba2d44be8d7770f929ab2c8ed82ead1e90d56f3eae6942b76aebe06a",
+    "source_id": "github:1364306000",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "Ishanoshada/DLSS5-VLC-UpScaler",
+      "source_id": "github:1364306000"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "e27e573d9917a695e5e192f587b53163e6f390248037e5ac7b7e178669fac5bb": {
     "job_key": "e27e573d9917a695e5e192f587b53163e6f390248037e5ac7b7e178669fac5bb",
     "kind": "new-source",
@@ -2411,8 +2983,28 @@
     "reason": "discover-source-research",
     "references": [
       {
+        "blob": "27ccd3343fef18935566061506012b9960d0b534",
+        "project": "Malla-h/WotRUpscaler"
+      },
+      {
+        "blob": "8240a448c144848b640e56b42ce12411969c91ed",
+        "project": "BarbatosAWLS/AeonSR"
+      },
+      {
         "blob": "802ffe0117fb0f4d78a084375709848db739e5d2",
         "project": "Gabarsolon/dlss-addons"
+      },
+      {
+        "blob": "7d04add7fde5cdf63f947623732bc031cde6bf07",
+        "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod"
+      },
+      {
+        "blob": "1cdeb70691658a70e9f5019ed40f954a6382629f",
+        "project": "umairBinMohammad/grb-dlss"
+      },
+      {
+        "blob": "c4bfd6e416516fae3b9ca82e959d742ee36b7ee7",
+        "project": "xPoiler/Reshade-Asynchronous-Reprojection"
       },
       {
         "blob": "9856d01e88aed08c5dbf6edb7167ab90b08071f6",
@@ -2425,22 +3017,6 @@
       {
         "blob": "a5aeacf08e9f2a0c2aa846af6ad097d1eaa94410",
         "project": "masonpetrosky/EldenRingDLSS"
-      },
-      {
-        "blob": "1cdeb70691658a70e9f5019ed40f954a6382629f",
-        "project": "umairBinMohammad/grb-dlss"
-      },
-      {
-        "blob": "27ccd3343fef18935566061506012b9960d0b534",
-        "project": "Malla-h/WotRUpscaler"
-      },
-      {
-        "blob": "c4bfd6e416516fae3b9ca82e959d742ee36b7ee7",
-        "project": "xPoiler/Reshade-Asynchronous-Reprojection"
-      },
-      {
-        "blob": "8240a448c144848b640e56b42ce12411969c91ed",
-        "project": "BarbatosAWLS/AeonSR"
       }
     ],
     "revision": "9981c6350dc58c0ce21f024fd65e31e851c31689",
@@ -2526,6 +3102,7 @@
       "DualSense adaptive triggers game mod"
     ],
     "reason": "discover-source-research",
+    "references": [],
     "revision": "0c5690d2e33f8e3dc69135b19a90fee07fbeab24",
     "semantic_digest": "843e5d01dd321963a01c3defdc8d339bdd6bf9380920462a296dcc9aafd7674b",
     "source_id": "github:1257082170",
@@ -2620,9 +3197,9 @@
     "pinned": null,
     "project": "pepitopere666/ETS2-ATS-DLAA-DLSS-Injection-Mod",
     "queries": [
-      "DLSS injection mod",
+      "DLAA injector",
       "DLSS DLAA injection",
-      "DLAA injector"
+      "DLSS injection mod"
     ],
     "reason": "discover-source-research",
     "references": [],

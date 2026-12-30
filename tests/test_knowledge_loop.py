@@ -281,6 +281,15 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(merged[job]["task_id"],"opaque-1")
         self.assertEqual(merged[job]["state"],"running")
 
+        # The very first receipt can contain multiple references in discovery
+        # order. Replaying that exact artifact must not change the ledger.
+        fresh={}
+        loop.enqueue(fresh,event|{"queries":["second","first"],"references":[
+            {"project":"example/z","blob":"b"*40},
+            {"project":"example/a","blob":"a"*40}]})
+        initial=queue.merge({},fresh)
+        self.assertEqual(queue.merge(initial,fresh),initial)
+
 
 if __name__=="__main__":
     unittest.main()
