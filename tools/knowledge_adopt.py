@@ -133,7 +133,7 @@ def adopt(root, journal, candidate, review, branch=None):
     changes=[]
     targets=[(raw_path,research.encode(candidate))]
     if new_project:
-        targets.append((projects_path,research.encode(projects)))
+        targets.append((projects_path,(json.dumps(projects,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()))
     if old_pin!=sha:
         targets.append((pins_path,research.encode(pins)))
     for path,payload in targets:
