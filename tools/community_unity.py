@@ -14,6 +14,7 @@ from catalog import require
 
 VERSION = 1
 UNITY = "cdozdil/UnityUpscalerBridge"
+PPS = "Unity-Technologies/PostProcessing"
 WOTR = "Malla-h/WotRUpscaler"
 SIRIS = "laurensanp/siris"
 JAVA = "mod/src/main/java/com/siris/"
@@ -1202,8 +1203,44 @@ def _unity_hints(src):
                          reason, metadata, fields, game_id=game_id, **extra)
 
 
+def _pps(src):
+    # The C# offset describes the projection sample. Only the shader tells
+    # us how it is applied, and neither source specifies the compiled slot.
+    component = File(src, "PostProcessing/Runtime/Components/TaaComponent.cs")
+    shader = File(src, "PostProcessing/Resources/Shaders/TAA.cginc")
+    component.sequence(r'_Jitter\s*=\s*Shader\.PropertyToID\("_Jitter"\);',
+                       r"const int k_SampleCount = 8;", r"var jitter = GenerateRandomOffset\(\);",
+                       r"jitter \*= settings\.jitterSpread;", r"jitter\.x /= context\.width;",
+                       r"jitter\.y /= context\.height;", r"material\.SetVector\(Uniforms\._Jitter, jitter\);",
+                       r"GetHaltonValue\(m_SampleIndex & 1023, 2\)",
+                       r"GetHaltonValue\(m_SampleIndex & 1023, 3\)", r"\+\+m_SampleIndex >= k_SampleCount")
+    sample = r"uv -= _MainTex_TexelSize\.y < 0 \? _Jitter \* float2\(1\.0, -1\.0\) : _Jitter;"
+    shader.sequence(r"float2 _Jitter;", r"float2 uv = input\.uv\.xy;", r"#if UNITY_UV_STARTS_AT_TOP",
+                    sample, r"#else\s+uv -= _Jitter;", r"tex2D\(_MainTex, uv\)")
+    field = shader.field("jitter", "algorithm", sample, "current-uv-minus-jitter",
+                         period=8, bases=[2, 3], units="uv", flip_y="top-origin-negative-texel-height")
+    yield _entry("pps-v1-taa", "Post-processing Stack v1", "Unity", None, "MIT", [component, shader],
+                 "The main texture sample subtracts the normalized projection offset. "
+                 "A top-origin texture with negative texel height reverses the Y correction.",
+                 dict(pass_kind="taa", stage="ps"), [field])
+    # Retain the independently observed lifecycle fact as research, separate
+    # from the existing equivalent jitter reading/citation. Older PPS revisions
+    # without the restoration still describe their original jitter algorithm.
+    disable = re.search(r"#if UNITY_5_5_OR_NEWER\s+context\.camera\.useJitteredProjectionMatrixForTransparentRendering\s*=\s*false;", component.code)
+    restore = re.search(r"public override void OnDisable\(\)\s*\{[^}]*?#if UNITY_5_5_OR_NEWER\s+context\.camera\.useJitteredProjectionMatrixForTransparentRendering\s*=\s*true;", component.code)
+    if disable and restore:
+        field = component.field("transparent_projection_lifecycle", "algorithm", restore,
+                                "restore-transparent-jittered-projection-on-disable",
+                                unity_define="UNITY_5_5_OR_NEWER", during_projection=False,
+                                on_disable=True, source_only=True)
+        yield _entry("pps-v1-taa-transparent-projection-lifecycle", "Post-processing Stack v1", "Unity",
+                     None, "MIT", [component],
+                     "The source disables jittered projection for transparency while setting TAA projection and restores it on disable.",
+                     dict(pass_kind="taa", stage="ps"), [field])
+
+
 def extract(src):
-    readers = {UNITY: _unity, WOTR: _wotr, SIRIS: _siris}
+    readers = {UNITY: _unity, WOTR: _wotr, SIRIS: _siris, PPS: _pps}
     require(src.project in readers, f"Unexpected community project: {src.project}")
     license_text = src.text("LICENSE")
     if src.project == UNITY:

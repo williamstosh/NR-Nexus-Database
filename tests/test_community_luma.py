@@ -75,6 +75,38 @@ class CommunityLuma(unittest.TestCase):
             self.assertEqual(record["match"]["shader"]["algorithm"], expected)
             self.assertEqual(record["fields"][0]["score"] >= 95, expected == "crc32")
 
+    def test_resolve_history_requires_the_documented_pair_and_active_slots(self):
+        # Synthetic signatures exercise Luma's branch and evidence format without
+        # relying on the game's CRCs or a locally cached upstream checkout.
+        main = """// TAA resolve 0x12345678 / 0xABCD1234
+// 3 textures: t0 = jittered HDR colour (FP16), t1 = TAA history,
+// t2 = UV space motion vectors (R16G16B16A16_FLOAT)
+shader_hashes_AA.pixel_shaders = {0x12345678, 0xABCD1234};
+if (!original_shader_hashes.Contains(shader_hashes_AA)) return;
+ctx->PSGetShaderResources(0, ARRAYSIZE(srvs), &srvs[0]);
+ctx->OMGetRenderTargets(1, &rtv, nullptr);
+int slot = game_device_data.aa_auto_slots ? 0 : override_color;
+int mv_slot = game_device_data.aa_auto_slots ? 2 : override_motion;
+bool source_is_valid = MafiaDE::ReadResolveInput(srvs[slot].get(), render_width, render_height, false, source_color);
+bool motion_is_valid = MafiaDE::ReadResolveInput(srvs[mv_slot].get(), render_width, render_height, true, motion_vectors);
+if (!source_is_valid || !motion_is_valid || source_color == motion_vectors) return;
+rtv->GetResource(&output_color);
+sr_implementation->Draw(sr_instance_data, native_device_context, draw_data);
+"""
+        def read(text):
+            rows = luma.extract(Snapshot("Mafia Definitive Edition", text))
+            return next(r for r in rows if r["match"].get("pass") == "taa")
+
+        row = read(main)
+        self.assertEqual(locations(row), {("color", "srv", (0,)), ("history", "srv", (1,)),
+                                          ("motion", "srv", (2,)), ("pass", "rtv", (0,))})
+        # A documented UV slot alone cannot establish coverage, de-jittering or the view format.
+        self.assertEqual(next(f for f in row["fields"] if f["field"] == "motion")["format"], 0)
+        for old, new in (("0xABCD1234};", "0xABCDEF12};"), ("? 2 :", "? 3 :"),
+                         ("true, motion_vectors", "false, motion_vectors"), ("t1 = TAA history", "t1 = unknown")):
+            with self.subTest(change=old):
+                self.assertNotIn("history", {f["field"] for f in read(main.replace(old, new))["fields"]})
+
     def test_distinct_scopes_and_inactive_observations(self):
         src = Snapshot("Different Bindings", """
         ids.pixel_shaders.emplace(Shader::Hash_StrToNum("01020304"));

@@ -164,7 +164,7 @@ def choose_pass(names):
     return min(names) if names else "scene"
 
 
-def reading_choices(candidates, *, exact=False):
+def reading_choices(candidates, *, exact=False, established=None):
     """Equal reads share evidence. Conflicting alternatives stay accessible."""
     variants = defaultdict(list)
     for reading, grade_value, links in candidates:
@@ -186,17 +186,38 @@ def reading_choices(candidates, *, exact=False):
     ordered.sort(key=lambda choice: (-choice[0], choice[1]))
     for score, _, reading, links in ordered:
         disputed = len(ordered) > 1 and ordered[0][0] == ordered[1][0] and score == ordered[0][0]
-        if disputed:
+        if disputed and not (established and established(reading, score)):
             score = min(90, score)
         yield reading, score, links, disputed
 
 
-def assign_readings(stem, field, candidates, prior, withdrawn, *, exact=False):
+def assign_readings(stem, field, candidates, prior, withdrawn, *, exact=False, scope=None):
     """Rank the evidence without moving an established read to a different ID."""
     previous = next((f for f in prior.get(stem, {}).get("fields", []) if f["field"] == field), None)
     primary = {k: previous[k] for k in READING} if previous else None
+
+    def established(reading, score):
+        if scope is None or score < 95:
+            return False
+        # A dispute alone is not counterevidence against a previously
+        # confirmed source-equivalent read that still exists in this scope.
+        alt = stem + "-alt-" + db.digest(reading)[:12]
+        for rid in (stem, alt):
+            old = prior.get(rid)
+            if not old or rid in withdrawn:
+                continue
+            for old_field in old["fields"]:
+                confidence = old_field["confidence"]
+                if (old_field["field"] == field and confidence["source"] == "mod"
+                        and confidence["state"] == "confirmed" and confidence["score"] >= 95
+                        and not confidence["contradictions"]
+                        and {k: v for k, v in old["match"].items() if k != "reviewed_fields"} == scope["match"]
+                        and calibration.identity(old, old_field) == calibration.identity(scope, reading)):
+                    return True
+        return False
+
     choices = [(stem + "-alt-" + db.digest(choice[0])[:12], choice)
-               for choice in reading_choices(candidates, exact=exact)]
+               for choice in reading_choices(candidates, exact=exact, established=established)]
     # The unsuffixed ID predates explicit alternatives. It can take a new
     # recipe when the old one disappears, never an existing alternative.
     available = [choice[0] for alt, choice in choices if alt not in prior and alt not in withdrawn]
@@ -215,9 +236,12 @@ def assign_readings(stem, field, candidates, prior, withdrawn, *, exact=False):
 
 def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
     groups, rules, items = {}, {}, []
-    measured = {}
-    for source in raw:
+    measured, semantics = {}, {}
+    # Source descriptions supply units and direction. A capture may join an
+    # exact reviewed description to its own binary location, in either input order.
+    for source in sorted(raw, key=lambda s: s.get("extractor") == "research_sessions"):
         project = source["repository"]
+        session = project == research_sessions.PROJECT and source["extractor"] == "research_sessions"
         for job_id, job in sorted(source["jobs"].items()):
             row = job["facts"]
             gid = normalized_game(project, row)
@@ -228,11 +252,11 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                           "commit": job["source_commit"], "rules": [], "job": job_id}
                 items.append((project, row, field, status))
                 links.append((origin(source, job, field), status))
-            if project == research_sessions.PROJECT and source["extractor"] == "research_sessions":
+                if not session and field["kind"] == "algorithm":
+                    semantics[status["id"], field["field"]] = links[-1]
+            if session and any(field["kind"] == "observation" for field in row["fields"]):
                 producers = [(field, link) for field, link in zip(row["fields"], links, strict=True)
                              if field["kind"] == "observation"]
-                if not producers:
-                    continue
                 key = tuple(row[k] for k in ("game_id", "api", "route", "layout"))
                 rows, refs = measured.setdefault(key, (row | {"fields": []}, []))
                 if not rows["match"] and row["match"]:
@@ -240,8 +264,8 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                 for field, link in producers:
                     rows["fields"].append(field)
                     refs.append(link)
-                continue
-            rules.update(motion_rules(project, row, links, withdrawn, PREFIX))
+            if not session:
+                rules.update(motion_rules(project, row, links, withdrawn, PREFIX))
             for i, field in enumerate(row["fields"]):
                 reader, decode = binding(field, row)
                 if not reader:
@@ -258,6 +282,11 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                         outcome["reason"] = REASONS["linear"]
                         continue
                 evidence = [links[i]] + ([] if decode is None else [links[decode]])
+                if session:
+                    detail = field.get("detail", {})
+                    ref = semantics.get((detail.get("semantic_evidence"), field["field"]))
+                    db.require(ref and detail.get("measurement"), "capture lacks its matching source evidence")
+                    evidence.append(ref)
                 for match in programs(row, field):
                     if not signature_valid(match):
                         continue
@@ -301,10 +330,14 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                         status.update(state="unmapped", reason=REASONS["extent"])
             continue
         stem = f"{PREFIX}{api}-{match['stage']}-{layout}"
+        engines = group["engines"]
+        scope = {"game_id": None, "game_build": None, "api": api, "route": route,
+                 "engine": next(iter(engines)) if len(engines) == 1 else "Shader layout",
+                 "match": match, "layout": layout}
         variants = defaultdict(list)
         for (field, output), candidates in sorted(group["readings"].items()):
             base = stem + ("-write" if output else "")
-            for rid, choice in assign_readings(base, field, candidates, prior or {}, withdrawn):
+            for rid, choice in assign_readings(base, field, candidates, prior or {}, withdrawn, scope=scope):
                 variants[rid].append(choice)
         for rid, choices in variants.items():
             if rid in withdrawn:
@@ -330,10 +363,7 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                 fields.append(reading | {"confidence": {"score": score, "state": "confirmed" if direct else "learning",
                     "source": "mod", "layout": layout, "evidence_ids": sorted(evidence), "verified_sessions": 0,
                     "last_verified_at": reviewed_at if direct else None, "contradictions": 0}})
-            engines = group["engines"]
-            rule = {"rule_id": rid, "revision": 1, "game_id": None, "game_build": None, "api": api, "route": route,
-                    "engine": next(iter(engines)) if len(engines) == 1 else "Shader layout",
-                    "match": match, "layout": layout, "fields": fields, "history": [], "settings": [],
+            rule = scope | {"rule_id": rid, "revision": 1, "fields": fields, "history": [], "settings": [],
                     "sources": [origins[k] for k in sorted(origins)]}
             db.check_rule(rule, {})
             rules[rid] = rule
