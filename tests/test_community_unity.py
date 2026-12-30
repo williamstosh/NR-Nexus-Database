@@ -52,6 +52,26 @@ class Coordinates(unittest.TestCase):
                          ("algorithm", "jitter", "uv"))
         self.assertFalse({"method", "words"} & jitter.keys())
         self.assertNotIn("shader", row["match"])
+        component = "PostProcessing/Runtime/Components/TaaComponent.cs"
+        code[component] += """
+            #if UNITY_5_5_OR_NEWER
+            context.camera.useJitteredProjectionMatrixForTransparentRendering = false;
+            #endif
+            public override void OnDisable()
+            {
+                #if UNITY_5_5_OR_NEWER
+                context.camera.useJitteredProjectionMatrixForTransparentRendering = true;
+                #endif
+            }
+        """
+        original, lifecycle = unity.extract(Source(unity.PPS, **code))
+        self.assertEqual(original, row)
+        fact, = lifecycle["fields"]
+        self.assertEqual(fact["field"], "transparent_projection_lifecycle")
+        self.assertEqual(fact["kind"], "algorithm")
+        self.assertTrue(fact["detail"]["source_only"])
+        self.assertFalse(fact["detail"]["during_projection"])
+        self.assertTrue(fact["detail"]["on_disable"])
         code[shader] = code[shader].replace("uv -=", "uv +=")
         with self.assertRaises(Invalid):
             unity.extract(Source(unity.PPS, **code))
