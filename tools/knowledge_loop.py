@@ -259,7 +259,8 @@ def track_one(item, root, cache, out, *, resolve=resolve_ref, github=api):
                 item,sha,"new-reader",[sha,db.digest(raw)],reason="no-compatible-extractor",
                 proof_refs={"prior_raw_digest":db.digest(raw)})}
         # If extractor VERSION changes, replay from the pinned snapshot rather than relabel old jobs.
-        replay = any(job["version"] != extractor.VERSION for job in raw["jobs"].values())
+        replay = raw["extractor"] != extractor.__name__ or any(
+            job["version"] != extractor.VERSION for job in raw["jobs"].values())
         if sha == item["pinned"] and not replay:
             return {"status":"unchanged", "revision":sha}
         sources.fetch(cache, project, sha)
@@ -271,8 +272,10 @@ def track_one(item, root, cache, out, *, resolve=resolve_ref, github=api):
             db.require(src.commit == sha, "snapshot revision mismatch")
             candidate = research.scan(src, extractor, raw)
         delta = research.diff(raw,candidate)
-        event = source_event(item,sha,"reader-updated" if replay and sha==item["pinned"] else "changed",
-                             [sha,extractor.VERSION,delta], affected=delta["added"]+delta["changed"]+delta["retired"],
+        reader_update=replay and sha==item["pinned"]
+        semantic=[sha,extractor.VERSION,delta]+([extractor.__name__] if reader_update else [])
+        event = source_event(item,sha,"reader-updated" if reader_update else "changed",
+                             semantic, affected=delta["added"]+delta["changed"]+delta["retired"],
                              reason="license-review" if delta["license_changes"] else "source-review",
                              state="queued" if delta["license_changes"] else "ready-review",
                              proof_refs={"raw_digest":db.digest(candidate),"delta_digest":db.digest(delta),

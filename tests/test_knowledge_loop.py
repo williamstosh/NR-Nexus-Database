@@ -76,6 +76,17 @@ class KnowledgeTests(unittest.TestCase):
                     reviewer="fixture-independent-review",proof_refs=["fixture-source-proof"])
         self.assertTrue(adoption.adopt(self.root,self.root/"journal",candidate,review))
 
+    def test_new_reader_identity_replays_same_pinned_source(self):
+        class Replacement(Extractor):
+            __name__="replacement"
+        item=loop.registered(self.root,["scene-feed"])[0]
+        with patch.object(loop.importlib,"import_module",return_value=Replacement()):
+            changed=loop.track_one(item,self.root,self.cache,self.out,resolve=lambda *_:A)
+        self.assertEqual(changed["event"]["kind"],"reader-updated")
+        raw=db.read_json(self.out/changed["event"]["staging_ref"])
+        self.assertEqual(raw["extractor"],"replacement")
+        self.assertEqual(raw["commit"],A)
+
     def test_unchanged_and_isolated_failure(self):
         items=loop.registered(self.root,["scene-feed"])
         with patch.object(loop.importlib,"import_module",return_value=self.extractor),patch.object(loop.sources,"fetch") as fetch:
