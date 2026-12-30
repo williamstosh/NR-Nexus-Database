@@ -21,6 +21,61 @@ def unit(text):
 
 
 class Coordinates(unittest.TestCase):
+    def test_projection_offset_is_semantics_until_the_compiled_location_is_observed(self):
+        shader = "PostProcessing/Resources/Shaders/TAA.cginc"
+        code = {
+            "LICENSE": "MIT License\nPermission is hereby granted",
+            "PostProcessing/Runtime/Components/TaaComponent.cs": """
+                int _Jitter = Shader.PropertyToID("_Jitter");
+                const int k_SampleCount = 8;
+                var jitter = GenerateRandomOffset(); jitter *= settings.jitterSpread;
+                jitter.x /= context.width; jitter.y /= context.height;
+                material.SetVector(Uniforms._Jitter, jitter);
+                GetHaltonValue(m_SampleIndex & 1023, 2);
+                GetHaltonValue(m_SampleIndex & 1023, 3);
+                if (++m_SampleIndex >= k_SampleCount) {}
+            """,
+            shader: """
+                float2 _Jitter;
+                float2 uv = input.uv.xy;
+                #if UNITY_UV_STARTS_AT_TOP
+                uv -= _MainTex_TexelSize.y < 0 ? _Jitter * float2(1.0, -1.0) : _Jitter;
+                #else
+                uv -= _Jitter;
+                #endif
+                return tex2D(_MainTex, uv);
+            """,
+        }
+        row, = unity.extract(Source(unity.PPS, **code))
+        jitter, = row["fields"]
+        self.assertEqual((jitter["kind"], jitter["field"], jitter["detail"]["units"]),
+                         ("algorithm", "jitter", "uv"))
+        self.assertFalse({"method", "words"} & jitter.keys())
+        self.assertNotIn("shader", row["match"])
+        component = "PostProcessing/Runtime/Components/TaaComponent.cs"
+        code[component] += """
+            #if UNITY_5_5_OR_NEWER
+            context.camera.useJitteredProjectionMatrixForTransparentRendering = false;
+            #endif
+            public override void OnDisable()
+            {
+                #if UNITY_5_5_OR_NEWER
+                context.camera.useJitteredProjectionMatrixForTransparentRendering = true;
+                #endif
+            }
+        """
+        original, lifecycle = unity.extract(Source(unity.PPS, **code))
+        self.assertEqual(original, row)
+        fact, = lifecycle["fields"]
+        self.assertEqual(fact["field"], "transparent_projection_lifecycle")
+        self.assertEqual(fact["kind"], "algorithm")
+        self.assertTrue(fact["detail"]["source_only"])
+        self.assertFalse(fact["detail"]["during_projection"])
+        self.assertTrue(fact["detail"]["on_disable"])
+        code[shader] = code[shader].replace("uv -=", "uv +=")
+        with self.assertRaises(Invalid):
+            unity.extract(Source(unity.PPS, **code))
+
     def test_native_declarations_do_not_leak_across_embedded_passes(self):
         shader = unit("""
             cbuffer Frame : register(b1) {}

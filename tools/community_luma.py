@@ -1207,6 +1207,92 @@ def _markers(name, main, algorithm, proof, views, shaders):
                      key.match(algorithm), [field])
 
 
+def _mafiade_resolve(rows, main, files, raw):
+    """Bind the documented resolve pair to its original views, before any SR conversions."""
+    notes = raw[main.path]
+    layout = re.search(r"TAA resolve\s+0x([0-9A-Fa-f]{8}) / 0x([0-9A-Fa-f]{8})[^\n]*\n"
+                       r"//\s+3 textures: t0 = jittered HDR colour [^,\n]+, t1 = TAA history,\s*"
+                       r"//\s+t2 = UV space motion vectors \(R16G16B16A16_FLOAT\)", notes)
+    if not layout:
+        return
+    # The list can acquire additional variants. Never inherit the annotated pair's
+    # interpretation for another shader, a pre-TAA copy or a different slot layout.
+    pair = [{"algorithm": "crc32", "hash": h.lower()} for h in layout.groups()]
+    row = next((r for r in rows if r["match"].get("shaders") == pair and
+                r["match"].get("stage") == "ps" and r["match"].get("pass") == "taa"), None)
+    if not row:
+        return
+    views = {f["field"]: f for f in row["fields"]}
+    if any((views.get(role, {}).get("value"), views.get(role, {}).get("words")) != expected for role, expected in
+           (("color", ("srv", [0])), ("motion", ("srv", [2])), ("pass", ("rtv", [0])))):
+        return
+    code = main.code
+    start = code.find("PSGetShaderResources(0, ARRAYSIZE(srvs), &srvs[0])",
+                      code.find("!original_shader_hashes.Contains(shader_hashes_AA)"))
+    end = code.find("sr_implementation->Draw(sr_instance_data, native_device_context, draw_data)", start)
+    if start < 0 or end < 0:
+        return
+    resolve = code[start:end]
+    if not all(s in resolve for s in (
+            "MafiaDE::ReadResolveInput(srvs[slot].get(), render_width, render_height, false, source_color)",
+            "MafiaDE::ReadResolveInput(srvs[mv_slot].get(), render_width, render_height, true, motion_vectors)",
+            "!source_is_valid || !motion_is_valid || source_color == motion_vectors")):
+        return
+    history_line = notes.count("\n", 0, layout.start()) + 2
+    row["fields"].append(_view(main, start, "history", "srv", 1, True, layout_line=history_line))
+
+    # Only the active pixel-stage copy feeds the current phase. The diagnostics
+    # also query b0 and the development branch can flip or delay the phase.
+    phase = re.search(r"game_device_data\.jitter_px = float2\(f\[(\d+)\], f\[(\d+)\]\);", resolve)
+    cb = re.search(r"PSGetConstantBuffers\((\d+), 1, cbs\);", resolve)
+    if (phase and cb and cb.end() < phase.start() and int(phase[2]) == int(phase[1]) + 1
+            and f"PS constant buffer slot {cb[1]}, floats {phase[1]}/{phase[2]}, already in pixel space" in notes
+            and all(s in resolve[cb.end():phase.start()] for s in (
+                "CopyResource(game_device_data.cb_staging.get(), cbs[0])",
+                "Map(game_device_data.cb_staging.get(), 0, D3D11_MAP_READ, 0, &m)",
+                "const float* f = static_cast<const float*>(m.pData);"))
+            and all(s in resolve[phase.end():] for s in (
+                "const float2 jitter_value = game_device_data.jitter_px;", "const float jitter_sign = 1.f;",
+                "draw_data.jitter_x = jitter_value.x * jitter_sign;", "draw_data.jitter_y = jitter_value.y * jitter_sign;"))):
+        row["fields"].append(main.field(start + phase.start(), "jitter", "binding", 96, "pixels++",
+                                        method="shader.cbv", words=[int(cb[1]), 4 * int(phase[1])], format=0,
+                                        detail={"slot_line": main.line(start + cb.start())}))
+
+    # A zero delta is a stationary sample for these two resolves. The UV scale
+    # alone cannot distinguish a full-frame field from sparse object motion.
+    helper = files.get("taa_inputs.h")
+    common = "Source/Core/includes/super_resolution.h"
+    if not helper or common not in raw:
+        return
+    settings = File(common, raw[common])
+    fp16 = "const bool fp16 = view_desc.Format == DXGI_FORMAT_R16G16B16A16_FLOAT && desc.Format == DXGI_FORMAT_R16G16B16A16_FLOAT;"
+    default = "bool mvs_jittered = false;"
+    scales = [f"settings_data.mvs_{a}_scale = (game_device_data.sr_mv_scale_by_resolution ? "
+              f"device_data.render_resolution.{a} : 1.f) * mv_sign;" for a in "xy"]
+    sign = "const float mv_sign = game_device_data.mv_scale_sign > 0 ? 1.f : -1.f;"
+    submit = "draw_data.motion_vectors = motion_vectors.get();"
+    evidence = {"equation_line": "prevUV = curUV + t2.xy", "static_line": "near-zero static motion",
+                "coverage_line": "DLSS writes the whole frame"}
+    if ("bool ReadResolveInput(" not in helper.code or fp16 not in helper.code
+            or "if (!(motion_vectors ? fp16 : (r11 || fp16))) return false;" not in helper.code
+            or "desc.Width != width || desc.Height != height" not in helper.code
+            or default not in settings.code or "settings_data.mvs_jittered" in resolve
+            or "int mv_scale_sign = 1;" not in code or "int sr_mv_scale_by_resolution = 1;" not in code
+            or not all(s in resolve for s in (*scales, sign, submit, "SR::SettingsData settings_data;"))
+            or not all(s in notes for s in evidence.values())):
+        return
+    row["paths"] = sorted(set(row["paths"]) | {helper.path, common})
+    motion = views["motion"]
+    motion.update(format=10, value="srv.xy.uv++.dense.unjittered")
+    motion["detail"].update(check_view=helper.path, format_line=helper.line(helper.code.index(fp16)),
+                            settings=common, default_line=settings.line(settings.code.index(default)),
+                            unit_lines=[main.line(start + resolve.index(s)) for s in scales],
+                            submit_line=main.line(start + resolve.index(submit)),
+                            convention="current-to-previous", channels="xy", units="uv",
+                            zero_is_stationary=True, mvs_jittered=False,
+                            **{k: notes.count("\n", 0, notes.index(s)) + 1 for k, s in evidence.items()})
+
+
 def _twau_depth(rows, main, raw):
     # The replacement preserves both components. Its temporary SRV formats
     # describe the copies, not a channel or unit for the original TAA input.
@@ -1366,6 +1452,8 @@ def extract(src):
                       if fields else "No supported temporal view, shader sampling or dispatch dataflow identified in this module.")
             api = "dx11" if re.search(r"D3D11|(?:PS|CS)GetShaderResources", main.code) else None
             module.append(record(name, "module", [main.path], reason, {"module": slug(name)}, fields, api=api))
+        if name == "Mafia Definitive Edition":
+            _mafiade_resolve(module, main, files, raw)
         if name == "The Wolf Among Us Remastered":
             _twau_depth(module, main, raw)
         if name == "Dishonored 2":

@@ -63,7 +63,7 @@ def supported(api, match, field):
         if len(words) != 1 or words[0] >= 128:
             return False
         if role == "motion":
-            return bool(MOTION.fullmatch(value))
+            return value == "srv.xy.uv++.dense.unjittered" or bool(MOTION.fullmatch(value))
         if role == "depth":
             return value in {"srv", "srv.x"} or api == "dx11" and (
                 value in {"srv.w.linear", "srv.w.signed-square"}

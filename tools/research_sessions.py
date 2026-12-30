@@ -209,6 +209,18 @@ def collect(rows, layouts):
             scope = report["game_id"], report["api"], report["route"], layout
             item = groups[scope].setdefault(db.canonical(recipe), (recipe, []))
             item[1].append(event)
+    # A reviewed capture can establish a compiled location before there is a
+    # reader. Do not mint a launch calibration or a consumer receipt for it.
+    for key, review in layouts.items():
+        for binding in review.get("bindings", []):
+            scope = tuple(key.split("/"))
+            db.require(len(scope) == 4 and re.fullmatch("[0-9a-f]{16}", scope[-1]), "invalid capture layout")
+            detail = binding["detail"]
+            # Keep the reviewed shader identity in match, separate from a
+            # measurement summary. Field overrides are for source adapters.
+            recipe = {k: binding[k] for k in READING} | dict(kind="binding", detail={
+                k: detail.get(k) for k in ("measurement", "semantic_evidence")})
+            groups[scope][db.canonical(recipe)] = recipe, []
     for (game, api, route, layout), group in sorted(groups.items()):
         review = {}
         if any(recipe.get("kind") not in ("consumption", "algorithm") for recipe, _ in group.values()):
@@ -225,6 +237,15 @@ def collect(rows, layouts):
                 continue
             method = recipe["method"]
             source = review.get("sources", {}).get(method, {})
+            if recipe.get("kind") == "binding":
+                measurement = recipe["detail"]["measurement"]
+                db.require(recipe["field"] in source.get("reviewed_fields", [])
+                           and isinstance(measurement, dict) and type(measurement.get("frames")) is int
+                           and measurement["frames"] > 0 and recipe["detail"]["semantic_evidence"],
+                           "expected a reviewed capture and its source semantics")
+                fields.append(recipe | dict(path=source["path"], line=source["line"],
+                    research_confidence={"basis": "measured-binding", "score": 96}))
+                continue
             # Keep observations without a corresponding reader or source review, too.
             path = source.get("path", "scene_database_store.hpp")
             line = source.get("line", 20)
@@ -413,6 +434,8 @@ def observed_rules(row, links, games, reports, prior, withdrawn, assign, prefix)
 
 
 def field_key(item):
+    if item["kind"] == "binding":
+        return db.canonical({key: item[key] for key in ("kind", *READING)})
     if item["kind"] == "algorithm":
         return research_learning.field_key(item)
     keys = (("kind", "field", "method", "format", "value", "source", "direct")
@@ -458,6 +481,9 @@ def extend(base, incoming):
                 fields[reading] = deepcopy(item)
                 continue
             known = fields[reading]
+            if item["kind"] == "binding":
+                db.require(known == item, "conflicting measurement for the same shader reading")
+                continue
             if item["kind"] == "algorithm":
                 fields[reading] = research_learning.merge(known, item)
                 continue

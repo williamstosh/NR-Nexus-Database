@@ -29,6 +29,14 @@ jobs:
           python3 -B tools/upstream.py verify --root proposed
           python3 -B tools/project_research.py --root proposed --check
           python3 -B tools/wiki.py --root proposed --out "$RUNNER_TEMP/Game-Compatibility.md"
+          # Haptics has its own independent snapshot and version history. Use
+          # trusted base tools when present; the first code integration is
+          # reviewed separately and checked on the reviewed branch.
+          if [[ -f tools/haptics.py ]]; then
+            python3 -B tools/haptics.py --root proposed --previous dist/haptics-profiles.json --check
+          elif [[ -f proposed/tools/haptics.py ]]; then
+            echo "First Haptics code integration: separate code review and reviewed-branch validation."
+          fi
 
   reviewed:
     if: github.event_name == 'push'
@@ -54,6 +62,16 @@ jobs:
           python3 -B tools/build.py --check "${args[@]}"
           python3 -B tools/build.py --out artifacts/scene-feed.json --with-notices
           python3 -B tools/wiki.py --out artifacts/Game-Compatibility.md
+          if [[ -f tools/haptics.py ]]; then
+            haptics_args=()
+            if [[ "$PREVIOUS" != 0000000000000000000000000000000000000000 ]] &&
+               git cat-file -e "$PREVIOUS:dist/haptics-profiles.json" 2>/dev/null; then
+              git show "$PREVIOUS:dist/haptics-profiles.json" > "$RUNNER_TEMP/previous-haptics.json"
+              haptics_args=(--previous "$RUNNER_TEMP/previous-haptics.json")
+            fi
+            python3 -B tools/haptics.py --check "${haptics_args[@]}"
+            cp dist/haptics-profiles.json artifacts/haptics-profiles.json
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: scene-feed-and-wiki
