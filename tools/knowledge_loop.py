@@ -40,7 +40,7 @@ REPO = re.compile(r"[\w.-]+/[\w.-]+", re.ASCII)
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
 
 
 def load(path, default):
@@ -185,7 +185,14 @@ def track_one(item, root, cache, out, *, resolve=resolve_ref, github=api):
     raw = db.read_json(item["raw"])
     if item["lane"] == "scene-feed":
         research.check(raw, project, item["pinned"])
-        extractor = importlib.import_module(research.adapter(project))
+        try:
+            extractor = importlib.import_module(research.adapter(project))
+        except (db.Invalid, ImportError):
+            if sha==item["pinned"]:
+                return {"status":"unchanged","revision":sha}
+            return {"status":"changed","revision":sha,"event":source_event(
+                item,sha,"new-reader",[sha,db.digest(raw)],reason="no-compatible-extractor",
+                proof_refs={"prior_raw_digest":db.digest(raw)})}
         # If extractor VERSION changes, replay from the pinned snapshot rather than relabel old jobs.
         replay = any(job["version"] != extractor.VERSION for job in raw["jobs"].values())
         if sha == item["pinned"] and not replay:
@@ -346,7 +353,7 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
                     delay=max(0,seconds-int(datetime.now(timezone.utc).timestamp())) if seconds>10**8 else seconds
                 event=source_event(item,item["pinned"],"source-retry",[item["pinned"],failure["type"]],
                                    reason=failure["type"],state="retry")
-                event["retry_at"]=(datetime.now(timezone.utc)+timedelta(seconds=delay)).isoformat(timespec="seconds")
+                event["retry_at"]=(datetime.now(timezone.utc)+timedelta(seconds=delay)).isoformat(timespec="microseconds")
                 retry_key=key(event)
                 prior=queue.get(retry_key)
                 if prior:

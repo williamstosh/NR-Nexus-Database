@@ -133,6 +133,25 @@ class KnowledgeTests(unittest.TestCase):
         rows={r["repository"]:r for r in research.sources(self.root)}
         self.assertEqual(rows[NEW]["jobs"]["right"]["facts"]["fields"][0]["kind"],"new-observation")
         self.assertFalse(journal.exists())
+        self.assertFalse(adoption.adopt(self.root,journal,candidate,receipt,"main"))
+        item=next(x for x in loop.registered(self.root,["scene-feed"]) if x["project"]==NEW)
+        changed=loop.track_one(item,self.root,self.cache,self.out,resolve=lambda *_: A)
+        self.assertEqual(changed["event"]["kind"],"new-reader")
+        self.assertEqual(db.read_json(raw)["commit"],B)
+
+    def test_retry_recovers_without_losing_another_job(self):
+        def failed(item,*_):
+            raise HTTPError("https://api.github.com",429,"limited",{"Retry-After":"0"},None)
+        result=loop.scan(self.root,self.out,self.cache,["scene-feed"],tracker=failed)
+        self.assertEqual(result["retry"],2)
+        ledger=self.root/"ledger.json"
+        original=db.read_json(self.out/"queue.json")
+        research.save(ledger,original)
+        result=loop.scan(self.root,self.root/"recovered",self.cache,["scene-feed"],
+                         tracker=lambda *_:{"status":"unchanged","revision":A},queue_path=ledger)
+        self.assertEqual(result["unchanged"],2)
+        merged=queue.merge(original,db.read_json(self.root/"recovered"/"queue.json"))
+        self.assertEqual({r["state"] for r in merged.values()},{"closed"})
 
     def test_discovery_deduplicates_repo_identity_across_keywords(self):
         row={"full_name":"Example/PublicResearch","id":123,"default_branch":"main",
