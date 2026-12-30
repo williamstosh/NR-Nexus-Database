@@ -448,6 +448,10 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
                 v={name:v[name] for name in ("job_key","lane","source_id","project","pinned","revision",
                    "kind","semantic_digest","reason","source_identity","queries","references","observed") if name in v}
                 v.update(state="queued",task_id=None)
+            elif k in original_queue and v["kind"]=="source-retry":
+                v={name:v[name] for name in ("job_key","lane","source_id","project","pinned","revision",
+                   "kind","semantic_digest","reason","source_identity","queries","references","observed","retry_at","state") if name in v}
+                v["task_id"]=None
             changes[k]=v
         save(out/"queue.json",changes)
     def process_result(item,result):
@@ -465,12 +469,13 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
             retry_key=key(event)
             prior=queue.get(retry_key)
             if prior:
-                queue[retry_key]=prior|{"retry_at":event["retry_at"],"observed":now(),"state":"retry"}
+                if not prior.get("task_id") and prior["state"] in ("retry","closed"):
+                    queue[retry_key]=prior|{"retry_at":event["retry_at"],"observed":now(),"state":"retry"}
             else:
                 new_jobs+=enqueue(queue,event)
         elif result["status"] in ("unchanged","changed","observed"):
             for retry_key,prior in list(queue.items()):
-                if prior.get("kind")=="source-retry" and prior["lane"]==item["lane"] and prior["source_id"]==item["source_id"] and prior["state"]=="retry":
+                if prior.get("kind")=="source-retry" and prior["lane"]==item["lane"] and prior["source_id"]==item["source_id"] and prior["state"]=="retry" and not prior.get("task_id"):
                     queue[retry_key]=prior|{"state":"closed","observed":now(),"reason":"source probe recovered"}
         if result.get("event"):
             new_jobs+=enqueue(queue,result["event"])
@@ -508,7 +513,7 @@ def scan(root, out, cache, lanes=LANES, *, mode="track", jobs=4, queue_path=None
             checkpoint()
         # Retry unresolved discovery identities no longer returned by search.
         for k,prior in list(queue.items()):
-            if prior.get("kind")!="source-retry" or prior.get("reason")!="discovery-ref-unavailable" or prior["state"]!="retry" or prior["lane"] not in lanes:
+            if prior.get("kind")!="source-retry" or prior.get("reason")!="discovery-ref-unavailable" or prior["state"]!="retry" or prior["lane"] not in lanes or prior.get("task_id"):
                 continue
             recovered=next((c for c in candidates if c["source_id"]==prior["source_id"] and c["lane"]==prior["lane"] and research.revision(c.get("revision"))),None)
             if recovered is None and prior.get("retry_at","")<=now():

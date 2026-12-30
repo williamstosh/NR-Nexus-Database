@@ -170,6 +170,22 @@ class KnowledgeTests(unittest.TestCase):
         merged=queue.merge(original,db.read_json(self.root/"recovered"/"queue.json"))
         self.assertEqual({r["state"] for r in merged.values()},{"closed"})
 
+    def test_source_retry_does_not_echo_or_overwrite_owned_receipt(self):
+        def failure(*_):
+            raise HTTPError("https://api.github.com",429,"limited",{"Retry-After":"0"},None)
+        loop.scan(self.root,self.out,self.cache,["scene-feed"],tracker=failure)
+        rows=db.read_json(self.out/"queue.json")
+        owned=next(iter(rows))
+        queue.transition(rows,owned,"retry","running",{"reason":"private coordinator proof sentinel","task_id":"opaque-private-owner"})
+        ledger=self.root/"ledger.json"
+        research.save(ledger,rows)
+        report=loop.scan(self.root,self.root/"next",self.cache,["scene-feed"],tracker=failure,queue_path=ledger)
+        public=db.read_json(self.root/"next"/"queue.json")
+        self.assertNotIn(owned,public)
+        self.assertNotIn("private coordinator proof sentinel", (self.root/"next"/"queue.json").read_text("utf8"))
+        self.assertEqual(queue.merge(rows,public)[owned]["task_id"],"opaque-private-owner")
+        self.assertEqual(queue.merge(rows,public)[owned]["state"],"running")
+
     def test_discovered_reference_survives_failed_ref_lookup(self):
         item={"lane":"scene-feed","source_id":"github:123","project":NEW,
               "branch":"main","license_hint":"unknown","fork":False,"parent_id":None,
