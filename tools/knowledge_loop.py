@@ -26,7 +26,8 @@ QUERIES = {
     "scene-feed": [
         'DLSS ReShade addon', 'DLAA TAA upscaler', 'FSR XeSS frame generation mod',
         '"motion vectors" ReShade', '"depth buffer" game shader', '"camera jitter" game rendering',
-        'HUDless frame generation', 'Unity Unreal upscaler mod', 'Vulkan OpenGL upscaler game'
+        'HUDless frame generation', 'Unity Unreal upscaler mod', 'Vulkan OpenGL upscaler game',
+        'DLSS injection mod', 'DLSS DLAA injection', 'DLAA injector', 'FSR injector', 'XeSS injection'
     ],
     "haptics": [
         'DualSense adaptive triggers game mod', 'DualSense haptics PCM',
@@ -314,7 +315,7 @@ def discover(lanes, existing, github=api, pages=1):
             for page in range(1,pages+1):
                 try:
                     result=github("search/repositories?"+parse.urlencode({
-                        "q":query+" is:public", "sort":"updated", "order":"desc","per_page":10,"page":page}))
+                        "q":query+" is:public","per_page":30,"page":page}))
                     for row in result["items"]:
                         meta=identity(row)
                         if meta["project"].casefold() in known or meta["source_id"] in known_ids:
@@ -322,7 +323,7 @@ def discover(lanes, existing, github=api, pages=1):
                         item=candidates.setdefault((lane,meta["source_id"]),meta | {"lane":lane,"queries":[]})
                         if query not in item["queries"]:
                             item["queries"].append(query)
-                    if len(result["items"])<10:
+                    if len(result["items"])<30:
                         break
                 except (OSError,ValueError,KeyError) as exc:
                     failures.append({"lane":lane,"query":query,"page":page,**safe_failure(exc)})
