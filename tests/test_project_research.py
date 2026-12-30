@@ -144,6 +144,62 @@ class TestProjection(unittest.TestCase):
         self.assertEqual(len(result["rules"]), 2)
         self.assertEqual(result, compile_raw(*reversed(rows))[0])
 
+    def test_equal_unproven_conflict_preserves_established_source_reading(self):
+        primary = source(read("motion", 2, "srv.xy.uv++"), read("color", 1))
+        conflicting = source(read("motion", 3, "srv.xy.uv++"), key="conflicting")
+        conflicting["repository"] = "example/independent-adapter"
+        baseline, _ = compile_raw(primary)
+        old, = baseline["rules"]
+        original = db.index(old["fields"], "field")["motion"]
+        self.assertEqual(original["confidence"]["verified_sessions"], 0)
+        self.assertEqual(old["match"].get("reviewed_fields"), None)
+        self.assertEqual(original["confidence"]["state"], "confirmed")
+        result, links = compile_raw(primary, conflicting, data=baseline)
+        rules = db.index(result["rules"], "rule_id")
+        self.assertEqual(rules[old["rule_id"]], old)
+        alternate, = [r for r in result["rules"] if r["rule_id"] != old["rule_id"]]
+        self.assertEqual(alternate["fields"][0]["words"], [3])
+        self.assertEqual(alternate["fields"][0]["confidence"]["state"], "learning")
+        self.assertEqual([s["state"] for s in links], ["direct", "direct", "learning"])
+        self.assertEqual(links[-1]["reason"], project.REASONS["disputed"])
+        self.assertEqual(compile_raw(conflicting, primary, data=result)[0], result)
+        # A fact that is no longer source-equivalent must not inherit a
+        # previously confirmed grade merely because its slot still matches.
+        weak = source(read("motion", 2, "srv.xy.uv++", score=84), read("color", 1))
+        downgraded, _ = compile_raw(weak, conflicting, data=baseline)
+        current = db.index(db.index(downgraded["rules"], "rule_id")[old["rule_id"]]["fields"], "field")
+        self.assertEqual(current["motion"]["confidence"]["state"], "learning")
+        # A real source revision replaces the formerly equivalent binding.
+        # Project that changed Raw input rather than patching the result.
+        changed = source(read("motion", 3, "srv.xy.uv++"), read("color", 1))
+        changed["jobs"]["layout"]["source_commit"] = "e" * 40
+        updated, _ = compile_raw(changed, conflicting, data=result)
+        updated_rules = db.index(updated["rules"], "rule_id")
+        self.assertNotIn("motion", db.index(updated_rules[old["rule_id"]]["fields"], "field"))
+        self.assertEqual(updated_rules[alternate["rule_id"]]["fields"][0]["confidence"]["state"], "confirmed")
+
+        # A real correction/revocation of the established read is not vetoed
+        # by the preservation rule, nor is a different scope inherited.
+        revised = deepcopy(result)
+        rule = db.index(revised["rules"], "rule_id")[old["rule_id"]]
+        prior = deepcopy(rule)
+        confidence = db.index(rule["fields"], "field")["motion"]["confidence"]
+        confidence.update(source="nexus", state="learning", score=88,
+                          contradictions=1, verified_sessions=1, last_verified_at=DAY)
+        confidence["evidence_ids"].append("independent-report")
+        revise(rule, prior, "Recorded contradiction for the original binding")
+        corrected, _ = compile_raw(primary, conflicting, data=revised)
+        self.assertEqual(db.index(corrected["rules"], "rule_id")[old["rule_id"]], rule)
+
+        revoke(revised, old["rule_id"], rule["revision"], "Withdraw contradicted reading")
+        withdrawn, _ = compile_raw(primary, conflicting, data=revised)
+        self.assertNotIn(old["rule_id"], db.index(withdrawn["rules"], "rule_id"))
+
+        different, _ = compile_raw(source(read("motion", 2, "srv.xy.uv++"), game="title", engine="Different engine"),
+                                   source(read("motion", 3, "srv.xy.uv++"), key="conflicting", engine="Different engine"),
+                                   data=baseline)
+        self.assertTrue(all(f["confidence"]["state"] == "learning"
+                            for r in different["rules"] for f in r["fields"]))
     def test_explicit_review_follows_only_the_reviewed_reading(self):
         initial = source(read("depth", 0), read("color", 1, score=84))
         data, _ = compile_raw(initial)
