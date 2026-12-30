@@ -57,6 +57,52 @@
       ],
       "source_commit": "f27e035990bdcc612289e30aba4e24dedc98e273",
       "version": 1
+    },
+    "pps-v1-taa-transparent-projection-lifecycle": {
+      "dependency_digest": "c6d266c7ef007c7cc99e4ee5dc8873557d865a54ff31af656d0f879b98c755fe",
+      "fact_digest": "8281eaffd4a279dff449c36503d2906a90d57f6d8a07bf538d313e33ebcc3a78",
+      "facts": {
+        "api": null,
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "during_projection": false,
+              "on_disable": true,
+              "source_only": true,
+              "unity_define": "UNITY_5_5_OR_NEWER"
+            },
+            "field": "transparent_projection_lifecycle",
+            "kind": "algorithm",
+            "line": 206,
+            "path": "PostProcessing/Runtime/Components/TaaComponent.cs",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "restore-transparent-jittered-projection-on-disable"
+          }
+        ],
+        "game_id": null,
+        "id": "pps-v1-taa-transparent-projection-lifecycle",
+        "license": "MIT",
+        "match": {
+          "pass_kind": "taa",
+          "stage": "ps"
+        },
+        "name": "Post-processing Stack v1",
+        "paths": [
+          "PostProcessing/Runtime/Components/TaaComponent.cs"
+        ],
+        "reason": "The source disables jittered projection for transparency while setting TAA projection and restores it on disable.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "PostProcessing/Runtime/Components/TaaComponent.cs"
+      ],
+      "source_commit": "933df236f509ed64ae5763ed57af33f2342cd1c2",
+      "version": 1
     }
   },
   "repository": "Unity-Technologies/PostProcessing",

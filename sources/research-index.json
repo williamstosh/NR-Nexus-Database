@@ -25847,6 +25847,17 @@
             "state": "existing"
           }
         ]
+      },
+      "pps-v1-taa-transparent-projection-lifecycle": {
+        "fact_digest": "8281eaffd4a279dff449c36503d2906a90d57f6d8a07bf538d313e33ebcc3a78",
+        "fields": [
+          {
+            "id": "raw-41d456a1c1ba0c11ac027802",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
       }
     },
     "cdozdil/UnityUpscalerBridge": {

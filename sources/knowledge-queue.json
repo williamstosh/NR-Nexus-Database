@@ -575,6 +575,29 @@
     "state": "queued",
     "task_id": null
   },
+  "ec648045bfa27c40e68a83ea83323b7ad4640abacb798860c41820d75b274d39": {
+    "affected": [
+      "pps-v1-taa-transparent-projection-lifecycle"
+    ],
+    "job_key": "ec648045bfa27c40e68a83ea83323b7ad4640abacb798860c41820d75b274d39",
+    "kind": "reader-updated",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:30:00.383571+00:00",
+    "pinned": "933df236f509ed64ae5763ed57af33f2342cd1c2",
+    "project": "Unity-Technologies/PostProcessing",
+    "proof_refs": {
+      "fact_digest": "8281eaffd4a279dff449c36503d2906a90d57f6d8a07bf538d313e33ebcc3a78",
+      "reader_commit": "7500dcb",
+      "source_review": "bf70ef5892b25f4fcc92793c98a37957e043b33f2e462d5247ac6b747832d900",
+      "tests": "11/11 passed"
+    },
+    "reason": "source-only lifecycle research implemented",
+    "revision": "933df236f509ed64ae5763ed57af33f2342cd1c2",
+    "semantic_digest": "a5dede48e4142a72ecdffbbc2a8a69e381bd8b61f581c73bfc628a3b976f1cbb",
+    "source_id": "unity-technologies/postprocessing",
+    "state": "ready-review",
+    "task_id": null
+  },
   "fb3b7debaba5686448d4194dfaba06430f931139ad343c14b4c73175e2a482b2": {
     "job_key": "fb3b7debaba5686448d4194dfaba06430f931139ad343c14b4c73175e2a482b2",
     "kind": "new-source",

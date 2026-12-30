@@ -4,7 +4,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 
 按 Raw 字段条目计数，包含重复布局和不同 API。状态来自反向映射，研究置信度只说明来源依据。两者均不表示实机成功。
 
-**4452** fields / 字段 · **71** repositories / 仓库
+**4453** fields / 字段 · **71** repositories / 仓库
 
 | Field / 字段 | <code>direct</code> | <code>native</code> | <code>existing</code> | <code>learning</code> | <code>algorithm</code> | <code>unmapped</code> | <code>hint</code> | <code>blocked</code> |
 |---|---|---|---|---|---|---|---|---|
@@ -84,6 +84,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 | <code>sr_continuity</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | <code>tag_lifetime</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | <code>transfer</code> | 0 | 0 | 0 | 0 | 156 | 0 | 5 | 0 |
+| <code>transparent_projection_lifecycle</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | <code>ui</code> | 3 | 2 | 1 | 0 | 22 | 2 | 1 | 0 |
 | <code>ui_difference</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>ui_mask</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -159,6 +160,7 @@ One example per remaining open field and state, plus one per other state. A hint
 | [GreatDanish1026/CallistoDLSS L73](https://github.com/GreatDanish1026/CallistoDLSS/blob/6a253b2096d055a6901d6c68cabddf88a7ea9102/src/guide.hlsl#L73)<br><code>The Callisto Protocol</code> · <code>dx12</code> · <code>base-pass</code><br><code>source-artifact</code> 86 · <code>MIT</code> | <code>sr</code> · <code>algorithm</code> · <code>Derive reconstruction guides from world normals and material channels</code> · <code>{"metallic":"r","normal":"rgb-unorm-to-signed","roughness":"b","specular":"g"}</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 18 |
 | [dashdogy/MFG-Unlocker L3164](https://github.com/dashdogy/MFG-Unlocker/blob/e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1/source/native/scene_feed/live_policy.h#L3164)<br><code>Resolution controller and resize feedback</code> · <code>dynamic-resolution</code><br><code>source-artifact</code> 86 · <code>MIT</code> | <code>sr_continuity</code> · <code>algorithm</code> · <code>warmup-provider-range-and-brief-loss</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
 | [dashdogy/MFG-Unlocker L479](https://github.com/dashdogy/MFG-Unlocker/blob/e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1/source/native/game_inputs/game_inputs_fg.cpp#L479)<br><code>Resource state translation and FG tag lifetime</code> · <code>dx12</code> · <code>sdk-transfer</code><br><code>source-artifact</code> 89 · <code>MIT</code> | <code>tag_lifetime</code> · <code>algorithm</code> · <code>xefg-tag-or-present-copy</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
+| [Unity-Technologies/PostProcessing L206](https://github.com/Unity-Technologies/PostProcessing/blob/933df236f509ed64ae5763ed57af33f2342cd1c2/PostProcessing/Runtime/Components/TaaComponent.cs#L206)<br><code>Post-processing Stack v1</code><br><code>source-artifact</code> 85 · <code>MIT</code> | <code>transparent_projection_lifecycle</code> · <code>algorithm</code> · <code>restore-transparent-jittered-projection-on-disable</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
 | [dashdogy/MFG-Unlocker L104](https://github.com/dashdogy/MFG-Unlocker/blob/e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1/source/native/scene_feed/shaders/layers.hlsl#L104)<br><code>Interface validation, cleaning and restoration</code> · <code>dx12</code> · <code>ui-composition</code><br><code>source-artifact</code> 89 · <code>MIT</code> | <code>ui_restore</code> · <code>algorithm</code> · <code>restore-only-changed-interface-pixels</code> | <code>algorithm</code><br><code>Dynamic computation or pass association</code> | 1 |
 | [Gabarsolon/dlss-addons L1612](https://github.com/Gabarsolon/dlss-addons/blob/86879930838c1d5a9f6fc86aafeb145190444fcf/acsyndicate/src/core.cpp#L1612)<br><code>Assassin's Creed Syndicate (2015)</code> · <code>dx11</code> · <code>taa</code><br><code>source-artifact</code> 96 · <code>MIT</code> | <code>camera</code> · <code>shader.cbv</code> · <code>vp-prev</code> · <code>[7,128]</code> · <code>{"order":"row-major"}</code> | <code>unmapped</code><br><code>No equivalent reader for these units, role or acquisition stage</code> | 77 |
 | [Malla-h/WotRUpscaler L17](https://github.com/Malla-h/WotRUpscaler/blob/33c0759c707dc7e26f7d59c6658220f08b837f52/managed/PbdMotion.cs#L17)<br><code>Pathfinder: Wrath of the Righteous</code> · <code>dx11</code> · <code>physics-motion</code><br><code>source-artifact</code> 96 · <code>MIT</code> | <code>history</code> · <code>binding</code> · <code>_WotRPbdPrevBindposes</code> · <code>{"frame_gap":1,"require_same_count":true,"validity":"_WotRPbdPrevValid"}</code> | <code>unmapped</code><br><code>Previous simulation buffers require frame and count continuity</code> | 23 |
