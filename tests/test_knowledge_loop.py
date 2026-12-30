@@ -12,6 +12,7 @@ import catalog as db
 import research
 import knowledge_loop as loop
 import knowledge_queue as queue
+import knowledge_adopt as adoption
 
 FIRST="Malla-h/WotRUpscaler"
 SECOND="cdozdil/UnityUpscalerBridge"
@@ -70,6 +71,11 @@ class KnowledgeTests(unittest.TestCase):
         candidate=db.read_json(self.out/event["staging_ref"])
         self.assertEqual(candidate["jobs"]["right"],original["jobs"]["right"])
         self.assertEqual(db.read_json(item["raw"]),original)
+        review=dict(decision="accepted",candidate_digest=db.digest(candidate),
+                    prior_digest=db.digest(original),source_revision=B,
+                    reviewer="fixture-independent-review",proof_refs=["fixture-source-proof"])
+        self.assertTrue(adoption.adopt(self.root,self.root/"journal",candidate,review))
+
     def test_unchanged_and_isolated_failure(self):
         items=loop.registered(self.root,["scene-feed"])
         with patch.object(loop.importlib,"import_module",return_value=self.extractor),patch.object(loop.sources,"fetch") as fetch:
@@ -90,6 +96,34 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(queue.merge(merged,proposed)[job]["state"],"running")
         with self.assertRaises(db.Invalid):
             queue.transition(merged,job,"queued","running",{"reason":"duplicate","task_id":"other"})
+
+    def test_unknown_field_and_new_source_transaction(self):
+        self.snapshot(NEW,B)
+        with loop.sources.Source(self.cache,NEW) as source:
+            candidate=research.scan(source,self.extractor)
+        receipt=dict(decision="accepted",candidate_digest=db.digest(candidate),prior_digest=None,
+                     source_revision=B,reviewer="fixture-review",proof_refs=["known source"])
+        journal=self.root/"journal"
+        # Simulate a process interruption by retaining the actual prepared journal and
+        # only the first new Raw write; no exception-based rollback is used here.
+        raw=research.target(self.root/research.DIRECTORY,NEW)
+        projects=self.root/"sources/community-projects.json"
+        pins=self.root/"sources/community-revisions.json"
+        p_before=projects.read_bytes(); r_before=pins.read_bytes()
+        changes=[(raw,None,research.encode(candidate)),(projects,p_before,research.encode(
+            db.read_json(projects)|{NEW:"main"})),(pins,r_before,research.encode(db.read_json(pins)|{NEW:B}))]
+        db.write_atomic(journal,research.encode({"state":"prepared","files":[
+            dict(path=p.relative_to(self.root).as_posix(),before=adoption.pack(before),after=adoption.pack(after))
+            for p,before,after in changes]}))
+        db.write_atomic(raw,changes[0][2])
+        self.assertTrue(adoption.recover(self.root,journal))
+        self.assertFalse(raw.exists())
+        self.assertEqual(projects.read_bytes(),p_before)
+        self.assertEqual(pins.read_bytes(),r_before)
+        self.assertTrue(adoption.adopt(self.root,journal,candidate,receipt,"main"))
+        rows={r["repository"]:r for r in research.sources(self.root)}
+        self.assertEqual(rows[NEW]["jobs"]["right"]["facts"]["fields"][0]["kind"],"new-observation")
+        self.assertFalse(journal.exists())
 
     def test_discovery_deduplicates_repo_identity_across_keywords(self):
         row={"full_name":"Example/PublicResearch","id":123,"default_branch":"main",
