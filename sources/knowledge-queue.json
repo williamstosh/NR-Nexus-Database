@@ -576,7 +576,7 @@
     "job_key": "3929db1cb2a2a5739186e19d0f89ad640f0215ef215695561f2d6e055f3fc66a",
     "kind": "new-source",
     "lane": "scene-feed",
-    "last_transition": "2026-12-30T18:29:26.917253+00:00",
+    "last_transition": "2026-12-30T18:32:43.007686+00:00",
     "observed": "2026-12-30T18:16:33.305006+00:00",
     "pinned": null,
     "project": "praydog/REFramework",
@@ -584,9 +584,34 @@
     "reason": "discover-source-research",
     "receipt": {
       "candidate_digest": "c645aad30c304ac8fcd4b12d019d379c12a82d7155ddb0582dbdd2d5a7161368",
-      "reason": "Exact public source research completed; seven source-only fields and no runtime bindings are ready for independent review and adoption.",
-      "source_revision": "f9bd6498fe44658329ed1486b26f7941a872520a",
-      "task_id": "research-3929db1c-20261231-01"
+      "decision": "accepted",
+      "prior_digest": null,
+      "proof_refs": [
+        "https://api.github.com/repos/praydog/REFramework/compare/186a3435b7ce4ff4ac270aa9f9605436c7836786...f9bd6498fe44658329ed1486b26f7941a872520a",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/LICENSE",
+        "sha256:7124c298a1fe76b169db561ee640101f88f573f21d1f269b34817b9538321f5f",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/shared/sdk/Renderer.hpp",
+        "sha256:911201c03ff62ed53d376f039038c0c23e44f60d18058214b49357574fda0f52",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/shared/sdk/Renderer.cpp",
+        "sha256:9ca0d2010e3b8076f7f9c2764be5a012f8f028c15c64c231c4b75e8e0c1527f5",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/shared/sdk/renderer/RenderResource.hpp",
+        "sha256:4002a231f7f29903c969f3d1f660b41352144c3eeccc783f19777caef5e462d0",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/src/mods/VR.cpp",
+        "sha256:3570662ba0f556d5df4bf11b0b8e61a59d57a69be9fa18c4d6cab26ee7c8bd48",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/src/mods/VR.hpp",
+        "sha256:c36c116197c2810bfe1164b3d79bc6e4ffa92326a0fed964e48ad1c8accb2c93",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/src/D3D11Hook.cpp",
+        "sha256:610b1c8c5b968b4315ee7cf73020b9833946464509f38c56ce0d4ca7aea09af7",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/src/mods/vr/D3D11Component.cpp",
+        "sha256:b78987718afd31a3fee264ad833a00d3f499d79957eee5f810cefb80ae784b40",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/include/reframework/API.hpp",
+        "sha256:4ba16e5049fef1a79b62e3693bba862585dc65d5ec713728e777f12ec46df686",
+        "https://github.com/praydog/REFramework/blob/f9bd6498fe44658329ed1486b26f7941a872520a/src/LicenseStrings.hpp",
+        "sha256:b7c04036388b7466996d010e4b7d4a0a9151160e369047cede5b5c314229a087"
+      ],
+      "reason": "Exact GitHub trees and source blobs independently verified, including MIT license and scanner-added notice. Seven source-only facts in two research jobs match the reviewed implementation: native D3D12 named resources, camera history and candidate hints. VR scope is explicit; inactive DX11 hook is not asserted as runtime capability, and source camera-name conditions are not Nexus gates. No executable recipe or independently verified game session. Prior study revision is an ancestor with nine identical studied blobs; it is the same source evidence, not additional confidence.",
+      "reviewer": "Independent Scene Feed source reviewer",
+      "source_revision": "f9bd6498fe44658329ed1486b26f7941a872520a"
     },
     "references": [
       {
@@ -609,7 +634,7 @@
       "project": "praydog/REFramework",
       "source_id": "github:168555392"
     },
-    "state": "ready-review",
+    "state": "accepted",
     "task_id": "research-3929db1c-20261231-01"
   },
   "3a8e83e2695257e9954049e0c6354773d7fa3d10aee18f73e0aec4d0679c6a08": {
@@ -995,11 +1020,21 @@
     "job_key": "5a8717f26ba190de9dea6bf76b475d16cc7acb01442b33f7d5298dc78eadb3e5",
     "kind": "new-source",
     "lane": "scene-feed",
+    "last_transition": "2026-12-30T18:32:43.162156+00:00",
     "observed": "2026-12-30T17:31:58.433978+00:00",
     "pinned": null,
     "project": "praydog/REFramework",
     "queries": [],
     "reason": "discover-source-research",
+    "receipt": {
+      "proof_refs": [
+        "https://api.github.com/repos/praydog/REFramework/compare/186a3435b7ce4ff4ac270aa9f9605436c7836786...f9bd6498fe44658329ed1486b26f7941a872520a",
+        "raw-digest:c645aad30c304ac8fcd4b12d019d379c12a82d7155ddb0582dbdd2d5a7161368"
+      ],
+      "reason": "Superseded by independently reviewed and successfully adopted same-source descendant. The nine studied evidence files are identical; no independent confidence or runtime evidence added.",
+      "source_revision": "186a3435b7ce4ff4ac270aa9f9605436c7836786",
+      "superseded_by": "3929db1cb2a2a5739186e19d0f89ad640f0215ef215695561f2d6e055f3fc66a"
+    },
     "references": [
       {
         "blob": "c4bfd6e416516fae3b9ca82e959d742ee36b7ee7",
@@ -1021,7 +1056,7 @@
       "project": "praydog/REFramework",
       "source_id": "github:168555392"
     },
-    "state": "queued",
+    "state": "closed",
     "task_id": null
   },
   "5a87e9d98a40181071d4d270885e14863037a23a17bb05a81a033ccbafee248c": {
