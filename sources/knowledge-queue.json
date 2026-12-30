@@ -14,6 +14,31 @@
     "state": "retry",
     "task_id": null
   },
+  "3a8e83e2695257e9954049e0c6354773d7fa3d10aee18f73e0aec4d0679c6a08": {
+    "job_key": "3a8e83e2695257e9954049e0c6354773d7fa3d10aee18f73e0aec4d0679c6a08",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T17:16:40+00:00",
+    "pinned": null,
+    "project": "pavelcanton/DS5SenseLink",
+    "queries": [
+      "DualSense adaptive triggers game mod"
+    ],
+    "reason": "discover-source-research",
+    "revision": "734e72a269dbbda01ea6c5be4123615d61c8eb61",
+    "semantic_digest": "ebd1cd677751c663d9f18abe45a5cfc7963209488fb629bbb91433ea03a10353",
+    "source_id": "github:1474075841",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "pavelcanton/DS5SenseLink",
+      "source_id": "github:1474075841"
+    },
+    "state": "queued",
+    "task_id": null
+  },
   "6def6863459eb2f21aaa5dacc9a5528d8a2de05e7c408ffcabfad933dba039ea": {
     "affected": [
       "pps-v1-taa"
@@ -54,6 +79,81 @@
     "source_id": "unity-technologies/postprocessing",
     "staging_ref": "scene-feed/c8398d76be40b6588c8d4caa477b02f90ff70e905b2c97dc0f2f8cbfa79f5ee4/candidate.json",
     "state": "accepted",
+    "task_id": null
+  },
+  "cf667fa00601b8d82c903df4d2c9bf8f69b0dfa538ea8ca70e203ad31297a766": {
+    "job_key": "cf667fa00601b8d82c903df4d2c9bf8f69b0dfa538ea8ca70e203ad31297a766",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T17:16:40+00:00",
+    "pinned": null,
+    "project": "denton21/totk-dualsense",
+    "queries": [
+      "DualSense adaptive triggers game mod"
+    ],
+    "reason": "discover-source-research",
+    "revision": "044094f4916c32bf2f62828821608a5321b51478",
+    "semantic_digest": "5eaa23a2d98b0eb3d408cb0495e037a94fd6b760c2d63bd4c83e3310cfb8dcbc",
+    "source_id": "github:1446103743",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "NOASSERTION",
+      "parent_id": null,
+      "project": "denton21/totk-dualsense",
+      "source_id": "github:1446103743"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "ddec3e7129a78c17fddc194c91112bb9c1c5ddbab6030dce222b9df5d0c3a06a": {
+    "job_key": "ddec3e7129a78c17fddc194c91112bb9c1c5ddbab6030dce222b9df5d0c3a06a",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T17:16:40+00:00",
+    "pinned": null,
+    "project": "axellageraldinc/dawnwalker-dualsense-linux",
+    "queries": [
+      "DualSense adaptive triggers game mod"
+    ],
+    "reason": "discover-source-research",
+    "revision": "64311a5f4053511f1f6002e7ebe47e164473206f",
+    "semantic_digest": "5c69bd3f8195b7f42ce8e381e8c8721196e7f533caa5af585cfc580696f7ee59",
+    "source_id": "github:1517887409",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "MIT",
+      "parent_id": null,
+      "project": "axellageraldinc/dawnwalker-dualsense-linux",
+      "source_id": "github:1517887409"
+    },
+    "state": "queued",
+    "task_id": null
+  },
+  "eaf4228d5b27084545a977e6c2bbe1aa90995634db52fde2f27642f032fc87e7": {
+    "job_key": "eaf4228d5b27084545a977e6c2bbe1aa90995634db52fde2f27642f032fc87e7",
+    "kind": "new-source",
+    "lane": "haptics",
+    "observed": "2026-12-30T17:16:40+00:00",
+    "pinned": null,
+    "project": "Adudumax/DualSense-Gamepad-Assist",
+    "queries": [
+      "DualSense adaptive triggers game mod"
+    ],
+    "reason": "discover-source-research",
+    "revision": "0c5690d2e33f8e3dc69135b19a90fee07fbeab24",
+    "semantic_digest": "843e5d01dd321963a01c3defdc8d339bdd6bf9380920462a296dcc9aafd7674b",
+    "source_id": "github:1257082170",
+    "source_identity": {
+      "branch": "main",
+      "fork": false,
+      "license_hint": "unknown",
+      "parent_id": null,
+      "project": "Adudumax/DualSense-Gamepad-Assist",
+      "source_id": "github:1257082170"
+    },
+    "state": "queued",
     "task_id": null
   }
 }
