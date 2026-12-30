@@ -1018,6 +1018,7 @@
     "job_key": "779b57526eeea7c6734bf31414dc9be13a16dc31f1eee5874467a69bed88e5e6",
     "kind": "new-source",
     "lane": "scene-feed",
+    "last_transition": "2026-12-30T17:37:36.043023+00:00",
     "observed": "2026-12-30T17:28:21.592437+00:00",
     "pinned": null,
     "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod",
@@ -1027,6 +1028,23 @@
       "DLAA injector"
     ],
     "reason": "discover-source-research",
+    "receipt": {
+      "candidate_digest": "b2bc7a297c71981b46d93af6731751691345282a009fcc83bdd82e7389895eac",
+      "decision": "accepted",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "prior_digest": null,
+      "proof_refs": [
+        "https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/LICENSE.md",
+        "https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/src/game_taa.h#L18-L107",
+        "https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/src/inject.cpp#L14788-L14895",
+        "https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/docs/CAPTURE_FINDINGS.md",
+        "https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/src/motion_vectors.cpp",
+        "https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/src/scene_dlaa.cpp"
+      ],
+      "reason": "Independent source-only review of exact public facts and license. The reader does not copy upstream implementation. Two exact shader-location observations remain learning; no native velocity or verified Nexus consumption claimed.",
+      "reviewer": "independent source reviewer",
+      "source_revision": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b"
+    },
     "references": [],
     "revision": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
     "semantic_digest": "604b7b6ccca049c7ddad73aa03f3d27566d3015ab97da5e27534f28021ea9556",
@@ -1039,8 +1057,8 @@
       "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod",
       "source_id": "github:1404396498"
     },
-    "state": "queued",
-    "task_id": null
+    "state": "accepted",
+    "task_id": "reader-aeef5a0"
   },
   "794a215c9120d07b5f2bb1a5a8d95854d177f569a88ba1a20cd23d80970a9b8f": {
     "job_key": "794a215c9120d07b5f2bb1a5a8d95854d177f569a88ba1a20cd23d80970a9b8f",
@@ -2543,6 +2561,29 @@
     "semantic_digest": "a5dede48e4142a72ecdffbbc2a8a69e381bd8b61f581c73bfc628a3b976f1cbb",
     "source_id": "unity-technologies/postprocessing",
     "state": "ready-review",
+    "task_id": null
+  },
+  "f0ab225c124de2741e9f2177773973d943928f36f5766d4512f8e14981f00cb4": {
+    "affected": [
+      "ATS pre-TAA color",
+      "ATS resolve dimensions and signed jitter",
+      "ETS2 depth and reconstructed motion"
+    ],
+    "job_key": "f0ab225c124de2741e9f2177773973d943928f36f5766d4512f8e14981f00cb4",
+    "kind": "runtime-adapter",
+    "lane": "scene-feed",
+    "observed": "2026-12-30T17:37:36.043023+00:00",
+    "pinned": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
+    "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod",
+    "proof_refs": {
+      "candidate_digest": "b2bc7a297c71981b46d93af6731751691345282a009fcc83bdd82e7389895eac",
+      "reader_commit": "aeef5a0"
+    },
+    "reason": "User requested ETS2/ATS runtime integration after active P3 work; preserve current task priority",
+    "revision": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
+    "semantic_digest": "2d60ca410b135fa8a4a0664c3aa4abbe2e1426b1a3fcc3046135b9e3a80039ad",
+    "source_id": "github:1404396498",
+    "state": "blocked",
     "task_id": null
   },
   "f2598389a8f541437a83240212b3c569a38e400af2c94003937403e0890aa505": {

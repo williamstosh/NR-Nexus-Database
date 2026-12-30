@@ -25162,6 +25162,111 @@
         ]
       }
     },
+    "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod": {
+      "ats-pre-taa-color": {
+        "fact_digest": "50cb6a8b8d6bf391616877462ad7fcc305cc07fa75d33290cfdecbc696b5b30f",
+        "fields": [
+          {
+            "id": "raw-f8e848729eb276ee10634fb4",
+            "reason": "Source binding can guide discovery but still needs live disambiguation",
+            "rules": [
+              "program-dx11-ps-dabe338ab7cd002b"
+            ],
+            "state": "learning"
+          },
+          {
+            "id": "raw-0450e42dddae2620dbd670fb",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "ats-taa-resolve": {
+        "fact_digest": "eaaa706fa5804e4bbaaa0a0c134cd36cb55c25ce27f9b79f331d50f0b2ccea10",
+        "fields": [
+          {
+            "id": "raw-b80d16cd48a765fbbbdf22c3",
+            "reason": "Source binding can guide discovery but still needs live disambiguation",
+            "rules": [
+              "program-dx11-ps-0cb91343b7b0a06d"
+            ],
+            "state": "learning"
+          },
+          {
+            "id": "raw-b5bcc89a3b530a90e48389e3",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-fed7c1d03dbde0003499c78c",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-6bfc7d1881d62a71db3dce19",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "ets2-flat-scene-guides": {
+        "fact_digest": "5ef1985ee9fc3fe6a3fdf00068247f1704bd03b4bc70e397da686dddd46e9561",
+        "fields": [
+          {
+            "id": "raw-26930688ebc2bc2644f88b78",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-82b8c19f6833959f7553dfa2",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-9bb7bd897baf65ba98a53e95",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-d56997bc6c591c8d42791eaa",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-6c1c47f0ef88a708ee426114",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-56e0647cf130fc2aa72ff5bc",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-e9c1648d71880549f9b78439",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-c466f2992691c6cd78cda9bf",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      }
+    },
     "Malla-h/WotRUpscaler": {
       "wotr-after-post": {
         "fact_digest": "4878cd6fd8a7cb91dbfafaf7da499d3c0967a1f005e09f60eb956617b4304a0c",

@@ -46,6 +46,8 @@ are GPL sources of technical observations. No GPL source code is imported by the
 adapters. [MHW-FSR](https://github.com/kooten111/MHW-FSR) is a BSD-2-Clause
 reference by odt1. Records with no identifiable license provide context only.
 
+[JRDevo's ETS2 / ATS DLAA & DLSS Injection Mod](https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/tree/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b) is a technical reference under the [PolyForm Noncommercial License 1.0.0](https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/blob/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b/LICENSE.md). The independent `community_prism3d.py` reader records factual shader identities, resource locations, depth partitioning and reconstruction observations. It does not import or distribute upstream source code, shaders, binary files or game captures. The observations remain research or learning candidates until Nexus verifies actual consumption.
+
 ### Components described by the upstream projects
 
 The research records describe rendering behavior. They do not distribute

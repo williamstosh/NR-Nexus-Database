@@ -1,0 +1,61 @@
+{
+  "game_id": null,
+  "game_build": null,
+  "api": "dx11",
+  "route": "native",
+  "engine": "Prism3D",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "dx11"
+    ],
+    "routes": [
+      "native",
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "dxbc-digest64-le",
+      "hash": "9f069c86a7d091c8"
+    },
+    "pass": "scene"
+  },
+  "layout": "dabe338ab7cd002b",
+  "rule_id": "program-dx11-ps-dabe338ab7cd002b",
+  "revision": 1,
+  "fields": [
+    {
+      "field": "color",
+      "format": 10,
+      "method": "shader.srv",
+      "value": "srv",
+      "words": [
+        0
+      ],
+      "confidence": {
+        "score": 90,
+        "state": "learning",
+        "source": "mod",
+        "layout": "dabe338ab7cd002b",
+        "evidence_ids": [
+          "raw-f8e848729eb276ee10634fb4"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": null,
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod",
+      "path": "src/inject.cpp",
+      "commit": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "extractor": "research/community_prism3d/1",
+      "version": 1
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Research coverage / 研究覆盖
 
-**72** projects 项目 · **1** without applicable fields 无适用字段 · **276** research game IDs 研究游戏标识 · **294** catalog profiles 目录档案 · **29** engine and runtime labels 引擎及运行环境原始标签
+**73** projects 项目 · **1** without applicable fields 无适用字段 · **278** research game IDs 研究游戏标识 · **296** catalog profiles 目录档案 · **30** engine and runtime labels 引擎及运行环境原始标签
 
 [Catalog 目录](#runtime-catalog--运行目录) · [Projects 项目](#projects--项目) · [Engines 引擎](#engines--引擎) · [Games 游戏](#games--游戏)
 
@@ -18,7 +18,7 @@ A field may recur in different states across passes or APIs. Empty jobs are show
 
 ## Runtime catalog / 运行目录
 
-Game 游戏 **12** · Engine 引擎 **0** · Motion family 引擎运动格式 **12** · Shader 着色器 **601**
+Game 游戏 **12** · Engine 引擎 **0** · Motion family 引擎运动格式 **12** · Shader 着色器 **603**
 
 Of the shader rules, **9** link to multiple profiles and **113** have no profile link. A matching shader can span titles. An engine label alone gives no such match.
 
@@ -30,15 +30,15 @@ Raw 按来源字段条目计，后两列按目录实际读法计，包含原有�
 
 | Field 字段 | Raw | Confirmed 已确认 | Learning 学习 | Measured 实测 |
 |---|---|---|---|---|
-| camera | 204 | 64 | 1 | 1 |
-| color | 516 | 265 | 14 | 0 |
-| depth | 780 | 227 | 115 | 1 |
-| dimensions | 364 | 59 | 2 | 0 |
+| camera | 205 | 64 | 1 | 1 |
+| color | 517 | 265 | 15 | 0 |
+| depth | 784 | 227 | 115 | 1 |
+| dimensions | 365 | 59 | 3 | 0 |
 | history | 94 | 46 | 32 | 2 |
 | hudless | 52 | 4 | 0 | 1 |
-| jitter | 250 | 62 | 0 | 0 |
-| motion | 547 | 113 | 25 | 3 |
-| pass | 333 | 123 | 3 | 2 |
+| jitter | 251 | 62 | 0 | 0 |
+| motion | 549 | 113 | 25 | 3 |
+| pass | 335 | 123 | 3 | 2 |
 | reset | 174 | 10 | 0 | 0 |
 | sr | 201 | 1 | 0 | 0 |
 | ui | 31 | 3 | 0 | 0 |
@@ -56,7 +56,7 @@ Raw names without a separate catalog reading / 尚无同名独立读法的 Raw �
 - **×14** lighting
 - **×10** lut
 - **×4** managed_layout, ray-dispatch
-- **×2** camera_lens, compute_groups, depth_selection, display_peak, exposure, frame_generation, motion_fit, resource_state
+- **×2** camera_lens, compute_groups, depth_selection, display_peak, exposure, frame_generation, motion_fit, resource_state, shader_identity
 - **×1** camera_history, camera_schedule, camera_trust, depth_direction, depth_history, depth_segments, depth_validity, dynamic_resolution, frame_pace, frame_statistics, graphics_api, jitter_ownership, jitter_schedule, jitter_sequence, jitter_validity, mip_bias, motion_acceptance, motion_cache, motion_calibration, motion_encode, motion_extent, motion_flow, motion_grid, motion_hint, motion_history, motion_layers, motion_layout, motion_monitor, motion_refinement, motion_reprojection, motion_sparse, motion_surfaces, motion_tiles, motion_units, motion_validation, resize_schedule, resources, row_order, sampler_refresh, sampler_selection, scene_request, sdk_dimensions, sr_continuity, tag_lifetime, transparent_projection_lifecycle, ui_difference, ui_mask, ui_restore, ui_separation
 
 Game, engine, shared shader and measured rules. Motion entries show family / format. Numbers under measured fields link to reports.
@@ -162,6 +162,7 @@ Revision links open the pinned source tree. Rule counts are distinct within each
 | [GreatDanish1026/VillageDLSS](../sources/research/GreatDanish1026--VillageDLSS.json) | [9fcb59ab4c](https://github.com/GreatDanish1026/VillageDLSS/tree/9fcb59ab4ccc35f245eddd5a4f2187e59dfa3463) | Partial 部分 | **Read** camera, color, depth, dimensions, history, jitter, motion, pass<br>**Algo** hudless, layers, reset | 6 |
 | [GreatDanish1026/VisageDLSS](../sources/research/GreatDanish1026--VisageDLSS.json) | [74979dfe60](https://github.com/GreatDanish1026/VisageDLSS/tree/74979dfe60e0181c54533af5ff387b972a49a765) | Full 完整 | **Read** camera, color, depth, dimensions, history, jitter, motion, pass<br>**Joined** motion | 2 |
 | [GreatDanish1026/renodx](../sources/research/GreatDanish1026--renodx.json) | [bfdb52d3c7](https://github.com/GreatDanish1026/renodx/tree/bfdb52d3c75a943690ab8eb9e6716bc2ed509492) | Partial 部分 | **Read** color, depth, history, motion<br>**Learn** camera, color, depth, motion<br>**Algo** jitter, motion<br>**Hint** motion<br>**Linear Z** depth<br>**No binding** color, depth, motion | 298 |
+| [JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod](../sources/research/JRDevo--ETS2-ATS-DLAA-DLSS-Injection-Mod.json) | [1e1eabf62a](https://github.com/JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod/tree/1e1eabf62a05e4fb0d30a43f8cf82b32c798071b) | Learning 学习 | **Learn** color, dimensions<br>**Algo** camera, depth, jitter, motion, pass, shader_identity | 2 |
 | [Malla-h/WotRUpscaler](../sources/research/Malla-h--WotRUpscaler.json) | [33c0759c70](https://github.com/Malla-h/WotRUpscaler/tree/33c0759c707dc7e26f7d59c6658220f08b837f52) | Pending 待转换 | **Joined** jitter<br>**SDK** color, depth, dimensions, jitter, motion, reset, sr<br>**Algo** camera, depth, dimensions, history, jitter, motion, reset, sr, ui<br>**Character stencil requires the matching raster pass** layers<br>**Owlcat managed pass or camera target** color, depth, history, pass<br>**Plugin compute layout after the game pass** camera, depth, motion<br>**Previous simulation buffers require frame and count continuity** history<br>**Unity property ID needs its material or command context** camera, color, depth, dimensions, history, jitter, motion | 0 |
 | [MasterBerkay/styx2-upscaler](../sources/research/MasterBerkay--styx2-upscaler.json) | [1b712d6300](https://github.com/MasterBerkay/styx2-upscaler/tree/1b712d6300a958e7263c2240c7f57e51cecbcf73) | Partial 部分 | **Read** camera, color, depth, dimensions, jitter, motion, pass<br>**Joined** hudless, motion<br>**Algo** sr | 2 |
 | [PureDark/Skyrim-Upscaler](../sources/research/PureDark--Skyrim-Upscaler.json) | [fa057bb088](https://github.com/PureDark/Skyrim-Upscaler/tree/fa057bb088cf399e1112c1eaba714590c881e462) | Algorithm 算法依赖 | **Algo** dimensions, hudless, jitter, motion, sr<br>**Hint** depth, motion | 0 |
@@ -215,6 +216,7 @@ Generic rows have no single game identity. Source labels are retained. The same 
 | Godot | Generic 通用 | No field 无适用字段 | Z3 ×1 |
 | LOVE | Generic 通用 | No field 无适用字段 | Z3 ×1 |
 | MT Framework | 2 games 游戏 | Partial 部分 | **Read** camera, color<br>**SDK** color, depth, dimensions, hudless, jitter, motion, reset, sr<br>**Algo** camera, depth, dimensions, history, hudless, jitter, motion, reset<br>**Hint** color, history, pass<br>**D3D12 required** sr<br>**No binding** camera, color, depth, history, motion, pass, reset, sr |
+| Prism3D | 2 games 游戏 | Learning 学习 | **Learn** color, dimensions<br>**Algo** camera, depth, jitter, motion, pass, shader_identity |
 | Python | Generic 通用 | No field 无适用字段 | Z3 ×1 |
 | RAGE | 1 games 游戏 | Partial 部分 | **Read** pass<br>**SDK** depth, dimensions, jitter, motion, reset<br>**Algo** camera, hudless<br>**Hint** color, motion |
 | RAGE | Generic 通用 | No field 无适用字段 | Z3 ×1 |
@@ -247,6 +249,7 @@ Game links open catalog profiles and their rule IDs. Project links open the unde
 | [Alan Wake Remastered / 心灵杀手 重制版](../data/games/alan-wake-remastered.json) | — | [AWTweaks](../sources/research/GreatDanish1026--AWTweaks.json) | Pending 待转换 | **Algo** depth<br>**Linear Z** depth<br>**No reader** depth<br>**Sample size** dimensions | 0 | — |
 | [Alien: Isolation / 异形：隔离](../data/games/alien-isolation.json) | — | [renodx](../sources/research/GreatDanish1026--renodx.json) | Partial 部分 | **Read** depth, motion<br>**Learn** camera, motion<br>**Algo** jitter | 4 | — |
 | [Alone in the Dark (2024) / 鬼屋魔影（2024）](../data/games/alone-in-the-dark-2024.json) | Unreal Engine | [AITDTweaks](../sources/research/GreatDanish1026--AITDTweaks.json) | Facts 仅事实 | **Hint** sr | 0 | — |
+| [American Truck Simulator](../data/games/american-truck-simulator.json) | Prism3D | [ETS2-ATS-DLAA-DLSS-Injection-Mod](../sources/research/JRDevo--ETS2-ATS-DLAA-DLSS-Injection-Mod.json) | Learning 学习 | **Learn** color, dimensions<br>**Algo** jitter, pass, shader_identity | 2 | — |
 | [Art of Rally / 拉力赛艺术](../data/games/art-of-rally.json) | Unity | [UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Facts 仅事实 | **Hint** sr | 0 | — |
 | [Assassin's Creed Black Flag / 刺客信条 4：黑旗](../data/games/assassins-creed-black-flag.json) | — | [renodx](../sources/research/GreatDanish1026--renodx.json) | Partial 部分 | **Read** motion<br>**Learn** depth<br>**Hint** motion | 18 | — |
 | [Assassin's Creed Syndicate (2015) / 刺客信条：枭雄](../data/games/assassins-creed-syndicate.json) | AnvilNext 2 | [dlss-addons](../sources/research/Gabarsolon--dlss-addons.json) | Partial 部分 | **Read** camera, color, depth, hudless, pass, ui<br>**Algo** camera, depth, dimensions, jitter, motion<br>**Hint** motion<br>**No reader** camera | 8 | — |
@@ -317,6 +320,7 @@ Game links open catalog profiles and their rule IDs. Project links open the unde
 | [Echoes of Mystralia / 秘奥回响](../data/games/echoes-of-mystralia.json) | Unity | [UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Facts 仅事实 | **Hint** pass, sr | 0 | — |
 | [Egging On / 鸡蛋历险记](../data/games/egging-on.json) | Unity | [UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Facts 仅事实 | **Hint** sr | 0 | — |
 | [Elden Ring / 艾尔登法环](../data/games/elden-ring.json) | FromSoftware | [EldenRingDLSS](../sources/research/masonpetrosky--EldenRingDLSS.json) | Partial 部分 | **Read** camera, color, depth, dimensions, hudless, jitter, motion, pass, ui<br>**Learn** depth, dimensions<br>**Joined** motion<br>**Algo** camera, depth, layers, sr<br>**No reader** camera, dimensions<br>**View 1/Z** depth | 11 | — |
+| [Euro Truck Simulator 2](../data/games/euro-truck-simulator-2.json) | Prism3D | [ETS2-ATS-DLAA-DLSS-Injection-Mod](../sources/research/JRDevo--ETS2-ATS-DLAA-DLSS-Injection-Mod.json) | Algorithm 算法依赖 | **Algo** camera, depth, motion, pass | 0 | — |
 | [Fallout 4 / 辐射 4](../data/games/fallout-4.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | Partial 部分 | **Read** color, depth, jitter, motion, pass<br>**Algo** color, depth, dimensions, dispatch, format-policy, jitter, motion<br>**Hint** pass | 1 | — |
 | [FAR: Changing Tides / 远方：涌变暗潮](../data/games/far-changing-tides.json) | Unity | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json)<br>[UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Algorithm 算法依赖 | **Algo** format-policy<br>**Hint** sr | 0 | — |
 | [Far Cry 5 / 孤岛惊魂 5](../data/games/far-cry-5.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json)<br>[renodx](../sources/research/GreatDanish1026--renodx.json) | Partial 部分 | **Read** color, depth, history, motion, pass<br>**Algo** color, depth, dimensions, dispatch, format-policy, jitter, motion, reset<br>**Linear Z** depth | 7 | — |

@@ -1,0 +1,546 @@
+{
+  "commit": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
+  "extractor": "community_prism3d",
+  "files": {
+    "LICENSE.md": "215ed60dff35a091fb5a114d8ff0b6f36c0e602f8403b010fa5291bf33f38e95",
+    "README.md": "f11bcd7a37b3d7d5a7ee888e810eff2aa76bd1895a891f0449b47f5d27c0052e",
+    "docs/CAPTURE_FINDINGS.md": "4d0dbd144eb32800bd2ea70e038391e8723d9a061ac691498c73886d266cdd19",
+    "docs/DEVELOPMENT.md": "956aae0890828448423eaee6845482e41641d6080ffa7a79082740eabfd1c085",
+    "docs/DLAA_INTEGRATION.md": "f3857e43afe11a236067df76b9618390aec0bbff0393152495178d1b0aee6fa6",
+    "src/game_taa.h": "14442ef4c3078cebeacd3b99e19865fda0c2dc1a2416c36d7f44863da3ba5bd9",
+    "src/inject.cpp": "bf18848a24be9fcaa3cdf638c3d7078e6995e641c2cb7ee7ef7b54f8feee650a",
+    "src/motion_vectors.cpp": "4481747ec9549614569586fbd4a6fdcc08a634607b827db276d7be4a30be8671",
+    "src/scene_dlaa.cpp": "4d475afad13ff716b785f08c627ef28e4b58a02b05e7006ace19e37b58abe431"
+  },
+  "jobs": {
+    "ats-pre-taa-color": {
+      "dependency_digest": "02bf59e3c10e5a2537925f5ebc2625dee2a5f7059845c219cc630b3afaf47471",
+      "fact_digest": "50cb6a8b8d6bf391616877462ad7fcc305cc07fa75d33290cfdecbc696b5b30f",
+      "facts": {
+        "api": "dx11",
+        "app_id": "270880",
+        "engine": "Prism3D",
+        "executables": [
+          "amtrucks.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "resolution": [
+                3840,
+                2160
+              ],
+              "semantic": "raw-lit-HDR-before-TAA-compression",
+              "source_only": true,
+              "upstream_capture": "ATS flat DX11"
+            },
+            "field": "color",
+            "format": 10,
+            "kind": "binding",
+            "line": 14785,
+            "method": "shader.srv",
+            "path": "src/inject.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "srv",
+            "words": [
+              0
+            ]
+          },
+          {
+            "detail": {
+              "full_checksum": [
+                "a7d091c8",
+                "9f069c86",
+                "2f1d45b6",
+                "973271c1"
+              ],
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "resolution": [
+                3840,
+                2160
+              ],
+              "source_only": true,
+              "upstream_capture": "ATS flat DX11"
+            },
+            "field": "shader_identity",
+            "kind": "algorithm",
+            "line": 48,
+            "path": "src/game_taa.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "DXBC checksum first two little-endian dwords"
+          }
+        ],
+        "game_id": "american-truck-simulator",
+        "id": "ats-pre-taa-color",
+        "license": "PolyForm-Noncommercial-1.0.0",
+        "match": {
+          "pass": "scene",
+          "shader": {
+            "algorithm": "dxbc-digest64-le",
+            "hash": "9f069c86a7d091c8"
+          },
+          "stage": "ps"
+        },
+        "name": "American Truck Simulator",
+        "paths": [
+          "README.md",
+          "docs/DEVELOPMENT.md",
+          "src/game_taa.h",
+          "src/inject.cpp"
+        ],
+        "reason": "The upstream flat ATS capture identifies the pre-compression lit color at a specific shader input.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE.md",
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "src/game_taa.h",
+        "src/inject.cpp"
+      ],
+      "source_commit": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
+      "version": 1
+    },
+    "ats-taa-resolve": {
+      "dependency_digest": "02bf59e3c10e5a2537925f5ebc2625dee2a5f7059845c219cc630b3afaf47471",
+      "fact_digest": "eaaa706fa5804e4bbaaa0a0c134cd36cb55c25ce27f9b79f331d50f0b2ccea10",
+      "facts": {
+        "api": "dx11",
+        "app_id": "270880",
+        "engine": "Prism3D",
+        "executables": [
+          "amtrucks.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "bound_range_bytes_per_constant": 16,
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "resolution": [
+                3840,
+                2160
+              ],
+              "source_only": true,
+              "units": "pixels",
+              "upstream_capture": "ATS flat DX11"
+            },
+            "field": "dimensions",
+            "format": 0,
+            "kind": "binding",
+            "line": 100,
+            "method": "shader.cbv",
+            "path": "src/game_taa.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 90
+            },
+            "value": "float2",
+            "words": [
+              0,
+              176,
+              180
+            ]
+          },
+          {
+            "detail": {
+              "byte_offsets": [
+                128,
+                132
+              ],
+              "conversion": "scale by target dimensions",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "nexus_sign": "unverified",
+              "resolution": [
+                3840,
+                2160
+              ],
+              "slot": 0,
+              "source_only": true,
+              "units": "uv",
+              "upstream_capture": "ATS flat DX11"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 100,
+            "path": "src/game_taa.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "normalized-viewport-shift"
+          },
+          {
+            "detail": {
+              "format": "RGBA16F",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "outputs": 2,
+              "resolution": [
+                3840,
+                2160
+              ],
+              "source_only": true,
+              "upstream_capture": "ATS flat DX11"
+            },
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 14811,
+            "path": "src/inject.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "two-target-TAA-resolve"
+          },
+          {
+            "detail": {
+              "full_checksum": [
+                "6b3e199e",
+                "b5bb6baa",
+                "b1149c64",
+                "608b8a38"
+              ],
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "resolution": [
+                3840,
+                2160
+              ],
+              "source_only": true,
+              "upstream_capture": "ATS flat DX11"
+            },
+            "field": "shader_identity",
+            "kind": "algorithm",
+            "line": 47,
+            "path": "src/game_taa.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "DXBC checksum first two little-endian dwords"
+          }
+        ],
+        "game_id": "american-truck-simulator",
+        "id": "ats-taa-resolve",
+        "license": "PolyForm-Noncommercial-1.0.0",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "dxbc-digest64-le",
+            "hash": "b5bb6baa6b3e199e"
+          },
+          "stage": "ps"
+        },
+        "name": "American Truck Simulator",
+        "paths": [
+          "README.md",
+          "docs/DEVELOPMENT.md",
+          "src/game_taa.h",
+          "src/inject.cpp"
+        ],
+        "reason": "The source describes the observed resolve and its CB0 values; the Nexus jitter sign and real consumption are not yet verified.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE.md",
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "src/game_taa.h",
+        "src/inject.cpp"
+      ],
+      "source_commit": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
+      "version": 1
+    },
+    "ets2-flat-scene-guides": {
+      "dependency_digest": "5506ac101bf8e8908d846264cb9c8deaa209e900cfd1cb6844e76b4ff2bba693",
+      "fact_digest": "5ef1985ee9fc3fe6a3fdf00068247f1704bd03b4bc70e397da686dddd46e9561",
+      "facts": {
+        "api": "dx11",
+        "app_id": "227300",
+        "engine": "Prism3D",
+        "fields": [
+          {
+            "detail": {
+              "depth": "D32_FLOAT_S8X24_UINT",
+              "game_build": "1.61.1.1",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "output_size": [
+                3840,
+                2160
+              ],
+              "render_size": [
+                2880,
+                2160
+              ],
+              "source_only": true,
+              "targets": [
+                "RGBA16F",
+                "RGBA16F",
+                "RGBA16F",
+                "RGBA16_UINT"
+              ],
+              "upstream_capture": "ETS2 flat DX11"
+            },
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 16,
+            "path": "docs/CAPTURE_FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 85
+            },
+            "value": "main-G-buffer-layout"
+          },
+          {
+            "detail": {
+              "clear": 0,
+              "comparison": "GREATER",
+              "game_build": "1.61.1.1",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "output_size": [
+                3840,
+                2160
+              ],
+              "render_size": [
+                2880,
+                2160
+              ],
+              "source_only": true,
+              "upstream_capture": "ETS2 flat DX11"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 26,
+            "path": "docs/CAPTURE_FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 85
+            },
+            "value": "reversed-Z"
+          },
+          {
+            "detail": {
+              "cabin": [
+                0.9,
+                1.0
+              ],
+              "game_build": "1.61.1.1",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "output_size": [
+                3840,
+                2160
+              ],
+              "render_size": [
+                2880,
+                2160
+              ],
+              "source_only": true,
+              "upstream_capture": "ETS2 flat DX11",
+              "world": [
+                0.01,
+                0.9
+              ]
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 505,
+            "path": "src/motion_vectors.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "partitioned-viewport-depth"
+          },
+          {
+            "detail": {
+              "game_build": "1.61.1.1",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "output_size": [
+                3840,
+                2160
+              ],
+              "render_size": [
+                2880,
+                2160
+              ],
+              "source_only": true,
+              "typeless_copy": "R32G8X24_TYPELESS",
+              "upstream_capture": "ETS2 flat DX11"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 31,
+            "path": "docs/CAPTURE_FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 85
+            },
+            "value": "depth-target-without-SRV"
+          },
+          {
+            "detail": {
+              "game_build": "1.61.1.1",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "ngx_format": "R32_FLOAT",
+              "output_size": [
+                3840,
+                2160
+              ],
+              "render_size": [
+                2880,
+                2160
+              ],
+              "source_only": true,
+              "upstream_capture": "ETS2 flat DX11",
+              "values": "unchanged",
+              "view": "R32_FLOAT_X8X24_TYPELESS"
+            },
+            "field": "depth",
+            "kind": "algorithm",
+            "line": 1390,
+            "path": "src/scene_dlaa.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "read-typeless-depth-plane"
+          },
+          {
+            "detail": {
+              "bound_range_bytes_per_constant": 16,
+              "byte_range": [
+                64,
+                127
+              ],
+              "game_build": "1.61.1.1",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "output_size": [
+                3840,
+                2160
+              ],
+              "render_size": [
+                2880,
+                2160
+              ],
+              "slot": 0,
+              "source_only": true,
+              "stage": "vs",
+              "upstream_capture": "ETS2 flat DX11"
+            },
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 36,
+            "path": "docs/CAPTURE_FINDINGS.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 85
+            },
+            "value": "per-draw-MVP-rows"
+          },
+          {
+            "detail": {
+              "game_build": "1.61.1.1",
+              "license_reuse": "factual-reference-only",
+              "native_vectors": false,
+              "nexus_consumption": "unverified",
+              "output": "derived-motion",
+              "output_size": [
+                3840,
+                2160
+              ],
+              "render_size": [
+                2880,
+                2160
+              ],
+              "source_only": true,
+              "upstream_capture": "ETS2 flat DX11"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 29,
+            "path": "src/motion_vectors.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "reconstruct-current-clip-to-previous-clip"
+          },
+          {
+            "detail": {
+              "game_build": "1.61.1.1",
+              "license_reuse": "factual-reference-only",
+              "nexus_consumption": "unverified",
+              "output_size": [
+                3840,
+                2160
+              ],
+              "render_size": [
+                2880,
+                2160
+              ],
+              "source_only": true,
+              "upstream_capture": "ETS2 flat DX11"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 12,
+            "path": "docs/DLAA_INTEGRATION.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 85
+            },
+            "value": "no-native-velocity-buffer-in-observed-path"
+          }
+        ],
+        "game_id": "euro-truck-simulator-2",
+        "id": "ets2-flat-scene-guides",
+        "license": "PolyForm-Noncommercial-1.0.0",
+        "match": {
+          "pass_kind": "scene",
+          "stage": "ps"
+        },
+        "name": "Euro Truck Simulator 2",
+        "paths": [
+          "README.md",
+          "docs/CAPTURE_FINDINGS.md",
+          "docs/DEVELOPMENT.md",
+          "docs/DLAA_INTEGRATION.md",
+          "src/motion_vectors.cpp",
+          "src/scene_dlaa.cpp"
+        ],
+        "reason": "The source's flat ETS2 capture and implementation describe depth and reconstructed motion; no native velocity binding is claimed.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE.md",
+        "README.md",
+        "docs/CAPTURE_FINDINGS.md",
+        "docs/DEVELOPMENT.md",
+        "docs/DLAA_INTEGRATION.md",
+        "src/motion_vectors.cpp",
+        "src/scene_dlaa.cpp"
+      ],
+      "source_commit": "1e1eabf62a05e4fb0d30a43f8cf82b32c798071b",
+      "version": 1
+    }
+  },
+  "repository": "JRDevo/ETS2-ATS-DLAA-DLSS-Injection-Mod",
+  "schema_version": 1
+}
