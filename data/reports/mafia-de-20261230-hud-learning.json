@@ -1,0 +1,99 @@
+{
+  "api": "dx11",
+  "date": "2026-12-30",
+  "evidence_ids": [
+    "nexus-scene-feed-cost-003823a9bc9cb0736a2926b7"
+  ],
+  "game_build": "1.0.0.1",
+  "game_id": "mafia-definitive-edition",
+  "hardware": {
+    "driver": null,
+    "gpu": null
+  },
+  "hdr": "unknown",
+  "metrics": {
+    "base_excess_ms": null,
+    "base_fps": null,
+    "base_frames": null,
+    "base_intervals": null,
+    "base_p999_ms": null,
+    "base_p99_ms": null,
+    "base_stutter_ms": null,
+    "base_stutters": null,
+    "display_fps": null,
+    "excess_ms": null,
+    "hardware_complete": 0,
+    "hardware_receipt_fraction": 0.9715541763641066,
+    "hardware_receipts": 3757,
+    "hardware_run_excess_ms": 0.0,
+    "hardware_run_fps": 115.69407298692917,
+    "hardware_run_intervals": 3646,
+    "hardware_run_p999_ms": 18.937,
+    "hardware_run_p99_ms": 17.716,
+    "hardware_run_stutter_ms": 0,
+    "hardware_run_stutters": 0,
+    "hardware_unknown_receipts": 3757,
+    "mixed_clocks": 1,
+    "os_only_receipts": 110,
+    "os_only_unknown_receipts": 110,
+    "p999_ms": null,
+    "p99_ms": null,
+    "sample_seconds": 33.1030429,
+    "sr_decode_direct": null,
+    "sr_depth_direct": null,
+    "sr_depth_discovered": 3868,
+    "sr_frames": 3868,
+    "sr_motion_binding_frames": 3868,
+    "sr_motion_direct": 3868,
+    "sr_motion_discovered": 3868,
+    "stutter_ms": null,
+    "stutter_threshold_ms": 33.333,
+    "stutters": null
+  },
+  "nexus_build": "3.0.0 DEV08 06f87e15",
+  "notes": {
+    "en": "The first launch learned the pre-overlay image. Four checks found no speedometer in the sampled regions. The run included pixel sampling.",
+    "zh": "首次启动学习界面叠加前的画面。四次局部像素采样均未见速度表。"
+  },
+  "report_id": "mafia-de-20261230-hud-learning",
+  "resolution": {
+    "output": [
+      3840,
+      2160
+    ],
+    "render": [
+      2560,
+      1440
+    ]
+  },
+  "results": {
+    "fg": {
+      "depth": null,
+      "motion": null,
+      "status": "off"
+    },
+    "nr": {
+      "depth": null,
+      "motion": null,
+      "status": "off"
+    },
+    "sr": {
+      "algorithm": "DLSS SR",
+      "depth": "discovered",
+      "motion": "discovered",
+      "path": "present",
+      "status": "passed"
+    }
+  },
+  "route": "native",
+  "settings": {
+    "catalog_version": 9,
+    "layer_pixel_requests": 4,
+    "local_hud_score": 88,
+    "producer_build": "1.0.0.1",
+    "scene_feed": true,
+    "segment": "capture",
+    "steam_build_id": "16502642"
+  },
+  "source": "nexus"
+}

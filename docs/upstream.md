@@ -129,6 +129,14 @@ complete motion field. Keep an ambiguous receipt as an observation. A report alo
 Rerun the last command with `--apply` to adopt them together. Recompile existing observations without the
 original recordings when readers change. The runtime snapshot contains only the resulting catalog.
 
+The [Mafia: Definitive Edition pre-overlay reading](../data/rules/program-session-606320aa9fca6fe39aa5acac.json)
+matches EXE `1.0.0.1`, native DX11 and layout `1416c5a5099d402a`. The reports keep Steam build
+`16502642` in `settings.steam_build_id`. The local score rose from
+[88 on the first launch](../data/reports/mafia-de-20261230-hud-learning.json) to
+[96 on restart](../data/reports/mafia-de-20261230-hud-restart.json). Both Raw samples use the final
+cache score. Each launch contributed one distinct `layer.capture` calibration. The separate SR
+receipts identify the shared motion binding.
+
 ### Field evidence
 
 Keep the optional `match.calibrations` list with the proposed field. A private launch proof is
@@ -264,6 +272,8 @@ DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。
 按上方英文示例先用 `import_nexus.py` 核对时段和报告，再用 `research_sessions.py` 生成脱敏候选。工具按对应提交核对引用文件，投影时与当前研究档案合并，按启动归集独立证据。需要单独生成合并候选时可用 `--base`。继承的证明和实际消费回执均不增加校准次数。反向索引仅在历史读法唯一匹配时关联到具体规则修订，有歧义的回执保留为观测。例如 `object_input` 表示参与重建的物体运动，不能据此判定整幅运动场的来源。
 
 单独收录报告只需传入 `--report`，多份报告可重复指定。核实候选和预览后给最后一条命令加上 `--apply` 一并收录。后续读取器变化可直接重新转换已有事实，运行快照只包含生成的目录数据。
+
+[《四海兄弟：最终版》界面叠加前的画面读法](../data/rules/program-session-606320aa9fca6fe39aa5acac.json)匹配 EXE 版本 `1.0.0.1`、原生 DX11 和布局 `1416c5a5099d402a`。报告在 `settings.steam_build_id` 保留 Steam 构建号 `16502642`。本地分数从[首次启动的 88 分](../data/reports/mafia-de-20261230-hud-learning.json)升至[再次启动的 96 分](../data/reports/mafia-de-20261230-hud-restart.json)。两个 Raw 样本都读取最终缓存分数，每次启动各贡献一次独立的 `layer.capture` 校准。另行记录的 SR 回执对应共享运动绑定。
 
 ### 字段证据
 

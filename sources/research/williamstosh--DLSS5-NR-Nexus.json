@@ -1,10 +1,10 @@
 {
-  "commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
+  "commit": "06f87e158766ab2e54e2ed291bae28d7720bead4",
   "extractor": "research_sessions",
   "files": {
     "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
     "bridge/scene_camera_vs.hpp": "b6df0eab33dfe7940528d95baf306cdaabc495e83864bb23d5aed1196bf3f89d",
-    "scene_database_catalog.hpp": "7aef4af37a259e83387390f97ae9bd5e214f499f6b633c9a5ee3a7657115c1f5",
+    "scene_database_catalog.hpp": "fba4b8d05001fd8a10b7dfb99b6a4856b7c07c6c8df11d8ac3b93791596ba9f7",
     "scene_feed.hpp": "0487553906b104863e81c75fd7fa5ebb8e41bf54bd72c4d99e5093af62be5c09",
     "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e",
     "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94",
@@ -268,6 +268,11 @@
         "bridge/scene_camera_vs.hpp",
         "scene_database_catalog.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "bridge/scene_camera_vs.hpp": "b6df0eab33dfe7940528d95baf306cdaabc495e83864bb23d5aed1196bf3f89d",
+        "scene_database_catalog.hpp": "7aef4af37a259e83387390f97ae9bd5e214f499f6b633c9a5ee3a7657115c1f5"
+      },
       "source_commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
       "version": 1
     },
@@ -512,6 +517,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_motion_profile.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "7aef4af37a259e83387390f97ae9bd5e214f499f6b633c9a5ee3a7657115c1f5",
+        "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94"
+      },
       "source_commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
       "version": 1
     },
@@ -1064,6 +1074,12 @@
         "scene_feed.hpp",
         "temporal/scene_motion_profile.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "7aef4af37a259e83387390f97ae9bd5e214f499f6b633c9a5ee3a7657115c1f5",
+        "scene_feed.hpp": "0487553906b104863e81c75fd7fa5ebb8e41bf54bd72c4d99e5093af62be5c09",
+        "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94"
+      },
       "source_commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
       "version": 1
     },
@@ -1330,6 +1346,154 @@
         "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94"
       },
       "source_commit": "feb57acae11ebc58a2788ca3e799b15028fa6266",
+      "version": 1
+    },
+    "session-341a7bb15226839c918c9944": {
+      "dependency_digest": "f03f03ea64b9a972c851e1ee6426d226714abf9a13e988631ee7ab0cc4cc25ea",
+      "fact_digest": "39a2fa9247ed912c326a81ec29c45631b8413cc26140126899a1c33e528cf04d",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "samples": [
+                {
+                  "catalog_version": 9,
+                  "consumers": [
+                    "sr"
+                  ],
+                  "measurement": "nexus-scene-feed-cost-003823a9bc9cb0736a2926b7",
+                  "reading_digest": "41c8bfc5b0b9cfd17f918395420aa3d26c16ef8821281abc88aeedd76a23c1b9",
+                  "report": "mafia-de-20261230-hud-learning",
+                  "revision": 2,
+                  "rule_id": "program-dx11-ps-0013937e4683daf6"
+                },
+                {
+                  "catalog_version": 9,
+                  "consumers": [
+                    "sr"
+                  ],
+                  "measurement": "nexus-scene-feed-cost-31c5c4efebb5bee6a62af529",
+                  "reading_digest": "41c8bfc5b0b9cfd17f918395420aa3d26c16ef8821281abc88aeedd76a23c1b9",
+                  "report": "mafia-de-20261230-hud-restart",
+                  "revision": 2,
+                  "rule_id": "program-dx11-ps-0013937e4683daf6"
+                }
+              ]
+            },
+            "direct": true,
+            "field": "motion",
+            "format": 10,
+            "kind": "consumption",
+            "line": 304,
+            "method": "shader.srv",
+            "path": "scene_feed.hpp",
+            "research_confidence": {
+              "basis": "consumer-receipt",
+              "score": 100
+            },
+            "source": "shared",
+            "value": "motion"
+          }
+        ],
+        "game_id": "mafia-definitive-edition",
+        "id": "session-341a7bb15226839c918c9944",
+        "layout": "0013937e4683daf6",
+        "license": "MIT",
+        "match": {},
+        "name": "mafia-definitive-edition",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "scene_feed.hpp"
+        ],
+        "reason": "Recorded location. No consumer equivalence claimed.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "scene_feed.hpp"
+      ],
+      "source_commit": "06f87e158766ab2e54e2ed291bae28d7720bead4",
+      "version": 1
+    },
+    "session-606320aa9fca6fe39aa5acac": {
+      "dependency_digest": "aa1fdf8dc8cee8524aa1ecafe83802f3eeca0d2e078bfa8c9bc4d0f8e0e30062",
+      "fact_digest": "85d42f726028b0c3f566afe7daa1d26f862700d573db60965e09e19d0cf09a11",
+      "facts": {
+        "api": "dx11",
+        "engine": null,
+        "fields": [
+          {
+            "detail": {
+              "reviewed": true,
+              "samples": [
+                {
+                  "capture_digest": "772b8bff930ee15ba934356d826ab8bbc179e5498e08ac216b6c74ecf82768ea",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "cec712d53ecc260027fc33b5a5f68ece8b2a0af521769fe2658001da3368d66e",
+                  "event_id": "34d80d47fd1a04236d9a364f88a7f5b0",
+                  "field": "hudless",
+                  "outcome": "proof",
+                  "proof": true,
+                  "report": "mafia-de-20261230-hud-learning",
+                  "score": 96.0
+                },
+                {
+                  "capture_digest": "53bba73c465fedd2e597874e5305f1092bd151b4420f4b27d363356ee0ec484e",
+                  "conflict": false,
+                  "consumers": [],
+                  "digest": "4e4ba889de4759a3d5d2fc77e90a43901857b462e2928f053ec457abecdb7f10",
+                  "event_id": "ac342c39debf47253f955a7799a072e0",
+                  "field": "hudless",
+                  "outcome": "proof",
+                  "proof": true,
+                  "report": "mafia-de-20261230-hud-restart",
+                  "score": 96.0
+                }
+              ],
+              "semantics": "Direct pre-overlay image in RGBA8. The two words indicate the direct method and zero capture index. They do not select a shader resource register."
+            },
+            "field": "hudless",
+            "format": 28,
+            "kind": "observation",
+            "line": 141,
+            "method": "layer.capture",
+            "path": "temporal/scene_layer_rule.hpp",
+            "research_confidence": {
+              "basis": "recorded-field",
+              "score": 100
+            },
+            "value": "layer.capture",
+            "words": [
+              1,
+              0
+            ]
+          }
+        ],
+        "game_id": "mafia-definitive-edition",
+        "id": "session-606320aa9fca6fe39aa5acac",
+        "layout": "1416c5a5099d402a",
+        "license": "MIT",
+        "match": {},
+        "name": "Mafia: Definitive Edition",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_layer_rule.hpp"
+        ],
+        "reason": "Two calibrated launches for the same pre-overlay image. Scoped to the observed game, EXE version, DX11 native path, and layout.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_layer_rule.hpp"
+      ],
+      "source_commit": "06f87e158766ab2e54e2ed291bae28d7720bead4",
       "version": 1
     },
     "session-63d8d3959ac238edb9ef4cbc": {
@@ -1908,6 +2072,12 @@
         "scene_feed.hpp",
         "temporal/scene_rule_dx11.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "7aef4af37a259e83387390f97ae9bd5e214f499f6b633c9a5ee3a7657115c1f5",
+        "scene_feed.hpp": "0487553906b104863e81c75fd7fa5ebb8e41bf54bd72c4d99e5093af62be5c09",
+        "temporal/scene_rule_dx11.hpp": "a714b75cabaf5c31298f11503edeb074d9754fc0b5dfcf8f2a617065adcacbcf"
+      },
       "source_commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
       "version": 1
     },
@@ -2859,6 +3029,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_motion_profile.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "7aef4af37a259e83387390f97ae9bd5e214f499f6b633c9a5ee3a7657115c1f5",
+        "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94"
+      },
       "source_commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
       "version": 1
     },
@@ -3090,6 +3265,11 @@
         "scene_database_catalog.hpp",
         "temporal/scene_unity_dx11.hpp"
       ],
+      "recorded_files": {
+        "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
+        "scene_database_catalog.hpp": "7aef4af37a259e83387390f97ae9bd5e214f499f6b633c9a5ee3a7657115c1f5",
+        "temporal/scene_unity_dx11.hpp": "fdf68bca461149e6cc712400c7568abd64f8d6750a83d1e1599db0aacd81e6df"
+      },
       "source_commit": "a755e9ec11da103bd68967e3ad98e5c63d962275",
       "version": 1
     },

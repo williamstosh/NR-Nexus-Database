@@ -35438,6 +35438,68 @@
           }
         ]
       },
+      "session-341a7bb15226839c918c9944": {
+        "fact_digest": "39a2fa9247ed912c326a81ec29c45631b8413cc26140126899a1c33e528cf04d",
+        "fields": [
+          {
+            "consumptions": [
+              {
+                "binding": "motion",
+                "catalog_version": 9,
+                "consumers": [
+                  "sr"
+                ],
+                "direct": true,
+                "field": "motion",
+                "format": 10,
+                "measurement": "nexus-scene-feed-cost-003823a9bc9cb0736a2926b7",
+                "method": "shader.srv",
+                "reading_digest": "41c8bfc5b0b9cfd17f918395420aa3d26c16ef8821281abc88aeedd76a23c1b9",
+                "report": "mafia-de-20261230-hud-learning",
+                "revision": 2,
+                "rule_id": "program-dx11-ps-0013937e4683daf6",
+                "source": "shared"
+              },
+              {
+                "binding": "motion",
+                "catalog_version": 9,
+                "consumers": [
+                  "sr"
+                ],
+                "direct": true,
+                "field": "motion",
+                "format": 10,
+                "measurement": "nexus-scene-feed-cost-31c5c4efebb5bee6a62af529",
+                "method": "shader.srv",
+                "reading_digest": "41c8bfc5b0b9cfd17f918395420aa3d26c16ef8821281abc88aeedd76a23c1b9",
+                "report": "mafia-de-20261230-hud-restart",
+                "revision": 2,
+                "rule_id": "program-dx11-ps-0013937e4683daf6",
+                "source": "shared"
+              }
+            ],
+            "id": "raw-aadce714d110791ce0e82a6c",
+            "reason": "Shared reading observed at the consumer",
+            "rules": [
+              "program-dx11-ps-0013937e4683daf6"
+            ],
+            "state": "existing"
+          }
+        ]
+      },
+      "session-606320aa9fca6fe39aa5acac": {
+        "fact_digest": "85d42f726028b0c3f566afe7daa1d26f862700d573db60965e09e19d0cf09a11",
+        "fields": [
+          {
+            "id": "raw-3604cd7cfbcc5e2d803b315d",
+            "reason": "Observed producer binding",
+            "rules": [
+              "program-session-606320aa9fca6fe39aa5acac"
+            ],
+            "state": "direct"
+          }
+        ]
+      },
       "session-63d8d3959ac238edb9ef4cbc": {
         "fact_digest": "9139a95317919bddb361dcfb6412447c3a507a5ba3632f691f88cb9bd6f91555",
         "fields": [
