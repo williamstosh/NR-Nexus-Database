@@ -106,6 +106,23 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(db.read_json(self.root/"second-run"/"queue.json"),{})
         self.assertEqual(db.read_json(ledger)[job]["task_id"],"fixture-task")
 
+    def test_reviewed_equal_fact_citation_keeps_current_dependency(self):
+        original=db.read_json(research.target(self.root/research.DIRECTORY,FIRST))
+        self.files["left.cpp"]="different dependency but same extracted fact"
+        self.snapshot(FIRST,B)
+        with loop.sources.Source(self.cache,FIRST) as source:
+            candidate=research.scan(source,self.extractor,original)
+        receipt=dict(decision="accepted",candidate_digest=db.digest(candidate),
+                     prior_digest=db.digest(original),source_revision=B,reviewer="fixture reviewer",
+                     proof_refs=["synthetic source comparison"],equivalent_jobs=["left"])
+        self.assertEqual(candidate["jobs"]["left"]["source_commit"],B)
+        self.assertTrue(adoption.adopt(self.root,self.root/"journal",candidate,receipt))
+        adopted=db.read_json(research.target(self.root/research.DIRECTORY,FIRST))
+        self.assertEqual(adopted["commit"],B)
+        self.assertEqual(adopted["jobs"]["left"]["source_commit"],A)
+        self.assertEqual(adopted["jobs"]["left"]["dependency_digest"],candidate["jobs"]["left"]["dependency_digest"])
+        self.assertFalse(adoption.adopt(self.root,self.root/"journal",candidate,receipt))
+
     def test_unknown_field_and_new_source_transaction(self):
         self.snapshot(NEW,B)
         with loop.sources.Source(self.cache,NEW) as source:

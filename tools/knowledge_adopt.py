@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import base64
+from copy import deepcopy
 from pathlib import Path
 import json
 
@@ -93,10 +94,31 @@ def adopt(root, journal, candidate, review, branch=None):
     old=db.read_json(raw_path) if raw_path.is_file() else None
     if old:
         research.check(old,project,pins[project])
+    candidate_digest=db.digest(candidate)
+    # Preserve the immutable citation of an explicitly independently confirmed
+    # semantic-equivalent job, even when its current dependency bytes changed.
+    # The new Raw still carries the exact new source lock, file hashes and
+    # dependency fingerprint. No unreviewed change can gain equivalence here.
+    equivalent=review.get("equivalent_jobs",[])
+    db.require(isinstance(equivalent,list) and len(set(equivalent))==len(equivalent),
+               "invalid reviewed equivalent jobs")
+    if equivalent:
+        db.require(old is not None and review.get("decision")=="accepted"
+                   and review.get("candidate_digest")==candidate_digest,
+                   "equivalent citation requires exact independent review")
+        candidate=deepcopy(candidate)
+        for key in equivalent:
+            prior=old["jobs"].get(key)
+            current=candidate["jobs"].get(key)
+            db.require(prior and current and prior["fact_digest"]==current["fact_digest"]
+                       and prior["version"]==current["version"],
+                       "reviewed equivalent job has different facts or reader")
+            current["source_commit"]=prior["source_commit"]
+        research.check(candidate,project,sha)
     if old==candidate:
         return False
     db.require(review.get("decision")=="accepted"
-               and review.get("candidate_digest")==db.digest(candidate)
+               and review.get("candidate_digest")==candidate_digest
                and review.get("prior_digest")== (db.digest(old) if old else None)
                and review.get("source_revision")==sha
                and isinstance(review.get("reviewer"),str) and bool(review["reviewer"].strip())
