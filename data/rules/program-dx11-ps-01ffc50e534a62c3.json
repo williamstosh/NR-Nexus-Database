@@ -1,6 +1,6 @@
 {
   "rule_id": "program-dx11-ps-01ffc50e534a62c3",
-  "revision": 1,
+  "revision": 2,
   "game_id": null,
   "game_build": null,
   "api": "dx11",
@@ -46,23 +46,66 @@
       }
     },
     {
-      "field": "motion",
+      "field": "history",
       "format": 0,
       "method": "shader.srv",
       "value": "srv",
       "words": [
-        2
+        1
       ],
       "confidence": {
-        "score": 95,
+        "score": 96,
         "state": "confirmed",
         "source": "mod",
         "layout": "01ffc50e534a62c3",
         "evidence_ids": [
-          "raw-d33dbfb93b810451755a3fb0"
+          "raw-12bd1d768a64e11579c36616"
         ],
         "verified_sessions": 0,
-        "last_verified_at": "2026-12-29",
+        "last_verified_at": "2026-12-30",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "jitter",
+      "format": 0,
+      "method": "shader.cbv",
+      "value": "pixels++",
+      "words": [
+        0,
+        128
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "01ffc50e534a62c3",
+        "evidence_ids": [
+          "raw-a8b30b201a87329c54edb6f3"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-30",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "motion",
+      "format": 10,
+      "method": "shader.srv",
+      "value": "srv.xy.uv++.dense.unjittered",
+      "words": [
+        2
+      ],
+      "confidence": {
+        "score": 96,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "01ffc50e534a62c3",
+        "evidence_ids": [
+          "raw-e8d7ed6afa3b014baef799db"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2026-12-30",
         "contradictions": 0
       }
     },
@@ -88,7 +131,13 @@
       }
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "revision": 1,
+      "reason": "Rendering evidence or its Nexus reader changed on 2026-12-30.",
+      "digest": "ecd7a155e6536da664b497dff5cea2838d9fd755ceba86028ee13dcb526223f3"
+    }
+  ],
   "settings": [],
   "sources": [
     {

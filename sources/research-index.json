@@ -5665,7 +5665,7 @@
         ]
       },
       "mafia-definitive-edition-ps-taa-37b05605": {
-        "fact_digest": "c1325dc7b414b3dd2c2228dd796d51ee9f49e50ce0e19880d4a5aae54073ef83",
+        "fact_digest": "fde3ec5a789d64dbd40a3f6678e3c020924fb044e185c02d2d2af3cb614910b2",
         "fields": [
           {
             "id": "raw-2413db2f8ce64c9cc9863fc9",
@@ -5686,7 +5686,25 @@
             "state": "direct"
           },
           {
-            "id": "raw-d33dbfb93b810451755a3fb0",
+            "id": "raw-e8d7ed6afa3b014baef799db",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-dx11-ps-0013937e4683daf6",
+              "program-dx11-ps-01ffc50e534a62c3"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-12bd1d768a64e11579c36616",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-dx11-ps-0013937e4683daf6",
+              "program-dx11-ps-01ffc50e534a62c3"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-a8b30b201a87329c54edb6f3",
             "reason": "Equivalent source binding and reader",
             "rules": [
               "program-dx11-ps-0013937e4683daf6",

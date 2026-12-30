@@ -39,6 +39,27 @@ def compile_raw(*raw, data=None, day=DAY):
 
 
 class TestProjection(unittest.TestCase):
+    def test_dense_motion_is_explicit_and_preserves_the_source_view(self):
+        dense = "srv.xy.uv++.dense.unjittered"
+        for api, stage, fmt in (("dx11", "ps", 10), ("dx12", "cs", 34)):
+            plain = source(read("motion", 2, "srv.xy.uv++"), api=api, stage=stage)
+            before, _ = compile_raw(plain)
+            old, = before["rules"]
+            self.assertEqual(old["fields"][0]["value"], "srv.xy.uv++")
+            typed = source(read("motion", 2, dense, format=fmt), api=api, stage=stage)
+            updated, links = compile_raw(typed, data=before)
+            rule, = updated["rules"]
+            self.assertEqual((rule["layout"], rule["revision"]), (old["layout"], 2))
+            self.assertEqual(rule["history"][0]["digest"], db.digest(old))
+            field, = rule["fields"]
+            self.assertEqual((field["value"], field["format"], field["words"]), (dense, fmt, [2]))
+            self.assertEqual((links[0]["state"], field["confidence"]["verified_sessions"]), ("direct", 0))
+            self.assertEqual(compile_raw(typed, data=updated)[0], updated)
+        for value in ("srv.xy.uv++.dense", "srv.xy.ue4.dense.unjittered", dense + ".unknown"):
+            result, links = compile_raw(source(read("motion", 2, value)))
+            self.assertFalse(result["rules"])
+            self.assertEqual(links[0]["reason"], project.REASONS["unsupported"])
+
     def test_mapped_depth_keeps_its_register_space_and_evidence_grade(self):
         z = read("depth", 39, words=[39, 36], method="shader.srv.space", score=91)
         for stage in ("ps", "cs"):

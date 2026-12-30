@@ -34,9 +34,9 @@ Raw 按来源字段条目计，后两列按目录实际读法计，包含原有�
 | color | 516 | 265 | 14 | 0 |
 | depth | 780 | 227 | 115 | 1 |
 | dimensions | 364 | 59 | 2 | 0 |
-| history | 93 | 44 | 32 | 2 |
+| history | 94 | 46 | 32 | 2 |
 | hudless | 51 | 3 | 0 | 0 |
-| jitter | 247 | 59 | 0 | 0 |
+| jitter | 248 | 61 | 0 | 0 |
 | motion | 546 | 113 | 25 | 3 |
 | pass | 333 | 123 | 3 | 2 |
 | reset | 174 | 10 | 0 | 0 |
@@ -365,7 +365,7 @@ Game links open catalog profiles and their rule IDs. Project links open the unde
 | [Lost Records: Bloom &amp; Rage](../data/games/lost-records.json) | Unreal Engine | [LostRecordsTweaks](../sources/research/GreatDanish1026--LostRecordsTweaks.json) | Algorithm 算法依赖 | **Algo** frame_timing, ray-tracing<br>**Hint** post-processing, render-settings, shadows | 0 | — |
 | [Luto](../data/games/luto.json) | Unreal Engine | — | Catalog only 仅目录 | — | 0 | — |
 | [Mad Max / 疯狂的麦克斯](../data/games/mad-max.json) | — | [renodx](../sources/research/GreatDanish1026--renodx.json) | Learning 学习 | **Learn** depth, motion | 13 | — |
-| [Mafia: Definitive Edition / 四海兄弟：最终版](../data/games/mafia-definitive-edition.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | Partial 部分 | **Read** color, motion, pass<br>**Algo** color, depth, dimensions, dispatch, format-policy, jitter, motion, reset, transfer<br>**Hint** pass | 2 | — |
+| [Mafia: Definitive Edition / 四海兄弟：最终版](../data/games/mafia-definitive-edition.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | Partial 部分 | **Read** color, history, jitter, motion, pass<br>**Algo** color, depth, dimensions, dispatch, format-policy, jitter, motion, reset, transfer<br>**Hint** pass | 2 | — |
 | [Mafia II Definitive Edition / 四海兄弟 2：最终版](../data/games/mafia-ii-definitive-edition.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | Algorithm 算法依赖 | **Algo** format-policy, transfer<br>**Hint** depth, pass | 0 | — |
 | [Mafia III / 四海兄弟 3](../data/games/mafia-iii.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | Partial 部分 | **Read** depth, motion<br>**Learn** color, pass<br>**Algo** color, depth, dimensions, dispatch, format-policy, jitter, motion, reset, transfer<br>**Hint** pass | 5 | — |
 | [Man of Medan / 黑相集：棉兰号](../data/games/man-of-medan.json) | Unreal Engine | [DarkPicturesDLSS](../sources/research/GreatDanish1026--DarkPicturesDLSS.json)<br>[DarkPicturesFX](../sources/research/GreatDanish1026--DarkPicturesFX.json)<br>[DarkPicturesRayTracing](../sources/research/GreatDanish1026--DarkPicturesRayTracing.json) | Partial 部分 | **Read** camera, color, depth, dimensions, history, jitter, motion, pass, reset<br>**Joined** motion<br>**Algo** motion, pass, post-processing, ray-dispatch, reset, shadows<br>**Hint** ray-tracing<br>**No binding** dimensions | 2 | — |
