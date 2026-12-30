@@ -4,7 +4,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 
 按 Raw 字段条目计数，包含重复布局和不同 API。状态来自反向映射，研究置信度只说明来源依据。两者均不表示实机成功。
 
-**4450** fields / 字段 · **70** repositories / 仓库
+**4452** fields / 字段 · **71** repositories / 仓库
 
 | Field / 字段 | <code>direct</code> | <code>native</code> | <code>existing</code> | <code>learning</code> | <code>algorithm</code> | <code>unmapped</code> | <code>hint</code> | <code>blocked</code> |
 |---|---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ Counts cover individual Raw fields, including repeated layouts and APIs. Status 
 | <code>graphics_api</code> | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | <code>history</code> | 46 | 0 | 7 | 2 | 13 | 23 | 3 | 0 |
 | <code>hudless</code> | 4 | 4 | 6 | 0 | 29 | 3 | 6 | 0 |
-| <code>jitter</code> | 67 | 26 | 18 | 0 | 122 | 12 | 3 | 0 |
+| <code>jitter</code> | 68 | 26 | 19 | 0 | 122 | 12 | 3 | 0 |
 | <code>jitter_ownership</code> | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | <code>jitter_schedule</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | <code>jitter_sequence</code> | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

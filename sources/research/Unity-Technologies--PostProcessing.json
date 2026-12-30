@@ -1,0 +1,64 @@
+{
+  "commit": "f27e035990bdcc612289e30aba4e24dedc98e273",
+  "extractor": "community_unity",
+  "files": {
+    "LICENSE": "855825c368e58714d1b66ca4735525e58249e154c8178818be211463721bb855",
+    "PostProcessing/Resources/Shaders/TAA.cginc": "5e5bb8256035c77850b10488ca3b087c5d44a6609035837bed55bbf1fef28800",
+    "PostProcessing/Runtime/Components/TaaComponent.cs": "f6f58a354faa48322a2031ac804ac5efc84e2fb24f4bf72b9f454df9bd1bfec6"
+  },
+  "jobs": {
+    "pps-v1-taa": {
+      "dependency_digest": "31f1c2075dbd8640cccf33cb2ebc6d2c302bd62e4ca380b753533bc6f3baaa53",
+      "fact_digest": "48edc57e83496dea670887c759b0a849bd5ef857a404f816727fa380072c8268",
+      "facts": {
+        "api": null,
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "bases": [
+                2,
+                3
+              ],
+              "flip_y": "top-origin-negative-texel-height",
+              "period": 8,
+              "units": "uv"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 133,
+            "path": "PostProcessing/Resources/Shaders/TAA.cginc",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 85
+            },
+            "value": "current-uv-minus-jitter"
+          }
+        ],
+        "game_id": null,
+        "id": "pps-v1-taa",
+        "license": "MIT",
+        "match": {
+          "pass_kind": "taa",
+          "stage": "ps"
+        },
+        "name": "Post-processing Stack v1",
+        "paths": [
+          "PostProcessing/Runtime/Components/TaaComponent.cs",
+          "PostProcessing/Resources/Shaders/TAA.cginc"
+        ],
+        "reason": "The main texture sample subtracts the normalized projection offset. A top-origin texture with negative texel height reverses the Y correction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "PostProcessing/Resources/Shaders/TAA.cginc",
+        "PostProcessing/Runtime/Components/TaaComponent.cs"
+      ],
+      "source_commit": "f27e035990bdcc612289e30aba4e24dedc98e273",
+      "version": 1
+    }
+  },
+  "repository": "Unity-Technologies/PostProcessing",
+  "schema_version": 1
+}

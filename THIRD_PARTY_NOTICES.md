@@ -73,6 +73,9 @@ Clarity contributors, Skyrim Upscaler (PureDark and Tim), WotR Upscaler
 AeonSR (Barbatos AWLS) and OpenNR (cLohan). Individual headers and secondary
 components remain subject to their respective terms.
 
+- [Unity Post-processing Stack 1.0.4](https://github.com/Unity-Technologies/PostProcessing/tree/f27e035990bdcc612289e30aba4e24dedc98e273/PostProcessing).
+  The offline extractor records the jitter convention in `TaaComponent.cs` and `TAA.cginc`.
+  Shader fingerprints and buffer locations come from independent Nexus captures.
 - [MFG Unlocker](https://github.com/dashdogy/MFG-Unlocker/tree/e9ac94c53d5785a8c4e6d45859c49cab6e99d3e1/source/native/scene_feed)
   and [RenoDX MFG Unlock](https://github.com/mavismmg/MFGAdaUnlock-RenoDx/tree/069406c58848c7e30b2ed96481260f4c5c33ec2c/src/addons/mfgunlock/scene_feed).
   The latter incorporates MFG Unlocker at [18bd782](https://github.com/dashdogy/MFG-Unlocker/tree/18bd782e0155c2b9382e2cd41a5799ed718916d2).
@@ -90,6 +93,8 @@ components remain subject to their respective terms.
   `tools/wiki.py` adds measured results to the Wiki draft.
 
 MIT License
+
+Copyright (c) 2014-2017, Unity Technologies
 
 Copyright (c) 2026 Michael Robles
 

@@ -25834,6 +25834,21 @@
         ]
       }
     },
+    "Unity-Technologies/PostProcessing": {
+      "pps-v1-taa": {
+        "fact_digest": "48edc57e83496dea670887c759b0a849bd5ef857a404f816727fa380072c8268",
+        "fields": [
+          {
+            "id": "raw-4d5d7788334d5069638de08b",
+            "reason": "Encoding recipe joined to the source view",
+            "rules": [
+              "program-dx11-ps-556a238a38d74d98"
+            ],
+            "state": "existing"
+          }
+        ]
+      }
+    },
     "cdozdil/UnityUpscalerBridge": {
       "alpha-dx11": {
         "fact_digest": "c3990cbfe63c69691078c11101b7f2cbe054bd9e3817bc58035446dbd3f4bf3e",
@@ -35524,6 +35539,19 @@
             "reason": "Observed producer binding",
             "rules": [
               "program-session-63d8d3959ac238edb9ef4cbc"
+            ],
+            "state": "direct"
+          }
+        ]
+      },
+      "session-63d8d3959ac238edb9ef4cbc-24663ad936e905474282da7f2c405f027cb01723": {
+        "fact_digest": "829ac002b9952f2c9b20662d67f99c4b5491abbc62c870543a43f16615b71180",
+        "fields": [
+          {
+            "id": "raw-899b4538d463b5767998648b",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-dx11-ps-556a238a38d74d98"
             ],
             "state": "direct"
           }

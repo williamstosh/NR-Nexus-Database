@@ -1,11 +1,12 @@
 {
-  "commit": "06f87e158766ab2e54e2ed291bae28d7720bead4",
+  "commit": "24663ad936e905474282da7f2c405f027cb01723",
   "extractor": "research_sessions",
   "files": {
     "LICENSE": "e9e2da3991a48d9c09b710c9ddbf5673275b6d569c976bcffab3111d0c509d51",
     "bridge/scene_camera_vs.hpp": "b6df0eab33dfe7940528d95baf306cdaabc495e83864bb23d5aed1196bf3f89d",
     "scene_database_catalog.hpp": "fba4b8d05001fd8a10b7dfb99b6a4856b7c07c6c8df11d8ac3b93791596ba9f7",
     "scene_feed.hpp": "0487553906b104863e81c75fd7fa5ebb8e41bf54bd72c4d99e5093af62be5c09",
+    "temporal/scene_capture_dx11.hpp": "da76ce6f44cda53af951daae04a0d944e314003a2eb689a8fa91075c9f24dae8",
     "temporal/scene_layer_rule.hpp": "3e380685d54224e5c44af0f7a739522c27a5e98d19afdb515b2f3d916898f19e",
     "temporal/scene_motion_profile.hpp": "1c4693b2ea94548e21d212d0e99aa944b1b5a48ba5bcb7bbb2f86b6d42264a94",
     "temporal/scene_rule_dx11.hpp": "a714b75cabaf5c31298f11503edeb074d9754fc0b5dfcf8f2a617065adcacbcf",
@@ -1664,6 +1665,90 @@
         "temporal/scene_rule_dx11.hpp": "7c2a9e4c4af7d26b97f82385ebc23740c56556b0f8e0f747eda35ac50eb19f1f"
       },
       "source_commit": "f4db7b1508788b7d3d3e89236d0704c804cfa3e2",
+      "version": 1
+    },
+    "session-63d8d3959ac238edb9ef4cbc-24663ad936e905474282da7f2c405f027cb01723": {
+      "dependency_digest": "e0fa3e6dc83fdb3301cffbc668fa63d7a710f67db4c7bcf6cafa29f82e4661ab",
+      "fact_digest": "829ac002b9952f2c9b20662d67f99c4b5491abbc62c870543a43f16615b71180",
+      "facts": {
+        "api": "dx11",
+        "engine": "Unity",
+        "fields": [
+          {
+            "detail": {
+              "measurement": {
+                "buffer_bytes": 144,
+                "centered": false,
+                "first_index": 3,
+                "frames": 16,
+                "history_pairs": 15,
+                "period": 8,
+                "render": [
+                  2560,
+                  1440
+                ],
+                "rtv_formats": [
+                  10,
+                  10
+                ],
+                "sequence": "Halton(2,3)",
+                "shader_bytes": 4404,
+                "spread": 0.75,
+                "srv_formats": [
+                  21,
+                  34,
+                  10,
+                  10
+                ],
+                "steam_build_id": "20229486",
+                "texel_height": "positive"
+              },
+              "semantic_evidence": "raw-4d5d7788334d5069638de08b"
+            },
+            "field": "jitter",
+            "format": 0,
+            "kind": "binding",
+            "line": 488,
+            "method": "shader.cbv",
+            "path": "temporal/scene_capture_dx11.hpp",
+            "research_confidence": {
+              "basis": "measured-binding",
+              "score": 96
+            },
+            "value": "uv--",
+            "words": [
+              0,
+              96
+            ]
+          }
+        ],
+        "game_id": "the-forest",
+        "id": "session-63d8d3959ac238edb9ef4cbc-24663ad936e905474282da7f2c405f027cb01723",
+        "layout": "e715836b01e8e70e",
+        "license": "MIT",
+        "match": {
+          "pass": "taa",
+          "shader": {
+            "algorithm": "crc32",
+            "hash": "df04e04d"
+          },
+          "stage": "ps"
+        },
+        "name": "The Forest",
+        "paths": [
+          "scene_database_catalog.hpp",
+          "temporal/scene_capture_dx11.hpp"
+        ],
+        "reason": "Two cycles of uncentered projection offsets at the same PS binding. The pre-TAA color and depth move opposite to the stored offsets on both axes.",
+        "route": "native",
+        "settings": []
+      },
+      "paths": [
+        "LICENSE",
+        "scene_database_catalog.hpp",
+        "temporal/scene_capture_dx11.hpp"
+      ],
+      "source_commit": "24663ad936e905474282da7f2c405f027cb01723",
       "version": 1
     },
     "session-63d8d3959ac238edb9ef4cbc-525fdd88b563932d7f0655ad21ca883400989b04": {

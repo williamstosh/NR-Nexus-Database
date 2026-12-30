@@ -70,6 +70,44 @@ class Sessions(unittest.TestCase):
             job["dependency_digest"] = research.fingerprint(job, files, research.group_digests(files))
         return research.check(raw, sessions.PROJECT, raw["commit"])
 
+    def test_measured_shader_binding_joins_source_without_borrowing_calibration(self):
+        upstream = source(dict(kind="algorithm", field="jitter", value="texture-correction",
+                               path="shader.hlsl", line=5, score=85), game="example", api=None, stage="ps")
+        facts = upstream["jobs"]["layout"]["facts"]
+        ref = projection.evidence_id(upstream["repository"], facts, facts["fields"][0])
+        review = next(iter(self.review.values()))
+        review["match"] = {"stage": "ps", "shader": dict(algorithm="crc32", hash="87654321"), "pass": "taa"}
+        review["sources"]["shader.cbv"] = dict(path="capture.hpp", line=7, reviewed_fields=["jitter"])
+        review["bindings"] = [dict(field="jitter", method="shader.cbv", format=0, value="uv--", words=[3, 48],
+                                   detail=dict(semantic_evidence=ref, measurement={"frames": 8}))]
+        measured = self.pinned(self.observation())
+        self.assertEqual(sessions.extend(measured, measured), measured)
+        result, _, _ = self.project([measured, upstream])
+        self.assertEqual(result, self.project([upstream, measured])[0])
+        by_field = {r["fields"][0]["field"]: r for r in result["rules"]}
+        shader, motion = by_field["jitter"], by_field["motion"]
+        self.assertEqual(motion["fields"][0]["confidence"]["verified_sessions"], 1)
+        self.assertEqual((shader["game_id"], shader["match"]["scope"]), (None, "shader"))
+        self.assertNotEqual(shader["layout"], self.layout)
+        field, = shader["fields"]
+        self.assertEqual((field["value"], field["words"]), ("uv--", [3, 48]))
+        c = field["confidence"]
+        self.assertEqual((c["state"], c["verified_sessions"]), ("confirmed", 0))
+        self.assertEqual({s["project"] for s in shader["sources"]}, {sessions.PROJECT, upstream["repository"]})
+        self.assertIn(ref, c["evidence_ids"])
+        self.assertNotIn("capture", c["evidence_ids"])
+        facts["fields"][0]["value"] = "other-units"
+        with self.assertRaisesRegex(db.Invalid, "source evidence"):
+            self.project([measured, upstream])
+        summary = review["bindings"][0]["detail"]["measurement"]
+        summary["frames"] = 0
+        with self.assertRaisesRegex(db.Invalid, "reviewed capture"):
+            self.raw()
+        summary["frames"] = 8
+        review["sources"]["shader.cbv"]["reviewed_fields"] = []
+        with self.assertRaisesRegex(db.Invalid, "reviewed capture"):
+            self.raw()
+
     def test_targeted_merge_retains_source_pins_and_independent_launches(self):
         first = self.pinned(self.observation())
         self.assertEqual(sessions.extend(first, first), first)

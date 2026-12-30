@@ -215,9 +215,12 @@ def assign_readings(stem, field, candidates, prior, withdrawn, *, exact=False):
 
 def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
     groups, rules, items = {}, {}, []
-    measured = {}
-    for source in raw:
+    measured, semantics = {}, {}
+    # Source descriptions supply units and direction. A capture may join an
+    # exact reviewed description to its own binary location, in either input order.
+    for source in sorted(raw, key=lambda s: s.get("extractor") == "research_sessions"):
         project = source["repository"]
+        session = project == research_sessions.PROJECT and source["extractor"] == "research_sessions"
         for job_id, job in sorted(source["jobs"].items()):
             row = job["facts"]
             gid = normalized_game(project, row)
@@ -228,11 +231,11 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                           "commit": job["source_commit"], "rules": [], "job": job_id}
                 items.append((project, row, field, status))
                 links.append((origin(source, job, field), status))
-            if project == research_sessions.PROJECT and source["extractor"] == "research_sessions":
+                if not session and field["kind"] == "algorithm":
+                    semantics[status["id"], field["field"]] = links[-1]
+            if session and any(field["kind"] == "observation" for field in row["fields"]):
                 producers = [(field, link) for field, link in zip(row["fields"], links, strict=True)
                              if field["kind"] == "observation"]
-                if not producers:
-                    continue
                 key = tuple(row[k] for k in ("game_id", "api", "route", "layout"))
                 rows, refs = measured.setdefault(key, (row | {"fields": []}, []))
                 if not rows["match"] and row["match"]:
@@ -240,8 +243,8 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                 for field, link in producers:
                     rows["fields"].append(field)
                     refs.append(link)
-                continue
-            rules.update(motion_rules(project, row, links, withdrawn, PREFIX))
+            if not session:
+                rules.update(motion_rules(project, row, links, withdrawn, PREFIX))
             for i, field in enumerate(row["fields"]):
                 reader, decode = binding(field, row)
                 if not reader:
@@ -258,6 +261,11 @@ def compile_rules(raw, games, withdrawn, reviewed_at, prior=None, reports=None):
                         outcome["reason"] = REASONS["linear"]
                         continue
                 evidence = [links[i]] + ([] if decode is None else [links[decode]])
+                if session:
+                    detail = field.get("detail", {})
+                    ref = semantics.get((detail.get("semantic_evidence"), field["field"]))
+                    db.require(ref and detail.get("measurement"), "capture lacks its matching source evidence")
+                    evidence.append(ref)
                 for match in programs(row, field):
                     if not signature_valid(match):
                         continue

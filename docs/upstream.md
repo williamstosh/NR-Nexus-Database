@@ -137,6 +137,21 @@ matches EXE `1.0.0.1`, native DX11 and layout `1416c5a5099d402a`. The reports ke
 cache score. Each launch contributed one distinct `layer.capture` calibration. The separate SR
 receipts identify the shared motion binding.
 
+For a captured shader location, use the same selection manifest with `bindings` under the
+reviewed layout. Each entry contains a typed reading, an anonymous `detail.measurement` summary with a frame count (`frames`)
+and the `detail.semantic_evidence` ID of the matching upstream algorithm. Record the shader
+signature in `match` and cite the capture code under `sources`. Leave `sessions` empty if the
+capture has no calibration or consumer receipt. Recheck the binding if the underlying algorithm changes.
+
+For example, [Unity Post-processing Stack 1.0.4](../sources/research/Unity-Technologies--PostProcessing.json)
+normalizes the projection offset by the render extent. In The Forest, DX11 pixel shader CRC32
+`df04e04d` carried the uncentered offset in `b0` at byte 96 for two eight-frame cycles.
+Both image axes moved opposite to the stored offset. The `uv--` reading negates both axes
+and scales by render width and height. The observed texture had positive texel height.
+A separate run with the [v11 shader rule](../data/rules/program-dx11-ps-556a238a38d74d98.json)
+matched the eight-phase sequence on all 10,647 jitter pairs forwarded to DLSS, including
+1,331 valid zero pairs. This transfer check adds no calibration to the rule.
+
 ### Field evidence
 
 Keep the optional `match.calibrations` list with the proposed field. A private launch proof is
@@ -274,6 +289,10 @@ DX11 完整布局记录按槽位声明、视图格式和着色器身份匹配。
 单独收录报告只需传入 `--report`，多份报告可重复指定。核实候选和预览后给最后一条命令加上 `--apply` 一并收录。后续读取器变化可直接重新转换已有事实，运行快照只包含生成的目录数据。
 
 [《四海兄弟：最终版》界面叠加前的画面读法](../data/rules/program-session-606320aa9fca6fe39aa5acac.json)匹配 EXE 版本 `1.0.0.1`、原生 DX11 和布局 `1416c5a5099d402a`。报告在 `settings.steam_build_id` 保留 Steam 构建号 `16502642`。本地分数从[首次启动的 88 分](../data/reports/mafia-de-20261230-hud-learning.json)升至[再次启动的 96 分](../data/reports/mafia-de-20261230-hud-restart.json)。两个 Raw 样本都读取最终缓存分数，每次启动各贡献一次独立的 `layer.capture` 校准。另行记录的 SR 回执对应共享运动绑定。
+
+实测着色器位置沿用同一选择清单，在核实的布局下填写 `bindings`。每项包含字段读法、带帧数 `frames` 的匿名实测摘要 `detail.measurement` 和对应上游算法的 `detail.semantic_evidence` 编号。在 `match` 填写着色器签名，在 `sources` 标注采集代码。没有校准或消费者回执的采集将 `sessions` 留为空数组。上游算法变化后重新核对对应绑定。
+
+以 [Unity Post-processing Stack 1.0.4](../sources/research/Unity-Technologies--PostProcessing.json) 为例，投影偏移按渲染宽高归一化。《森林》的 DX11 像素着色器 CRC32 为 `df04e04d`。连续两个八帧周期中，未经居中处理的偏移位于 `b0` 的字节偏移 96 处。实测纹素高度为正，画面在两轴上的位移均与常量方向相反，因此 `uv--` 按渲染宽高还原像素量并对两轴取反。另一次实机运行使用 [v11 着色器规则](../data/rules/program-dx11-ps-556a238a38d74d98.json)，传给 DLSS 的 10,647 组抖动值均符合该八相序列，其中 1,331 组为有效零值。此次传递验证不增加规则校准次数。
 
 ### 字段证据
 
