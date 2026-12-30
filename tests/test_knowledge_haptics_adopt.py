@@ -24,6 +24,145 @@ SID, NEXT = fixture_module.SID, fixture_module.NEXT
 
 
 class StagedProjection(unittest.TestCase):
+    def test_unmapped_public_source_adoption_and_tracking_without_runtime(self):
+        import knowledge_loop as loop
+        fixture = fixture_module.Upstream()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        root, old_source = fixture.root, fixture.source
+        gid = "red-dead-redemption-2"
+        research.save(root/"data/identities"/(gid+".json"), dict(
+            game_id=gid, name=dict(en="Synthetic story", zh="Synthetic story"),
+            app_id=None, platforms=["steam"], executables=["Fixture.exe"],
+            references=["https://example.org/"]))
+        tuning = dict(grip_strength=100, trigger_strength=100, audio_strength=60, trigger_start=25, texture=50)
+        proposal = dict(profile=dict(profile_id="existing-profile", game_id=gid, game_build=None,
+                         revision=1, history=[], adapter="none", evidence="research", recipes=[],
+                         source_ids=[SID], tuning=tuning),
+                         review=dict(reason="Synthetic established source", replay={},
+                                     inputs=[dict(source_id=SID, fact_id=old_source["facts"][0]["id"])]))
+        existing, _ = review.prepare([proposal], raw.read_sources(root))
+        research.save(root/hp.SOURCE, dict(data_version=1, game_ids=[gid], profiles=existing, revocations=[]))
+        previous = hp.build(root)
+        old_paths = (raw.RAW/(SID+".json"), raw.UPSTREAM, hp.SOURCE, hp.SNAPSHOT, raw.INDEX)
+        originals = {p: db.read_bytes(root/p) for p in old_paths}
+        source = dict(source_id="fixture-public-research", kind="public-source", project="Example/HapticFacts",
+                      url="https://github.com/Example/HapticFacts", revision="a"*40, license="Reference facts",
+                      credit="Synthetic public author", reference="https://github.com/Example/HapticFacts/tree/"+"a"*40,
+                      terms="facts", facts=[dict(id="new-device", category="unmapped-signal", game_id=gid,
+                         observation="Synthetic factual source describes a controller event.",
+                         limitations="No Nexus reader or independent device proof.", details={"signal":"future"})])
+        new_raw = raw.RAW/(source["source_id"]+".json")
+        scratch = root/"new-research.json"
+        prior_file = root/"previous.json"
+        receipt_file = root/"independent-review.json"
+        journal = root/"research-transaction.json"
+        research.save(scratch, source)
+        research.save(prior_file, previous)
+
+        # Use the actual command line for both read-only inspect and adoption.
+        command = [sys.executable, "-B", adopter.__file__, "--root", str(root), "--research-source", str(scratch),
+                   "--previous", str(prior_file)]
+        def run(*args):
+            return db.parse(subprocess.run(command+list(args), capture_output=True, text=True, check=True).stdout.encode())
+        try:
+            expected = run()
+        except subprocess.CalledProcessError as exc:
+            self.fail(exc.stderr)
+        self.assertIsNone(expected["prior"][new_raw.as_posix()])
+        self.assertEqual(expected["data_version"], 1)
+        self.assertFalse((root/new_raw).exists())
+        self.assertEqual(originals, {p: db.read_bytes(root/p) for p in originals})
+        receipt = dict(decision="accepted", reviewer="synthetic fixture reviewer",
+                       proof_refs=["fixture:public-reference-facts"], expected=expected)
+        research.save(receipt_file, receipt)
+        stage = dict(kind="research-only", candidate=source)
+        write = db.write_atomic
+        interrupted = False
+
+        def fail_index(path, payload):
+            nonlocal interrupted
+            if Path(path) == root/raw.INDEX and not interrupted:
+                interrupted = True
+                self.assertTrue((root/new_raw).is_file())
+                raise OSError("synthetic index interruption")
+            return write(path,payload)
+
+        with patch.object(db,"write_atomic",side_effect=fail_index), self.assertRaisesRegex(OSError,"index interruption"):
+            adopter.adopt(root,journal,stage,[],[],receipt,previous)
+        self.assertTrue(interrupted)
+        self.assertFalse((root/new_raw).exists())
+        self.assertFalse(journal.exists())
+        self.assertEqual(originals,{p:db.read_bytes(root/p) for p in originals})
+        self.assertEqual(run("--journal",str(journal),"--review",str(receipt_file)), {"adopted":True})
+        self.assertEqual(run("--journal",str(journal),"--review",str(receipt_file)), {"adopted":False})
+        self.assertEqual(hp.build(root,verify=True), previous)
+        for p in old_paths[:-1]:
+            self.assertEqual(db.read_bytes(root/p), originals[p])
+        self.assertEqual(db.read_json(root/new_raw), source)
+        projection = db.read_json(root/raw.INDEX)
+        self.assertEqual(projection["sources"][source["source_id"]]["facts"]["new-device"]["status"],"research")
+        self.assertEqual(projection["sources"][source["source_id"]]["facts"]["new-device"]["profiles"],[])
+        research.save(root/"sources/community-projects.json", {})
+        research.save(root/"sources/community-revisions.json", {})
+        items = loop.registered(root, ["haptics"], [source["source_id"]])
+        self.assertEqual(len(items),1)
+        self.assertTrue(items[0]["manual"])
+        self.assertEqual(items[0]["pinned"], source["revision"])
+        changed = loop.track_one(items[0],root,root/"cache",root/"out",resolve=lambda *_:"b"*40,
+                                 github=lambda *_: {"full_name":source["project"], "id":1234,
+                                     "default_branch":"main", "private":False, "license":{"spdx_id":"MIT"}})
+        self.assertEqual(changed["status"],"changed")
+        self.assertEqual(changed["event"]["reason"],"haptics-new-reader")
+
+        # New source revision is a Raw-only research update; it remains
+        # unprojected and independent of active, pinned, and private inputs.
+        refreshed = deepcopy(source)
+        refreshed["revision"]="b"*40
+        refreshed["reference"]="https://github.com/Example/HapticFacts/tree/"+"b"*40
+        refreshed["facts"][0]["details"]["signal"]="changed-future"
+        research.save(scratch,refreshed)
+        with self.assertRaises(subprocess.CalledProcessError):
+            run("--journal",str(journal),"--review",str(receipt_file))
+        revised = run()
+        self.assertEqual(revised["data_version"],1)
+        research.save(receipt_file,dict(receipt,expected=revised))
+        self.assertEqual(run("--journal",str(journal),"--review",str(receipt_file)),{"adopted":True})
+        self.assertEqual(hp.build(root,verify=True),previous)
+        for bad in (old_source, source|{"kind":"measurement"}, source|{"terms":"unknown"},
+                    refreshed|{"project":"Example/OtherProject"}, source|{"kind":"community"}):
+            with self.subTest(bad=bad["kind"]), self.assertRaises(db.Invalid):
+                adopter.plan(root,dict(kind="research-only",candidate=bad),previous=previous)
+        # A reviewed reader cannot be replaced by research-only data even
+        # when the proposed update happens to carry the same source id.
+        self.assertEqual(db.read_bytes(root/raw.UPSTREAM), originals[raw.UPSTREAM])
+        self.assertEqual(db.read_bytes(root/(raw.RAW/(SID+".json"))), originals[raw.RAW/(SID+".json")])
+        private = deepcopy(refreshed)
+        private["facts"][0]["details"]["device_id"] = "personal-device"
+        with self.assertRaises(db.Invalid):
+            adopter.plan(root,dict(kind="research-only",candidate=private),previous=previous)
+        private = deepcopy(refreshed)
+        private["facts"][0]["details"]["reference"] = "https://example.org/private?token=secret"
+        with self.assertRaises(db.Invalid):
+            adopter.plan(root,dict(kind="research-only",candidate=private),previous=previous)
+
+        # A no-reader source can later be independently reviewed for a
+        # legitimate research profile through existing authoring APIs.
+        # A research-only refresh must not then invalidate that active proof.
+        active = deepcopy(proposal)
+        active["profile"].update(profile_id="reviewed-research", source_ids=[source["source_id"]])
+        active["review"]["inputs"]=[dict(source_id=source["source_id"],fact_id="new-device")]
+        _, approved = review.prepare(active,raw.read_sources(root))
+        review.update(root,candidate=active,reviewed=approved)
+        active_snapshot = hp.build(root)
+        last = deepcopy(refreshed)
+        last["revision"]="c"*40
+        last["reference"]="https://github.com/Example/HapticFacts/tree/"+"c"*40
+        last["facts"][0]["details"]["signal"]="changed-again"
+        with self.assertRaisesRegex(db.Invalid,"upstream or fact changed"):
+            adopter.plan(root,dict(kind="research-only",candidate=last),previous=active_snapshot)
+        self.assertEqual(hp.build(root,verify=True),active_snapshot)
+        self.assertEqual(db.read_json(root/new_raw),refreshed)
     def test_source_refresh_reviewed_projection_and_scoped_withdrawal(self):
         fixture = fixture_module.Upstream()
         fixture.setUp()

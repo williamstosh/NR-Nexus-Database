@@ -51,6 +51,38 @@ def verify_pin(root, lock, old, staged):
                    "staged Haptics job differs from its exact pin or facts")
 
 
+def verify_research_only(root, lock, sources, source):
+    """Adopt public findings without registering an invented executable reader."""
+    raw.validate_source(source)
+    # Raw has public citation URLs unlike runtime and private preference
+    # fields. Validate these with the existing Haptics URL contract, then
+    # use the shared private-marker checker for all other text/JSON keys.
+    def public_fields(value):
+        if isinstance(value, dict):
+            return {key: public_fields(child) for key, child in value.items()}
+        if isinstance(value, list):
+            return [public_fields(child) for child in value]
+        if isinstance(value, str) and value.startswith("https://"):
+            raw.public_url(value)
+            return value.removeprefix("https://")
+        return value
+
+    db.public(public_fields(source))
+    sid = source["source_id"]
+    db.require(sid not in lock["sources"] and source["kind"] not in
+               {"community", "community-preference", "measurement"}
+               and source.get("terms") in {"facts", "research", "original", "mit"}
+               and not raw.license_changes(root, {sid: source}),
+               "expected independently reviewed public research without a pinned reader")
+    old = sources.get(sid)
+    if old:
+        base = f"https://github.com/{source['project']}"
+        same_repo = all(url == base or url.startswith(base + "/") for url in (old["url"], source["url"]))
+        db.require(old["kind"] not in {"community", "community-preference", "measurement"}
+                   and old["project"] == source["project"]
+                   and (old["url"] == source["url"] or same_repo),
+                   "an unrelated public source cannot replace existing Raw")
+
 def plan(root, staged, proposals=(), withdrawals=(), previous=None):
     """Run the actual review and projection before any catalog mutation."""
     baseline = hp.build(root, verify=True)
@@ -59,8 +91,13 @@ def plan(root, staged, proposals=(), withdrawals=(), previous=None):
     lock = db.read_json(root / raw.UPSTREAM)
     source = staged["candidate"]
     sid = source["source_id"]
-    old = sources[sid]
-    verify_pin(root, lock, old, staged)
+    research_only = staged.get("kind") == "research-only"
+    if research_only:
+        db.require(set(staged) == {"kind", "candidate"} and not proposals and not withdrawals,
+                   "research-only adoption cannot edit runtime profiles")
+        verify_research_only(root, lock, sources, source)
+    else:
+        verify_pin(root, lock, sources[sid], staged)
     candidate_sources = sources | {sid: source}
     rows = {e["profile"]["profile_id"]: e for e in library["profiles"]}
     prior_profiles = db.index(baseline["profiles"], "profile_id")
@@ -92,6 +129,8 @@ def plan(root, staged, proposals=(), withdrawals=(), previous=None):
     # This verifies *all* unchanged approvals too, so a changed source cannot
     # leave an old consumer silently bound to obsolete facts.
     projected, index = hp.project(root, prospective, candidate_sources)
+    if research_only:
+        db.require(projected == baseline, "research-only adoption cannot alter active profiles or provenance")
     if projected != baseline:
         prospective["data_version"] += 1
         projected, index = hp.project(root, prospective, candidate_sources)
@@ -100,11 +139,12 @@ def plan(root, staged, proposals=(), withdrawals=(), previous=None):
         hp.verify_transition(previous, projected, withdrawals=retained)
 
     new_lock = deepcopy(lock)
-    new_lock["sources"][sid] = staged["pin"]
+    if not research_only:
+        new_lock["sources"][sid] = staged["pin"]
     targets = {raw.RAW/(sid+".json"): source, raw.UPSTREAM: new_lock, hp.SOURCE: prospective,
                raw.INDEX: index, hp.SNAPSHOT: projected}
-    expected = {"stage_digest": db.digest(staged), "source_revision": staged["pin"]["commit"],
-                "prior": {p.as_posix(): db.digest(db.read_json(root/p)) for p in targets},
+    expected = {"stage_digest": db.digest(staged), "source_revision": source["revision"] if research_only else staged["pin"]["commit"],
+                "prior": {p.as_posix(): db.digest(db.read_json(root/p)) if (root/p).is_file() else None for p in targets},
                 "target": {p.as_posix(): db.digest(value) for p, value in targets.items()},
                 "profile_review_digest": approved, "proposals_digest": db.digest(list(proposals)),
                 "withdrawals_digest": db.digest(list(withdrawals)),
@@ -145,6 +185,8 @@ def adopt(root, journal, staged, proposals, withdrawals, receipt, previous=None)
             destination = root / path
             before = transaction.data(destination)
             after = db.canonical(value) if path == hp.SNAPSHOT else research.encode(value)
+            if staged.get("kind") == "research-only" and before is not None and db.digest(db.read_json(destination)) == db.digest(value):
+                continue
             if before != after:
                 changes.append((destination, before, after))
         if changes:
@@ -169,6 +211,7 @@ def main():
     cli.add_argument("--root", type=Path, default=db.ROOT)
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--stage", type=Path)
+    mode.add_argument("--research-source", type=Path, help="reviewed public Raw without an executable reader")
     mode.add_argument("--recover-only", action="store_true")
     cli.add_argument("--profiles", type=Path)
     cli.add_argument("--withdrawals", type=Path)
@@ -180,7 +223,8 @@ def main():
         db.require(args.journal is not None, "recovery requires the existing transaction journal")
         print(json.dumps({"recovered": recover(args.root, args.journal)}))
         return
-    staged = staged_inputs(args.stage)
+    staged = (dict(kind="research-only", candidate=db.read_json(args.research_source))
+              if args.research_source else staged_inputs(args.stage))
     proposals = db.read_json(args.profiles) if args.profiles else []
     withdrawals = db.read_json(args.withdrawals) if args.withdrawals else []
     previous = db.read_json(args.previous) if args.previous else None
