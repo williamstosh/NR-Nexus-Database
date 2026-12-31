@@ -3166,6 +3166,7 @@
     "job_key": "ec648045bfa27c40e68a83ea83323b7ad4640abacb798860c41820d75b274d39",
     "kind": "reader-updated",
     "lane": "scene-feed",
+    "last_transition": "2026-12-31T04:06:59.272562+00:00",
     "observed": "2026-12-30T17:30:00.383571+00:00",
     "pinned": "933df236f509ed64ae5763ed57af33f2342cd1c2",
     "project": "Unity-Technologies/PostProcessing",
@@ -3176,10 +3177,27 @@
       "tests": "11/11 passed"
     },
     "reason": "source-only lifecycle research implemented",
+    "receipt": {
+      "adopted_digest": "b2c7162101c9bbeb7ea4c3e80a2b09b5744178216f7921354cb67e0d2f6ea2c3",
+      "candidate_digest": "b2c7162101c9bbeb7ea4c3e80a2b09b5744178216f7921354cb67e0d2f6ea2c3",
+      "decision": "accepted",
+      "prior_digest": "bec7bfbbb33ee59fba0d719abbcae8e7c282fb91b3650a736487c6e08d9da210",
+      "proof_refs": [
+        "https://github.com/Unity-Technologies/PostProcessing/blob/933df236f509ed64ae5763ed57af33f2342cd1c2/PostProcessing/Runtime/Components/TaaComponent.cs#L206-L216",
+        "https://github.com/Unity-Technologies/PostProcessing/compare/f27e035990bdcc612289e30aba4e24dedc98e273...933df236f509ed64ae5763ed57af33f2342cd1c2",
+        "https://github.com/williamstosh/NR-Nexus-Database/commit/364a67c9878a6f78f85696a8b2ef83559fb391fc",
+        "https://github.com/williamstosh/NR-Nexus-Database/commit/7500dcb",
+        "source-review:bf70ef5892b25f4fcc92793c98a37957e043b33f2e462d5247ac6b747832d900",
+        "raw-digest:b2c7162101c9bbeb7ea4c3e80a2b09b5744178216f7921354cb67e0d2f6ea2c3"
+      ],
+      "reason": "Exact MIT-pinned Unity TAA transparent-projection lifecycle already source-reviewed and adopted as Raw in 364a67c; reader 7500dcb and original 11/11 targeted test receipt; canonical existing receipt and public Raw reproduced independently, no runtime rule/version or new product consumer claim",
+      "reviewer": "independent source reviewer",
+      "source_revision": "933df236f509ed64ae5763ed57af33f2342cd1c2"
+    },
     "revision": "933df236f509ed64ae5763ed57af33f2342cd1c2",
     "semantic_digest": "a5dede48e4142a72ecdffbbc2a8a69e381bd8b61f581c73bfc628a3b976f1cbb",
     "source_id": "unity-technologies/postprocessing",
-    "state": "ready-review",
+    "state": "accepted",
     "task_id": null
   },
   "f0ab225c124de2741e9f2177773973d943928f36f5766d4512f8e14981f00cb4": {
