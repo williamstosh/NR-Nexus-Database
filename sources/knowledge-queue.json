@@ -171,15 +171,15 @@
     "job_key": "111eb0c87965885706500a9bdef8836060bd3b7b607e244d711cac97d0dad0a3",
     "kind": "source-retry",
     "lane": "scene-feed",
-    "observed": "2026-12-30T17:21:13.302711+00:00",
+    "observed": "2026-12-31T10:58:34.210674+00:00",
     "pinned": "069406c58848c7e30b2ed96481260f4c5c33ec2c",
     "project": "mavismmg/MFGAdaUnlock-RenoDx",
-    "reason": "remote-ref-unavailable",
+    "reason": "source probe recovered",
     "retry_at": "2026-12-31T05:21:13.302711+00:00",
     "revision": "069406c58848c7e30b2ed96481260f4c5c33ec2c",
     "semantic_digest": "2b8e5a213fd7d329cd6e9ab99815802976b0f54af9003e39f12a76296693d65f",
     "source_id": "mavismmg/mfgadaunlock-renodx",
-    "state": "retry",
+    "state": "closed",
     "task_id": null
   },
   "138d77ddabae5c91846c0410e50c2c6f4fb3373a8b819560eeec58ed153d9eb8": {
