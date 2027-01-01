@@ -1,0 +1,77 @@
+{
+  "game_id": null,
+  "game_build": null,
+  "api": "opengl",
+  "route": "bridge",
+  "engine": "id Tech 5",
+  "match": {
+    "stage": "ps",
+    "scope": "shader",
+    "apis": [
+      "opengl"
+    ],
+    "routes": [
+      "bridge"
+    ],
+    "shader": {
+      "algorithm": "fnv1a32",
+      "hash": "cf541362"
+    },
+    "pass": "grading"
+  },
+  "layout": "d371f8ef966565de",
+  "rule_id": "program-opengl-ps-d371f8ef966565de",
+  "revision": 1,
+  "fields": [
+    {
+      "field": "color",
+      "format": 0,
+      "method": "shader.sampler",
+      "value": "samp_viewcolormap",
+      "words": [],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "d371f8ef966565de",
+        "evidence_ids": [
+          "raw-77318bda33baef1e862b0b35"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2027-01-01",
+        "contradictions": 0
+      }
+    },
+    {
+      "field": "depth",
+      "format": 0,
+      "method": "shader.sampler",
+      "value": "samp_viewdepthmap",
+      "words": [],
+      "confidence": {
+        "score": 95,
+        "state": "confirmed",
+        "source": "mod",
+        "layout": "d371f8ef966565de",
+        "evidence_ids": [
+          "raw-5528e505fadccdad1d53a0aa"
+        ],
+        "verified_sessions": 0,
+        "last_verified_at": "2027-01-01",
+        "contradictions": 0
+      }
+    }
+  ],
+  "history": [],
+  "settings": [],
+  "sources": [
+    {
+      "project": "Gabarsolon/dlss-addons",
+      "path": "wolfoldblood/src/core.cpp",
+      "commit": "5374a8be4b3cbb7daa7e39b36c5c98692e62a80c",
+      "license": "MIT",
+      "extractor": "research/community_addons/1",
+      "version": 1
+    }
+  ]
+}

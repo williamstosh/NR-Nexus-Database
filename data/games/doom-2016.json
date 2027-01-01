@@ -1,0 +1,26 @@
+{
+  "game_id": "doom-2016",
+  "name": {
+    "en": "DOOM (2016)",
+    "zh": "DOOM (2016)"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "DOOMx64.exe",
+    "DOOMx64vk.exe"
+  ],
+  "engine": "id Tech 6",
+  "engine_version": null,
+  "apis": [
+    "opengl",
+    "vulkan"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-opengl-ps-8ad22c54ce3e7a34"
+  ]
+}
