@@ -18,6 +18,16 @@ prior Raw with no executable reader is tracked for further research. Before
 the Haptics files are merged, its public keyword searches still produce
 research candidates without assuming any runtime capability.
 
+Public Scene Feed sources that only permit viewing or whose extractor is not
+yet ready can be tracked by exact branch and reviewed revision under
+scene-feed-references in sources/knowledge-tracking.json. Their canonical
+repository identity is retained separately from formal projects and Raw.
+A new revision produces a deduplicated reference-review job without fetching
+source archives or projecting runtime data; update the reference pin only
+after confirming the new public metadata and applicable rights. A source can
+move to the formal project/pin/Raw transaction if independently reviewed
+eligible evidence becomes available, removing the reference-only row.
+
 ## Coordinator
 
 The authorized coordinator downloads the latest workflow artifact, verifies

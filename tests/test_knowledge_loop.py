@@ -163,6 +163,36 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(adopted["commit"],B)
         self.assertFalse(adoption.adopt(self.root,self.root/"journal",candidate,receipt))
 
+    def test_reference_only_tracks_distinct_fork_revision_without_source_fetch_or_raw(self):
+        project="Example/PublicFork"
+        meta=dict(source_id="github:1234",project=project,branch="main",license_hint="NOASSERTION",
+                  fork=True,parent_id=12)
+        research.save(self.root/loop.SETTINGS,{"scene-feed-references":{project:{
+            "pinned":A,"source_identity":meta}}})
+        reference,=loop.registered(self.root,["scene-feed"],selected=[project])
+        self.assertTrue(reference["reference_only"])
+        self.assertEqual(reference["source_identity"],meta)
+        self.assertNotIn("raw",reference)
+        with patch.object(loop.sources,"fetch") as fetch:
+            self.assertEqual(loop.track_one(reference,self.root,self.cache,self.out,
+                                           resolve=lambda *_:A)["status"],"unchanged")
+            tracker=lambda item,root,cache,out:loop.track_one(item,root,cache,out,resolve=lambda *_:B)
+            result=loop.scan(self.root,self.out,self.cache,["scene-feed"],selected=[project],tracker=tracker)
+            fetch.assert_not_called()
+            self.assertEqual((result["changed"],result["new_jobs"]),(1,1))
+            delta=db.read_json(self.out/"queue.json")
+            event,=delta.values()
+            self.assertEqual(event["reason"],"reference-revision-review")
+            self.assertEqual(event["revision"],B)
+            self.assertEqual(event["source_id"],meta["source_id"])
+            self.assertNotIn("staging_ref",event)
+            ledger=self.root/"reference-queue.json"; research.save(ledger,delta)
+            repeat=loop.scan(self.root,self.root/"second-reference",self.cache,["scene-feed"],
+                             selected=[project],tracker=tracker,queue_path=ledger)
+            self.assertEqual(repeat["new_jobs"],0)
+            fetch.assert_not_called()
+        self.assertFalse(research.target(self.root/research.DIRECTORY,project).exists())
+
     def test_unknown_field_and_new_source_transaction(self):
         self.snapshot(NEW,B)
         with loop.sources.Source(self.cache,NEW) as source:
