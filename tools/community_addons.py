@@ -125,7 +125,7 @@ class Game:
             loader.need(r"track::is\(owner\)")
         else:
             self.api_file = loader
-            loader.need("device_api::opengl" if api == "opengl" else r"device_api::d3d11|ID3D11DeviceContext")
+            loader.need(f"device_api::{api}" if api in {"opengl", "vulkan"} else r"device_api::d3d11|ID3D11DeviceContext")
 
     def add(self, name, stage, phase, hashes, reason, fields, *units, **match):
         matches = list(dict.fromkeys(h.lower() for h in hashes))
@@ -653,10 +653,105 @@ def watch_dogs(game):
                  game_history=history)
 
 
+
+def doom_2016(game):
+    loader = game.unit("loader.cpp")
+    core, decoder = game.unit("core.cpp"), game.unit("dlss.h")
+    game.api("opengl", loader)
+    core.need(r"classify\(\)\.fs!=kResolveHash", r"glGetUniformLocation_\(program,name\)",
+              r"glGetUniformiv_\(program,location,&unit\)", r"glGetIntegerv\(GL_TEXTURE_BINDING_2D,&texture\)")
+    before = core.find(r"voidnote_resolve\(")
+    inputs = core.find(r'in\.color=bound_texture\(GLuint\(program\),"(samp_\w+)"\);in\.velocity=bound_texture\(GLuint\(program\),"(samp_\w+)"\);in\.depth=bound_texture\(GLuint\(program\),"(samp_\w+)"\)', after=before)
+    fraction = core.find(r"std::abs\(in\.low\[3\]\[0\]\*g_scene_w-g_render_w\)")
+    jitter = core.find(r"constdoublepx=jx\*t_vp\.width\*0\.5,py=jy\*t_vp\.height\*0\.5;")
+    object_mv = decoder.find(r"if\(object\.x<1\.0\)motion=-object\*uFull;")
+    camera_mv = decoder.find(r"motion=w>0\.0001\?vec2\(dot\(world,uHigh\[2\]\),dot\(world,uHigh\[3\]\)\)/w\*uSize-uv\*uSize")
+    finish = core.find(r"if\(scaled\)\{if\(!own_texture\(g_full,")
+    core.need(r"g_resolve\.dest=g_full\.tex", r"g_resolve\.dest=game_dest;")
+    fields = [
+        field("color", inputs, inputs.args[0], method="shader.sampler", hdr=True),
+        field("depth", inputs, inputs.args[2], method="shader.sampler"),
+        field("motion", inputs, inputs.args[1], encoding="object UV current-minus-previous",
+              coverage="object only", absent_x_at_least=1.0),
+        algorithm("motion", object_mv, "object motion scaled to output pixels", sign=[-1, -1]),
+        algorithm("motion", camera_mv, "camera reprojection for missing object motion",
+                  units="render pixels", origin="lower-left"),
+        algorithm("jitter", jitter, "perspective row projection to render pixels"),
+        algorithm("dimensions", fraction, "render fraction checked against actual viewport",
+                  uniform="_fa_freqLow[3].xy"),
+        algorithm("sr", finish, "preserve scaled TAA history and deliver a separate full-size image"),
+    ]
+    game.add("resolve", "ps", "taa", core.hashes("kResolveHash"),
+             "The OpenGL TSSAA resolve has named source samplers; object-only velocity requires its own reconstruction.",
+             fields, core, decoder, shader_source="OpenGL fragment program", origin="lower-left")
+
+    game.api("vulkan", loader)
+    core, decoder = game.unit("vk_core.cpp"), game.unit("shaders/vk_inputs.comp")
+    core.need(r"if\(l\.fs==kResolveHash\)\{note_resolve\(cmd,l\)",
+              r"constBound&bound=l\.bound\[0\]", r"t->second\.find\(i<<8\)",
+              r"memcpy\(h,high\+d\[0\]\.offset\+bound\.offsets\[0\],sizeof\(h\)\)",
+              r"memcpy\(in\.low,low\+d\[1\]\.offset\+bound\.offsets\[1\]")
+    inputs = core.find(r"in\.depth=native\(d\[(\d+)\]\.view\);in\.velocity=native\(d\[(\d+)\]\.view\);in\.color=native\(d\[(\d+)\]\.view\)")
+    jitter = core.find(r"in\.jitter\[0\]=plain\?0:std::log\(right/left\)\*\(9\.0f/32\.0f\);in\.jitter\[1\]=plain\?0:-std::log\(bottom/top\)\*\(9\.0f/32\.0f\);")
+    object_mv = decoder.find(r"if\(object\.x<1\.0\)motion=-object\*pc\.full;")
+    camera_mv = decoder.find(r"motion=w>0\.0001\?\(vec2\(dot\(world,pc\.prev\[1\]\),dot\(world,pc\.prev\[2\]\)\)/w-uv\)\*pc\.size")
+    flush = core.find(r"if\(g_dlss\.run\(native\(cmd\),l\.in,g_frame,g_sharpness\)&&scaled\)")
+    # The Vulkan descriptor bindings are not D3D register numbers. Record
+    # their actual layout without claiming an equivalent Nexus reader.
+    fields = [field(role, inputs, "descriptor image", descriptor_set=0, binding=int(slot))
+              for role, slot in zip(("depth", "motion", "color"), inputs.args)]
+    fields[1]["detail"].update(encoding="object UV current-minus-previous", coverage="object only", absent_x_at_least=1.0)
+    fields += [
+        algorithm("motion", object_mv, "object motion scaled to output pixels", sign=[-1, -1]),
+        algorithm("motion", camera_mv, "camera reprojection for missing object motion",
+                  units="render pixels", origin="upper-left"),
+        algorithm("jitter", jitter, "filter-weight ratio yields jitter with inverted vertical sign",
+                  units="pixels"),
+        algorithm("sr", flush, "evaluate on the game's command buffer after ending the render pass"),
+    ]
+    game.add("resolve", "ps", "taa", core.hashes("kResolveHash"),
+             "The Vulkan TSSAA resolve uses its own descriptor-set layout and top-row-first input conversion.",
+             fields, core, decoder, shader_source="SPIR-V", origin="upper-left")
+
+
+def wolf_old_blood(game):
+    core, decoder = game.unit("core.cpp"), game.unit("dlss.h")
+    game.api("opengl", game.unit("loader.cpp"))
+    known = core.find(r"c\.grade=it->second\.hash\[5\]==0x([\da-fA-F]+)")
+    structural = core.find(r'c\.grade=depth&&uses\(text,"samp_viewcolormap"\)&&uses\(text,"samp_glaremap"\)')
+    observed = game.doc.find(r"Thegradeis"+chr(96)+r"([\da-fA-F]+)"+chr(96)+r"here")
+    core.need(r"glGetUniformLocation\(program,name\)", r"glGetUniformiv\(program,location,&unit\)",
+              r"glGetIntegerv\(GL_TEXTURE_BINDING_2D,&texture\)")
+    first = core.find(r'color=bound_texture\(t_pipe,"(samp_\w+)"\),depth=bound_texture\(t_pipe,"(samp_\w+)"\)', after=core.find(r"voidmaybe_dlaa\("))
+    second = core.find(r'color=bound_texture\(t_pipe,"(samp_\w+)"\),depth=bound_texture\(t_pipe,"(samp_\w+)"\)', after=core.find(r"if\(c\.grade&&g_sr_frame!=g_frame\)"))
+    require(first.args == second.args, "review Wolfenstein TOB DLAA and SR inputs independently")
+    camera = core.find(r"memcpy\(g_inv_cur,static_cast<constfloat\*>\(values\)\+4,sizeofg_inv_cur\)")
+    motion = decoder.find(r"if\(clip\.w>0\.0001&&d>=uNearDepth\)motion=")
+    jitter = core.find(r"g_jx=\(halton\(phase,2\)-0\.5f\)\*g_jitter_strength;")
+    replay = core.find(r"objmotion::replay\(")
+    fields = [
+        field("color", first, first.args[0], method="shader.sampler", hdr=False),
+        field("depth", first, first.args[1], method="shader.sampler"),
+        field("pass", observed, "grade observed in the upstream capture", kind="hint", score=85,
+              shared_known_hash=shader(known.args[0])),
+        algorithm("pass", structural, "recognize grade by its sampler signature"),
+        algorithm("camera", camera, "capture inverse projection rows from the SSR pass"),
+        algorithm("motion", motion, "camera reprojection from scene depth", units="render pixels", origin="lower-left"),
+        algorithm("motion", replay, "optional object-motion draw replay"),
+        algorithm("jitter", jitter, "Halton viewport offsets", source="add-on", units="pixels"),
+    ]
+    # The known hashes inherited from The New Order already have source
+    # evidence. This new observation is the different grade seen in TOB.
+    game.add("grade", "ps", "grading", observed.args,
+             "The Old Blood uses the shared id Tech 5 grade semantics but the documented capture has a distinct shader identity.",
+             fields, core, decoder, shader_source="OpenGL fragment program", origin="lower-left")
+
+
 # Metadata only. All signatures and binding indices come from the respective
 # pass readers, including both branches of the multi-API Resident Evil 3 loader.
 READERS = {
     "acsyndicate": (syndicate, "assassins-creed-syndicate", "ac-syndicate", "AnvilNext 2"),
+    "doom2016": (doom_2016, "doom-2016", "doom-2016", "id Tech 6"),
     "evilwithin": (evil_within, "the-evil-within", "evilwithin", "id Tech 5"),
     "evilwithin2": (evil_within_2, "the-evil-within-2", "evilwithin2", None),
     "nfs2015": (nfs, "need-for-speed-2015", "nfs-2015", None),
@@ -665,6 +760,7 @@ READERS = {
     "thehunter": (hunter, "thehunter-call-of-the-wild", "thehunter", None),
     "watchdogs": (watch_dogs, "watch-dogs", "watch-dogs", "Disrupt"),
     "wolfneworder": (wolfenstein, "wolfenstein-the-new-order", "wolfenstein-tno", "id Tech 5"),
+    "wolfoldblood": (wolf_old_blood, "wolfenstein-the-old-blood", "wolfenstein-tob", "id Tech 5"),
 }
 
 
@@ -679,9 +775,13 @@ def extract(src):
         title = re.search(rf"^\|\s*([^|]+?)\s*\|\s*\[{re.escape(folder)}\]", index, flags=re.M)
         require(title is not None, f"missing title for {folder}")
         name = re.sub(r", DX1[12].*$", "", title[1])
+        if folder == "doom2016":
+            name = re.sub(r", OpenGL and Vulkan$", "", name)
         if folder in ("re2", "re3"):
             name = re.sub(r" \(\d{4}\)$", "", name)
         addon = Game(src, folder, name, game_id, doc, engine)
+        if folder in {"doom2016", "wolfoldblood"}:
+            Unit(src, folder + "/THIRD-PARTY-NOTICES.txt").need("sourceislicensedundertheincludedMITLICENSE")
         if folder == "thehunter":
             notice = Unit(src, "thehunter/NOTICE.txt")
             notice.need("Add-onsource:MIT")

@@ -180,5 +180,94 @@ class Addons(unittest.TestCase):
             addons.extract(example("wolfneworder", "wolfenstein-tno", files, doc))
 
 
+
+# Synthetic excerpts exercise the two new add-on layouts. No game binary,
+# upstream executable or renderer is involved.
+DUAL_API_LOADER = HASHER + "device_api::vulkan; device_api::opengl;"
+DOOM_GL = """
+kResolveHash=0x1234;
+void note_resolve() {
+if (classify().fs != kResolveHash) return;
+in.color = bound_texture(GLuint(program), "samp_texC"); in.velocity = bound_texture(GLuint(program), "samp_texM"); in.depth = bound_texture(GLuint(program), "samp_texD");
+if (std::abs(in.low[3][0] * g_scene_w - g_render_w)>2) return;
+}
+glGetUniformLocation_(program,name); glGetUniformiv_(program,location,&unit);
+glGetIntegerv(GL_TEXTURE_BINDING_2D,&texture);
+const double px = jx * t_vp.width * 0.5, py = jy * t_vp.height * 0.5;
+if (scaled) { if (!own_texture(g_full, w,h,fmt)) return; g_resolve.dest=g_full.tex; }
+g_resolve.dest=game_dest;
+"""
+DOOM_GL_CONVERSION = """
+if (object.x < 1.0) motion = -object * uFull;
+motion = w > 0.0001 ? vec2(dot(world,uHigh[2]),dot(world,uHigh[3])) / w * uSize - uv * uSize : zero;
+"""
+DOOM_VK = """
+kResolveHash=0x5678;
+if (l.fs == kResolveHash) { note_resolve(cmd,l); }
+const Bound &bound=l.bound[0];
+t->second.find(i<<8);
+memcpy(h, high+d[0].offset+bound.offsets[0], sizeof(h));
+memcpy(in.low, low+d[1].offset+bound.offsets[1], sizeof(in.low));
+in.depth = native(d[5].view); in.velocity = native(d[6].view); in.color = native(d[7].view);
+in.jitter[0] = plain ? 0 : std::log(right/left) * (9.0f/32.0f); in.jitter[1] = plain ? 0 : -std::log(bottom/top) * (9.0f/32.0f);
+if (g_dlss.run(native(cmd), l.in, g_frame, g_sharpness) && scaled) done();
+"""
+DOOM_VK_CONVERSION = """
+if (object.x < 1.0) motion = -object * pc.full;
+motion = w > 0.0001 ? (vec2(dot(world,pc.prev[1]),dot(world,pc.prev[2])) / w - uv) * pc.size : zero;
+"""
+WOLF = """
+c.grade = it->second.hash[5] == 0x1111;
+c.grade = depth && uses(text,"samp_viewcolormap") && uses(text,"samp_glaremap");
+glGetUniformLocation(program,name); glGetUniformiv(program,location,&unit);
+glGetIntegerv(GL_TEXTURE_BINDING_2D,&texture);
+void maybe_dlaa() {
+color=bound_texture(t_pipe,"samp_color"), depth=bound_texture(t_pipe,"samp_depth");
+}
+if (c.grade && g_sr_frame!=g_frame) {
+color=bound_texture(t_pipe,"samp_color"), depth=bound_texture(t_pipe,"samp_depth");
+}
+memcpy(g_inv_cur, static_cast<const float *>(values)+4, sizeof g_inv_cur);
+g_jx = (halton(phase,2)-0.5f)*g_jitter_strength;
+objmotion::replay();
+"""
+
+
+def licensed_new_addon(folder, doc, files, documentation=""):
+    fixture = example(folder, doc, files, documentation)
+    return Source(**{**{name: fixture.text(name) for name in fixture.files},
+                     f"{folder}/THIRD-PARTY-NOTICES.txt": "Add-on source is licensed under the included MIT LICENSE."})
+
+
+class IdTechAddons(unittest.TestCase):
+    def test_doom_tracks_separate_api_layouts_without_mistaking_object_motion_for_total_motion(self):
+        files = {"loader.cpp": DUAL_API_LOADER, "core.cpp": DOOM_GL, "dlss.h": DOOM_GL_CONVERSION,
+                 "vk_core.cpp": DOOM_VK, "shaders/vk_inputs.comp": DOOM_VK_CONVERSION}
+        gl, vk = addons.extract(licensed_new_addon("doom2016", "doom-2016", files))
+        self.assertEqual((gl["api"], vk["api"]), ("opengl", "vulkan"))
+        self.assertEqual((binding(gl, "color")["value"], binding(gl, "depth")["value"]), ("samp_texC", "samp_texD"))
+        self.assertFalse(any(f["field"] == "motion" and "method" in f for f in gl["fields"]))
+        self.assertEqual([f["detail"]["binding"] for f in vk["fields"] if f["kind"] == "binding"], [5, 6, 7])
+        self.assertFalse(any("method" in f for f in vk["fields"]))
+        self.assertEqual([r["match"]["shader"]["hash"] for r in (gl, vk)], ["00001234", "00005678"])
+        bad = files | {"core.cpp": DOOM_GL.replace("in.velocity", "other.velocity")}
+        with self.assertRaises(ValueError):
+            addons.extract(licensed_new_addon("doom2016", "doom-2016", bad))
+
+    def test_wolf_uses_documented_alternate_grade_and_preserves_shared_shader_as_a_hint(self):
+        files = {"loader.cpp": DUAL_API_LOADER, "core.cpp": WOLF,
+                 "dlss.h": "if (clip.w > 0.0001 && d >= uNearDepth) motion = value;"}
+        record, = addons.extract(licensed_new_addon("wolfoldblood", "wolfenstein-tob", files,
+                                                      "The grade is `2222` here."))
+        self.assertEqual(record["match"]["shader"]["hash"], "00002222")
+        self.assertEqual(binding(record, "color")["value"], "samp_color")
+        self.assertEqual(next(f["detail"]["shared_known_hash"]["hash"] for f in record["fields"] if f["kind"] == "hint"), "00001111")
+        self.assertTrue(any(f["field"] == "motion" and f["kind"] == "algorithm" for f in record["fields"]))
+        changed = files | {"core.cpp": WOLF.replace('"samp_depth");\n}', '"samp_wrong");\n}', 1)}
+        with self.assertRaises(ValueError):
+            addons.extract(licensed_new_addon("wolfoldblood", "wolfenstein-tob", changed,
+                                                "The grade is `2222` here."))
+
+
 if __name__ == "__main__":
     unittest.main()
