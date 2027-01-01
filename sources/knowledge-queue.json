@@ -182,6 +182,51 @@
     "state": "closed",
     "task_id": null
   },
+  "11fbb920d3150bf4f04ca7de7b3268341b6a1f0368b77e77af53587942ae48c4": {
+    "affected": [
+      "styx2-final",
+      "styx2-taa"
+    ],
+    "job_key": "11fbb920d3150bf4f04ca7de7b3268341b6a1f0368b77e77af53587942ae48c4",
+    "kind": "changed",
+    "lane": "scene-feed",
+    "last_transition": "2027-01-01T04:06:21.826433+00:00",
+    "observed": "2026-12-31T21:25:33.706039+00:00",
+    "pinned": "1b712d6300a958e7263c2240c7f57e51cecbcf73",
+    "project": "MasterBerkay/styx2-upscaler",
+    "proof_refs": {
+      "delta_digest": "cb16d1e14b7315842e58159001eaaaf7f9239523c14f3065f8409219f3ec0f59",
+      "raw_digest": "fe6401b8d2483cb84fdd775a5154a891ee94a07ad9d89a809ecc7c34f4b05df4",
+      "reader": "community_engines"
+    },
+    "reason": "source-review",
+    "receipt": {
+      "adopted_digest": "5ecca82a1b6d99873c79b9a1558ccc4b150baa2103e946f4a8af4f7cf28ce6e4",
+      "candidate_digest": "fe6401b8d2483cb84fdd775a5154a891ee94a07ad9d89a809ecc7c34f4b05df4",
+      "decision": "accepted",
+      "equivalent_jobs": [
+        "styx2-final",
+        "styx2-taa"
+      ],
+      "prior_digest": "876fe4a365a09c4f6d364c617112365175a02c22bbdb330f70f9e994f2bc8d22",
+      "proof_refs": [
+        "https://github.com/MasterBerkay/styx2-upscaler/compare/1b712d6300a958e7263c2240c7f57e51cecbcf73...4fadc79c04649f6558b94b202c2d79ca758da4cb",
+        "https://github.com/MasterBerkay/styx2-upscaler/blob/4fadc79c04649f6558b94b202c2d79ca758da4cb/LICENSE",
+        "delta-digest:cb16d1e14b7315842e58159001eaaaf7f9239523c14f3065f8409219f3ec0f59",
+        "raw-digest:fe6401b8d2483cb84fdd775a5154a891ee94a07ad9d89a809ecc7c34f4b05df4",
+        "reader-commit:7199e9051f9718b8fe8d4a445fc571513722783e"
+      ],
+      "reason": "Independent exact source/permission review: MIT license unchanged; only line positions and dependency metadata in the two research records changed. Facts excluding line numbers compare equal. These are source observations, not new Nexus runtime rules or game sessions.",
+      "reviewer": "Independent Scene Feed source reviewer",
+      "source_revision": "4fadc79c04649f6558b94b202c2d79ca758da4cb"
+    },
+    "revision": "4fadc79c04649f6558b94b202c2d79ca758da4cb",
+    "semantic_digest": "dd4636eaa999d0c912278b3d6964238ccb628b775bd2518bbb9e6479de59ee9a",
+    "source_id": "masterberkay/styx2-upscaler",
+    "staging_ref": "scene-feed/ab7d386df7764ec4de5d41a53caac732fb379ca41c7d3916b6243d6657301687/candidate.json",
+    "state": "accepted",
+    "task_id": null
+  },
   "138d77ddabae5c91846c0410e50c2c6f4fb3373a8b819560eeec58ed153d9eb8": {
     "job_key": "138d77ddabae5c91846c0410e50c2c6f4fb3373a8b819560eeec58ed153d9eb8",
     "kind": "new-source",

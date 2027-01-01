@@ -1,14 +1,14 @@
 {
-  "commit": "1b712d6300a958e7263c2240c7f57e51cecbcf73",
+  "commit": "4fadc79c04649f6558b94b202c2d79ca758da4cb",
   "extractor": "community_engines",
   "files": {
     "LICENSE": "f612bcc7017689ae153531303a49c2fbd5160fb2d2184ff9a1e73815fed59c83",
-    "src/addon.cpp": "918a465800f3246bfa8f14aa003c75007d2803364b628b30b6d89b3ab212c906",
+    "src/addon.cpp": "dd32a15fd166295ec1edbf5120a539d080e64c96cdbd8ce5fdb8285df05f5342",
     "src/shaders/motion.hlsl": "89049c7aa1fc5a33f40a99320b304a677d5c67db6b4f2677f4baad3763dfafcc"
   },
   "jobs": {
     "styx2-final": {
-      "dependency_digest": "203ad4a80255a46f7e79b816a1acd9fd241f8cc0197452f0669d65d84407297a",
+      "dependency_digest": "faa5df17848a8a94b707fadc9962111cc83fd8e2254dc0f223703d4bf30ff122",
       "fact_digest": "23cc021b2a6d5b40301a0f71e661037be5162ca43e8c7c2169ff010c3513cedb",
       "facts": {
         "api": "dx11",
@@ -74,7 +74,7 @@
       "version": 1
     },
     "styx2-taa": {
-      "dependency_digest": "64981cedde337fb6597f6f271eae32f064bbae3fdb27034ccb1587ab23177eb8",
+      "dependency_digest": "411d2f98b9201ea1e46a608387f38e8dec70f2d3a21dd37436c74391510b0d2a",
       "fact_digest": "24d3a0249d4ed92e5b921cb84b278dbe456eec150b12c11417034310cf3d97e3",
       "facts": {
         "api": "dx11",
