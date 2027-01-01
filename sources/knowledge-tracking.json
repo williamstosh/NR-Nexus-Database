@@ -24,6 +24,50 @@
         "project": "Izueh/Luma-Framework",
         "source_id": "github:969774169"
       }
+    },
+    "TheWeaklessOne/ac-unity-dlss": {
+      "pinned": "29ef6b87eb70b3f55c7e987225a2ec9d534f17ca",
+      "reviewed_reference": {
+        "kind": "public-documentation-only",
+        "license_blob": "0d288561f7d45b10f58c34e5176e9156cf659991",
+        "license_scope": "MIT project source; third-party components retain their own licenses. No implementation, binary or shader copied.",
+        "license_url": "https://github.com/TheWeaklessOne/ac-unity-dlss/blob/29ef6b87eb70b3f55c7e987225a2ec9d534f17ca/LICENSE",
+        "nexus_verified_sessions": 0,
+        "observations": [
+          {
+            "observation": "Author reports DLAA replacing the game temporal anti-aliasing before HUD composition; depth and camera data reconstruct static-world motion, with separate skinned-character motion.",
+            "reference": "https://github.com/TheWeaklessOne/ac-unity-dlss/blob/29ef6b87eb70b3f55c7e987225a2ec9d534f17ca/README.md#L24-L32"
+          },
+          {
+            "observation": "Carriages and foliage use camera-only motion; not complete native per-pixel scene motion.",
+            "reference": "https://github.com/TheWeaklessOne/ac-unity-dlss/blob/29ef6b87eb70b3f55c7e987225a2ec9d534f17ca/README.md#L133-L136"
+          },
+          {
+            "observation": "DLAA and optional neural rendering are independent; 67 percent is neural-rendering work scale, not the game render resolution or high-resolution SR.",
+            "reference": "https://github.com/TheWeaklessOne/ac-unity-dlss/blob/29ef6b87eb70b3f55c7e987225a2ec9d534f17ca/README.md#L46-L55"
+          },
+          {
+            "observation": "Documented NR work-resolution scale confirms the distinction.",
+            "reference": "https://github.com/TheWeaklessOne/ac-unity-dlss/blob/29ef6b87eb70b3f55c7e987225a2ec9d534f17ca/README.md#L115-L118"
+          },
+          {
+            "observation": "Author's Steam 1.5.1, 1440p, RTX 4080 Super test is provenance, not applicability scope. Other store, 4K and ultrawide untested by author.",
+            "reference": "https://github.com/TheWeaklessOne/ac-unity-dlss/blob/29ef6b87eb70b3f55c7e987225a2ec9d534f17ca/README.md#L133-L140"
+          }
+        ],
+        "projection": "none; source-only documentation candidate, no executable rule",
+        "public_commit_url": "https://github.com/TheWeaklessOne/ac-unity-dlss/commit/29ef6b87eb70b3f55c7e987225a2ec9d534f17ca",
+        "readme_blob": "311a19815b5be31847bc72bfde5f7a806070cc8c",
+        "readme_url": "https://github.com/TheWeaklessOne/ac-unity-dlss/blob/29ef6b87eb70b3f55c7e987225a2ec9d534f17ca/README.md"
+      },
+      "source_identity": {
+        "branch": "main",
+        "fork": false,
+        "license_hint": "MIT",
+        "parent_id": null,
+        "project": "TheWeaklessOne/ac-unity-dlss",
+        "source_id": "github:1475773335"
+      }
     }
   }
 }
