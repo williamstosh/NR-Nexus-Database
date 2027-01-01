@@ -120,6 +120,19 @@ def registered(root, lanes, selected=None):
             tracker = settings.get("scene-feed", {}).get(project, {"kind": "branch", "ref": branch})
             items.append(dict(lane="scene-feed", source_id=project.casefold(), project=project,
                               pinned=pins[project], track=tracker, raw=raw))
+        # Reference-only sources have a reviewed public identity and ref, but
+        # no source extraction or formal Raw. Keep them independently tracked
+        # without weakening the project/revision/Raw atomicity requirement.
+        formal = {name.casefold() for name in scene}
+        for project, row in sorted(settings.get("scene-feed-references", {}).items()):
+            meta = row["source_identity"]
+            db.require(REPO.fullmatch(project) and project == meta["project"]
+                       and project.casefold() not in formal
+                       and re.fullmatch(r"github:[1-9][0-9]*", meta["source_id"])
+                       and research.revision(row["pinned"]), "invalid reference-only source identity")
+            items.append(dict(lane="scene-feed", source_id=meta["source_id"], project=project,
+                              pinned=row["pinned"], track={"kind":"branch","ref":meta["branch"]},
+                              reference_only=True, source_identity=meta))
     if "haptics" in lanes and (root / "sources/haptics/upstream.json").is_file():
         # Actual reviewed Haptics source pins: no invented reader or schema.
         lock = db.read_json(root / "sources/haptics/upstream.json")
@@ -247,6 +260,14 @@ def track_one(item, root, cache, out, *, resolve=resolve_ref, github=api):
         meta = identity(github(f"repos/{project}"))
         track = {"kind":"branch", "ref":meta["branch"]}
     sha = resolve(project, track)
+    if item.get("reference_only"):
+        if sha == item["pinned"]:
+            return {"status":"unchanged","revision":sha}
+        event = source_event(item,sha,"changed",[sha],reason="reference-revision-review",
+                             source_identity=item["source_identity"],
+                             proof_refs={"compare":f"https://github.com/{project}/compare/{item['pinned']}...{sha}",
+                                         "previous_reviewed_revision":item["pinned"]})
+        return {"status":"changed","revision":sha,"event":event}
     raw = db.read_json(item["raw"])
     if item["lane"] == "scene-feed":
         research.check(raw, project, item["pinned"])
