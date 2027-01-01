@@ -11728,6 +11728,110 @@
           }
         ]
       },
+      "doom2016-opengl-resolve": {
+        "fact_digest": "a3749d2ce398b73df6be7cc95106a6e38bc26ebdd16c590042fd04facf2c91aa",
+        "fields": [
+          {
+            "id": "raw-18c5161240a3e109382bc3cf",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-opengl-ps-8ad22c54ce3e7a34"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-c361633eeb4e40a5246c96b8",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-opengl-ps-8ad22c54ce3e7a34"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-ec457ed5eaf12c1c72ba3023",
+            "reason": "No executable binding specified",
+            "rules": [],
+            "state": "unmapped"
+          },
+          {
+            "id": "raw-32837d3d7bf3bac3556b1a5b",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-6412316fec969170bd3e6ab9",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-92038bae3e9956c6ced41a30",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-2185024199e9e851942fd671",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-6650cb295a5d66f15e23c7ce",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
+      "doom2016-vulkan-resolve": {
+        "fact_digest": "f93638f70baed1ca036e1496d72d99dea1e6b1cbe094e7efdd9d9d008a250156",
+        "fields": [
+          {
+            "id": "raw-81d2066057fbb0bfd5877f29",
+            "reason": "No executable binding specified",
+            "rules": [],
+            "state": "unmapped"
+          },
+          {
+            "id": "raw-60603e413fa58f63b24cdea7",
+            "reason": "No executable binding specified",
+            "rules": [],
+            "state": "unmapped"
+          },
+          {
+            "id": "raw-b50b5b71e036c90771d31424",
+            "reason": "No executable binding specified",
+            "rules": [],
+            "state": "unmapped"
+          },
+          {
+            "id": "raw-782acc34e474303f93243b0d",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-10c3b1ee370f363a81251897",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-d6b7292778b3d34cedf905c1",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-2f3aa73361aacda9cc2919ac",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          }
+        ]
+      },
       "evilwithin-dx11-composite": {
         "fact_digest": "1522901172e788243d1ca275642341e8338f444f8eb44f7eeff8c38483e5c63c",
         "fields": [
@@ -12613,6 +12717,63 @@
             "reason": "No executable binding specified",
             "rules": [],
             "state": "unmapped"
+          }
+        ]
+      },
+      "wolfoldblood-opengl-grade": {
+        "fact_digest": "fd703ed05bb129dab844e75007d2bca2efe828179769e85afdc53650a1fb352d",
+        "fields": [
+          {
+            "id": "raw-77318bda33baef1e862b0b35",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-opengl-ps-d371f8ef966565de"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-5528e505fadccdad1d53a0aa",
+            "reason": "Equivalent source binding and reader",
+            "rules": [
+              "program-opengl-ps-d371f8ef966565de"
+            ],
+            "state": "direct"
+          },
+          {
+            "id": "raw-6c7abb3cdd286c9845b7bd80",
+            "reason": "Identification clue or upstream compatibility note",
+            "rules": [],
+            "state": "hint"
+          },
+          {
+            "id": "raw-149815061ca104b578ce5768",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-69dc79742722060a01199886",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-f205640640756363c29baaef",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-0f1994520d905ddf906309ce",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
+          },
+          {
+            "id": "raw-58a913c52d0373702f2e78cb",
+            "reason": "Dynamic computation or pass association",
+            "rules": [],
+            "state": "algorithm"
           }
         ]
       }

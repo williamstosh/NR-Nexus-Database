@@ -1,6 +1,6 @@
 # Research coverage / 研究覆盖
 
-**74** projects 项目 · **1** without applicable fields 无适用字段 · **278** research game IDs 研究游戏标识 · **296** catalog profiles 目录档案 · **30** engine and runtime labels 引擎及运行环境原始标签
+**74** projects 项目 · **1** without applicable fields 无适用字段 · **280** research game IDs 研究游戏标识 · **298** catalog profiles 目录档案 · **31** engine and runtime labels 引擎及运行环境原始标签
 
 [Catalog 目录](#runtime-catalog--运行目录) · [Projects 项目](#projects--项目) · [Engines 引擎](#engines--引擎) · [Games 游戏](#games--游戏)
 
@@ -18,7 +18,7 @@ A field may recur in different states across passes or APIs. Empty jobs are show
 
 ## Runtime catalog / 运行目录
 
-Game 游戏 **12** · Engine 引擎 **0** · Motion family 引擎运动格式 **12** · Shader 着色器 **603**
+Game 游戏 **12** · Engine 引擎 **0** · Motion family 引擎运动格式 **12** · Shader 着色器 **605**
 
 Of the shader rules, **9** link to multiple profiles and **113** have no profile link. A matching shader can span titles. An engine label alone gives no such match.
 
@@ -30,17 +30,17 @@ Raw 按来源字段条目计，后两列按目录实际读法计，包含原有�
 
 | Field 字段 | Raw | Confirmed 已确认 | Learning 学习 | Measured 实测 |
 |---|---|---|---|---|
-| camera | 208 | 64 | 1 | 1 |
-| color | 518 | 265 | 15 | 0 |
-| depth | 785 | 227 | 115 | 1 |
-| dimensions | 365 | 59 | 3 | 0 |
+| camera | 209 | 64 | 1 | 1 |
+| color | 521 | 267 | 15 | 0 |
+| depth | 788 | 229 | 115 | 1 |
+| dimensions | 366 | 59 | 3 | 0 |
 | history | 94 | 46 | 32 | 2 |
 | hudless | 52 | 4 | 0 | 1 |
-| jitter | 251 | 62 | 0 | 0 |
-| motion | 550 | 113 | 25 | 3 |
-| pass | 335 | 123 | 3 | 2 |
+| jitter | 254 | 62 | 0 | 0 |
+| motion | 558 | 113 | 25 | 3 |
+| pass | 337 | 123 | 3 | 2 |
 | reset | 174 | 10 | 0 | 0 |
-| sr | 201 | 1 | 0 | 0 |
+| sr | 203 | 1 | 0 | 0 |
 | ui | 31 | 3 | 0 | 0 |
 
 Raw names without a separate catalog reading / 尚无同名独立读法的 Raw 字段
@@ -109,7 +109,7 @@ Revision links open the pinned source tree. Rule counts are distinct within each
 |---|---|---|---|---|
 | [BarbatosAWLS/AeonSR](../sources/research/BarbatosAWLS--AeonSR.json) | [9ae29cc093](https://github.com/BarbatosAWLS/AeonSR/tree/9ae29cc093a11aaa35b92811a6c611aff6e9fd91) | Pending 待转换 | **Algo** camera, depth, dimensions, jitter, motion, reset<br>**Hint** pass<br>**No binding** color, dimensions | 0 |
 | [Filoppi/Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | [78405c46ec](https://github.com/Filoppi/Luma-Framework/tree/78405c46ec4284362dccd22bf12d4e78287a30c7) | Partial 部分 | **Read** color, depth, dimensions, history, jitter, motion, pass<br>**Learn** color, depth, history, pass<br>**Joined** color, depth, jitter, motion, reset<br>**Algo** camera, color, depth, dimensions, dispatch, exposure, format-policy, jitter, lut, motion, pass, post-processing, reset, resources, transfer, ui<br>**Hint** color, depth, history, motion, pass<br>**Linear Z** depth<br>**conditional-dummy-input** motion<br>**no-velocity-variant** motion<br>Z1 ×1<br>Z2 ×1 | 163 |
-| [Gabarsolon/dlss-addons](../sources/research/Gabarsolon--dlss-addons.json) | [8687993083](https://github.com/Gabarsolon/dlss-addons/tree/86879930838c1d5a9f6fc86aafeb145190444fcf) | Partial 部分 | **Read** camera, color, depth, dimensions, history, hudless, jitter, motion, pass, reset, ui<br>**Algo** camera, depth, dimensions, jitter, motion<br>**Hint** camera, color, jitter, motion, pass<br>**No binding** camera, history<br>**No reader** camera, layers | 32 |
+| [Gabarsolon/dlss-addons](../sources/research/Gabarsolon--dlss-addons.json) | [5374a8be4b](https://github.com/Gabarsolon/dlss-addons/tree/5374a8be4b3cbb7daa7e39b36c5c98692e62a80c) | Partial 部分 | **Read** camera, color, depth, dimensions, history, hudless, jitter, motion, pass, reset, ui<br>**Algo** camera, depth, dimensions, jitter, motion, pass, sr<br>**Hint** camera, color, jitter, motion, pass<br>**No binding** camera, color, depth, history, motion<br>**No reader** camera, layers | 34 |
 | [Gargauth/mhworld-dlss](../sources/research/Gargauth--mhworld-dlss.json) | [c286e9d3ad](https://github.com/Gargauth/mhworld-dlss/tree/c286e9d3adfb305b24e215fc47023d1a55f0d62c) | Pending 待转换 | **SDK** color, depth, dimensions, hudless, jitter, motion, reset, sr<br>**Algo** camera, depth, dimensions, hudless, jitter, motion, reset<br>**Hint** color, history, pass<br>**No binding** camera, color, depth, history, motion, pass, reset, sr | 0 |
 | [GreatDanish1026/AITDTweaks](../sources/research/GreatDanish1026--AITDTweaks.json) | [342fa2ead4](https://github.com/GreatDanish1026/AITDTweaks/tree/342fa2ead4a529e258c4f2d0f07d46b8428414f3) | Facts 仅事实 | **Hint** sr | 0 |
 | [GreatDanish1026/AWTweaks](../sources/research/GreatDanish1026--AWTweaks.json) | [c79b5ab75b](https://github.com/GreatDanish1026/AWTweaks/tree/c79b5ab75b8ef031b1fca6793f704f19c6d93231) | Pending 待转换 | **Algo** depth<br>**Linear Z** depth<br>**No reader** depth<br>**Sample size** dimensions | 0 |
@@ -233,7 +233,8 @@ Generic rows have no single game identity. Source labels are retained. The same 
 | Unreal Engine | 38 games 游戏 | Partial 部分 | **Read** camera, color, depth, dimensions, history, hudless, jitter, motion, pass, reset, sr, ui<br>**Joined** hudless, motion<br>**Algo** camera, color, depth, dispatch, exposure, format-policy, frame_timing, hudless, layers, lut, motion, pass, post-processing, ray-dispatch, ray-tracing, reset, resources, shadows, sr, transfer, ui<br>**Hint** format-policy, jitter, lighting, pass, post-processing, ray-tracing, render-settings, shadows, sr, transfer<br>**No binding** dimensions<br>Z1 ×1 |
 | Unreal Engine | Generic 通用 | Learning 学习 | **Learn** motion<br>**Joined** camera, dimensions, jitter, motion<br>**Algo** camera, color, depth, dimensions, dispatch, format-policy, jitter, motion, reset, transfer<br>**Hint** color, depth |
 | Unreal Engine 4 | 1 games 游戏 | Facts 仅事实 | **Hint** hudless |
-| id Tech 5 | 2 games 游戏 | Partial 部分 | **Read** camera, color, depth<br>**Algo** jitter, motion<br>**No binding** camera |
+| id Tech 5 | 3 games 游戏 | Partial 部分 | **Read** camera, color, depth<br>**Algo** camera, jitter, motion, pass<br>**Hint** pass<br>**No binding** camera |
+| id Tech 6 | 1 games 游戏 | Partial 部分 | **Read** color, depth<br>**Algo** dimensions, jitter, motion, sr<br>**No binding** color, depth, motion |
 | in-house (SEGA, Project DIVA Arcade engine) | 1 games 游戏 | Algorithm 算法依赖 | **Algo** dimensions<br>**Hint** pass |
 
 ## Games / 游戏
@@ -312,6 +313,7 @@ Game links open catalog profiles and their rule IDs. Project links open the unde
 | [Dishonored 2 / 羞辱 2](../data/games/dishonored-2.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | Partial 部分 | **Read** color, depth, motion, pass<br>**Learn** depth<br>**Algo** color, depth, dimensions, dispatch, format-policy, jitter, motion, reset, transfer<br>**Hint** depth, history, motion, pass | 4 | — |
 | [Dishonored Death of the Outsider](../data/games/dishonored-death-of-the-outsider.json) | — | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | Partial 部分 | **Read** color, depth, motion, pass<br>**Learn** depth<br>**Hint** pass | 3 | — |
 | [Hatsune Miku: Project DIVA Mega Mix+ / 初音未来 Project DIVA MEGA39's＋](../data/games/diva-mega-mix-plus.json) | in-house (SEGA, Project DIVA Arcade engine) | [AeonSR](../sources/research/BarbatosAWLS--AeonSR.json)<br>[Luma-Framework](../sources/research/Filoppi--Luma-Framework.json)<br>[renodx](../sources/research/GreatDanish1026--renodx.json) | Partial 部分 | **Read** depth<br>**Learn** depth<br>**Algo** dimensions, format-policy, transfer<br>**Hint** depth, pass | 4 | — |
+| [DOOM (2016)](../data/games/doom-2016.json) | id Tech 6 | [dlss-addons](../sources/research/Gabarsolon--dlss-addons.json) | Partial 部分 | **Read** color, depth<br>**Algo** dimensions, jitter, motion, sr<br>**No binding** color, depth, motion | 1 | — |
 | [DOOM 3 (Xbox PC edition) / DOOM 3（Xbox PC 版）](../data/games/doom-3-xbox-pc.json) | — | — | Catalog only 仅目录 | — | 0 | — |
 | [Dragon's Dogma 2 / 龙之信条 2](../data/games/dragons-dogma-2.json) | — | [renodx](../sources/research/GreatDanish1026--renodx.json) | Full 完整 | **Read** depth | 1 | — |
 | [DREDGE / 渔帆暗涌](../data/games/dredge.json) | Unity | [UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Facts 仅事实 | **Hint** pass | 0 | — |
@@ -540,4 +542,5 @@ Game links open catalog profiles and their rule IDs. Project links open the unde
 | [White Knuckle](../data/games/white-knuckle.json) | Unity | [Luma-Framework](../sources/research/Filoppi--Luma-Framework.json) | Algorithm 算法依赖 | **Algo** format-policy | 0 | — |
 | [Windblown / 风中行者](../data/games/windblown.json) | Unity | [UnityUpscalerBridge](../sources/research/cdozdil--UnityUpscalerBridge.json) | Facts 仅事实 | **Hint** sr | 0 | — |
 | [Wolfenstein: The New Order (2014) / 德军总部：新秩序](../data/games/wolfenstein-the-new-order.json) | id Tech 5 | [dlss-addons](../sources/research/Gabarsolon--dlss-addons.json) | Partial 部分 | **Read** camera, color, depth<br>**Algo** jitter, motion<br>**No binding** camera | 2 | — |
+| [Wolfenstein: The Old Blood (2015)](../data/games/wolfenstein-the-old-blood.json) | id Tech 5 | [dlss-addons](../sources/research/Gabarsolon--dlss-addons.json) | Partial 部分 | **Read** color, depth<br>**Algo** camera, jitter, motion, pass<br>**Hint** pass | 1 | — |
 | [Xonotic](../data/games/xonotic.json) | DarkPlaces | — | Catalog only 仅目录 | — | 0 | [opengl carrier 1](../data/reports/xonotic-20261229-wgl04.json) |

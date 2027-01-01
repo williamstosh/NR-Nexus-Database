@@ -1,0 +1,24 @@
+{
+  "game_id": "wolfenstein-the-old-blood",
+  "name": {
+    "en": "Wolfenstein: The Old Blood (2015)",
+    "zh": "Wolfenstein: The Old Blood (2015)"
+  },
+  "app_id": null,
+  "platforms": [],
+  "executables": [
+    "WolfOldBlood_x64.exe"
+  ],
+  "engine": "id Tech 5",
+  "engine_version": null,
+  "apis": [
+    "opengl"
+  ],
+  "routes": [
+    "native"
+  ],
+  "settings": [],
+  "rule_ids": [
+    "program-opengl-ps-d371f8ef966565de"
+  ]
+}

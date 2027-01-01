@@ -1,15 +1,16 @@
 {
-  "commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+  "commit": "5374a8be4b3cbb7daa7e39b36c5c98692e62a80c",
   "extractor": "community_addons",
   "files": {
     "LICENSE": "fd4837667729c5b7b98516c791cc921f1a335be3581bc171a2d7c2c737ea879e",
-    "README.md": "bf330cff4d1c8538e511bf8fdd31ae1d2ddee366f409a48ca630725feb8a1fad",
+    "README.md": "d62c32fc4ad85b6d700f8949f9a9dbbe5b85810c275320b82fba31224a5b0db6",
     "acsyndicate/README.md": "081d9cc4069f3cf20a690cf9e8273dfed6b45455cb7cbec59e047dc09fb2c436",
     "acsyndicate/src/camera_uploads.h": "2b905a2f2ad7651016cbeffbeda79160c8dd17bbe3e60e2c3448c46755cbd99b",
     "acsyndicate/src/cinematic.h": "9cc58f257da755ed1672816e3e9b818081615de9ce445017697b9a0482ac53ce",
     "acsyndicate/src/core.cpp": "0591dee573b9c2afe90b5055e27bbe603f2c43f4bddc4f05d39aa45ba5229253",
     "acsyndicate/src/loader.cpp": "b1e0f5f1b7320b8bd788cb2734a366f01760ab6c93a0f802a6ea304cc7f038ca",
     "docs/ac-syndicate.md": "9b7f2de060481a8af6bb6ad5ebd916bf1c016e6c133996ee4bd2a8c47b3944ff",
+    "docs/doom-2016.md": "436cef02d28756ea509dcff5e146aa18dd1ad7f02f3e803099fcfbfe2c5bf332",
     "docs/evilwithin.md": "08b39832a5a7e2b74a7f47aae73b4d307c14edd19d9cf14e48db1d9a2e88aa57",
     "docs/evilwithin2.md": "7b273bbcc4f60f29ce52af38bd0deac6dd85e2833fed54f644a224c86369ef6e",
     "docs/nfs-2015.md": "f14d28adcf66ebcdac85651adad7128de53145e5102a4c491a2b3bf17c3c8e8f",
@@ -18,6 +19,14 @@
     "docs/thehunter.md": "6a007d986a359a0e3e287ab87c5ada198641ae29919427090a7082aba4a8a34e",
     "docs/watch-dogs.md": "f99ed486c480480897ef15b1d3c0eb31a655c97840d167343a9e14c7efca540f",
     "docs/wolfenstein-tno.md": "bddc9aa399be3cfa0e269d79fcba06fecab8fa24118d7b3b8bbd070428a9b5b9",
+    "docs/wolfenstein-tob.md": "dc30660b5d94664e41e2a03b2eabd62f884e6827bf0131ffa741e0a066fa7397",
+    "doom2016/README.md": "f35152332fdbfe02c36dce5754c6f4f01a79b961281ee052add62c0d25eb79d5",
+    "doom2016/THIRD-PARTY-NOTICES.txt": "36427518d03445846a57113ae9e1dc90007e60af28146a43b6c69d79caf5b886",
+    "doom2016/src/core.cpp": "680d5417e80899e65e87b49e0d773be5445eda5a8baff341f38ea29b5650c053",
+    "doom2016/src/dlss.h": "75bc2cd0fcbe538710d4595724ae8b5f4e81aacbefc45eb2d1bd592e507dde91",
+    "doom2016/src/loader.cpp": "e5a2d606b803299e85e34dbab040c6ebcd5fe478659bcf4ecb4963e9445c8a3b",
+    "doom2016/src/shaders/vk_inputs.comp": "0a7caba282c53d022886ce5e5344529ff5ec8d79ae7e36ed4f2211b5afce6bb7",
+    "doom2016/src/vk_core.cpp": "89220d6ea7d6bf53ac87d6e80fd91e7790771f87081a7932b2c71da335114fd8",
     "evilwithin/README.md": "39de4c557b4358203b50c08002a0db03cdfa8056464f615c08d5ca6b085a7d36",
     "evilwithin/src/camera_fallback.h": "19d5285d83fcc09acdbb69e0d77f1d569cf322d91b44e46e78ed21756d20bf6e",
     "evilwithin/src/core.cpp": "bfcfba57361636c66684e4e1d2650ff9ab1d7c5f8db53535c55bf7a08354f9be",
@@ -52,11 +61,16 @@
     "wolfneworder/src/core.cpp": "069ad8d63ee67882e7553c250cc0dc32b8574c3cf6d851fb9b86ed3172c3bd0f",
     "wolfneworder/src/dlss.h": "ea3dfdd2b5dc3225f350cca543e88d23e154de4575a44e30bfb9fb36320effb9",
     "wolfneworder/src/loader.cpp": "d545d0f32ca7964121d751c58b833dcdb315b18bf2e7e1469de966ba015dde8d",
-    "wolfneworder/src/objmotion.h": "fe6e55f15c014c0d7c08b14e0d780fbb98398803768457daf62f42418344db8f"
+    "wolfneworder/src/objmotion.h": "fe6e55f15c014c0d7c08b14e0d780fbb98398803768457daf62f42418344db8f",
+    "wolfoldblood/README.md": "4d4cdb29a6ac10007d8751958a27748b82b0d648e6bee1eab24ec8636eb73eba",
+    "wolfoldblood/THIRD-PARTY-NOTICES.txt": "f63b7d2fae7db7c3e1084966c39cfcc922f7a50c0e63bdf356125db413c9779d",
+    "wolfoldblood/src/core.cpp": "70c0c24df369c6cd4d6dfd0d25b771bba923f1542d78c93b18c053f117934736",
+    "wolfoldblood/src/dlss.h": "914384b1ad19c252f4118aa5a74d5e24ace8d4bb6516dd0b8622c8e4ba819960",
+    "wolfoldblood/src/loader.cpp": "0fe1e6fc377011556b2d6d53deb4f81b55417fa18a4480b9de589c9f24024e79"
   },
   "jobs": {
     "acsyndicate-dx11-depth": {
-      "dependency_digest": "ddf4bce67145a05541bf75f4da77952fc13a72b34a8f540134185f61e650d64f",
+      "dependency_digest": "e797459687f3971dd15ab66da05188c16dc0157efe5cb7a5fa45e5720d1126cb",
       "fact_digest": "31d37aae7708706314d07f58683cc50c9d5223f4137c0aab56e9fedc550e9fc5",
       "facts": {
         "api": "dx11",
@@ -180,7 +194,7 @@
       "version": 1
     },
     "acsyndicate-dx11-fxaa": {
-      "dependency_digest": "b996215ddca044ec9779530f76f59f345f5e779dd7227781c9368b0206e164ef",
+      "dependency_digest": "fe332f00b0154bcbce40fbe5b5d3a73de466a5df5be7b2f449f78b4e2845a36e",
       "fact_digest": "c63bdfc864c5df07148d8a6edc8f0bf2a51e0bbcbf7a2aa5b3373f9a2a0e4dd2",
       "facts": {
         "api": "dx11",
@@ -305,7 +319,7 @@
       "version": 1
     },
     "acsyndicate-dx11-hud": {
-      "dependency_digest": "5d9b858c7f66659047f3824e1f79452e04c9caf787f9889ca55040731483f0ef",
+      "dependency_digest": "58efedd31f687ec3ee82fbda04c3d2268f8a6d9911c19bbf108c4186a89195db",
       "fact_digest": "60fc987a208fad8c1a58532d09a31c045c5969861393133fd1439cae3650810f",
       "facts": {
         "api": "dx11",
@@ -391,7 +405,7 @@
       "version": 1
     },
     "acsyndicate-dx11-stretch": {
-      "dependency_digest": "5d9b858c7f66659047f3824e1f79452e04c9caf787f9889ca55040731483f0ef",
+      "dependency_digest": "58efedd31f687ec3ee82fbda04c3d2268f8a6d9911c19bbf108c4186a89195db",
       "fact_digest": "5438b4dbd5ec722c22b6cf50e0046a955fb30d0fdc1e6a8b2f3465068d09757a",
       "facts": {
         "api": "dx11",
@@ -470,7 +484,7 @@
       "version": 1
     },
     "acsyndicate-dx11-taa": {
-      "dependency_digest": "5d9b858c7f66659047f3824e1f79452e04c9caf787f9889ca55040731483f0ef",
+      "dependency_digest": "58efedd31f687ec3ee82fbda04c3d2268f8a6d9911c19bbf108c4186a89195db",
       "fact_digest": "f863be580b335377df2a9d8d5841e6fb8b82857c91480380718c4cd6e4cc481f",
       "facts": {
         "api": "dx11",
@@ -619,8 +633,330 @@
       "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
       "version": 1
     },
+    "doom2016-opengl-resolve": {
+      "dependency_digest": "1592f1e2660ec4737c9a85972fcc3e95ce51ff1ae52e4cb2898d07f40ca6f835",
+      "fact_digest": "a3749d2ce398b73df6be7cc95106a6e38bc26ebdd16c590042fd04facf2c91aa",
+      "facts": {
+        "api": "opengl",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 6",
+        "executables": [
+          "DOOMx64.exe",
+          "DOOMx64vk.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "hdr": true
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 499,
+            "method": "shader.sampler",
+            "path": "doom2016/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "samp_tex0"
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 499,
+            "method": "shader.sampler",
+            "path": "doom2016/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "samp_tex4"
+          },
+          {
+            "detail": {
+              "absent_x_at_least": 1.0,
+              "coverage": "object only",
+              "encoding": "object UV current-minus-previous"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 499,
+            "path": "doom2016/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "samp_tex2"
+          },
+          {
+            "detail": {
+              "sign": [
+                -1,
+                -1
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 37,
+            "path": "doom2016/src/dlss.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "object motion scaled to output pixels"
+          },
+          {
+            "detail": {
+              "origin": "lower-left",
+              "units": "render pixels"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 45,
+            "path": "doom2016/src/dlss.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera reprojection for missing object motion"
+          },
+          {
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 471,
+            "path": "doom2016/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "perspective row projection to render pixels"
+          },
+          {
+            "detail": {
+              "uniform": "_fa_freqLow[3].xy"
+            },
+            "field": "dimensions",
+            "kind": "algorithm",
+            "line": 510,
+            "path": "doom2016/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "render fraction checked against actual viewport"
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 606,
+            "path": "doom2016/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "preserve scaled TAA history and deliver a separate full-size image"
+          }
+        ],
+        "game_id": "doom-2016",
+        "id": "doom2016-opengl-resolve",
+        "license": "MIT",
+        "match": {
+          "origin": "lower-left",
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "caf1a65c"
+          },
+          "shader_source": "OpenGL fragment program",
+          "stage": "ps"
+        },
+        "name": "DOOM (2016)",
+        "paths": [
+          "docs/doom-2016.md",
+          "doom2016/README.md",
+          "doom2016/src/core.cpp",
+          "doom2016/src/dlss.h",
+          "doom2016/src/loader.cpp"
+        ],
+        "reason": "The OpenGL TSSAA resolve has named source samplers; object-only velocity requires its own reconstruction.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/doom-2016.md",
+        "doom2016/README.md",
+        "doom2016/THIRD-PARTY-NOTICES.txt",
+        "doom2016/src/core.cpp",
+        "doom2016/src/dlss.h",
+        "doom2016/src/loader.cpp"
+      ],
+      "source_commit": "5374a8be4b3cbb7daa7e39b36c5c98692e62a80c",
+      "version": 1
+    },
+    "doom2016-vulkan-resolve": {
+      "dependency_digest": "508ab82bf76595e4223a60d867a968b06e6cc4c147c9eddeda1fbaf90a31615f",
+      "fact_digest": "f93638f70baed1ca036e1496d72d99dea1e6b1cbe094e7efdd9d9d008a250156",
+      "facts": {
+        "api": "vulkan",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 6",
+        "executables": [
+          "DOOMx64.exe",
+          "DOOMx64vk.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "binding": 2,
+              "descriptor_set": 0
+            },
+            "field": "depth",
+            "kind": "binding",
+            "line": 276,
+            "path": "doom2016/src/vk_core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "descriptor image"
+          },
+          {
+            "detail": {
+              "absent_x_at_least": 1.0,
+              "binding": 3,
+              "coverage": "object only",
+              "descriptor_set": 0,
+              "encoding": "object UV current-minus-previous"
+            },
+            "field": "motion",
+            "kind": "binding",
+            "line": 276,
+            "path": "doom2016/src/vk_core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "descriptor image"
+          },
+          {
+            "detail": {
+              "binding": 4,
+              "descriptor_set": 0
+            },
+            "field": "color",
+            "kind": "binding",
+            "line": 276,
+            "path": "doom2016/src/vk_core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "descriptor image"
+          },
+          {
+            "detail": {
+              "sign": [
+                -1,
+                -1
+              ]
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 23,
+            "path": "doom2016/src/shaders/vk_inputs.comp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "object motion scaled to output pixels"
+          },
+          {
+            "detail": {
+              "origin": "upper-left",
+              "units": "render pixels"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 31,
+            "path": "doom2016/src/shaders/vk_inputs.comp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera reprojection for missing object motion"
+          },
+          {
+            "detail": {
+              "units": "pixels"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 270,
+            "path": "doom2016/src/vk_core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "filter-weight ratio yields jitter with inverted vertical sign"
+          },
+          {
+            "field": "sr",
+            "kind": "algorithm",
+            "line": 419,
+            "path": "doom2016/src/vk_core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "evaluate on the game's command buffer after ending the render pass"
+          }
+        ],
+        "game_id": "doom-2016",
+        "id": "doom2016-vulkan-resolve",
+        "license": "MIT",
+        "match": {
+          "origin": "upper-left",
+          "pass": "taa",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "43279944"
+          },
+          "shader_source": "SPIR-V",
+          "stage": "ps"
+        },
+        "name": "DOOM (2016)",
+        "paths": [
+          "docs/doom-2016.md",
+          "doom2016/README.md",
+          "doom2016/src/loader.cpp",
+          "doom2016/src/shaders/vk_inputs.comp",
+          "doom2016/src/vk_core.cpp"
+        ],
+        "reason": "The Vulkan TSSAA resolve uses its own descriptor-set layout and top-row-first input conversion.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/doom-2016.md",
+        "doom2016/README.md",
+        "doom2016/THIRD-PARTY-NOTICES.txt",
+        "doom2016/src/loader.cpp",
+        "doom2016/src/shaders/vk_inputs.comp",
+        "doom2016/src/vk_core.cpp"
+      ],
+      "source_commit": "5374a8be4b3cbb7daa7e39b36c5c98692e62a80c",
+      "version": 1
+    },
     "evilwithin-dx11-composite": {
-      "dependency_digest": "a74cbe01567f039493d2143e4002f28991e7d4aa23758e390d042331680764ad",
+      "dependency_digest": "529c6f1f414c88973e5a5516f8d565aa05dc2b64ec32376d1ecc3e3d0ae3ddb8",
       "fact_digest": "1522901172e788243d1ca275642341e8338f444f8eb44f7eeff8c38483e5c63c",
       "facts": {
         "api": "dx11",
@@ -685,7 +1021,7 @@
       "version": 1
     },
     "evilwithin-dx11-final": {
-      "dependency_digest": "a74cbe01567f039493d2143e4002f28991e7d4aa23758e390d042331680764ad",
+      "dependency_digest": "529c6f1f414c88973e5a5516f8d565aa05dc2b64ec32376d1ecc3e3d0ae3ddb8",
       "fact_digest": "b030eb889e43744cb22e9087dbb6aaba7f3d4ee3adeced3debc1be758f8e29c4",
       "facts": {
         "api": "dx11",
@@ -750,7 +1086,7 @@
       "version": 1
     },
     "evilwithin-dx11-lighting-fog": {
-      "dependency_digest": "bae661aef9e68cd8854ee66e50fdc950752a587e2fc860f4a5f9d2267ea85d16",
+      "dependency_digest": "5889d1bde890be47cecfa773d573c6f50f0a9eb370a043f85098ab2f51ef4afb",
       "fact_digest": "aef7d265299aa7b0ae84a09befe96311d42cd35ef5c885622e03f8e6f713855f",
       "facts": {
         "api": "dx11",
@@ -878,7 +1214,7 @@
       "version": 1
     },
     "evilwithin-dx11-motion": {
-      "dependency_digest": "5f1cdba04b791f63e990eedf505691be107518637bf4e5a6d2422ec7f6729ede",
+      "dependency_digest": "b3dfa44571e9f1f964a5f92af0cc19f1aa3ef08f3027aaa06b3c1386511542be",
       "fact_digest": "dea34d3890e12972e427facabae62deb7ee219cb661246db2b2501a5caaf67fa",
       "facts": {
         "api": "dx11",
@@ -1019,7 +1355,7 @@
       "version": 1
     },
     "evilwithin2-dx11-taa": {
-      "dependency_digest": "bad1191b51ae3c215dbc0dc8b91bc2f6abc56c4b11539e4e8c5e8a41e6a34620",
+      "dependency_digest": "243b3f204fb9ae14bb4400762e15f7f2dfe901c83180557437b9ea447bec173d",
       "fact_digest": "f3e5cae01467c5bb2239581bd0b89017fa47f4b20718246e37f3e6abf71af16b",
       "facts": {
         "api": "dx11",
@@ -1271,7 +1607,7 @@
       "version": 1
     },
     "nfs2015-dx11-taa": {
-      "dependency_digest": "150f81ec95258978519ef7e86db6836e3241e0562e0d4621f31fb04bd9a729e5",
+      "dependency_digest": "08f97bdbbbc3878ccac06fd17de871c35797a57c256a83551f0f5ea4936ce5d9",
       "fact_digest": "bd3d38494936cd2d6c310f070a9d29a856d66ab87e82f3a37a4f46d37be8181c",
       "facts": {
         "api": "dx11",
@@ -1443,7 +1779,7 @@
       "version": 1
     },
     "nfs2015-dx11-taa-dof": {
-      "dependency_digest": "150f81ec95258978519ef7e86db6836e3241e0562e0d4621f31fb04bd9a729e5",
+      "dependency_digest": "08f97bdbbbc3878ccac06fd17de871c35797a57c256a83551f0f5ea4936ce5d9",
       "fact_digest": "4560679b7d527866c7620ca369016d7b8645486b4fba0b996ecdf59227560acb",
       "facts": {
         "api": "dx11",
@@ -1615,7 +1951,7 @@
       "version": 1
     },
     "nfs2015-dx11-upscale-x": {
-      "dependency_digest": "150f81ec95258978519ef7e86db6836e3241e0562e0d4621f31fb04bd9a729e5",
+      "dependency_digest": "08f97bdbbbc3878ccac06fd17de871c35797a57c256a83551f0f5ea4936ce5d9",
       "fact_digest": "85eaaf1190ff8e6ad2c899a47bdf6b930684b7f4c758ea774006a73e42fa9141",
       "facts": {
         "api": "dx11",
@@ -1679,7 +2015,7 @@
       "version": 1
     },
     "nfs2015-dx11-upscale-y": {
-      "dependency_digest": "150f81ec95258978519ef7e86db6836e3241e0562e0d4621f31fb04bd9a729e5",
+      "dependency_digest": "08f97bdbbbc3878ccac06fd17de871c35797a57c256a83551f0f5ea4936ce5d9",
       "fact_digest": "c7597bbd4539ed2df36046ab477f9119824c09dee9f24d93482091520553a2d2",
       "facts": {
         "api": "dx11",
@@ -1740,7 +2076,7 @@
       "version": 1
     },
     "re2-dx11-taa": {
-      "dependency_digest": "da4e4c5a6f06913a1ad5729c68ef0129f73b23d10f6e826d75ef1b1652b7bf41",
+      "dependency_digest": "81904356e36131f339ff516c4d6d6b3aebab499e67832c280a35f7dc7281eadd",
       "fact_digest": "6eee0ff89d03900f45c976f7d42d154058b8e6aca80d2008ee0c0fcc02310a50",
       "facts": {
         "api": "dx11",
@@ -1891,7 +2227,7 @@
       "version": 1
     },
     "re2-dx11-upscale": {
-      "dependency_digest": "da4e4c5a6f06913a1ad5729c68ef0129f73b23d10f6e826d75ef1b1652b7bf41",
+      "dependency_digest": "81904356e36131f339ff516c4d6d6b3aebab499e67832c280a35f7dc7281eadd",
       "fact_digest": "f68b8ab503b843e465e4889e14f9dacd8c68db260b1e7958700990bb65a41be6",
       "facts": {
         "api": "dx11",
@@ -1972,7 +2308,7 @@
       "version": 1
     },
     "re2-dx11-upscale-final": {
-      "dependency_digest": "7baabb2f2abfe69e9513e0afef89f14a1c3596f1f3c0eee20ef18d4fe0970e5b",
+      "dependency_digest": "15b26d860b16b38f0da8504854c47d92e6edd1ffdb5185bad47694918faefe42",
       "fact_digest": "dc9634fefe5caa8e305e3066480ef0cbbaeb18d98d938981432ff71cd4335a77",
       "facts": {
         "api": "dx11",
@@ -2033,7 +2369,7 @@
       "version": 1
     },
     "re3-dx11-taa": {
-      "dependency_digest": "69e2dee559497b4314834451eb9ff9317d7f128e9e56613764c1d80624d9a472",
+      "dependency_digest": "73288a6aca33447e6ecd540a305a1589e8d7aee00a3829a5ec40ed1cb2443f43",
       "fact_digest": "46b8305bec0e6ec1e0348ecc9601f68a37c19b2150db2c9ec410424e98cd155c",
       "facts": {
         "api": "dx11",
@@ -2184,7 +2520,7 @@
       "version": 1
     },
     "re3-dx11-upscale": {
-      "dependency_digest": "69e2dee559497b4314834451eb9ff9317d7f128e9e56613764c1d80624d9a472",
+      "dependency_digest": "73288a6aca33447e6ecd540a305a1589e8d7aee00a3829a5ec40ed1cb2443f43",
       "fact_digest": "b9ec0c36cbf6930d1f7a6a008f1bbfe4d510bb5e8436bf68f762af0bfe081340",
       "facts": {
         "api": "dx11",
@@ -2284,7 +2620,7 @@
       "version": 1
     },
     "re3-dx11-upscale-final": {
-      "dependency_digest": "2dbbfb8b3baeff9306e5ae959ac90013e5e382715ce3652a5370f9b1a9ada537",
+      "dependency_digest": "a351285e03d4be439eed97685d685f6e129315db003f4bb8261ddc886c4df53d",
       "fact_digest": "f742ffd05e8716d852f78fbee1678a9b47ea6eb0c56427ce0a07bd6c2bdd759e",
       "facts": {
         "api": "dx11",
@@ -2366,7 +2702,7 @@
       "version": 1
     },
     "re3-dx12-taa": {
-      "dependency_digest": "43da1f3763c21b910485d63632a9be069e1b5ac51762b6b047701cbdd30119bf",
+      "dependency_digest": "60edf43a757bdb563a5ffd42b44875c295c06e12f9e21dde2a33dc92dbbecc2e",
       "fact_digest": "639fbb8dcb943964b9c68cd22e6af6fc187d34932f07234108cdd34971d2e640",
       "facts": {
         "api": "dx12",
@@ -2523,7 +2859,7 @@
       "version": 1
     },
     "re3-dx12-upscale": {
-      "dependency_digest": "c29a9cb0d42c25a091b5710554f21dfbd73302e1905cdaf9b68df19b0aef8dbf",
+      "dependency_digest": "49411274ebf9c40dfe6cf7a06f2af1dd3a5a75abfc7a02a94957960fb1df4b1a",
       "fact_digest": "83fc8849843bde5d27e5bda5c8603007621349d109e90d244449b55bb6a05a18",
       "facts": {
         "api": "dx12",
@@ -2604,7 +2940,7 @@
       "version": 1
     },
     "thehunter-dx11-easu": {
-      "dependency_digest": "71c47226ad16bca51c05ae241bdd532224f1258359100cd09bd80cabfe6910b7",
+      "dependency_digest": "55d4b7320e9ed01ebd9fa38e785e2f1801370b3040c667f3608cd68a6bae7f19",
       "fact_digest": "08ffd970009634480f2f97b99ef78f3305d4f710148dc2488b60883ff5ac95e2",
       "facts": {
         "api": "dx11",
@@ -2684,7 +3020,7 @@
       "version": 1
     },
     "thehunter-dx11-taa": {
-      "dependency_digest": "ec6dc4e028e3753e74c7de91a6677a137b9b546f74b7cfa1c17d41505fe7690c",
+      "dependency_digest": "0065045b532a25a25464b761a5931d1a453ef738ac9b3c40c15437a947923163",
       "fact_digest": "76fd5f049297eb0d4d17d926727ab0a4c44bb486fd3c8cd36033b37923a73aed",
       "facts": {
         "api": "dx11",
@@ -2888,7 +3224,7 @@
       "version": 1
     },
     "watchdogs-dx11-resolve": {
-      "dependency_digest": "e28cd3d711585490621921b939b6e0fc8e91815ef08dddd1d279be3ff554b49c",
+      "dependency_digest": "51ea2e504212bbc44e4c098fd4a9255e1e327525c83bbf1ef5a253ec0039475b",
       "fact_digest": "2ac493057c3a89f7248a34d68b9adc5bd541276157563bedf08df3d0bb284906",
       "facts": {
         "api": "dx11",
@@ -3077,7 +3413,7 @@
       "version": 1
     },
     "watchdogs-dx11-upscale": {
-      "dependency_digest": "e28cd3d711585490621921b939b6e0fc8e91815ef08dddd1d279be3ff554b49c",
+      "dependency_digest": "51ea2e504212bbc44e4c098fd4a9255e1e327525c83bbf1ef5a253ec0039475b",
       "fact_digest": "6d81b54ee037c56282e39d845f58c2d34d6f63ab9c0ea730cd6432c22869b22c",
       "facts": {
         "api": "dx11",
@@ -3272,7 +3608,7 @@
       "version": 1
     },
     "watchdogs-dx11-windy-resolve": {
-      "dependency_digest": "e28cd3d711585490621921b939b6e0fc8e91815ef08dddd1d279be3ff554b49c",
+      "dependency_digest": "51ea2e504212bbc44e4c098fd4a9255e1e327525c83bbf1ef5a253ec0039475b",
       "fact_digest": "5ec621f40701464192c5d91a5afaab055487dd34798b2625d09d9d8d5b3d8ec9",
       "facts": {
         "api": "dx11",
@@ -3462,7 +3798,7 @@
       "version": 1
     },
     "watchdogs-dx11-windy-upscale": {
-      "dependency_digest": "e28cd3d711585490621921b939b6e0fc8e91815ef08dddd1d279be3ff554b49c",
+      "dependency_digest": "51ea2e504212bbc44e4c098fd4a9255e1e327525c83bbf1ef5a253ec0039475b",
       "fact_digest": "6a8814aa75a0228c4ac1564bf45bdebcc3f15f5665a79e2eed8c463314009e34",
       "facts": {
         "api": "dx11",
@@ -3519,7 +3855,7 @@
       "version": 1
     },
     "wolfneworder-opengl-grade": {
-      "dependency_digest": "470cc4a6110a1f67eb367af955231f9e5c412664c5a388b7dd806209d8d67970",
+      "dependency_digest": "d1e0d8d7958d95038e3a3537f9b4afb9382801d89b28c0edcb69a6b200075d00",
       "fact_digest": "194ca368c31dcfe486b159cf5ceba5ed06f7913b31488b710954ab57d9d42034",
       "facts": {
         "api": "opengl",
@@ -3653,7 +3989,7 @@
       "version": 1
     },
     "wolfneworder-opengl-ssr": {
-      "dependency_digest": "9e7a7799370dc5711f1ba43e8b90530a898e41aac5437fc5cad7bd955b9f3b0b",
+      "dependency_digest": "61ad2d12a96fa8a3ff8b1cec91b960b2b7009047074717d436a0df256cfe8cd5",
       "fact_digest": "a699e998f40084075f84aad230aae93667c9d00c2f58574073e717744ce59b58",
       "facts": {
         "api": "opengl",
@@ -3738,6 +4074,166 @@
         "wolfneworder/src/loader.cpp"
       ],
       "source_commit": "86879930838c1d5a9f6fc86aafeb145190444fcf",
+      "version": 1
+    },
+    "wolfoldblood-opengl-grade": {
+      "dependency_digest": "b62f3c7101c3627c2a8ad3b2227f8170a12e046297aa75ad5b3439bebd280f08",
+      "fact_digest": "fd703ed05bb129dab844e75007d2bca2efe828179769e85afdc53650a1fb352d",
+      "facts": {
+        "api": "opengl",
+        "authors": [
+          "Gabarsolon"
+        ],
+        "engine": "id Tech 5",
+        "executables": [
+          "WolfOldBlood_x64.exe"
+        ],
+        "fields": [
+          {
+            "detail": {
+              "hdr": false
+            },
+            "field": "color",
+            "format": 0,
+            "kind": "binding",
+            "line": 483,
+            "method": "shader.sampler",
+            "path": "wolfoldblood/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "samp_viewcolormap"
+          },
+          {
+            "field": "depth",
+            "format": 0,
+            "kind": "binding",
+            "line": 483,
+            "method": "shader.sampler",
+            "path": "wolfoldblood/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 96
+            },
+            "value": "samp_viewdepthmap"
+          },
+          {
+            "detail": {
+              "shared_known_hash": {
+                "algorithm": "fnv1a32",
+                "hash": "a8439887"
+              }
+            },
+            "field": "pass",
+            "kind": "hint",
+            "line": 33,
+            "path": "docs/wolfenstein-tob.md",
+            "research_confidence": {
+              "basis": "source-document",
+              "score": 85
+            },
+            "value": "grade observed in the upstream capture"
+          },
+          {
+            "field": "pass",
+            "kind": "algorithm",
+            "line": 176,
+            "path": "wolfoldblood/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "recognize grade by its sampler signature"
+          },
+          {
+            "field": "camera",
+            "kind": "algorithm",
+            "line": 1204,
+            "path": "wolfoldblood/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "capture inverse projection rows from the SSR pass"
+          },
+          {
+            "detail": {
+              "origin": "lower-left",
+              "units": "render pixels"
+            },
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 39,
+            "path": "wolfoldblood/src/dlss.h",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "camera reprojection from scene depth"
+          },
+          {
+            "field": "motion",
+            "kind": "algorithm",
+            "line": 1034,
+            "path": "wolfoldblood/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "optional object-motion draw replay"
+          },
+          {
+            "detail": {
+              "source": "add-on",
+              "units": "pixels"
+            },
+            "field": "jitter",
+            "kind": "algorithm",
+            "line": 1541,
+            "path": "wolfoldblood/src/core.cpp",
+            "research_confidence": {
+              "basis": "source-artifact",
+              "score": 87
+            },
+            "value": "Halton viewport offsets"
+          }
+        ],
+        "game_id": "wolfenstein-the-old-blood",
+        "id": "wolfoldblood-opengl-grade",
+        "license": "MIT",
+        "match": {
+          "origin": "lower-left",
+          "pass": "grading",
+          "shader": {
+            "algorithm": "fnv1a32",
+            "hash": "cf541362"
+          },
+          "shader_source": "OpenGL fragment program",
+          "stage": "ps"
+        },
+        "name": "Wolfenstein: The Old Blood (2015)",
+        "paths": [
+          "docs/wolfenstein-tob.md",
+          "wolfoldblood/README.md",
+          "wolfoldblood/src/core.cpp",
+          "wolfoldblood/src/dlss.h",
+          "wolfoldblood/src/loader.cpp"
+        ],
+        "reason": "The Old Blood uses the shared id Tech 5 grade semantics but the documented capture has a distinct shader identity.",
+        "route": "native"
+      },
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "docs/wolfenstein-tob.md",
+        "wolfoldblood/README.md",
+        "wolfoldblood/THIRD-PARTY-NOTICES.txt",
+        "wolfoldblood/src/core.cpp",
+        "wolfoldblood/src/dlss.h",
+        "wolfoldblood/src/loader.cpp"
+      ],
+      "source_commit": "5374a8be4b3cbb7daa7e39b36c5c98692e62a80c",
       "version": 1
     }
   },
