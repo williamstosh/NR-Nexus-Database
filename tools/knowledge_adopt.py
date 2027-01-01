@@ -75,6 +75,12 @@ def transaction(root, journal, changes):
     recover(root,journal)
 
 
+def semantic_facts(facts):
+    """Line locations are citations, not changes to the reviewed rendering claim."""
+    return facts | {"fields": [{k: v for k, v in field.items() if k != "line"}
+                               for field in facts["fields"]]}
+
+
 def adopt(root, journal, candidate, review, branch=None):
     """Reviewed evidence must name the exact candidate and prior source state.
     The caller supplies an actual independent source review, never synthetic approval.
@@ -110,10 +116,15 @@ def adopt(root, journal, candidate, review, branch=None):
         for key in equivalent:
             prior=old["jobs"].get(key)
             current=candidate["jobs"].get(key)
-            db.require(prior and current and prior["fact_digest"]==current["fact_digest"]
-                       and prior["version"]==current["version"],
+            db.require(prior and current and prior["version"]==current["version"]
+                       and (prior["fact_digest"]==current["fact_digest"]
+                            or semantic_facts(prior["facts"])==semantic_facts(current["facts"])),
                        "reviewed equivalent job has different facts or reader")
-            current["source_commit"]=prior["source_commit"]
+            # Preserve the prior immutable citation, including its line numbers.
+            # The exact current source lock, file hashes and dependency fingerprint
+            # still describe the reviewed candidate at the new revision.
+            current.update(source_commit=prior["source_commit"], facts=prior["facts"],
+                           fact_digest=prior["fact_digest"])
         research.check(candidate,project,sha)
     if old==candidate:
         return False
