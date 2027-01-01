@@ -134,6 +134,35 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(adopted["jobs"]["left"]["dependency_digest"],candidate["jobs"]["left"]["dependency_digest"])
         self.assertFalse(adoption.adopt(self.root,self.root/"journal",candidate,receipt))
 
+    def test_reviewed_line_relocation_preserves_original_claim_and_rejects_semantic_change(self):
+        original=db.read_json(research.target(self.root/research.DIRECTORY,FIRST))
+        self.files["left.cpp"]="\n\na"
+        self.snapshot(FIRST,B)
+        with loop.sources.Source(self.cache,FIRST) as source:
+            candidate=research.scan(source,self.extractor,original)
+        new=candidate["jobs"]["left"]
+        new["facts"]["fields"][0]["line"]=3
+        new["fact_digest"]=db.digest(new["facts"])
+        receipt=dict(decision="accepted",candidate_digest=db.digest(candidate),
+                     prior_digest=db.digest(original),source_revision=B,reviewer="fixture reviewer",
+                     proof_refs=["exact reviewed line relocation"],equivalent_jobs=["left"])
+        new["facts"]["fields"][0]["value"]="unrelated-motion"
+        new["fact_digest"]=db.digest(new["facts"])
+        with self.assertRaisesRegex(db.Invalid,"different facts or reader"):
+            adoption.adopt(self.root,self.root/"journal",candidate,receipt|{"candidate_digest":db.digest(candidate)})
+        self.assertEqual(db.read_json(research.target(self.root/research.DIRECTORY,FIRST)),original)
+        new["facts"]["fields"][0]["value"]="relative"
+        new["fact_digest"]=db.digest(new["facts"])
+        self.assertTrue(adoption.adopt(self.root,self.root/"journal",candidate,receipt))
+        adopted=db.read_json(research.target(self.root/research.DIRECTORY,FIRST))
+        prior=original["jobs"]["left"]
+        self.assertEqual(adopted["jobs"]["left"]["facts"],prior["facts"])
+        self.assertEqual(adopted["jobs"]["left"]["fact_digest"],prior["fact_digest"])
+        self.assertEqual(adopted["jobs"]["left"]["source_commit"],A)
+        self.assertEqual(adopted["jobs"]["left"]["dependency_digest"],new["dependency_digest"])
+        self.assertEqual(adopted["commit"],B)
+        self.assertFalse(adoption.adopt(self.root,self.root/"journal",candidate,receipt))
+
     def test_unknown_field_and_new_source_transaction(self):
         self.snapshot(NEW,B)
         with loop.sources.Source(self.cache,NEW) as source:
