@@ -1,0 +1,29 @@
+{
+  "scene-feed-references": {
+    "Izueh/Luma-Framework": {
+      "pinned": "6a63332d0d793745f42d28e20fb110a31753b5f2",
+      "reviewed_reference": {
+        "common_ancestor": "460cf13e512e0c5aeaf80f832cc35cf68eda0f23",
+        "compare_url": "https://github.com/Filoppi/Luma-Framework/compare/78405c46ec4284362dccd22bf12d4e78287a30c7...Izueh:6a63332d0d793745f42d28e20fb110a31753b5f2",
+        "kind": "public-metadata-only",
+        "license_scope": "Luma2 is all rights reserved except separately licensed External content; the public Luma2 license permits viewing the source, not reuse. Do not extract, copy, or redistribute its code. Legacy Luma shared history is already monitored in the official source.",
+        "license_url": "https://github.com/Izueh/Luma-Framework/blob/6a63332d0d793745f42d28e20fb110a31753b5f2/Luma2/LICENSE.md",
+        "observation": "Public release/commit metadata describes changes to Unreal Engine TAA/TSR probe recipes; implementation and runtime behavior are not verified by Nexus. Retain independent revision tracking, not executable facts.",
+        "official_revision": "78405c46ec4284362dccd22bf12d4e78287a30c7",
+        "official_source": "Filoppi/Luma-Framework",
+        "public_commit_url": "https://github.com/Izueh/Luma-Framework/commit/6a63332d0d793745f42d28e20fb110a31753b5f2",
+        "release_published_at": "2026-12-29T07:06:44Z",
+        "release_tag": "latest-171",
+        "release_url": "https://github.com/Izueh/Luma-Framework/releases/tag/latest-171"
+      },
+      "source_identity": {
+        "branch": "main",
+        "fork": true,
+        "license_hint": "NOASSERTION",
+        "parent_id": 869811492,
+        "project": "Izueh/Luma-Framework",
+        "source_id": "github:969774169"
+      }
+    }
+  }
+}
